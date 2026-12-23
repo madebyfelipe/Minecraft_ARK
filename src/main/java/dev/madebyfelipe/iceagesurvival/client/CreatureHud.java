@@ -59,9 +59,10 @@ public final class CreatureHud {
         if (showTaming) {
             height += GAP + BAR_HEIGHT;
         }
-        // Sem comida, a domesticação para e o torpor continua caindo: o aviso fica logo abaixo da barra.
-        List<FormattedCharSequence> foodWarning = showTaming && creature.needsTamingFood()
-                ? font.split(Component.translatable("iceagesurvival.hud.taming_needs_food"), WIDTH - PADDING * 2 - 2)
+        // Caída sem rede, ela vai se levantar: o aviso fica logo abaixo da barra.
+        List<FormattedCharSequence> foodWarning = showTaming
+                ? font.split(Component.translatable(creature.nets() == 0 ? "iceagesurvival.hud.throw_net"
+                        : "iceagesurvival.hud.hold_cable"), WIDTH - PADDING * 2 - 2)
                 : List.of();
         if (!foodWarning.isEmpty()) {
             height += GAP + foodWarning.size() * font.lineHeight;

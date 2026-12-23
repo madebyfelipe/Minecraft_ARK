@@ -143,12 +143,12 @@ public class PackTests {
     @GameTest(template = ARENA, batch = "pack_prey_first", timeoutTicks = 200)
     public static void hungryPredatorPrefersAnimalPreyOverThePlayer(GameTestHelper helper) {
         HuntTests.clearStrays(helper);
-        LandCreature hunter = helper.spawn(ModEntities.UTAHRAPTOR.get(), 6, 0, 6);
+        LandCreature hunter = helper.spawn(ModEntities.ALLOSAURUS.get(), 6, 0, 6);
         hunter.setGroupId(UUID.randomUUID());
         hunter.setTicksSinceMeal(100_000);
         ServerPlayer player = PredatorTests.survivalPlayer(helper);
         player.moveTo(helper.absoluteVec(new Vec3(6.5, 0, 10.5)));
-        // Na tabela do Utahraptor o jogador vale 2 e o Galimimo, a favorita, 3.
+        // Na tabela do Alossauro o jogador vale 1 e o Galimimo, a favorita, 3.
         LandCreature cow = helper.spawnWithNoFreeWill(ModEntities.GALLIMIMUS.get(), 10, 0, 10);
         cow.setGroupId(UUID.randomUUID());
         helper.assertTrue(dev.madebyfelipe.iceagesurvival.entity.ai.HuntGoal.bestPrey(hunter) == cow,

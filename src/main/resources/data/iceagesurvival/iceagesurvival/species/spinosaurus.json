@@ -28,10 +28,11 @@
     "giant": true
   },
   "taming": {
-    "torpor_decay_per_second": 2.5,
-    "required_food": 420,
-    "required_food_per_level": 0.015,
-    "feed_interval_seconds": 10,
+    "capture": {
+      "seconds": 30,
+      "window_seconds": 11,
+      "net": "heavy"
+    },
     "foods": [
       {
         "items": "#iceagesurvival:taming/raw_fish",
@@ -148,5 +149,55 @@
   "firearm": {
     "dc2_health": 10000,
     "armored": true
+  },
+  "combat": {
+    "flinch": 0.3,
+    "attackers": 1,
+    "ring": 6.0,
+    "moves": [
+      {
+        "id": "bite",
+        "shape": "bite",
+        "reach": 2.8,
+        "windup": 13,
+        "active": 2,
+        "recovery": 13,
+        "cooldown": 4,
+        "impact": {
+          "knockback": 0.4
+        }
+      },
+      {
+        "id": "claw",
+        "shape": "bite",
+        "reach": 2.2,
+        "arc": 150,
+        "windup": 10,
+        "active": 2,
+        "recovery": 14,
+        "cooldown": 50,
+        "impact": {
+          "damage": 1.2,
+          "knockback": 0.9,
+          "knockdown": true
+        }
+      },
+      {
+        "id": "tail",
+        "shape": "sweep",
+        "reach": 3.0,
+        "arc": 360,
+        "windup": 16,
+        "active": 3,
+        "recovery": 16,
+        "cooldown": 60,
+        "impact": {
+          "damage": 0.8,
+          "knockback": 1.4,
+          "knockdown": true
+        },
+        "weight": 0.6
+      }
+    ]
   }
 }

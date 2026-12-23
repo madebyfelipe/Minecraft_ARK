@@ -26,10 +26,11 @@
     "breaks": "plants"
   },
   "taming": {
-    "torpor_decay_per_second": 2.0,
-    "required_food": 320,
-    "required_food_per_level": 0.015,
-    "feed_interval_seconds": 9,
+    "capture": {
+      "seconds": 18,
+      "window_seconds": 12,
+      "net": "heavy"
+    },
     "foods": [
       {
         "items": "#iceagesurvival:taming/raw_red_meat",
@@ -148,5 +149,34 @@
   },
   "firearm": {
     "dc2_health": 2300
+  },
+  "combat": {
+    "flinch": 0.22,
+    "attackers": 1,
+    "ring": 6.0,
+    "moves": [
+      {
+        "id": "swipe",
+        "shape": "bite",
+        "reach": 1.7,
+        "arc": 140,
+        "windup": 11,
+        "active": 2,
+        "recovery": 11,
+        "cooldown": 4,
+        "impact": {
+          "knockback": 0.7
+        }
+      },
+      {
+        "id": "bite",
+        "shape": "bite",
+        "reach": 1.6,
+        "windup": 10,
+        "active": 2,
+        "recovery": 10,
+        "cooldown": 4
+      }
+    ]
   }
 }

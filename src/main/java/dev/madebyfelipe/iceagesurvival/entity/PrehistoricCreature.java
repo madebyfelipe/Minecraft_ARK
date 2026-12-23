@@ -2,6 +2,7 @@ package dev.madebyfelipe.iceagesurvival.entity;
 
 import dev.madebyfelipe.iceagesurvival.IceAgeSurvival;
 import dev.madebyfelipe.iceagesurvival.config.ServerConfig;
+import dev.madebyfelipe.iceagesurvival.core.combat.Reaction;
 import dev.madebyfelipe.iceagesurvival.core.command.Movement;
 import dev.madebyfelipe.iceagesurvival.core.command.Obedience;
 import dev.madebyfelipe.iceagesurvival.core.command.Stance;
@@ -23,7 +24,6 @@ import dev.madebyfelipe.iceagesurvival.core.stats.StatPoints;
 import dev.madebyfelipe.iceagesurvival.core.stats.StatProfile;
 import dev.madebyfelipe.iceagesurvival.core.stats.WildLevels;
 import dev.madebyfelipe.iceagesurvival.core.taming.TamingRules;
-import dev.madebyfelipe.iceagesurvival.core.taming.TamingSession;
 import dev.madebyfelipe.iceagesurvival.entity.ai.OrderGoals;
 import dev.madebyfelipe.iceagesurvival.registry.ModItems;
 import dev.madebyfelipe.iceagesurvival.registry.ModTags;
@@ -89,6 +89,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -117,7 +118,7 @@ import net.minecraftforge.network.NetworkHooks;
 /**
  * Base de toda criatura do mod. Guarda os pontos de atributo do indivíduo e os
  * aplica sobre a curva da {@link Species} correspondente ao tipo da entidade,
- * e conduz o ciclo torpor → inconsciente → alimentação → domesticada.
+ * e conduz o ciclo postura quebrada → caída → presa na rede → domesticada. A postura é o que o código chama de torpor.
  *
  * <p>Dono e estado domesticado vêm de {@link TamableAnimal}. O controle da montaria
  * reaproveita o modelo de veículo do vanilla ({@code travelRidden}): o cliente de quem
@@ -130,9 +131,9 @@ public abstract class PrehistoricCreature extends TamableAnimal {
             SynchedEntityData.defineId(PrehistoricCreature.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Boolean> DATA_UNCONSCIOUS =
             SynchedEntityData.defineId(PrehistoricCreature.class, EntityDataSerializers.BOOLEAN);
-    /** Desmaiada, com quem a derrubou, e sem nada que coma no inventário: a domesticação parou. */
-    private static final EntityDataAccessor<Boolean> DATA_NEEDS_TAMING_FOOD =
-            SynchedEntityData.defineId(PrehistoricCreature.class, EntityDataSerializers.BOOLEAN);
+    /** Quantas redes prendem a criatura caída. */
+    private static final EntityDataAccessor<Integer> DATA_NETS =
+            SynchedEntityData.defineId(PrehistoricCreature.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Float> DATA_TAMING_PROGRESS =
             SynchedEntityData.defineId(PrehistoricCreature.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Byte> DATA_MOVEMENT =
@@ -193,10 +194,7 @@ public abstract class PrehistoricCreature extends TamableAnimal {
     private static final String TAG_INCUBATOR_GRANTED = "IncubatorGranted";
     private static final String TAG_TORPOR = "Torpor";
     private static final String TAG_UNCONSCIOUS = "Unconscious";
-    private static final String TAG_TAMING = "Taming";
-    private static final String TAG_TAMING_FOOD = "Food";
-    private static final String TAG_TAMING_QUALITY = "Quality";
-    private static final String TAG_TAMING_DAMAGE = "Damage";
+    private static final String TAG_CAPTURE = "Capture";
     private static final String TAG_NEXT_FEED_TIME = "NextFeedTime";
     private static final String TAG_AFFINITY = "Affinity";
     private static final String TAG_HOME = "Home";
@@ -250,6 +248,13 @@ public abstract class PrehistoricCreature extends TamableAnimal {
     private static final float GROWTH_SYNC_STEP = 0.005F;
 
     private static final int TORPOR_UPDATE_INTERVAL_TICKS = 20;
+    /** Caída, a postura volta em passos mais curtos: a barra da janela de captura anda lisa. */
+    private static final int DOWNED_UPDATE_INTERVAL_TICKS = 4;
+    /** Quanto a pancada de quem ataca a mão, e a mordida das criaturas dele, desequilibra ({@link Reaction}). */
+    private static final double MELEE_POSTURE_FACTOR = 1.25;
+    private static final double PET_POSTURE_FACTOR = 1.5;
+    /** Raio em que o bando acode quem caiu. */
+    private static final double RESCUE_RADIUS = 28.0;
     /** Afinidade inicial de uma domesticação com eficiência de 100%. */
     private static final float MAX_INITIAL_AFFINITY = 50.0F;
     public static final float MAX_AFFINITY = 100.0F;
@@ -302,7 +307,14 @@ public abstract class PrehistoricCreature extends TamableAnimal {
     private boolean incubatorPointsGranted;
     private boolean statsRolled;
     private double torpor;
-    private TamingSession tamingSession = new TamingSession();
+    private final dev.madebyfelipe.iceagesurvival.entity.combat.CreatureCapture capture =
+            new dev.madebyfelipe.iceagesurvival.entity.combat.CreatureCapture(this);
+    /** Game time do último golpe na postura: por um tempo ela não se recupera. */
+    private long lastPostureHit = Long.MIN_VALUE / 2;
+    /** Os golpes da espécie ({@code combat}); criado na primeira consulta, nulo se ela não tem o bloco. */
+    @Nullable
+    private dev.madebyfelipe.iceagesurvival.entity.combat.StrikeController strikes;
+    private boolean strikesResolved;
     private long nextRiderAttackTime;
     /** Durante o golpe de quem monta: a animação e o som já saíram, {@link #doHurtTarget} não repete. */
     private boolean attackSwung;
@@ -699,7 +711,7 @@ public abstract class PrehistoricCreature extends TamableAnimal {
         entityData.define(DATA_TORPOR_FRACTION, 0.0F);
         entityData.define(DATA_UNCONSCIOUS, false);
         entityData.define(DATA_TAMING_PROGRESS, 0.0F);
-        entityData.define(DATA_NEEDS_TAMING_FOOD, false);
+        entityData.define(DATA_NETS, 0);
         entityData.define(DATA_MOVEMENT, (byte) DEFAULT_MOVEMENT.ordinal());
         entityData.define(DATA_STANCE, (byte) DEFAULT_STANCE.ordinal());
         entityData.define(DATA_SADDLED, false);
@@ -971,6 +983,43 @@ public abstract class PrehistoricCreature extends TamableAnimal {
     /** Bico travado depois de bater num escudo: parada, sem atacar. */
     public boolean isBeakStuck() {
         return beakStuckTicks > 0;
+    }
+
+    /** Os golpes com preparo da espécie; nulo se ela só encosta e morde. Só no servidor. */
+    @Nullable
+    public dev.madebyfelipe.iceagesurvival.entity.combat.StrikeController strikes() {
+        if (!strikesResolved && !level().isClientSide) {
+            strikesResolved = true;
+            strikes = species().flatMap(Species::combat).map(profile ->
+                    new dev.madebyfelipe.iceagesurvival.entity.combat.StrikeController(this, profile)).orElse(null);
+        }
+        return strikes;
+    }
+
+    /** O golpe chegou: o dano e os efeitos da espécie, sem repetir a animação, que começou no preparo. */
+    public boolean strikeTarget(LivingEntity target) {
+        boolean before = attackSwung;
+        attackSwung = true;
+        try {
+            return doHurtTarget(target);
+        } finally {
+            attackSwung = before;
+        }
+    }
+
+    /** O som e a animação do ataque, no meio do preparo. */
+    public void strikeAnimation() {
+        swingAttack();
+    }
+
+    /** O golpe {@code id} começou a ser preparado; o bote se anuncia com um rosnado. */
+    public void strikeCue(String id) {
+        if ("lunge".equals(id)) {
+            SoundEvent ambient = speciesSound(SoundProfile::ambient);
+            if (ambient != null) {
+                playSound(ambient, getSoundVolume() * 1.2F, getVoicePitch() * 0.75F);
+            }
+        }
     }
 
     private BehaviorProfile.HuntSpecial huntSpecial() {
@@ -2243,9 +2292,69 @@ public abstract class PrehistoricCreature extends TamableAnimal {
             return;
         }
         boolean wasConscious = !isUnconscious();
+        lastPostureHit = level().getGameTime();
         setTorpor(torpor + amount * profile.get().torporMultiplier());
         if (wasConscious && isUnconscious() && source != null) {
             tamerUUID = source.getUUID();
+            for (PrehistoricCreature kin : groupMembers(RESCUE_RADIUS)) {
+                // O bando acode: quem a prender vai ter companhia.
+                if (!kin.isUnconscious() && !kin.isBaby() && kin.canAttack(source)
+                        && kin.behavior().map(BehaviorProfile::groupDefense).orElse(false)) {
+                    kin.setTarget(source);
+                }
+            }
+        }
+    }
+
+    /**
+     * Um golpe tira esta fração da postura.
+     *
+     * @param source o jogador que bateu, atirou ou cuja criatura mordeu
+     */
+    public void losePosture(double fraction, @Nullable Player source) {
+        if (duel == null) {
+            addTorpor(fraction * maxTorpor(), source);
+        }
+    }
+
+    /** A captura desta criatura; só no servidor. */
+    public dev.madebyfelipe.iceagesurvival.entity.combat.CreatureCapture capture() {
+        return capture;
+    }
+
+    /** Quantas redes a prendem; disponível também no cliente. */
+    public int nets() {
+        return entityData.get(DATA_NETS);
+    }
+
+    /**
+     * Uma rede lançada caiu sobre a criatura no chão. A primeira prende em nome de quem a derrubou, ou de quem a lançou
+     * se ninguém a derrubou.
+     */
+    public boolean throwNet(Player thrower) {
+        if (level().isClientSide || isTame() || isCorpse() || !isUnconscious() || tamingProfile().isEmpty()
+                || !capture.addNet()) {
+            return false;
+        }
+        if (tamerUUID == null) {
+            tamerUUID = thrower.getUUID();
+        }
+        entityData.set(DATA_NETS, capture.nets());
+        return true;
+    }
+
+    private void tickCapture() {
+        if (!isUnconscious() || isTame() || isCorpse()) {
+            return;
+        }
+        Player captor = tamerUUID == null ? null : level().getPlayerByUUID(tamerUUID);
+        boolean done = capture.tick(captor);
+        float progress = (float) capture.progress();
+        if (Math.abs(progress - entityData.get(DATA_TAMING_PROGRESS)) >= 0.01F || progress == 0.0F) {
+            entityData.set(DATA_TAMING_PROGRESS, progress);
+        }
+        if (done) {
+            completeTaming(tamerUUID);
         }
     }
 
@@ -2263,6 +2372,11 @@ public abstract class PrehistoricCreature extends TamableAnimal {
 
     private void knockOut() {
         entityData.set(DATA_UNCONSCIOUS, true);
+        capture.reset();
+        if (strikes != null) {
+            strikes.cancel();
+        }
+        playSound(SoundEvents.GENERIC_BIG_FALL, Math.min(2.0F, 0.6F + getBbWidth() * 0.4F), 0.7F);
         ejectPassengers();
         getNavigation().stop();
         setTarget(null);
@@ -2271,10 +2385,18 @@ public abstract class PrehistoricCreature extends TamableAnimal {
 
     private void wakeUp() {
         entityData.set(DATA_UNCONSCIOUS, false);
-        tamingSession.reset();
+        Player captor = tamerUUID == null || isTame() ? null : level().getPlayerByUUID(tamerUUID);
+        capture.reset();
         entityData.set(DATA_TAMING_PROGRESS, 0.0F);
-        entityData.set(DATA_NEEDS_TAMING_FOOD, false);
+        entityData.set(DATA_NETS, 0);
         tamerUUID = null;
+        if (captor != null && canAttack(captor) && distanceTo(captor) < RESCUE_RADIUS
+                && EntitySelector.NO_CREATIVE_OR_SPECTATOR.test(captor)
+                && behavior().map(profile -> profile.aggressive() || profile.groupDefense()).orElse(false)) {
+            // Levantou com raiva de quem a derrubou.
+            setTarget(captor);
+            playAlert();
+        }
     }
 
     @Override
@@ -2343,6 +2465,10 @@ public abstract class PrehistoricCreature extends TamableAnimal {
         }
         if (!level().isClientSide) {
             tickHuntSpecials();
+            if (strikes() != null) {
+                strikes.tick();
+            }
+            tickCapture();
             if (isResting() && !restsNow()) {
                 setResting(false); // domesticada ou amanheceu a hora dela: o sono não fica preso
             }
@@ -2384,19 +2510,20 @@ public abstract class PrehistoricCreature extends TamableAnimal {
                 return;
             }
         }
+        if (!level().isClientSide && isUnconscious() && !isCorpse() && torpor > 0
+                && tickCount % DOWNED_UPDATE_INTERVAL_TICKS == 0) {
+            setTorpor(torpor - TamingRules.risePerSecond(maxTorpor(), capture.profile().windowSeconds(), capture.nets() > 0)
+                    * DOWNED_UPDATE_INTERVAL_TICKS / 20.0);
+        }
         if (level().isClientSide || tickCount % TORPOR_UPDATE_INTERVAL_TICKS != 0) {
             return;
         }
         if (isTame() && tickCount % LOCATOR_UPDATE_INTERVAL == 0) {
             CreatureLocator.update(this);
         }
-        if (torpor > 0) {
-            double decayPerSecond = TamingRules.torporDecayPerSecond(
-                    tamingProfile().map(TamingProfile::torporDecayPerSecond).orElse(0.0), maxTorpor());
-            setTorpor(torpor - decayPerSecond * TORPOR_UPDATE_INTERVAL_TICKS / 20.0);
-        }
-        if (isUnconscious() && !isTame()) {
-            eatFromInventory();
+        if (torpor > 0 && !isUnconscious()) {
+            setTorpor(torpor - TamingRules.recoveryPerSecond(maxTorpor(), level().getGameTime() - lastPostureHit)
+                    * TORPOR_UPDATE_INTERVAL_TICKS / 20.0);
         }
         reprioritizeTarget();
         if (isTame() && !isUnconscious() && tickCount % SELF_HEAL_INTERVAL_TICKS == 0) {
@@ -3378,16 +3505,13 @@ public abstract class PrehistoricCreature extends TamableAnimal {
         if (isTame()) {
             return canCommand(player);
         }
-        return isUnconscious() && (tamerUUID == null || tamerUUID.equals(player.getUUID()));
+        return false;
     }
 
     private void openInventory(Player player) {
         if (!canAccessInventory(player)) {
             player.displayClientMessage(Component.translatable("iceagesurvival.taming.not_yours"), true);
             return;
-        }
-        if (!isTame() && tamerUUID == null) {
-            tamerUUID = player.getUUID();
         }
         int rows = Mth.clamp((inventory.getContainerSize() + 8) / 9, 1, 6);
         int pages = Math.max(1, (inventory.getContainerSize() + 53) / 54);
@@ -3962,21 +4086,6 @@ public abstract class PrehistoricCreature extends TamableAnimal {
 
     // ---- Domesticação ----
 
-    /** Se há no inventário algo que a espécie come para ser domesticada. */
-    private boolean hasTamingFood(TamingProfile profile) {
-        for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
-            if (profile.foodFor(inventory.getItem(slot)).isPresent()) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    /** A domesticação está parada por falta de comida no inventário; disponível também no cliente. */
-    public boolean needsTamingFood() {
-        return entityData.get(DATA_NEEDS_TAMING_FOOD);
-    }
-
     /** De 0 a 1; disponível também no cliente. */
     public float tamingProgress() {
         return entityData.get(DATA_TAMING_PROGRESS);
@@ -3985,10 +4094,6 @@ public abstract class PrehistoricCreature extends TamableAnimal {
     /** De 0 a {@link #MAX_AFFINITY}; só no servidor. */
     public float affinity() {
         return affinity;
-    }
-
-    private double requiredFood(TamingProfile profile) {
-        return TamingRules.requiredFood(profile.requiredFood(), profile.requiredFoodPerLevel(), statPoints.level());
     }
 
     @Override
@@ -4036,12 +4141,13 @@ public abstract class PrehistoricCreature extends TamableAnimal {
         if (!level().isClientSide && duel != null) {
             refereeDuel(source);
         }
+        float healthBefore = getHealth();
         boolean hurt = super.hurt(source, amount);
+        if (hurt && !level().isClientSide && isAlive()) {
+            reactToHit(source, (healthBefore - getHealth()) / getMaxHealth());
+        }
         if (hurt && !level().isClientSide && isResting()) {
             setResting(false); // ferido, acorda
-        }
-        if (hurt && !level().isClientSide && isUnconscious() && !isTame()) {
-            tamingSession.recordDamage(amount / getMaxHealth());
         }
         if (hurt && !level().isClientSide && !isTame()) {
             addStress(Stress.Event.HURT);
@@ -4064,6 +4170,34 @@ public abstract class PrehistoricCreature extends TamableAnimal {
             callParents(attacker);
         }
         return hurt;
+    }
+
+    /** O corpo sente o golpe: no chão, estraga o vínculo da captura; de pé, cambaleia e perde postura. */
+    private void reactToHit(DamageSource source, float damageFraction) {
+        if (damageFraction <= 0.0F) {
+            return;
+        }
+        if (isUnconscious()) {
+            if (!isTame()) {
+                capture.recordDamage(damageFraction);
+            }
+            return;
+        }
+        if (strikes() != null && !dev.madebyfelipe.iceagesurvival.firearm.FirearmHits.enraged(this)) {
+            strikes.stagger(Reaction.staggerTicks(damageFraction, strikes.profile().flinch()));
+        }
+        if (isTame() || source.is(dev.madebyfelipe.iceagesurvival.firearm.FirearmHits.FIREARM)
+                || source.is(dev.madebyfelipe.iceagesurvival.firearm.FirearmHits.FIREARM_DC2)) {
+            return; // o tiro tira a postura pela arma (FirearmHits)
+        }
+        if (source.getDirectEntity() instanceof Player player) {
+            losePosture(Reaction.postureLoss(damageFraction, MELEE_POSTURE_FACTOR), player);
+        } else if (source.getEntity() instanceof PrehistoricCreature pet && pet.isTame() && pet.getOwnerUUID() != null) {
+            Player owner = level().getPlayerByUUID(pet.getOwnerUUID());
+            if (owner != null) {
+                losePosture(Reaction.postureLoss(damageFraction, PET_POSTURE_FACTOR), owner);
+            }
+        }
     }
 
     @Override
@@ -4122,9 +4256,14 @@ public abstract class PrehistoricCreature extends TamableAnimal {
                 }
                 return InteractionResult.sidedSuccess(level().isClientSide);
             }
-            // A comida vai no inventário; a criatura come sozinha no ritmo dela.
-            if (!level().isClientSide) {
-                openInventory(player);
+            if (nets() == 0 || stack.getItem() instanceof dev.madebyfelipe.iceagesurvival.item.CaptureNetItem) {
+                return InteractionResult.PASS; // sem rede não há o que segurar; com outra na mão, ela é lançada
+            }
+            // Segurar o cabo: a captura anda em dobro e o repelão não desfaz nada.
+            if (!level().isClientSide && player.getUUID().equals(tamerUUID)
+                    && player.distanceTo(this) <= dev.madebyfelipe.iceagesurvival.entity.combat.CreatureCapture.HOLD_RANGE
+                            + getBbWidth()) {
+                capture.grip();
             }
             return InteractionResult.sidedSuccess(level().isClientSide);
         }
@@ -4235,49 +4374,15 @@ public abstract class PrehistoricCreature extends TamableAnimal {
         playSound(SoundEvents.GENERIC_EAT, 0.6F, 0.8F + getRandom().nextFloat() * 0.4F);
     }
 
-    /** Inconsciente, come uma unidade do melhor alimento que houver no inventário, respeitando o intervalo. */
-    private void eatFromInventory() {
-        Optional<TamingProfile> profile = tamingProfile();
-        entityData.set(DATA_NEEDS_TAMING_FOOD, profile.isPresent() && tamerUUID != null && !hasTamingFood(profile.get()));
-        long now = level().getGameTime();
-        if (profile.isEmpty() || tamerUUID == null || now < nextFeedTime) {
-            return;
-        }
-        int bestSlot = -1;
-        TamingProfile.Food best = null;
-        for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
-            Optional<TamingProfile.Food> food = profile.get().foodFor(inventory.getItem(slot));
-            if (food.isPresent() && (best == null || food.get().quality() > best.quality())) {
-                bestSlot = slot;
-                best = food.get();
-            }
-        }
-        if (best == null) {
-            return;
-        }
-        inventory.removeItem(bestSlot, 1);
-        tamingSession.feed(best.value(), best.quality());
-        digest(best.value());
-        nextFeedTime = now + profile.get().feedIntervalSeconds() * 20L;
-
-        double required = requiredFood(profile.get());
-        if (tamingSession.isComplete(required)) {
-            completeTaming(tamerUUID);
-        } else {
-            entityData.set(DATA_TAMING_PROGRESS, (float) tamingSession.progress(required));
-        }
-    }
-
     /**
      * Domestica na hora, com a eficiência e os níveis bônus de uma domesticação perfeita e
-     * afinidade cheia. Só para os comandos de teste — o caminho de jogo é torpor e alimento.
+     * afinidade cheia. Só para os comandos de teste — o caminho de jogo é a captura.
      */
     public void debugTame(Player owner) {
         if (level().isClientSide) {
             return;
         }
-        tamingSession = new TamingSession();
-        tamingProfile().ifPresent(profile -> tamingSession.feed(requiredFood(profile), 1.0));
+        capture.reset();
         completeTaming(owner.getUUID());
         setAffinity(MAX_AFFINITY);
     }
@@ -4299,7 +4404,7 @@ public abstract class PrehistoricCreature extends TamableAnimal {
 
     private void completeTaming(UUID owner) {
         groupId = null;
-        double effectiveness = tamingSession.effectiveness();
+        double effectiveness = capture.effectiveness();
         int bonus = TamingRules.bonusPoints(
                 statPoints.level(), ServerConfig.TAMING_BONUS_LEVEL_FRACTION.get(), effectiveness);
         species().ifPresent(species -> setStatPoints(
@@ -4312,7 +4417,7 @@ public abstract class PrehistoricCreature extends TamableAnimal {
         if (player != null) {
             tame(player);
         } else {
-            // O dono pode ter saído do servidor enquanto a criatura comia.
+            // O dono pode ter saído do servidor neste tick.
             setTame(true);
             setOwnerUUID(owner);
         }
@@ -4400,11 +4505,7 @@ public abstract class PrehistoricCreature extends TamableAnimal {
             compound.putLong(TAG_TICKS_SINCE_MEAL, ticksSinceMeal());
         }
         compound.putBoolean(TAG_UNCONSCIOUS, isUnconscious());
-        CompoundTag taming = new CompoundTag();
-        taming.putDouble(TAG_TAMING_FOOD, tamingSession.foodValue());
-        taming.putDouble(TAG_TAMING_QUALITY, tamingSession.qualityWeighted());
-        taming.putDouble(TAG_TAMING_DAMAGE, tamingSession.damageFraction());
-        compound.put(TAG_TAMING, taming);
+        compound.put(TAG_CAPTURE, capture.save());
         compound.putLong(TAG_NEXT_FEED_TIME, nextFeedTime);
         compound.putFloat(TAG_AFFINITY, affinity);
         compound.putString(TAG_MOVEMENT, movement().id());
@@ -4515,9 +4616,7 @@ public abstract class PrehistoricCreature extends TamableAnimal {
             }
         }
 
-        CompoundTag taming = compound.getCompound(TAG_TAMING);
-        tamingSession = new TamingSession(
-                taming.getDouble(TAG_TAMING_FOOD), taming.getDouble(TAG_TAMING_QUALITY), taming.getDouble(TAG_TAMING_DAMAGE));
+        capture.load(compound.getCompound(TAG_CAPTURE));
         nextFeedTime = compound.getLong(TAG_NEXT_FEED_TIME);
         affinity = Mth.clamp(compound.getFloat(TAG_AFFINITY), 0.0F, MAX_AFFINITY);
         groupId = compound.hasUUID(TAG_GROUP) ? compound.getUUID(TAG_GROUP) : null;
@@ -4552,9 +4651,8 @@ public abstract class PrehistoricCreature extends TamableAnimal {
         torpor = Mth.clamp(compound.getDouble(TAG_TORPOR), 0.0, max);
         entityData.set(DATA_TORPOR_FRACTION, max > 0 ? (float) (torpor / max) : 0.0F);
         entityData.set(DATA_UNCONSCIOUS, compound.getBoolean(TAG_UNCONSCIOUS) && torpor > 0);
-        entityData.set(DATA_TAMING_PROGRESS, species.flatMap(Species::taming)
-                .map(profile -> (float) tamingSession.progress(requiredFood(profile)))
-                .orElse(0.0F));
+        entityData.set(DATA_TAMING_PROGRESS, (float) capture.progress());
+        entityData.set(DATA_NETS, capture.nets());
     }
 
     // A reprodução vanilla (alimentar dois adultos) não se aplica; o mod tem sistema próprio.

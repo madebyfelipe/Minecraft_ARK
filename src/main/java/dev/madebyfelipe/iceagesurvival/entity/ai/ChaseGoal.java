@@ -1,13 +1,17 @@
 package dev.madebyfelipe.iceagesurvival.entity.ai;
 
+import dev.madebyfelipe.iceagesurvival.core.combat.Encirclement;
 import dev.madebyfelipe.iceagesurvival.core.ecology.TailClub;
 import dev.madebyfelipe.iceagesurvival.entity.PrehistoricCreature;
 import dev.madebyfelipe.iceagesurvival.entity.TailClubStrike;
+import dev.madebyfelipe.iceagesurvival.entity.combat.StrikeController;
 import java.util.EnumSet;
+import java.util.List;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.pathfinder.Node;
 import net.minecraft.world.level.pathfinder.Path;
 
@@ -16,6 +20,9 @@ import net.minecraft.world.level.pathfinder.Path;
  * caminho completo até o alvo — mato fechado, um bicho largo demais para o vão entre as
  * árvores — a criatura não desiste nem fica parada; vai em linha reta e, se atravessa a
  * vegetação ({@link PrehistoricCreature#plows()}), abre caminho quebrando.
+ *
+ * <p>Com o bloco {@code combat} na espécie, o golpe é do {@link StrikeController}: preparo, golpe e recuperação. Contra
+ * um jogador ou uma criatura dele, o bando se reveza: uns investem e os outros cercam.
  */
 public class ChaseGoal extends Goal {
     private static final int REPATH_TICKS = 10;
@@ -24,6 +31,10 @@ public class ChaseGoal extends Goal {
     private static final double PATH_END_TOLERANCE_SQR = 4.0;
     /** A clava: para de chegar perto a esta folga dentro do alcance da cauda, e gira. */
     private static final double TAIL_MARGIN = 0.75;
+    /** Até onde um membro conta como parte do cerco. */
+    private static final double PACK_RADIUS = 28.0;
+    /** Cercando, anda mais devagar que na investida. */
+    private static final double CIRCLE_SPEED = 0.8;
 
     private final PrehistoricCreature creature;
     private final double speedModifier;
@@ -109,6 +120,14 @@ public class ChaseGoal extends Goal {
         if (target == null) {
             return;
         }
+        StrikeController strikes = creature.strikes();
+        if (strikes != null && strikes.busy()) {
+            ticksUntilRepath = 0; // no golpe quem manda no corpo é ele
+            return;
+        }
+        if (strikes != null && waitsTurn(strikes, target)) {
+            return;
+        }
         boolean tailClub = TailClubStrike.has(creature);
         if (tailClub && TailClubStrike.edgeDistance(creature, target) <= TailClub.REACH - TAIL_MARGIN) {
             // A clava: perto, não morde de frente — vira a cauda, e o reflexo golpeia (TailClubStrike).
@@ -131,12 +150,44 @@ public class ChaseGoal extends Goal {
             creature.getMoveControl().setWantedPosition(target.getX(), target.getY(), target.getZ(), speedModifier);
         }
 
+        if (strikes != null && !tailClub) {
+            strikes.tryStart(target);
+            return;
+        }
         ticksUntilAttack = Math.max(ticksUntilAttack - 1, 0);
         if (!tailClub && ticksUntilAttack <= 0 && creature.isWithinMeleeAttackRange(target)) {
             ticksUntilAttack = adjustedTickDelay(ATTACK_INTERVAL);
             creature.swing(InteractionHand.MAIN_HAND);
             creature.doHurtTarget(target);
         }
+    }
+
+    /** Sem a vez de investir, cerca o alvo no anel do bando, de olho nele. Devolve se está esperando. */
+    private boolean waitsTurn(StrikeController strikes, LivingEntity target) {
+        if (creature.isTame() || !(target instanceof Player
+                || target instanceof PrehistoricCreature pet && pet.isTame())) {
+            return false;
+        }
+        List<PrehistoricCreature> pack = creature.groupMembers(PACK_RADIUS).stream()
+                .filter(member -> member.getTarget() == target && !member.isUnconscious()).toList();
+        if (pack.size() + 1 <= strikes.profile().attackers() || strikes.myTurn(target)) {
+            return false;
+        }
+        int index = (int) pack.stream().filter(member -> member.getId() < creature.getId()).count();
+        double radius = strikes.profile().ring() + target.getBbWidth() * 0.5;
+        double[] offset = Encirclement.offset(index, target.getYRot(), radius);
+        double x = target.getX() + offset[0];
+        double z = target.getZ() + offset[1];
+        creature.getLookControl().setLookAt(target, 30.0F, 30.0F);
+        if (--ticksUntilRepath <= 0) {
+            ticksUntilRepath = REPATH_TICKS;
+            if (creature.distanceToSqr(x, creature.getY(), z) > 2.25) {
+                creature.getNavigation().moveTo(x, target.getY(), z, speedModifier * CIRCLE_SPEED);
+            } else {
+                creature.getNavigation().stop();
+            }
+        }
+        return true;
     }
 
     /** Se o caminho chega ao alvo; um caminho parcial deixaria a criatura parada na frente do mato. */

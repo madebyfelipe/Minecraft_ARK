@@ -1,6 +1,7 @@
 package dev.madebyfelipe.iceagesurvival.firearm;
 
 import dev.madebyfelipe.iceagesurvival.IceAgeSurvival;
+import dev.madebyfelipe.iceagesurvival.core.combat.Reaction;
 import dev.madebyfelipe.iceagesurvival.core.firearms.Ballistics;
 import dev.madebyfelipe.iceagesurvival.core.firearms.Firearm;
 import dev.madebyfelipe.iceagesurvival.core.firearms.Rage;
@@ -79,9 +80,15 @@ public final class FirearmHits {
         DamageSource source = new DamageSource(level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
                 .getHolderOrThrow(profile.isPresent() ? FIREARM_DC2 : FIREARM), shooter);
         target.invulnerableTime = 0;
+        float healthBefore = target.getHealth();
         boolean hurt = target.hurt(source, damage);
         if (!hurt) {
             return false;
+        }
+        if (target instanceof PrehistoricCreature creature && creature.isAlive()
+                && shooter instanceof net.minecraft.world.entity.player.Player player) {
+            double lost = (healthBefore - target.getHealth()) / target.getMaxHealth();
+            creature.losePosture(Reaction.postureLoss(lost, gun.postureFactor()), player);
         }
         if (!enraged && target.isAlive()) {
             kick(target, gun, distance, from);

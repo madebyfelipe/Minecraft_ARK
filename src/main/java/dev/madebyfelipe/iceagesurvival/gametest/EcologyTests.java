@@ -1,6 +1,7 @@
 package dev.madebyfelipe.iceagesurvival.gametest;
 
 import dev.madebyfelipe.iceagesurvival.IceAgeSurvival;
+import dev.madebyfelipe.iceagesurvival.core.combat.StrikeMove;
 import dev.madebyfelipe.iceagesurvival.config.ServerConfig;
 import dev.madebyfelipe.iceagesurvival.entity.LandCreature;
 import dev.madebyfelipe.iceagesurvival.registry.ModEntities;
@@ -236,24 +237,20 @@ public class EcologyTests {
         helper.succeed();
     }
 
-    /**
-     * Velociraptor próximo do real: do porte de um peru grande, sozinho ou em par, espreita bicho pequeno
-     * e não caça gente — mas reage a quem chega perto (alerta, ameaça, recua ou morde encurralado).
-     */
+    /** O Velociraptor do Dino Crisis: do porte de um homem curvado, em bando, e ataca quem vê. */
     @GameTest(template = EMPTY)
-    public static void velociraptorIsASmallWaryHunter(GameTestHelper helper) {
+    public static void velociraptorIsAPackHunterThatAttacksOnSight(GameTestHelper helper) {
         var registries = helper.getLevel().registryAccess();
         Species velociraptor = Species.of(registries, ModEntities.VELOCIRAPTOR.get()).orElseThrow();
         BehaviorProfile behavior = velociraptor.behavior().orElseThrow();
-        var wariness = behavior.wariness().orElseThrow();
-        helper.assertTrue(!behavior.aggressive() && !behavior.huntsPlayers(), "não caça gente");
-        helper.assertTrue(wariness.players() && wariness.chargeRadius() > 0 && wariness.bluffChance() > 0,
-                "reage ao jogador: ameaça e morde se encurralado");
-        helper.assertTrue(!ModEntities.ELASMOTHERIUM.get().is(behavior.prey().orElseThrow())
-                        && ModEntities.DODO.get().is(behavior.prey().orElseThrow()), "só bicho pequeno");
-        helper.assertTrue(ModEntities.VELOCIRAPTOR.get().getHeight() <= 0.9F, "do porte de um peru grande");
+        var combat = velociraptor.combat().orElseThrow();
+        helper.assertTrue(behavior.aggressive() && combat.attacksOnSight(), "deveria atacar quem vê, com fome ou sem");
+        helper.assertTrue(!behavior.wariness().orElseThrow().players(), "não foge de gente");
+        helper.assertTrue(combat.moves().stream().anyMatch(move -> move.shape() == StrikeMove.Shape.LUNGE), "sem bote");
+        helper.assertTrue(ModEntities.VELOCIRAPTOR.get().getHeight() >= 1.4F, "pequeno demais para meter medo");
         SpawnProfile spawn = velociraptor.spawn().orElseThrow();
-        helper.assertTrue(spawn.groupMax() <= 2 && spawn.maxNearby() <= 4, "sozinho ou em par, sem superpopulação");
+        helper.assertTrue(spawn.groupMin() >= 3 && spawn.groupMax() > combat.attackers(),
+                "em bando: uns investem e os outros cercam");
         helper.succeed();
     }
 

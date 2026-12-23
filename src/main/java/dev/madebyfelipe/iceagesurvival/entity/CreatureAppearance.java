@@ -41,6 +41,15 @@ public record CreatureAppearance(
      */
     private static final java.util.Set<String> LOCAL_MODELS = java.util.Set.of("titanovenator");
 
+    /**
+     * Modelos autorais: geo, pele e animações nossos, gerados por {@code tools/creatures/}. Têm uma animação para cada
+     * golpe da espécie, com o id dele, além de {@code stagger}, {@code struggle} e {@code roar}.
+     */
+    private static final java.util.Set<String> AUTHORED_MODELS = java.util.Set.of("velociraptor");
+    /** As animações de golpe e reação dos modelos autorais. */
+    public static final java.util.List<String> STRIKE_ANIMATIONS = java.util.List.of("bite", "lunge", "stagger",
+            "struggle", "roar");
+
     private static final Map<String, CreatureAppearance> REVIVAL = Map.ofEntries(Map.entry("dodo",
                     new CreatureAppearance("dodo", "dodo/dodo_male.png", "idle", "walk", "attack_1", "sleep_1",
                             "walk", "run")),
@@ -50,7 +59,7 @@ public record CreatureAppearance(
             Map.entry("mammoth", new CreatureAppearance("mammoth", "mammoth/mammoth_male.png", "idle_1_90", "walk", "attack", "rest/sleep", "walk", "run")),
             Map.entry("tyrannosaurus", new CreatureAppearance("tyrannosaurus", "tyrannosaurus/tyrannosaurus_male.png",
                     "idle", "walk", "attack_normal_1", "sleep_1", "walk", "run")),
-            Map.entry("velociraptor", new CreatureAppearance("velociraptor", "velociraptor/velociraptor_male.png",
+            Map.entry("velociraptor", new CreatureAppearance("velociraptor", "velociraptor.png",
                     "idle", "walk", "attack", "sleep", "walk", "run")),
             Map.entry("utahraptor", new CreatureAppearance("deinonychus", "deinonychus/deinonychus_male.png",
                     "idle", "walk", "attack", "sleep", "walk", "run")),
@@ -90,7 +99,17 @@ public record CreatureAppearance(
 
     /** Se o modelo é nosso (derivado do Revival em runtime, animações próprias), não um arquivo do Revival. */
     public boolean isLocal() {
+        return LOCAL_MODELS.contains(model) || hasStrikeAnimations();
+    }
+
+    /** O modelo derivado do Rex em runtime, que não tem arquivo. */
+    public boolean isDerived() {
         return LOCAL_MODELS.contains(model);
+    }
+
+    /** Se é um modelo autoral, com uma animação por golpe ({@link #STRIKE_ANIMATIONS}). */
+    public boolean hasStrikeAnimations() {
+        return AUTHORED_MODELS.contains(model);
     }
 
     public ResourceLocation modelResource() {

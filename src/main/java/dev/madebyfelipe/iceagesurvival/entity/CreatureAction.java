@@ -18,7 +18,17 @@ public enum CreatureAction {
     /** Parado na água rasa, à espreita de peixe. */
     FISH,
     /** O bote da pesca. */
-    FISH_STRIKE;
+    FISH_STRIKE,
+    /** Preparando a mordida ou a cauda: recolhe a cabeça. */
+    WINDUP,
+    /** Preparando o bote: agachada, o peso nas pernas. */
+    CROUCH,
+    /** No ar, no bote. */
+    LUNGE,
+    /** Cambaleando com um golpe forte. */
+    STAGGER,
+    /** Presa na rede, debatendo-se. */
+    STRUGGLE;
 
     private static final CreatureAction[] VALUES = values();
 

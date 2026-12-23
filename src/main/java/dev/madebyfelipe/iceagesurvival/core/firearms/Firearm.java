@@ -135,4 +135,17 @@ public enum Firearm {
     public boolean piercing() {
         return piercing;
     }
+
+    /**
+     * Quanto o tiro desequilibra em relação ao que fere ({@code core/combat/Reaction}). Com 1,8 a criatura cai com 44%
+     * da vida; com 1,1, já quase morta: arma leve mata, arma pesada derruba.
+     */
+    public double postureFactor() {
+        return switch (this) {
+            case HANDGUN, SUBMACHINE_GUN -> 1.1;
+            case HEAVY_MACHINE_GUN -> 1.35;
+            case SHOTGUN -> 1.6;
+            case SOLID_CANNON, ANTI_TANK_RIFLE -> 1.8;
+        };
+    }
 }

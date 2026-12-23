@@ -144,20 +144,20 @@ public class PredatorTests {
     @GameTest(template = ARENA, batch = "predator_hunt_hungry", timeoutTicks = 120)
     public static void carnivoreOnlyHuntsPlayerWhenHungry(GameTestHelper helper) {
         HuntTests.clearStrays(helper);
-        LandCreature predator = helper.spawn(ModEntities.UTAHRAPTOR.get(), 6, 0, 4);
+        LandCreature predator = helper.spawn(ModEntities.ALLOSAURUS.get(), 6, 0, 4);
         var prey = predator.behavior().orElseThrow().prey().orElseThrow();
         Player player = survivalPlayer(helper);
         player.moveTo(helper.absoluteVec(new Vec3(6.5, 0, 12.5)));
 
         predator.setTicksSinceMeal(0);
-        helper.assertFalse(HuntGoal.wouldHunt(predator, player, prey), "Utahraptor saciado escolheu o jogador");
+        helper.assertFalse(HuntGoal.wouldHunt(predator, player, prey), "Alossauro saciado escolheu o jogador");
         helper.runAtTickTime(30, () -> helper.assertTrue(predator.getTarget() != player,
-                "Utahraptor saciado perseguiu o jogador"));
+                "Alossauro saciado perseguiu o jogador"));
 
         helper.runAtTickTime(35, () -> {
             predator.setTicksSinceMeal(STARVING);
             helper.assertTrue(HuntGoal.wouldHunt(predator, player, prey),
-                    "Utahraptor faminto não considerou o jogador como presa");
+                    "Alossauro faminto não considerou o jogador como presa");
         });
         helper.onEachTick(() -> {
             if (predator.getTarget() == player) {
@@ -166,7 +166,7 @@ public class PredatorTests {
         });
     }
 
-    /** Sem fome não começa a caçada, mas continua se defendendo quando o jogador o fere. */
+    /** Mesmo saciado, revida quando o jogador o fere. */
     @GameTest(template = ARENA, batch = "predator_2", timeoutTicks = 80)
     public static void carnivoreRetaliatesAgainstPlayerWithoutHuntingThem(GameTestHelper helper) {
         LandCreature predator = helper.spawn(ModEntities.UTAHRAPTOR.get(), 6, 0, 4);
@@ -227,13 +227,21 @@ public class PredatorTests {
         player.setYHeadRot(180.0F);
         player.setXRot(0.0F);
         rex.setTarget(player);
-        Vec3[] start = new Vec3[1];
-        helper.runAtTickTime(15, () -> start[0] = rex.position());
-        helper.runAtTickTime(35, () -> {
-            double speed = rex.position().subtract(start[0]).horizontalDistance();
-            helper.assertTrue(speed > PLAYER_SPRINT, String.format("T-Rex corre %.2f blocos/s; o jogador corre %.2f",
-                    speed, PLAYER_SPRINT));
-            helper.succeed();
+        // Só os ticks de corrida contam: na investida ele para para se preparar e depois vai mais rápido.
+        Vec3[] last = new Vec3[1];
+        double[] run = new double[2];
+        helper.onEachTick(() -> {
+            if (last[0] != null && helper.getTick() > 10 && !rex.strikes().busy()) {
+                run[0] += rex.position().subtract(last[0]).horizontalDistance();
+                run[1]++;
+            }
+            last[0] = rex.position();
+            if (run[1] >= 12) {
+                double speed = run[0] / run[1] * 20.0;
+                helper.assertTrue(speed > PLAYER_SPRINT, String.format("T-Rex corre %.2f blocos/s; o jogador corre %.2f",
+                        speed, PLAYER_SPRINT));
+                helper.succeed();
+            }
         });
     }
 

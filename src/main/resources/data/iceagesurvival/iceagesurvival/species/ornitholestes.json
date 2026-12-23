@@ -26,10 +26,11 @@
     "breaks": "none"
   },
   "taming": {
-    "torpor_decay_per_second": 0.8,
-    "required_food": 50,
-    "required_food_per_level": 0.015,
-    "feed_interval_seconds": 5,
+    "capture": {
+      "seconds": 4,
+      "window_seconds": 14,
+      "net": "light"
+    },
     "foods": [
       {
         "items": "#iceagesurvival:taming/raw_small_meat",
@@ -147,5 +148,21 @@
   },
   "firearm": {
     "dc2_health": 400
+  },
+  "combat": {
+    "flinch": 0.12,
+    "attackers": 1,
+    "ring": 6.0,
+    "moves": [
+      {
+        "id": "bite",
+        "shape": "bite",
+        "reach": 1.1,
+        "windup": 6,
+        "active": 2,
+        "recovery": 8,
+        "cooldown": 4
+      }
+    ]
   }
 }

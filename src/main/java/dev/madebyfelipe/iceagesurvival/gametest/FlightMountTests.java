@@ -3,7 +3,6 @@ package dev.madebyfelipe.iceagesurvival.gametest;
 import dev.madebyfelipe.iceagesurvival.IceAgeSurvival;
 import dev.madebyfelipe.iceagesurvival.entity.LandCreature;
 import dev.madebyfelipe.iceagesurvival.entity.PrehistoricCreature;
-import dev.madebyfelipe.iceagesurvival.menu.CreatureStorageMenu;
 import dev.madebyfelipe.iceagesurvival.registry.ModEntities;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -12,7 +11,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.entity.PartEntity;
 import net.minecraftforge.gametest.GameTestHolder;
@@ -118,45 +116,42 @@ public class FlightMountTests {
      */
     @GameTest(template = ARENA, batch = "flight_mount_tame", timeoutTicks = 400,
             setupTicks = HuntTests.CHUNK_SETUP_TICKS)
-    public static void aKnockedOutQuetzalcoatlusEatsRawFishToBeTamed(GameTestHelper helper) {
+    public static void aDownedQuetzalcoatlusIsCapturedWithNets(GameTestHelper helper) {
         HuntTests.clearStrays(helper);
         ServerPlayer tamer = PredatorTests.survivalPlayer(helper);
         LandCreature quetzal = helper.spawn(ModEntities.QUETZALCOATLUS.get(), 12, 1, 12);
+        tamer.setPos(quetzal.position().add(3.0, 0.0, 0.0));
         quetzal.addTorpor(quetzal.maxTorpor(), tamer);
-        helper.assertTrue(quetzal.isUnconscious(), "deveria desmaiar");
-        quetzal.inventory().addItem(new ItemStack(Items.COD, 4));
+        helper.assertTrue(quetzal.isUnconscious(), "deveria cair");
+        helper.assertTrue(quetzal.throwNet(tamer), "a rede não prendeu");
         helper.succeedWhen(() -> {
-            helper.assertTrue(quetzal.isUnconscious(), "acordou antes de comer");
-            helper.assertTrue(quetzal.inventory().countItem(Items.COD) < 4, "não comeu o peixe (progresso "
-                    + quetzal.tamingProgress() + ", falta comida " + quetzal.needsTamingFood() + ")");
-            helper.assertTrue(quetzal.tamingProgress() > 0.0F, "comeu e a domesticação não subiu");
+            helper.assertTrue(quetzal.isUnconscious(), "levantou antes da captura");
+            helper.assertTrue(quetzal.tamingProgress() > 0.1F, "a captura não avançou: " + quetzal.tamingProgress());
+            tamer.discard();
         });
     }
 
     /**
-     * O clique em qualquer parte do corpo (More Hitboxes) chega ao Quetzalcoatlus: desmaiado, abre o inventário para
-     * quem o derrubou.
+     * O clique em qualquer parte do corpo (More Hitboxes) chega ao Quetzalcoatlus: preso na rede, segura o cabo.
      */
     @GameTest(template = ARENA, batch = "flight_mount_parts", setupTicks = HuntTests.CHUNK_SETUP_TICKS)
-    public static void clickingAnyPartOpensTheKnockedOutQuetzalcoatlusInventory(GameTestHelper helper) {
+    public static void clickingAnyPartHoldsTheNettedQuetzalcoatlus(GameTestHelper helper) {
         HuntTests.clearStrays(helper);
         ServerPlayer tamer = PredatorTests.survivalPlayer(helper);
         LandCreature quetzal = helper.spawn(ModEntities.QUETZALCOATLUS.get(), 12, 1, 12);
         quetzal.addTorpor(quetzal.maxTorpor(), tamer);
-        // Mão vazia: o jogador novo entra com o Analisador, e o clique com ele escaneia em vez de abrir.
+        quetzal.throwNet(tamer);
+        // Mão vazia: o jogador novo entra com o Analisador, e o clique com ele escaneia em vez de segurar.
         tamer.getInventory().clearContent();
         helper.runAfterDelay(2, () -> {
             PartEntity<?>[] parts = quetzal.getParts();
             helper.assertTrue(parts != null && parts.length > 0, "o Quetzalcoatlus deveria ter partes");
             for (PartEntity<?> part : parts) {
-                tamer.closeContainer();
                 tamer.setPos(quetzal.position().add(3.0, 0.0, 0.0));
                 var result = tamer.interactOn(part, InteractionHand.MAIN_HAND);
                 helper.assertTrue(result.consumesAction(), "o clique na parte " + part + " não pegou: " + result);
-                helper.assertTrue(tamer.containerMenu instanceof CreatureStorageMenu,
-                        "o clique na parte " + part + " não abriu o inventário");
+                helper.assertTrue(quetzal.capture().held(), "o clique na parte " + part + " não segurou o cabo");
             }
-            tamer.closeContainer();
             tamer.discard();
             helper.succeed();
         });

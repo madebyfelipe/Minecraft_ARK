@@ -1,0 +1,33 @@
+# Velociraptor autoral no jogo: parado, de frente, rugindo, no bote e caído na rede.
+world minecraft:flat 7
+wait 30
+cmd time set 3000
+cmd gamerule doMobSpawning false
+cmd gamerule doDaylightCycle false
+cmd gamerule sendCommandFeedback false
+cmd kill @e[type=!player]
+cmd clear @s
+cmd tp @s 0 -60 0 0 0
+hud off
+fov 50
+wait 20
+cmd summon iceagesurvival:velociraptor 1.3 -60 4
+cmd execute as @e[type=iceagesurvival:velociraptor,limit=1,sort=nearest] run data merge entity @s {NoAI:1b,Rotation:[60f,0f]}
+look 0 12
+wait 30
+shot raptor-parado
+cmd tp @e[type=iceagesurvival:velociraptor] 0 -60 3.6 170 0
+wait 20
+shot raptor-frente
+cmd ias strike lunge @e[type=iceagesurvival:velociraptor]
+wait 17
+shot raptor-bote
+wait 40
+cmd ias knockout @e[type=iceagesurvival:velociraptor]
+cmd ias net @e[type=iceagesurvival:velociraptor]
+wait 25
+hud on
+look 0 25
+wait 4
+shot raptor-rede
+quit

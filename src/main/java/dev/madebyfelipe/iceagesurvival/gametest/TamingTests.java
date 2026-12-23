@@ -1,6 +1,7 @@
 package dev.madebyfelipe.iceagesurvival.gametest;
 
 import dev.madebyfelipe.iceagesurvival.IceAgeSurvival;
+import dev.madebyfelipe.iceagesurvival.entity.CaptureNet;
 import dev.madebyfelipe.iceagesurvival.entity.LandCreature;
 import dev.madebyfelipe.iceagesurvival.entity.TestCreature;
 import dev.madebyfelipe.iceagesurvival.entity.TranqArrow;
@@ -11,6 +12,8 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -35,7 +38,7 @@ public class TamingTests {
         return creature;
     }
 
-    // ---- Torpor ----
+    // ---- Postura ----
 
     @GameTest(template = EMPTY)
     public static void torporBelowMaxDoesNotKnockOut(GameTestHelper helper) {
@@ -71,7 +74,7 @@ public class TamingTests {
     public static void torporDecaysUntilCreatureWakes(GameTestHelper helper) {
         TestCreature creature = spawn(helper);
         creature.addTorpor(creature.maxTorpor());
-        creature.setTorpor(0.1); // o piso de 5 min deixa o decaimento lento; perto de zero, acorda logo
+        creature.setTorpor(0.1);
         helper.assertTrue(creature.isUnconscious(), "acordou antes do torpor zerar");
         helper.succeedWhen(() -> helper.assertTrue(!creature.isUnconscious() && creature.torpor() == 0, "ainda inconsciente"));
     }
@@ -119,21 +122,17 @@ public class TamingTests {
         });
     }
 
-    // ---- Inventário e domesticação ----
+    // ---- Inventário ----
 
     @GameTest(template = EMPTY)
-    public static void wildInventoryOpensOnlyWhileUnconsciousAndOnlyForTheTamer(GameTestHelper helper) {
+    public static void wildInventoryStaysClosed(GameTestHelper helper) {
         Player tamer = helper.makeMockSurvivalPlayer();
-        Player other = helper.makeMockSurvivalPlayer();
         TestCreature creature = spawn(helper);
         helper.assertTrue(!creature.canAccessInventory(tamer), "inventário de criatura acordada acessível");
-
         creature.addTorpor(creature.maxTorpor(), tamer);
-        helper.assertTrue(creature.canAccessInventory(tamer), "quem derrubou não acessa o inventário");
-        helper.assertTrue(!creature.canAccessInventory(other), "outro jogador acessa o inventário");
-
+        helper.assertTrue(!creature.canAccessInventory(tamer), "a captura não passa pelo inventário");
         creature.setTorpor(0);
-        helper.assertTrue(creature.tamerUUID() == null, "acordar não liberou a criatura");
+        helper.assertTrue(creature.tamerUUID() == null, "levantar não liberou a criatura");
         helper.succeed();
     }
 
@@ -157,108 +156,147 @@ public class TamingTests {
         });
     }
 
-    @GameTest(template = EMPTY)
-    public static void eatsOneUnitPerInterval(GameTestHelper helper) {
+    // ---- Captura ----
+
+    /** Quem captura precisa estar no mundo, perto da criatura. */
+    private static ServerPlayer captor(GameTestHelper helper) {
+        ServerPlayer player = PredatorTests.survivalPlayer(helper);
+        player.moveTo(helper.absoluteVec(new Vec3(2.5, 2, 2.5)));
+        return player;
+    }
+
+    /** Sem rede, a caída se levanta ao fim da janela da espécie (12 s na criatura de teste). */
+    @GameTest(template = EMPTY, timeoutTicks = 320)
+    public static void withoutANetTheDownedCreatureGetsUp(GameTestHelper helper) {
         TestCreature creature = knockedOutBy(helper, helper.makeMockSurvivalPlayer());
-        creature.inventory().addItem(new ItemStack(Items.BEETROOT, 8));
-        // Intervalo da criatura de teste: 5 s. Em 3 s cabe exatamente uma refeição.
-        helper.runAfterDelay(60, () -> {
-            helper.assertTrue(creature.inventory().countItem(Items.BEETROOT) == 7,
-                    "sobraram " + creature.inventory().countItem(Items.BEETROOT));
-            helper.assertTrue(creature.tamingProgress() > 0, "sem progresso após comer");
+        helper.runAfterDelay(180, () -> helper.assertTrue(creature.isUnconscious(), "levantou cedo demais"));
+        helper.runAfterDelay(290, () -> {
+            helper.assertTrue(!creature.isUnconscious() && !creature.isTame(), "continua no chão");
             helper.succeed();
         });
     }
 
-    /** Sem comida no inventário, a criatura avisa (o painel mostra o alerta); com comida, o aviso some. */
-    @GameTest(template = EMPTY)
-    public static void warnsWhenTamingRunsOutOfFood(GameTestHelper helper) {
-        TestCreature creature = knockedOutBy(helper, helper.makeMockSurvivalPlayer());
-        helper.runAfterDelay(30, () -> {
-            helper.assertTrue(creature.needsTamingFood(), "deveria pedir comida com o inventário vazio");
-            creature.inventory().addItem(new ItemStack(Items.CARROT, 8));
-            creature.inventory().addItem(new ItemStack(Items.STONE, 1));
-            helper.runAfterDelay(30, () -> {
-                helper.assertTrue(!creature.needsTamingFood(), "com cenoura no inventário não deveria pedir comida");
-                helper.succeed();
-            });
-        });
-    }
-
-    @GameTest(template = EMPTY)
-    public static void notWarnedWithoutATamer(GameTestHelper helper) {
+    /** De pé ela não é presa; no chão, a rede prende e a captura se completa sozinha com quem a lançou por perto. */
+    @GameTest(template = EMPTY, batch = "capture_complete", timeoutTicks = 260)
+    public static void aNettedCreatureIsCapturedForWhoeverDownedIt(GameTestHelper helper) {
+        ServerPlayer captor = captor(helper);
         TestCreature creature = spawn(helper);
-        creature.addTorpor(creature.maxTorpor());
-        helper.runAfterDelay(30, () -> {
-            helper.assertTrue(!creature.needsTamingFood(), "sem quem derrubou, não há domesticação para continuar");
-            helper.succeed();
-        });
-    }
-
-    @GameTest(template = EMPTY)
-    public static void eatsTheBestFoodFirst(GameTestHelper helper) {
-        TestCreature creature = knockedOutBy(helper, helper.makeMockSurvivalPlayer());
-        creature.inventory().addItem(new ItemStack(Items.BEETROOT, 8));
-        creature.inventory().addItem(new ItemStack(Items.CARROT, 8));
-        helper.runAfterDelay(45, () -> {
-            helper.assertTrue(creature.inventory().countItem(Items.CARROT) == 7, "não comeu o alimento preferido; "
-                    + "desmaiada=" + creature.isUnconscious() + " torpor=" + creature.torpor() + " removida=" + creature.isRemoved()
-                    + " vida=" + creature.getHealth() + " domesticada=" + creature.isTame() + " cenouras="
-                    + creature.inventory().countItem(Items.CARROT) + " ticks=" + creature.tickCount);
-            helper.assertTrue(creature.inventory().countItem(Items.BEETROOT) == 8, "comeu o alimento pior primeiro");
-            helper.succeed();
-        });
-    }
-
-    @GameTest(template = EMPTY)
-    public static void ignoresItemsThatAreNotFood(GameTestHelper helper) {
-        TestCreature creature = knockedOutBy(helper, helper.makeMockSurvivalPlayer());
-        creature.inventory().addItem(new ItemStack(Items.STONE, 8));
-        helper.runAfterDelay(45, () -> {
-            helper.assertTrue(creature.inventory().countItem(Items.STONE) == 8, "comeu pedra");
-            helper.assertTrue(creature.tamingProgress() == 0, "progresso sem alimento");
-            helper.succeed();
-        });
-    }
-
-    @GameTest(template = EMPTY, timeoutTicks = 1600)
-    public static void eatingPreferredFoodTamesForTheTamerWithBonusLevels(GameTestHelper helper) {
-        Player tamer = helper.makeMockSurvivalPlayer();
-        TestCreature creature = knockedOutBy(helper, tamer);
         int wildLevel = creature.creatureLevel();
-        creature.inventory().addItem(new ItemStack(Items.CARROT, 64));
-
-        helper.succeedWhen(() -> {
+        helper.assertTrue(!creature.throwNet(captor), "prendeu uma criatura de pé");
+        creature.addTorpor(creature.maxTorpor(), captor);
+        for (int i = 0; i < 3; i++) {
+            helper.assertTrue(creature.throwNet(captor), "a rede " + (i + 1) + " não prendeu");
+        }
+        helper.assertTrue(!creature.throwNet(captor), "aceitou uma quarta rede");
+        helper.assertTrue(creature.nets() == 3, "redes: " + creature.nets());
+        // Segura o cabo o tempo todo, como o clique segurado faria.
+        helper.onEachTick(() -> {
             if (!creature.isTame()) {
-                // Mantém a criatura derrubada enquanto come, como o jogador faria.
-                creature.setTorpor(creature.maxTorpor());
+                creature.mobInteract(captor, InteractionHand.MAIN_HAND);
             }
-            helper.assertTrue(creature.isTame(), "ainda não domesticada");
-            helper.assertTrue(tamer.getUUID().equals(creature.getOwnerUUID()), "dono errado");
-            helper.assertTrue(!creature.isUnconscious() && creature.torpor() == 0, "continua inconsciente");
+        });
+        helper.succeedWhen(() -> {
+            helper.assertTrue(creature.isTame(), "ainda não capturada: " + creature.tamingProgress());
+            helper.assertTrue(captor.getUUID().equals(creature.getOwnerUUID()), "dono errado");
+            helper.assertTrue(!creature.isUnconscious() && creature.torpor() == 0 && creature.nets() == 0,
+                    "continua presa ou no chão");
             helper.assertTrue(creature.creatureLevel() == wildLevel + wildLevel / 2,
                     "nível " + creature.creatureLevel() + " a partir de " + wildLevel);
-            helper.assertTrue(creature.affinity() == 50.0F, "afinidade " + creature.affinity());
-            helper.assertTrue(creature.inventory().countItem(Items.CARROT) > 0, "sobra de comida sumiu");
+            captor.discard();
         });
     }
 
-    @GameTest(template = EMPTY)
-    public static void tamingStateAndInventorySurviveSaveAndLoad(GameTestHelper helper) {
-        Player tamer = helper.makeMockSurvivalPlayer();
+    /** Longe de quem a prendeu, a captura não avança. */
+    @GameTest(template = EMPTY, batch = "capture_far")
+    public static void theCaptureStallsWithoutTheCaptor(GameTestHelper helper) {
+        TestCreature creature = spawn(helper);
+        Player absent = helper.makeMockSurvivalPlayer();
+        creature.addTorpor(creature.maxTorpor(), absent);
+        helper.assertTrue(creature.throwNet(absent), "a rede não prendeu");
+        helper.runAfterDelay(60, () -> {
+            helper.assertTrue(creature.tamingProgress() == 0.0F && !creature.isTame(),
+                    "avançou sozinha: " + creature.tamingProgress());
+            helper.succeed();
+        });
+    }
+
+    /** Apanhar no chão estraga o vínculo: menos níveis de bônus. */
+    @GameTest(template = EMPTY, batch = "capture_damage")
+    public static void hurtingADownedCreatureCostsBonusLevels(GameTestHelper helper) {
+        ServerPlayer captor = captor(helper);
+        TestCreature creature = knockedOutBy(helper, captor);
+        helper.assertTrue(creature.capture().effectiveness() == 1.0, "vínculo já começou estragado");
+        creature.hurt(helper.getLevel().damageSources().playerAttack(captor), creature.getMaxHealth() * 0.4F);
+        helper.assertTrue(creature.capture().effectiveness() < 0.7, "vínculo " + creature.capture().effectiveness());
+        captor.discard();
+        helper.succeed();
+    }
+
+    /** Bater tira postura: antes de matar, uma sequência de golpes de mão derruba. */
+    @GameTest(template = EMPTY, batch = "capture_posture")
+    public static void playerHitsBreakThePostureBeforeKilling(GameTestHelper helper) {
+        ServerPlayer captor = captor(helper);
+        TestCreature creature = spawn(helper);
+        creature.setHealth(creature.getMaxHealth());
+        for (int i = 0; i < 9 && !creature.isUnconscious(); i++) {
+            creature.invulnerableTime = 0;
+            creature.hurt(helper.getLevel().damageSources().playerAttack(captor), creature.getMaxHealth() * 0.1F);
+        }
+        helper.assertTrue(creature.isAlive() && creature.isUnconscious(),
+                "não caiu: postura " + creature.torporFraction() + ", vida " + creature.getHealth());
+        helper.assertTrue(captor.getUUID().equals(creature.tamerUUID()), "caiu sem ser de ninguém");
+        captor.discard();
+        helper.succeed();
+    }
+
+    /** A rede leve não segura um Alossauro; a de contenção, sim. */
+    @GameTest(template = "arena", batch = "capture_net_size", timeoutTicks = 120)
+    public static void aLargeAnimalNeedsTheContainmentNet(GameTestHelper helper) {
+        ServerPlayer captor = PredatorTests.survivalPlayer(helper);
+        captor.moveTo(helper.absoluteVec(new Vec3(8.5, 1, 4.5)));
+        LandCreature allosaurus = helper.spawnWithNoFreeWill(ModEntities.ALLOSAURUS.get(), 8, 1, 9);
+        allosaurus.addTorpor(allosaurus.maxTorpor(), captor);
+        throwAt(helper, captor, allosaurus, new ItemStack(ModItems.CAPTURE_NET.get()));
+        helper.runAfterDelay(20, () -> {
+            helper.assertTrue(allosaurus.nets() == 0, "a rede de fibra segurou um Alossauro");
+            throwAt(helper, captor, allosaurus, new ItemStack(ModItems.CONTAINMENT_NET.get()));
+        });
+        helper.runAfterDelay(45, () -> {
+            helper.assertTrue(allosaurus.nets() == 1, "a rede de contenção não prendeu: " + allosaurus.nets());
+            captor.discard();
+            helper.succeed();
+        });
+    }
+
+    private static void throwAt(GameTestHelper helper, ServerPlayer thrower, LandCreature target, ItemStack net) {
+        CaptureNet thrown = new CaptureNet(helper.getLevel(), thrower);
+        thrown.setItem(net);
+        Vec3 aim = target.getBoundingBox().getCenter().subtract(thrown.position());
+        thrown.shoot(aim.x, aim.y + 0.2, aim.z, 1.35F, 0.0F);
+        helper.getLevel().addFreshEntity(thrown);
+    }
+
+    @GameTest(template = EMPTY, batch = "capture_save")
+    public static void captureStateAndInventorySurviveSaveAndLoad(GameTestHelper helper) {
+        ServerPlayer tamer = captor(helper);
         TestCreature original = knockedOutBy(helper, tamer);
+        original.throwNet(tamer);
+        original.throwNet(tamer);
         original.inventory().addItem(new ItemStack(Items.BEETROOT, 8));
 
-        helper.runAfterDelay(45, () -> {
+        helper.runAfterDelay(30, () -> {
             TestCreature loaded = ModEntities.TEST_CREATURE.get().create(helper.getLevel());
             loaded.load(original.saveWithoutId(new CompoundTag()));
 
-            helper.assertTrue(loaded.isUnconscious(), "inconsciência não persistiu");
-            helper.assertTrue(loaded.torpor() == original.torpor(), "torpor não persistiu");
-            helper.assertTrue(loaded.tamingProgress() == original.tamingProgress() && loaded.tamingProgress() > 0,
+            helper.assertTrue(loaded.isUnconscious(), "a queda não persistiu");
+            helper.assertTrue(loaded.torpor() == original.torpor(), "a postura não persistiu");
+            helper.assertTrue(loaded.nets() == 2, "as redes não persistiram: " + loaded.nets());
+            helper.assertTrue(loaded.tamingProgress() > 0
+                            && Math.abs(loaded.tamingProgress() - original.capture().progress()) < 1.0E-4,
                     "progresso não persistiu: " + loaded.tamingProgress());
-            helper.assertTrue(loaded.inventory().countItem(Items.BEETROOT) == 7, "inventário não persistiu");
+            helper.assertTrue(loaded.inventory().countItem(Items.BEETROOT) == 8, "inventário não persistiu");
             helper.assertTrue(tamer.getUUID().equals(loaded.tamerUUID()), "quem derrubou não persistiu");
+            tamer.discard();
             helper.succeed();
         });
     }

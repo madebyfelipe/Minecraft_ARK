@@ -28,10 +28,11 @@
     "plow_hardness": 2.0
   },
   "taming": {
-    "torpor_decay_per_second": 2.0,
-    "required_food": 240,
-    "required_food_per_level": 0.015,
-    "feed_interval_seconds": 9,
+    "capture": {
+      "seconds": 22,
+      "window_seconds": 13,
+      "net": "heavy"
+    },
     "foods": [
       {
         "items": "minecraft:hay_block",
@@ -109,5 +110,26 @@
   "firearm": {
     "dc2_health": 5000,
     "armored": true
+  },
+  "combat": {
+    "flinch": 0.3,
+    "attackers": 1,
+    "ring": 6.0,
+    "moves": [
+      {
+        "id": "tail",
+        "shape": "sweep",
+        "reach": 2.8,
+        "arc": 360,
+        "windup": 13,
+        "active": 3,
+        "recovery": 14,
+        "cooldown": 8,
+        "impact": {
+          "knockback": 1.3,
+          "knockdown": true
+        }
+      }
+    ]
   }
 }

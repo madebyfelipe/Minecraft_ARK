@@ -180,6 +180,15 @@ public final class ModItems {
                     stack -> stack.is(TRANQ_DART.get()) || stack.is(TRANQ_ARROW.get()),
                     net.minecraft.sounds.SoundEvents.CROSSBOW_SHOOT));
 
+    /** Rede de fibra: prende os animais até o porte de um homem. */
+    public static final RegistryObject<dev.madebyfelipe.iceagesurvival.item.CaptureNetItem> CAPTURE_NET =
+            ITEMS.register("capture_net", () -> new dev.madebyfelipe.iceagesurvival.item.CaptureNetItem(
+                    new Item.Properties().stacksTo(16), dev.madebyfelipe.iceagesurvival.species.CaptureProfile.Net.LIGHT));
+    /** Rede de contenção, de cabo de aço: a única que segura os grandes. */
+    public static final RegistryObject<dev.madebyfelipe.iceagesurvival.item.CaptureNetItem> CONTAINMENT_NET =
+            ITEMS.register("containment_net", () -> new dev.madebyfelipe.iceagesurvival.item.CaptureNetItem(
+                    new Item.Properties().stacksTo(16), dev.madebyfelipe.iceagesurvival.species.CaptureProfile.Net.HEAVY));
+
     /** Fruta da árvore de fruta-negra; ingrediente do narcótico. */
     public static final RegistryObject<Item> BLACK_FRUIT = simpleItem("black_fruit");
 
@@ -281,6 +290,8 @@ public final class ModItems {
             event.accept(TRANQ_ARROW);
             event.accept(TRANQ_DART);
             event.accept(TRANQ_CROSSBOW);
+            event.accept(CAPTURE_NET);
+            event.accept(CONTAINMENT_NET);
             event.accept(TRANQ_RIFLE);
             event.accept(FEATHER_HELMET);
             event.accept(FEATHER_CHESTPLATE);

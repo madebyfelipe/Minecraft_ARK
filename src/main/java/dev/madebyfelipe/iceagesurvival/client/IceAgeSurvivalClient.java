@@ -68,11 +68,14 @@ public class IceAgeSurvivalClient {
         WeaponsClient.init(modEventBus);
         dev.madebyfelipe.iceagesurvival.client.firearm.FirearmsClient.init(modEventBus);
         dev.madebyfelipe.iceagesurvival.client.containment.ContainmentClient.init(modEventBus);
+        dev.madebyfelipe.iceagesurvival.client.dev.SceneCapture.init();
     }
 
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.TEST_CREATURE.get(), TestCreatureRenderer::new);
         event.registerEntityRenderer(ModEntities.TRANQ_ARROW.get(), TranqArrowRenderer::new);
+        event.registerEntityRenderer(ModEntities.CAPTURE_NET.get(), context ->
+                new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(context, 1.6F, false));
         for (var creature : ModEntities.LAND_CREATURES) {
             // Espécies com modelo Tabula do Jurassic Reborn usam o renderer de poses; as demais, o GeckoLib.
             if (dev.madebyfelipe.iceagesurvival.client.tabula.JurassicRebornAppearance.forEntity(creature.getId())

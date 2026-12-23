@@ -9,27 +9,18 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * Como uma espécie é derrubada e domesticada. Espécie sem este bloco não acumula torpor.
+ * Como uma espécie é capturada e o que come. Espécie sem este bloco não perde a postura nem é domesticada.
  *
- * @param torporMultiplier     multiplica todo torpor recebido
- * @param torporDecayPerSecond quanto torpor se perde por segundo
- * @param requiredFood         valor total de alimento exigido no nível 1
- * @param requiredFoodPerLevel acréscimo fracionário de alimento por nível acima do 1
- * @param feedIntervalSeconds  espera entre uma alimentação e a próxima
- * @param foods                alimentos aceitos; o primeiro que casar com o item vale
+ * @param torporMultiplier multiplica toda perda de postura
+ * @param capture          a captura depois da queda
+ * @param foods            alimentos que a curam e ganham afinidade depois de domesticada; o primeiro que casar vale
  */
-public record TamingProfile(
-        double torporMultiplier,
-        double torporDecayPerSecond,
-        double requiredFood,
-        double requiredFoodPerLevel,
-        int feedIntervalSeconds,
-        List<Food> foods) {
+public record TamingProfile(double torporMultiplier, CaptureProfile capture, List<Food> foods) {
 
     /**
      * @param items   item, lista de itens ou tag ({@code "#namespace:tag"})
-     * @param value   quanto cada unidade avança a domesticação
-     * @param quality de 0 a 1; abaixo de 1 reduz a eficiência final
+     * @param value   quanto cada unidade cura
+     * @param quality de 0 a 1; quanto a criatura gosta, para a afinidade
      */
     public record Food(LazyHolderSet<Item> items, double value, double quality) {
         public static final Codec<Food> CODEC = RecordCodecBuilder.create(instance -> instance.group(
@@ -41,10 +32,7 @@ public record TamingProfile(
 
     public static final Codec<TamingProfile> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.doubleRange(0, Double.MAX_VALUE).optionalFieldOf("torpor_multiplier", 1.0).forGetter(TamingProfile::torporMultiplier),
-            Codec.doubleRange(0, Double.MAX_VALUE).fieldOf("torpor_decay_per_second").forGetter(TamingProfile::torporDecayPerSecond),
-            Codec.doubleRange(Double.MIN_VALUE, Double.MAX_VALUE).fieldOf("required_food").forGetter(TamingProfile::requiredFood),
-            Codec.doubleRange(0, Double.MAX_VALUE).optionalFieldOf("required_food_per_level", 0.0).forGetter(TamingProfile::requiredFoodPerLevel),
-            Codec.intRange(0, Integer.MAX_VALUE).fieldOf("feed_interval_seconds").forGetter(TamingProfile::feedIntervalSeconds),
+            CaptureProfile.CODEC.optionalFieldOf("capture", CaptureProfile.DEFAULT).forGetter(TamingProfile::capture),
             Food.CODEC.listOf().fieldOf("foods").forGetter(TamingProfile::foods)
     ).apply(instance, TamingProfile::new));
 

@@ -88,7 +88,7 @@ public class ApexTests {
         rex.hurt(helper.getLevel().damageSources().playerAttack(player), 100_000.0F);
         helper.assertTrue(rex.isAlive() && !rex.isDeadOrDying(), "vencido, o T-Rex não deveria morrer");
         helper.assertTrue(rex.isUnconscious() && !rex.isTame(), "deveria cair desmaiado, ainda selvagem");
-        helper.assertTrue(rex.canAccessInventory(player), "deveria estar no nome do desafiante");
+        helper.assertTrue(player.getUUID().equals(rex.tamerUUID()), "deveria estar no nome do desafiante");
         helper.assertFalse(rex.isDueling(), "o desafio deveria ter acabado");
         helper.succeed();
     }

@@ -32,7 +32,8 @@ public record Species(
         Optional<StorageProfile> storage,
         Optional<PackBonusProfile> packBonus,
         Optional<DungProfile> dung,
-        Optional<FirearmProfile> firearm) {
+        Optional<FirearmProfile> firearm,
+        Optional<CombatProfile> combat) {
     public static final ResourceKey<Registry<Species>> REGISTRY_KEY =
             ResourceKey.createRegistryKey(IceAgeSurvival.id("species"));
 
@@ -64,7 +65,8 @@ public record Species(
             StorageProfile.CODEC.optionalFieldOf("storage").forGetter(Species::storage),
             PackBonusProfile.CODEC.optionalFieldOf("pack_bonus").forGetter(Species::packBonus),
             DungProfile.CODEC.optionalFieldOf("dung").forGetter(Species::dung),
-            FirearmProfile.CODEC.optionalFieldOf("firearm").forGetter(Species::firearm)
+            FirearmProfile.CODEC.optionalFieldOf("firearm").forGetter(Species::firearm),
+            CombatProfile.CODEC.optionalFieldOf("combat").forGetter(Species::combat)
     ).apply(instance, Species::new));
 
     public static void registerRegistry(DataPackRegistryEvent.NewRegistry event) {

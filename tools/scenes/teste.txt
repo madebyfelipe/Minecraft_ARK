@@ -1,0 +1,12 @@
+world minecraft:flat 7
+wait 60
+cmd time set noon
+cmd gamerule doMobSpawning false
+cmd gamerule doDaylightCycle false
+cmd weather clear
+cmd kill @e[type=!player]
+cmd summon iceagesurvival:utahraptor ~ ~ ~5 {NoAI:1b,Rotation:[90f,0f]}
+look 0 10
+wait 60
+shot teste
+quit

@@ -78,6 +78,9 @@ public final class DebugCommands {
                 .then(creatureCommand("knockout", (creature, context) ->
                         creature.setTorpor(creature.maxTorpor())))
                 .then(creatureCommand("wake", (creature, context) -> creature.setTorpor(0)))
+                .then(creatureCommand("net", (creature, context) ->
+                        creature.throwNet(context.getSource().getPlayerOrException())))
+                .then(valueCommand("strike", StringArgumentType.word(), DebugCommands::strike))
                 .then(creatureCommand("saddle", (creature, context) ->
                         creature.setSaddled(!creature.isSaddled())))
                 .then(valueCommand("torpor", DoubleArgumentType.doubleArg(0), (creature, context) ->
@@ -136,6 +139,18 @@ public final class DebugCommands {
 
     // ---- Ações ----
 
+    /** Começa um golpe da espécie contra o alvo dela ou contra quem deu o comando. */
+    private static void strike(PrehistoricCreature creature, CommandContext<CommandSourceStack> context)
+            throws CommandSyntaxException {
+        String id = StringArgumentType.getString(context, "valor");
+        ServerPlayer player = context.getSource().getPlayerOrException();
+        if (creature.strikes() != null) {
+            creature.strikes().profile().moves().stream().filter(move -> move.id().equals(id)).findFirst()
+                    .ifPresent(move -> creature.strikes().start(move,
+                            creature.getTarget() != null ? creature.getTarget() : player));
+        }
+    }
+
     /** Domestica, sela, enche a afinidade e monta: o caminho curto para testar montaria. */
     private static int ride(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
@@ -186,6 +201,8 @@ public final class DebugCommands {
         give(player, new ItemStack(Items.BOW));
         give(player, new ItemStack(ModItems.TRANQ_ARROW.get(), 64));
         give(player, new ItemStack(ModItems.NARCOTIC.get(), 32));
+        give(player, new ItemStack(ModItems.CAPTURE_NET.get(), 16));
+        give(player, new ItemStack(ModItems.CONTAINMENT_NET.get(), 16));
         give(player, new ItemStack(Items.SADDLE, 4));
         give(player, new ItemStack(Items.COOKED_BEEF, 64));
         context.getSource().sendSuccess(() -> Component.translatable("iceagesurvival.debug.kit"), true);

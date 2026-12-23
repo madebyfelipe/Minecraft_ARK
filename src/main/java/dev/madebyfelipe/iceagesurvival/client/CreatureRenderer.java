@@ -94,7 +94,7 @@ public class CreatureRenderer extends GeoEntityRenderer<LandCreature> {
         @Override
         public ResourceLocation getTextureResource(LandCreature animatable) {
             return CreatureAppearance.forEntity(typeId(animatable))
-                    .map(appearance -> appearance.isLocal() ? TitanovenatorAssets.INSTANCE.texture()
+                    .map(appearance -> appearance.isDerived() ? TitanovenatorAssets.INSTANCE.texture()
                             : animatable.hasJuvenileLook() ? appearance.babyTextureResource()
                             : appearance.textureResource())
                     .orElseGet(() -> super.getTextureResource(animatable));

@@ -93,6 +93,11 @@ minecraft {
 
         client {
             property 'forge.enabledGameTestNamespaces', mod_id
+            // ./gradlew runClient -Pcena=tools/scenes/raptor.txt abre um mundo, roda o roteiro e grava capturas (client/dev/SceneCapture).
+            property 'iceagesurvival.scene', project.findProperty('cena') ? file(project.findProperty('cena')).absolutePath : ''
+            if (project.findProperty('cena')) {
+                args '--width', '1600', '--height', '900'
+            }
         }
 
         server {

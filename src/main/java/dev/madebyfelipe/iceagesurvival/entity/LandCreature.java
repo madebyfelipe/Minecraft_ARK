@@ -224,7 +224,9 @@ public class LandCreature extends PrehistoricCreature implements GeoEntity, Geck
 
         @Override
         public boolean canUse() {
-            if (creature().behavior().flatMap(BehaviorProfile::prey).isPresent()
+            boolean onSight = creature().species().flatMap(species -> species.combat())
+                    .map(combat -> combat.attacksOnSight()).orElse(false);
+            if (!onSight && creature().behavior().flatMap(BehaviorProfile::prey).isPresent()
                     && (creature().hungerDrive() != Hunger.Drive.HUNTING
                     || !creature().behavior().map(BehaviorProfile::huntsPlayers).orElse(false)
                     || betterPreyThanPlayer())) {
@@ -300,6 +302,29 @@ public class LandCreature extends PrehistoricCreature implements GeoEntity, Geck
     }
 
     @Override
+    public void strikeCue(String id) {
+        super.strikeCue(id);
+        if (hasStrikeAnimations() && CreatureAppearance.STRIKE_ANIMATIONS.contains(id)) {
+            triggerAnim(ATTACK_CONTROLLER, id);
+        }
+    }
+
+    /** No modelo autoral a animação do golpe já corre desde o preparo: aqui sai só o som. */
+    @Override
+    public void strikeAnimation() {
+        if (hasStrikeAnimations()) {
+            super.swingAttack();
+        } else {
+            swingAttack();
+        }
+    }
+
+    private boolean hasStrikeAnimations() {
+        return CreatureAppearance.forEntity(BuiltInRegistries.ENTITY_TYPE.getKey(getType()))
+                .map(CreatureAppearance::hasStrikeAnimations).orElse(false);
+    }
+
+    @Override
     protected void sentinelCall() {
         triggerAnim(ATTACK_CONTROLLER, CALL_TRIGGER);
     }
@@ -364,6 +389,11 @@ public class LandCreature extends PrehistoricCreature implements GeoEntity, Geck
             for (String phase : PHASED_GESTURES.contains(gesture) ? phases : NO_PHASES) {
                 gestures.triggerableAnim(gesture + phase,
                         RawAnimation.begin().then(prefix + gesture + phase, Animation.LoopType.PLAY_ONCE));
+            }
+        }
+        if (appearance != null && appearance.hasStrikeAnimations()) {
+            for (String strike : CreatureAppearance.STRIKE_ANIMATIONS) {
+                gestures.triggerableAnim(strike, RawAnimation.begin().then(prefix + strike, Animation.LoopType.PLAY_ONCE));
             }
         }
         controllers.add(gestures);
