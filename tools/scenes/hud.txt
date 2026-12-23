@@ -1,0 +1,46 @@
+# HUD de campo: calmo com arma, caçado por um bando com pouca vida, e captura.
+world minecraft:flat 7
+wait 30
+cmd time set 3000
+cmd gamerule doMobSpawning false
+cmd gamerule doDaylightCycle false
+cmd gamerule sendCommandFeedback false
+cmd gamerule naturalRegeneration false
+cmd kill @e[type=!player]
+cmd clear @s
+cmd gamemode survival @s
+cmd tp @s 0 -60 0 0 0
+cmd give @s iceagesurvival:handgun
+cmd give @s iceagesurvival:light_rounds 48
+cmd give @s iceagesurvival:capture_net 8
+wait 30
+cmd summon iceagesurvival:velociraptor 0.6 -60 7
+cmd execute as @e[type=iceagesurvival:velociraptor] run data merge entity @s {NoAI:1b,Rotation:[150f,0f]}
+slot 1
+look 0 5
+wait 25
+shot hud-calmo
+cmd kill @e[type=!player]
+cmd effect give @s minecraft:resistance 60 4 true
+cmd attribute @s minecraft:generic.max_health base set 20
+cmd damage @s 15 minecraft:out_of_world
+wait 10
+cmd summon iceagesurvival:velociraptor 3 -60 9
+cmd summon iceagesurvival:velociraptor -6 -60 5
+cmd summon iceagesurvival:velociraptor -2 -60 -9
+wait 22
+shot hud-cacado
+wait 14
+shot hud-bote
+cmd kill @e[type=!player]
+wait 5
+cmd summon iceagesurvival:velociraptor 0 -60 3
+wait 3
+cmd ias knockout @e[type=iceagesurvival:velociraptor]
+cmd ias net @e[type=iceagesurvival:velociraptor]
+cmd ias net @e[type=iceagesurvival:velociraptor]
+slot 3
+look 0 25
+wait 60
+shot hud-captura
+quit

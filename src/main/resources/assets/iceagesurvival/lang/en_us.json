@@ -82,7 +82,7 @@
   "iceagesurvival.hud.status_hint": "[%s] Status",
   "iceagesurvival.hud.yours": "Yours",
   "iceagesurvival.hud.wild": "Wild",
-  "iceagesurvival.hud.unconscious": "Unconscious",
+  "iceagesurvival.hud.unconscious": "Down",
   "iceagesurvival.hud.tamed": "Tamed",
   "iceagesurvival.hud.owned_by": "Owned by %s",
   "iceagesurvival.stat.health": "Health",
@@ -415,5 +415,15 @@
   "entity.iceagesurvival.capture_net": "Capture Net",
   "iceagesurvival.capture.net_too_weak": "%s is too big for this net: use a containment net",
   "iceagesurvival.hud.throw_net": "Downed! Throw a net before it gets up",
-  "iceagesurvival.hud.hold_cable": "Hold right-click on it to pull the cable"
+  "iceagesurvival.hud.hold_cable": "Hold right-click on it to pull the cable",
+  "iceagesurvival.vitals.fine": "Fine",
+  "iceagesurvival.vitals.caution": "Caution",
+  "iceagesurvival.vitals.danger": "Danger",
+  "iceagesurvival.vitals.dead": "No pulse",
+  "iceagesurvival.vitals.poison": "Poison",
+  "iceagesurvival.vitals.wither": "Necrosis",
+  "iceagesurvival.hud.hunted_by": "%s on your trail",
+  "iceagesurvival.hud.hunted_by_many": "%s predators on your trail",
+  "iceagesurvival.hud.capturing": "Capture %s%%",
+  "iceagesurvival.hud.posture": "Posture"
 }

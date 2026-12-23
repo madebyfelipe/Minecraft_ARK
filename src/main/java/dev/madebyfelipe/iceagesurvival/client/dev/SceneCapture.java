@@ -146,6 +146,7 @@ public final class SceneCapture {
                 case "jump" -> minecraft.options.keyJump;
                 default -> minecraft.options.keyUse;
             }).setDown(words[2].equals("on"));
+            case "slot" -> minecraft.player.getInventory().selected = Integer.parseInt(words[1]) - 1;
             case "screen" -> minecraft.setScreen(words[1].equals("inventory")
                     ? new net.minecraft.client.gui.screens.inventory.InventoryScreen(minecraft.player) : null);
             case "shot" -> shoot(minecraft, words[1]);
@@ -155,7 +156,7 @@ public final class SceneCapture {
     }
 
     private static void shoot(Minecraft minecraft, String name) {
-        File folder = new File(minecraft.gameDirectory, "cenas");
+        File folder = new File(minecraft.gameDirectory, "..");
         folder.mkdirs();
         try (NativeImage image = Screenshot.takeScreenshot(minecraft.getMainRenderTarget())) {
             image.writeToFile(new File(folder, name + ".png"));

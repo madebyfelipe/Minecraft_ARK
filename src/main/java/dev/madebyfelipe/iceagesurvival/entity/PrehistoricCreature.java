@@ -166,6 +166,9 @@ public abstract class PrehistoricCreature extends TamableAnimal {
      */
     private static final EntityDataAccessor<Byte> DATA_ACTION =
             SynchedEntityData.defineId(PrehistoricCreature.class, EntityDataSerializers.BYTE);
+    /** Número de entidade do jogador que ela caça, 0 sem nenhum: o cliente avisa a presa ({@code client/hud}). */
+    private static final EntityDataAccessor<Integer> DATA_QUARRY =
+            SynchedEntityData.defineId(PrehistoricCreature.class, EntityDataSerializers.INT);
     /** Fração do crescimento (1 = adulto): o cliente desenha o tamanho e a pele de filhote por ela. */
     private static final EntityDataAccessor<Float> DATA_GROWTH =
             SynchedEntityData.defineId(PrehistoricCreature.class, EntityDataSerializers.FLOAT);
@@ -724,6 +727,7 @@ public abstract class PrehistoricCreature extends TamableAnimal {
         entityData.define(DATA_RESTING, false);
         entityData.define(DATA_ACTION, (byte) CreatureAction.NONE.ordinal());
         entityData.define(DATA_GROWTH, 1.0F);
+        entityData.define(DATA_QUARRY, 0);
         entityData.define(DATA_OWNER_TEAM, "");
     }
 
@@ -2056,11 +2060,19 @@ public abstract class PrehistoricCreature extends TamableAnimal {
     public void setTarget(@Nullable LivingEntity target) {
         boolean acquired = target != null && getTarget() == null;
         super.setTarget(target);
+        if (!level().isClientSide) {
+            entityData.set(DATA_QUARRY, getTarget() instanceof Player prey ? prey.getId() : 0);
+        }
         // Quem espreita fica quieto: o alerta sai no bote (StalkGoal).
         boolean stalker = stalks();
         if (acquired && !level().isClientSide && getTarget() == target && (isTame() || !stalker)) {
             playAlert();
         }
+    }
+
+    /** Número de entidade do jogador que ela tem como alvo, 0 sem nenhum; disponível também no cliente. */
+    public int quarryId() {
+        return entityData.get(DATA_QUARRY);
     }
 
     /** Som de alerta da espécie (o rugido), se ela tiver um. */

@@ -64,14 +64,14 @@ public class FirearmTests {
         return stack;
     }
 
-    /** No raptor (800 de vida no DC2, 16 aqui) a pistola tira 8: dois tiros no nível 1, como no DC2. */
+    /** No raptor (800 de vida no DC2, 32 aqui) a pistola tira 16: dois tiros no nível 1, como no DC2. */
     @GameTest(template = EMPTY, batch = "firearms")
     public static void theHandgunTakesHalfOfALevelOneRaptor(GameTestHelper helper) {
         LandCreature raptor = helper.spawnWithNoFreeWill(ModEntities.VELOCIRAPTOR.get(), 2, 2, 2);
         raptor.setCreatureLevel(1); // nível 1: a calibração do DC2, sem o fator de nível
         Player player = shooter(helper, new Vec3(0.5, 2, 0.5));
         float dealt = shot(helper, player, raptor, Firearm.HANDGUN, 4.0);
-        helper.assertTrue(Math.abs(dealt - 8.0F) < EPSILON, "a pistola deveria tirar 8 do raptor: " + dealt);
+        helper.assertTrue(Math.abs(dealt - 16.0F) < EPSILON, "a pistola deveria tirar 16 do raptor: " + dealt);
         raptor.discard();
         helper.succeed();
     }

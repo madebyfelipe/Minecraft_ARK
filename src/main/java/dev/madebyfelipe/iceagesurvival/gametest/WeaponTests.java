@@ -82,7 +82,7 @@ public class WeaponTests {
         helper.succeed();
     }
 
-    /** O tiro do rifle fere o apex mas não dá torpor: o apex só cai vencendo o desafio. */
+    /** O sedativo não pega no apex: o dardo só o desequilibra pelo ferimento, como qualquer tiro. */
     @GameTest(template = ARENA, batch = "weapons_apex", setupTicks = HuntTests.CHUNK_SETUP_TICKS)
     public static void theRifleDoesNotSedateTheApex(GameTestHelper helper) {
         HuntTests.clearStrays(helper);
@@ -95,7 +95,9 @@ public class WeaponTests {
         rifle.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
 
         helper.assertTrue(rex.getHealth() < health, "o tiro deveria ter acertado o T-Rex");
-        helper.assertTrue(rex.torpor() == 0, "o apex recebeu torpor: " + rex.torpor());
+        double wound = (health - rex.getHealth()) / rex.getMaxHealth();
+        helper.assertTrue(rex.torpor() <= rex.maxTorpor() * wound * 2.0 + 0.01,
+                "o apex perdeu mais postura que o ferimento: " + rex.torpor());
         helper.succeed();
     }
 

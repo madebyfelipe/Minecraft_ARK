@@ -96,6 +96,8 @@ public class IceAgeSurvival {
         MinecraftForge.EVENT_BUS.addListener(DebugCommands::register);
 
         ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, ServerConfig.SPEC);
+        ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT,
+                dev.madebyfelipe.iceagesurvival.config.ClientConfig.SPEC);
     }
 
     public static ResourceLocation id(String path) {

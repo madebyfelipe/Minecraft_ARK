@@ -82,7 +82,7 @@
   "iceagesurvival.hud.status_hint": "[%s] Status",
   "iceagesurvival.hud.yours": "Sua",
   "iceagesurvival.hud.wild": "Selvagem",
-  "iceagesurvival.hud.unconscious": "Inconsciente",
+  "iceagesurvival.hud.unconscious": "Caída",
   "iceagesurvival.hud.tamed": "Domesticada",
   "iceagesurvival.hud.owned_by": "De %s",
   "iceagesurvival.stat.health": "Vida",
@@ -415,5 +415,15 @@
   "entity.iceagesurvival.capture_net": "Rede de Captura",
   "iceagesurvival.capture.net_too_weak": "%s é grande demais para esta rede: use a de contenção",
   "iceagesurvival.hud.throw_net": "Caída! Lance uma rede antes que se levante",
-  "iceagesurvival.hud.hold_cable": "Segure o botão direito nela para puxar o cabo"
+  "iceagesurvival.hud.hold_cable": "Segure o botão direito nela para puxar o cabo",
+  "iceagesurvival.vitals.fine": "Estável",
+  "iceagesurvival.vitals.caution": "Cuidado",
+  "iceagesurvival.vitals.danger": "Perigo",
+  "iceagesurvival.vitals.dead": "Sem pulso",
+  "iceagesurvival.vitals.poison": "Veneno",
+  "iceagesurvival.vitals.wither": "Necrose",
+  "iceagesurvival.hud.hunted_by": "%s no encalço",
+  "iceagesurvival.hud.hunted_by_many": "%s predadores no encalço",
+  "iceagesurvival.hud.capturing": "Captura %s%%",
+  "iceagesurvival.hud.posture": "Postura"
 }

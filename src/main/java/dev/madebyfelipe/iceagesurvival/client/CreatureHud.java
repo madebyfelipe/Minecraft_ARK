@@ -12,16 +12,19 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraftforge.client.gui.overlay.ForgeGui;
 
 /**
- * Painel no topo central da tela sobre a criatura sob a mira: nome, nível, vida, torpor e andamento da domesticação da criatura
- * mirada; nas do jogador, também as ordens. No visual do {@link TechStyle}; a barra de cor à esquerda diz de quem ela é.
+ * Painel no topo central da tela sobre a criatura sob a mira: nome, nível, vida, postura e andamento da captura; nas do jogador, também as ordens. No visual do {@link TechStyle}; a barra de cor à esquerda diz de quem ela é.
  */
 public final class CreatureHud {
     /** Distância do topo da tela; abaixo da barra de vida de chefes do vanilla. */
     private static final int TOP_MARGIN = 6;
-    private static final int WIDTH = 150;
+    private static final int WIDTH = 164;
     private static final int PADDING = 5;
-    private static final int BAR_HEIGHT = 9;
+    private static final int HEALTH_HEIGHT = 6;
+    private static final int THIN_HEIGHT = 3;
     private static final int GAP = 3;
+    /** Escala e altura da linha dos textos secundários. */
+    private static final float SMALL = 0.75F;
+    private static final int SMALL_LINE = 8;
 
     private static final int BORDER_OWN = TechStyle.ACCENT;
     private static final int BORDER_OTHER = 0xFFD08A3C;
@@ -30,7 +33,7 @@ public final class CreatureHud {
     private static final int SUBTLE = 0xFFA0A8B0;
     private static final int LEVEL = 0xFFFFC857;
     private static final int HEALTH = 0xFFD04848;
-    private static final int TORPOR = 0xFF9B59D0;
+    private static final int POSTURE = 0xFF9B59D0;
     private static final int TAMING = 0xFF5FB36B;
     private static final int WARNING = 0xFFFFB347;
     private static final int WARNING_DIM = 0xFFC9822E;
@@ -49,90 +52,107 @@ public final class CreatureHud {
         }
         Font font = minecraft.font;
         boolean own = creature.canCommand(minecraft.player);
-        boolean showTorpor = creature.torporFraction() > 0;
-        boolean showTaming = creature.isUnconscious() && !creature.isTame();
-
-        int height = PADDING * 2 + font.lineHeight + GAP + font.lineHeight + GAP + BAR_HEIGHT;
-        if (showTorpor) {
-            height += GAP + BAR_HEIGHT;
-        }
-        if (showTaming) {
-            height += GAP + BAR_HEIGHT;
-        }
-        // Caída sem rede, ela vai se levantar: o aviso fica logo abaixo da barra.
-        List<FormattedCharSequence> foodWarning = showTaming
+        boolean down = creature.isUnconscious() && !creature.isTame();
+        boolean showPosture = creature.torporFraction() > 0;
+        List<FormattedCharSequence> hint = down
                 ? font.split(Component.translatable(creature.nets() == 0 ? "iceagesurvival.hud.throw_net"
-                        : "iceagesurvival.hud.hold_cable"), WIDTH - PADDING * 2 - 2)
+                        : "iceagesurvival.hud.hold_cable"), Math.round((WIDTH - PADDING * 2) / SMALL))
                 : List.of();
-        if (!foodWarning.isEmpty()) {
-            height += GAP + foodWarning.size() * font.lineHeight;
+
+        int height = PADDING + font.lineHeight + GAP + HEALTH_HEIGHT + GAP + SMALL_LINE + PADDING - 2;
+        if (showPosture) {
+            height += THIN_HEIGHT + 2;
         }
+        if (creature.nets() > 0) {
+            height += HEALTH_HEIGHT + GAP;
+        }
+        height += hint.size() * SMALL_LINE;
         if (own) {
-            height += GAP + font.lineHeight;
+            height += SMALL_LINE;
         }
 
         int left = (screenWidth - WIDTH) / 2;
         int top = TOP_MARGIN;
-        int border = own ? BORDER_OWN : creature.isTame() ? BORDER_OTHER : BORDER_WILD;
-        TechStyle.hudFrame(graphics, left, top, left + WIDTH, top + height, border);
+        int accent = own ? BORDER_OWN : creature.isTame() ? BORDER_OTHER : down ? POSTURE : BORDER_WILD;
+        TechStyle.hudFrame(graphics, left, top, left + WIDTH, top + height, accent);
+        // Cantoneiras de mira em volta do painel da criatura selvagem: ela é um alvo.
+        if (!creature.isTame()) {
+            TechStyle.corners(graphics, left - 3, top - 3, left + WIDTH + 3, top + height + 3, 5);
+        }
 
-        int x = left + 2 + PADDING;
+        int x = left + PADDING + 2;
         int right = left + WIDTH - PADDING;
         int y = top + PADDING;
 
-        // Nome e sexo à esquerda, nível à direita.
         Component level = Component.translatable("iceagesurvival.hud.level", creature.creatureLevel());
         String sex = PrehistoricCreature.sexSymbol(creature.isFemale());
-        String name = font.plainSubstrByWidth(creature.getName().getString(),
-                right - x - font.width(level) - font.width(" " + sex) - 4);
-        graphics.drawString(font, name, x, y, TEXT);
-        graphics.drawString(font, sex, x + font.width(name + " "), y, creature.isFemale() ? FEMALE : MALE);
+        HudShapes.diamond(graphics, x + 3.0F, y + 3.5F, 3.0F, accent);
+        int nameX = x + 10;
+        int room = right - nameX - font.width(level) - font.width(" " + sex) - 6;
+        Component name = TechStyle.titleText(creature.getName());
+        float scale = Math.min(1.0F, room / (float) Math.max(1, font.width(name)));
+        graphics.pose().pushPose();
+        graphics.pose().translate(nameX, y + (1.0F - scale) * 4.0F, 0.0F);
+        graphics.pose().scale(scale, scale, 1.0F);
+        graphics.drawString(font, name, 0, 0, TEXT);
+        graphics.pose().popPose();
+        graphics.drawString(font, sex, nameX + Math.round(font.width(name) * scale) + 4, y,
+                creature.isFemale() ? FEMALE : MALE);
         graphics.drawString(font, level, right - font.width(level), y, LEVEL);
         y += font.lineHeight + GAP;
 
-        graphics.drawString(font, relation(creature, own), x, y, SUBTLE);
-        if (creature.isSaddled()) {
-            Component saddled = Component.translatable("iceagesurvival.hud.saddled");
-            graphics.drawString(font, saddled, right - font.width(saddled), y, SUBTLE);
+        TechStyle.bar(graphics, x, y, right - x, HEALTH_HEIGHT, creature.getHealth() / creature.getMaxHealth(), HEALTH);
+        y += HEALTH_HEIGHT + 1;
+        if (showPosture) {
+            y += 1;
+            TechStyle.bar(graphics, x, y, right - x, THIN_HEIGHT, creature.torporFraction(),
+                    down && !TechStyle.blink() ? HudShapes.fade(POSTURE, 0.6F) : POSTURE);
+            y += THIN_HEIGHT;
         }
-        y += font.lineHeight + GAP;
+        y += GAP;
 
-        labeledBar(graphics, font, x, y, right - x, creature.getHealth() / creature.getMaxHealth(), HEALTH,
-                String.format(Locale.ROOT, "%.0f / %.0f", creature.getHealth(), creature.getMaxHealth()));
-        y += BAR_HEIGHT;
-        if (showTorpor) {
-            y += GAP;
-            labeledBar(graphics, font, x, y, right - x, creature.torporFraction(), TORPOR,
-                    Component.translatable("iceagesurvival.hud.torpor", percent(creature.torporFraction())).getString());
-            y += BAR_HEIGHT;
-        }
-        if (showTaming) {
-            y += GAP;
+        String health = String.format(Locale.ROOT, "%.0f / %.0f", creature.getHealth(), creature.getMaxHealth());
+        small(graphics, font, relation(creature, own), x, y, SUBTLE);
+        Component side = showPosture ? Component.translatable("iceagesurvival.hud.torpor", percent(creature.torporFraction()))
+                : creature.isSaddled() ? Component.translatable("iceagesurvival.hud.saddled").append("  " + health)
+                : Component.literal(health);
+        small(graphics, font, side, right - Math.round(font.width(side) * SMALL), y, showPosture ? 0xFFC79BEA : TEXT);
+        y += SMALL_LINE;
+
+        if (creature.nets() > 0) {
+            y += 1;
             labeledBar(graphics, font, x, y, right - x, creature.tamingProgress(), TAMING,
-                    Component.translatable("iceagesurvival.hud.taming", percent(creature.tamingProgress())).getString());
-            y += BAR_HEIGHT;
+                    Component.translatable("iceagesurvival.hud.capturing", percent(creature.tamingProgress())));
+            y += HEALTH_HEIGHT + GAP - 1;
         }
-        if (!foodWarning.isEmpty()) {
-            y += GAP;
-            // Pisca devagar para chamar atenção sem ficar ilegível.
-            int color = (minecraft.level.getGameTime() / 10) % 2 == 0 ? WARNING : WARNING_DIM;
-            for (FormattedCharSequence line : foodWarning) {
-                graphics.drawString(font, line, x, y, color);
-                y += font.lineHeight;
-            }
+        // Caída sem rede, ela vai se levantar: o aviso pisca devagar, sem ficar ilegível.
+        for (FormattedCharSequence line : hint) {
+            graphics.pose().pushPose();
+            graphics.pose().translate(x, y, 0.0F);
+            graphics.pose().scale(SMALL, SMALL, 1.0F);
+            graphics.drawString(font, line, 0, 0, TechStyle.blink() ? WARNING : WARNING_DIM);
+            graphics.pose().popPose();
+            y += SMALL_LINE;
         }
         if (own) {
-            y += GAP;
             Component orders = Component.translatable("iceagesurvival.hud.orders",
                     CreatureStatusScreen.movementName(creature.movement()),
                     CreatureStatusScreen.stanceName(creature.stance()));
-            graphics.drawString(font, orders, x, y, TEXT);
+            small(graphics, font, orders, x, y, TEXT);
             // A dica da tecla só quando cabe ao lado das ordens.
-            Component hint = Component.translatable("iceagesurvival.hud.status_hint", CommandInput.statusKeyName());
-            if (font.width(orders) + 6 + font.width(hint) <= right - x) {
-                graphics.drawString(font, hint, right - font.width(hint), y, SUBTLE);
+            Component key = Component.translatable("iceagesurvival.hud.status_hint", CommandInput.statusKeyName());
+            if ((font.width(orders) + 6 + font.width(key)) * SMALL <= right - x) {
+                small(graphics, font, key, right - Math.round(font.width(key) * SMALL), y, SUBTLE);
             }
         }
+    }
+
+    private static void small(GuiGraphics graphics, Font font, Component text, int x, int y, int color) {
+        graphics.pose().pushPose();
+        graphics.pose().translate(x, y, 0.0F);
+        graphics.pose().scale(SMALL, SMALL, 1.0F);
+        graphics.drawString(font, text, 0, 0, color, true);
+        graphics.pose().popPose();
     }
 
     /**
@@ -177,9 +197,9 @@ public final class CreatureHud {
     }
 
     private static void labeledBar(GuiGraphics graphics, Font font, int x, int y, int width, float fraction, int color,
-                                   String label) {
-        TechStyle.bar(graphics, x, y, width, BAR_HEIGHT, fraction, color);
-        graphics.drawCenteredString(font, label, x + width / 2, y + (BAR_HEIGHT - font.lineHeight) / 2 + 1, TEXT);
+                                   Component label) {
+        TechStyle.bar(graphics, x, y, width, HEALTH_HEIGHT, fraction, color);
+        small(graphics, font, label, x + (width - Math.round(font.width(label) * SMALL)) / 2, y, TEXT);
     }
 
     private static int percent(float fraction) {

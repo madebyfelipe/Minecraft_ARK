@@ -13,10 +13,7 @@ import it.unimi.dsi.fastutil.ints.Int2DoubleOpenHashMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -25,10 +22,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.MovementInputUpdateEvent;
-import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
-import net.minecraftforge.client.gui.overlay.ForgeGui;
-import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -69,7 +63,6 @@ public final class FirearmsClient {
         FirearmShotPayload.setClientHandler(FirearmsClient::onShot);
         FirearmReloadPayload.setClientHandler(FirearmsClient::onReload);
         modEventBus.addListener(FirearmsClient::registerKeys);
-        modEventBus.addListener(FirearmsClient::registerOverlays);
         modEventBus.addListener(FirearmsClient::registerRenderers);
         MinecraftForge.EVENT_BUS.addListener(FirearmsClient::onClientTick);
         MinecraftForge.EVENT_BUS.addListener(FirearmsClient::onMovementInput);
@@ -80,10 +73,6 @@ public final class FirearmsClient {
 
     private static void registerKeys(RegisterKeyMappingsEvent event) {
         event.register(RELOAD);
-    }
-
-    private static void registerOverlays(RegisterGuiOverlaysEvent event) {
-        event.registerAbove(VanillaGuiOverlay.HOTBAR.id(), "firearm_ammo", FirearmsClient::renderAmmo);
     }
 
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
@@ -236,32 +225,28 @@ public final class FirearmsClient {
         return player.getOffhandItem().getItem() instanceof FirearmItem ? player.getOffhandItem() : null;
     }
 
-    /** Pente e reserva, à direita da barra de itens: "12/15 · 48", ou "recarregando". */
-    private static void renderAmmo(ForgeGui gui, GuiGraphics graphics, float partialTick, int width, int height) {
-        Minecraft minecraft = Minecraft.getInstance();
-        LocalPlayer player = minecraft.player;
-        if (player == null || minecraft.options.hideGui || player.isSpectator()) {
-            return;
-        }
+    /**
+     * O que o painel da arma mostra.
+     *
+     * @param reserve   munição na mochila; −1 no criativo, sem fim
+     * @param reloading andamento da recarga de 0 a 1, ou −1 fora dela
+     */
+    public record Ammo(ItemStack stack, int rounds, int magazine, int reserve, double reloading) {
+    }
+
+    /** A leitura da arma de fogo na mão, ou {@code null} sem nenhuma. */
+    @javax.annotation.Nullable
+    public static Ammo ammo(Player player, float partialTick) {
         ItemStack stack = holding(player);
         if (stack == null || !(stack.getItem() instanceof FirearmItem item)) {
-            return;
+            return null;
         }
         Firearm gun = item.gun();
-        int rounds = FirearmItem.rounds(stack);
         int reserve = player.getAbilities().instabuild ? -1
                 : player.getInventory().countItem(Firearms.ammo(gun.ammo()));
-        boolean reloading = reloadProgress(player, player.getMainHandItem() == stack ? InteractionHand.MAIN_HAND
-                : InteractionHand.OFF_HAND, partialTick) >= 0.0;
-        Component text = reloading ? Component.translatable("hud.iceagesurvival.firearm.reloading")
-                : Component.translatable("hud.iceagesurvival.firearm.ammo", rounds, gun.magazine(),
-                        reserve < 0 ? "∞" : String.valueOf(reserve));
-        Font font = minecraft.font;
-        int x = width / 2 + 98;
-        int y = height - 19;
-        int color = reloading ? 0x9FD8E8 : rounds == 0 ? 0xE0402A : rounds * 4 <= gun.magazine() ? 0xF2B036 : 0xEDE6D6;
-        graphics.renderItem(stack, x, y - 4);
-        graphics.drawString(font, text, x + 18, y, color, true);
+        return new Ammo(stack, FirearmItem.rounds(stack), gun.magazine(), reserve,
+                reloadProgress(player, player.getMainHandItem() == stack ? InteractionHand.MAIN_HAND
+                        : InteractionHand.OFF_HAND, partialTick));
     }
 
     private static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {

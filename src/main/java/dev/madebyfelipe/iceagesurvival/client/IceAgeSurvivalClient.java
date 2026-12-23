@@ -43,6 +43,7 @@ public class IceAgeSurvivalClient {
         CreatureStatusPayload.setClientHandler(CreatureStatusScreen::receive);
         CreatureLocationsPayload.setClientHandler(CreatureTracker::receive);
         MinecraftForge.EVENT_BUS.addListener(CreatureTracker::onClientTick);
+        dev.madebyfelipe.iceagesurvival.client.hud.FieldHud.init(modEventBus);
         MinecraftForge.EVENT_BUS.addListener(Thermometer::onLoggingOut);
         ColdStatusPayload.setClientHandler(Thermometer::receive);
         dev.madebyfelipe.iceagesurvival.network.DinoFilePayload.setClientHandler(
@@ -117,7 +118,6 @@ public class IceAgeSurvivalClient {
 
     private static void registerGuiOverlays(RegisterGuiOverlaysEvent event) {
         event.registerAboveAll("creature_hud", CreatureHud::render);
-        event.registerAbove(VanillaGuiOverlay.HOTBAR.id(), "thermometer", Thermometer::render);
         event.registerAbove(VanillaGuiOverlay.HOTBAR.id(), "creature_tracker", CreatureTracker::render);
         event.registerAbove(VanillaGuiOverlay.HOTBAR.id(), "base_signal", BaseSignalHud::render);
         event.registerAbove(VanillaGuiOverlay.CROSSHAIR.id(), "analyzer_scan",
