@@ -1,0 +1,54 @@
+{
+  "type": "iceagesurvival:ground",
+  "config": {
+    "biomes": [
+      "iceagesurvival:mist_marsh"
+    ],
+    "top": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:grass_block",
+            "Properties": {
+              "snowy": "false"
+            }
+          },
+          "weight": 5
+        },
+        {
+          "data": {
+            "Name": "minecraft:mud"
+          },
+          "weight": 3
+        }
+      ]
+    },
+    "patch": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:mud"
+          },
+          "weight": 6
+        },
+        {
+          "data": {
+            "Name": "minecraft:moss_block"
+          },
+          "weight": 1
+        }
+      ]
+    },
+    "under": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:mud"
+      }
+    },
+    "depth": 3,
+    "patch_threshold": 0.05,
+    "pools": true
+  }
+}

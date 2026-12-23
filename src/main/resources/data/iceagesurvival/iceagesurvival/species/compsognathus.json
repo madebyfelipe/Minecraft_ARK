@@ -1,0 +1,95 @@
+{
+  "stats": {
+    "health": {
+      "base": 8,
+      "per_point": 0.1
+    },
+    "attack": {
+      "base": 2,
+      "per_point": 0.03
+    },
+    "speed": {
+      "base": 0.3
+    },
+    "torpor": {
+      "base": 20,
+      "per_point": 0.06
+    },
+    "armor": {
+      "base": 0,
+      "per_point": 0.0
+    }
+  },
+  "taming": {
+    "capture": {
+      "seconds": 3,
+      "window_seconds": 16,
+      "net": "light"
+    },
+    "foods": [
+      {
+        "items": "#iceagesurvival:taming/raw_small_meat",
+        "value": 10
+      },
+      {
+        "items": "#iceagesurvival:taming/raw_red_meat",
+        "value": 10,
+        "quality": 0.9
+      },
+      {
+        "items": "#iceagesurvival:taming/cooked_meat",
+        "value": 6,
+        "quality": 0.5
+      },
+      {
+        "items": "minecraft:rotten_flesh",
+        "value": 5,
+        "quality": 0.6
+      }
+    ]
+  },
+  "behavior": {
+    "aggressive": false,
+    "aggro_radius": 10,
+    "flee_health_fraction": 0.5,
+    "herd_radius": 12,
+    "group_defense": true,
+    "wariness": {
+      "threats": "#iceagesurvival:predators",
+      "players": false,
+      "alert_radius": 8,
+      "charge_radius": 0,
+      "sneak_factor": 0.4,
+      "flee_speed": 2.0
+    },
+    "ecology": {
+      "nervousness": 0.3
+    }
+  },
+  "spawn": {
+    "biomes": "#iceagesurvival:spawns_compsognathus",
+    "weight": 14,
+    "favored": {
+      "biomes": "#iceagesurvival:ideal_compsognathus",
+      "weight": 42
+    },
+    "group_min": 3,
+    "group_max": 6,
+    "max_nearby": 10,
+    "min_distance": 0
+  },
+  "sounds": {
+    "ambient": "fossil:compsognathus_ambient",
+    "hurt": "fossil:compsognathus_hurt",
+    "death": "fossil:compsognathus_death",
+    "volume": 0.7
+  },
+  "breeding": {
+    "incubation_seconds": 120,
+    "maturation_seconds": 480,
+    "cooldown_seconds": 300
+  },
+  "firearm": {
+    "dc2_health": 400
+  }
+}

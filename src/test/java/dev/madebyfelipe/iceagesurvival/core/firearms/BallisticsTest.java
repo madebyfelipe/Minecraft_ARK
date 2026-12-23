@@ -94,7 +94,7 @@ class BallisticsTest {
         Target strong = new Target(16, 800, false, 64);
         assertEquals(2.0, strong.levelFactor(), 1e-9);
         assertEquals(4, shots(Firearm.HANDGUN, FAR, strong, 64));
-        // Dodô de nível alto (34 de vida, base 8): três tiros de pistola em vez de cinco.
+        // Compsognathus de nível alto (34 de vida, base 8): três tiros de pistola em vez de cinco.
         assertEquals(3, shots(Firearm.HANDGUN, FAR, new Target(8, 400, false, 34), 34));
         // Vida abaixo da base (filhote) não enfraquece o tiro.
         assertEquals(1.0, new Target(16, 800, false, 8).levelFactor(), 1e-9);

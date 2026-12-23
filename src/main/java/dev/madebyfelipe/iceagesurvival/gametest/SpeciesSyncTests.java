@@ -43,12 +43,12 @@ public class SpeciesSyncTests {
     @GameTest(template = EMPTY)
     public static void decodedTamingTagStillMatches(GameTestHelper helper) {
         var registry = helper.getLevel().registryAccess().registryOrThrow(Species.REGISTRY_KEY);
-        ResourceKey<Species> wolf = ResourceKey.create(Species.REGISTRY_KEY, IceAgeSurvival.id("dire_wolf"));
-        Species decoded = roundTrip(helper, wolf, registry.getOrThrow(wolf));
+        ResourceKey<Species> raptor = ResourceKey.create(Species.REGISTRY_KEY, IceAgeSurvival.id("velociraptor"));
+        Species decoded = roundTrip(helper, raptor, registry.getOrThrow(raptor));
         boolean eatsBeef = decoded.taming().flatMap(taming -> taming.foodFor(new ItemStack(Items.BEEF))).isPresent();
-        helper.assertTrue(eatsBeef, "lobo-terrível decodificado não aceita carne de vaca (#taming/raw_red_meat)");
+        helper.assertTrue(eatsBeef, "raptor decodificado não aceita carne de vaca (#taming/raw_red_meat)");
         helper.assertTrue(decoded.taming().map(TamingProfile::foods).map(foods -> !foods.isEmpty()).orElse(false),
-                "lobo-terrível sem alimentos de domesticação");
+                "raptor sem alimentos de domesticação");
         helper.succeed();
     }
 }

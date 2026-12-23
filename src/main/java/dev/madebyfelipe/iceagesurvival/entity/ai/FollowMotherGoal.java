@@ -8,7 +8,7 @@ import net.minecraft.world.entity.ai.goal.Goal;
 /**
  * Filhote selvagem anda colado num adulto da espécie (a mãe, na prática: o adulto mais perto).
  * O {@code FollowParentGoal} do vanilla não serve: ele compara a classe Java, e todas as espécies
- * terrestres são {@code LandCreature} — o filhote de Elasmotério seguiria um T-Rex.
+ * terrestres são {@code LandCreature} — o filhote de Estegossauro seguiria um T-Rex.
  */
 public class FollowMotherGoal extends Goal {
     private static final double SEARCH_RADIUS = 16.0;

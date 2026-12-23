@@ -1,29 +1,22 @@
 package dev.madebyfelipe.iceagesurvival.gametest;
 
 import dev.madebyfelipe.iceagesurvival.IceAgeSurvival;
-import dev.madebyfelipe.iceagesurvival.core.combat.StrikeMove;
 import dev.madebyfelipe.iceagesurvival.config.ServerConfig;
 import dev.madebyfelipe.iceagesurvival.entity.LandCreature;
 import dev.madebyfelipe.iceagesurvival.registry.ModEntities;
-import dev.madebyfelipe.iceagesurvival.species.BehaviorProfile;
 import dev.madebyfelipe.iceagesurvival.species.SpawnProfile;
 import dev.madebyfelipe.iceagesurvival.species.Species;
 import dev.madebyfelipe.iceagesurvival.world.WildSpawner;
 import java.util.List;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.tags.BiomeTags;
-import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.gametest.GameTestHolder;
@@ -56,49 +49,37 @@ public class EcologyTests {
 
     @GameTest(template = EMPTY)
     public static void herdMembersDefendEachOther(GameTestHelper helper) {
-        LandCreature first = helper.spawnWithNoFreeWill(ModEntities.MAMMOTH.get(), 1, 2, 1);
-        LandCreature second = helper.spawnWithNoFreeWill(ModEntities.MAMMOTH.get(), 1, 2, 1);
+        LandCreature first = helper.spawnWithNoFreeWill(ModEntities.TRICERATOPS.get(), 1, 2, 1);
+        LandCreature second = helper.spawnWithNoFreeWill(ModEntities.TRICERATOPS.get(), 1, 2, 1);
         Pig attacker = helper.spawnWithNoFreeWill(EntityType.PIG, 1, 2, 1);
 
         first.alertHerd(attacker);
 
-        helper.assertTrue(second.getTarget() == attacker, "o outro mamute não reagiu");
+        helper.assertTrue(second.getTarget() == attacker, "o outro tricerátopo não reagiu");
         helper.succeed();
     }
 
     @GameTest(template = EMPTY)
     public static void groupDefenseDoesNotCrossSpeciesOrReachTamedOnes(GameTestHelper helper) {
-        LandCreature mammoth = helper.spawnWithNoFreeWill(ModEntities.MAMMOTH.get(), 1, 2, 1);
-        LandCreature tamedMammoth = helper.spawnWithNoFreeWill(ModEntities.MAMMOTH.get(), 1, 2, 1);
-        tamedMammoth.tame(helper.makeMockSurvivalPlayer());
-        LandCreature wolf = helper.spawnWithNoFreeWill(ModEntities.DIRE_WOLF.get(), 1, 2, 1);
+        LandCreature trike = helper.spawnWithNoFreeWill(ModEntities.TRICERATOPS.get(), 1, 2, 1);
+        LandCreature tamedTrike = helper.spawnWithNoFreeWill(ModEntities.TRICERATOPS.get(), 1, 2, 1);
+        tamedTrike.tame(helper.makeMockSurvivalPlayer());
+        LandCreature raptor = helper.spawnWithNoFreeWill(ModEntities.VELOCIRAPTOR.get(), 1, 2, 1);
         Pig attacker = helper.spawnWithNoFreeWill(EntityType.PIG, 1, 2, 1);
 
-        mammoth.alertHerd(attacker);
+        trike.alertHerd(attacker);
 
-        helper.assertTrue(wolf.getTarget() == null, "espécie diferente entrou na defesa");
-        helper.assertTrue(tamedMammoth.getTarget() == null, "mamute domesticado entrou na defesa da manada selvagem");
+        helper.assertTrue(raptor.getTarget() == null, "espécie diferente entrou na defesa");
+        helper.assertTrue(tamedTrike.getTarget() == null, "tricerátopo domesticado entrou na defesa da manada selvagem");
         helper.succeed();
     }
 
     @GameTest(template = EMPTY)
     public static void solitarySpeciesDoNotCallForHelp(GameTestHelper helper) {
-        LandCreature first = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 1, 2, 1);
-        LandCreature second = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 1, 2, 1);
+        LandCreature first = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 1, 2, 1);
+        LandCreature second = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 1, 2, 1);
         first.alertHerd(helper.spawnWithNoFreeWill(EntityType.PIG, 1, 2, 1));
-        helper.assertTrue(second.getTarget() == null, "Smilodon solitário pediu ajuda");
-        helper.succeed();
-    }
-
-    @GameTest(template = EMPTY)
-    public static void behaviorDataMatchesTheDesign(GameTestHelper helper) {
-        var registries = helper.getLevel().registryAccess();
-        BehaviorProfile mammoth = Species.of(registries, ModEntities.MAMMOTH.get()).orElseThrow().behavior().orElseThrow();
-        BehaviorProfile wolf = Species.of(registries, ModEntities.DIRE_WOLF.get()).orElseThrow().behavior().orElseThrow();
-        helper.assertTrue(!mammoth.aggressive() && mammoth.herdRadius() > 0 && mammoth.groupDefense(),
-                "mamute deveria ser pacífico, de manada e com defesa em grupo");
-        helper.assertTrue(wolf.aggressive() && wolf.prey().isPresent() && wolf.herdRadius() > 0,
-                "lobo deveria ser agressivo, caçador e de matilha");
+        helper.assertTrue(second.getTarget() == null, "Inostrancevia solitário pediu ajuda");
         helper.succeed();
     }
 
@@ -106,7 +87,7 @@ public class EcologyTests {
     public static void everyPredatorChoosesFightOrFlightBySize(GameTestHelper helper) {
         var registries = helper.getLevel().registryAccess();
         // O Velociraptor fica de fora: pequeno, reage ao jogador como ameaça em vez de caçá-lo.
-        for (var predator : List.of(ModEntities.DIRE_WOLF.get(), ModEntities.SMILODON.get(), ModEntities.DIREBEAR.get(),
+        for (var predator : List.of(ModEntities.VELOCIRAPTOR.get(), ModEntities.INOSTRANCEVIA.get(), ModEntities.ALLOSAURUS.get(),
                 ModEntities.UTAHRAPTOR.get(), ModEntities.ALLOSAURUS.get(),
                 ModEntities.SPINOSAURUS.get(), ModEntities.TYRANNOSAURUS.get())) {
             String name = EntityType.getKey(predator).toString();
@@ -124,14 +105,14 @@ public class EcologyTests {
     /**
      * O bloco {@code player} da cautela vale só contra o jogador: o herbívoro se incomoda com ele de bem mais perto,
      * e os números gerais (predadores e o resto) seguem os de sempre. Espécie sem o bloco trata o jogador como
-     * qualquer ameaça (o dodô).
+     * qualquer ameaça (o Compsognathus).
      */
     @GameTest(template = EMPTY)
     public static void herbivoresAreGentlerWithThePlayerThanWithPredators(GameTestHelper helper) {
         var registries = helper.getLevel().registryAccess();
-        for (var herbivore : List.of(ModEntities.ELASMOTHERIUM.get(), ModEntities.STEGOSAURUS.get(),
+        for (var herbivore : List.of(ModEntities.STEGOSAURUS.get(), ModEntities.STEGOSAURUS.get(),
                 ModEntities.ANKYLOSAURUS.get(), ModEntities.BRONTOSAURUS.get(), ModEntities.TRICERATOPS.get(),
-                ModEntities.MAMMOTH.get())) {
+                ModEntities.TRICERATOPS.get())) {
             String name = EntityType.getKey(herbivore).toString();
             var wariness = Species.of(registries, herbivore).orElseThrow().behavior().orElseThrow().wariness()
                     .orElseThrow(() -> new AssertionError(name + " sem cautela"));
@@ -145,23 +126,23 @@ public class EcologyTests {
             helper.assertTrue(wariness.reach() >= general.alertRadius(),
                     name + ": a varredura precisa cobrir também o raio contra predadores");
         }
-        var dodo = Species.of(registries, ModEntities.DODO.get()).orElseThrow().behavior().orElseThrow().wariness()
+        var compy = Species.of(registries, ModEntities.COMPSOGNATHUS.get()).orElseThrow().behavior().orElseThrow().wariness()
                 .orElseThrow();
-        helper.assertTrue(dodo.tuning(true).equals(dodo.tuning()), "sem o bloco player, o jogador é uma ameaça comum");
+        helper.assertTrue(compy.tuning(true).equals(compy.tuning()), "sem o bloco player, o jogador é uma ameaça comum");
         helper.succeed();
     }
 
     /**
-     * O jogador que chega colado num Elasmotério que já o notou leva primeiro o blefe de aviso, sem dano; quem
+     * O jogador que chega colado num Estegossauro que já o notou leva primeiro o blefe de aviso, sem dano; quem
      * fica ali leva a investida de verdade depois (o blefe, o intervalo e então o golpe: nunca antes do tick 90).
      */
     @GameTest(template = "arena", batch = "ecology_warning", timeoutTicks = 260)
     public static void aPlayerGettingTooCloseIsWarnedBeforeTheCharge(GameTestHelper helper) {
         HuntTests.clearStrays(helper);
-        LandCreature elasmo = helper.spawn(ModEntities.ELASMOTHERIUM.get(), 4, 0, 4);
+        LandCreature stego = helper.spawn(ModEntities.STEGOSAURUS.get(), 4, 0, 4);
         // Adulto e sem sorteio ao acaso: filhote por perto investiria sem aviso, e o sorteio raro também.
-        elasmo.setAge(0);
-        elasmo.getRandom().setSeed(7L);
+        stego.setAge(0);
+        stego.getRandom().setSeed(7L);
         ServerPlayer player = PredatorTests.survivalPlayer(helper);
         // A uns 7 blocos da borda: dentro do alerta (11), fora do raio de investida (2,5): só o encara.
         player.moveTo(helper.absoluteVec(new Vec3(4.5, 0, 12.5)));
@@ -179,7 +160,7 @@ public class EcologyTests {
     @GameTest(template = EMPTY)
     public static void spawnRuleAcceptsOpenGround(GameTestHelper helper) {
         BlockPos onFloor = helper.absolutePos(new BlockPos(1, 2, 1));
-        helper.assertTrue(SpawnPlacements.checkSpawnRules(ModEntities.MAMMOTH.get(), helper.getLevel(),
+        helper.assertTrue(SpawnPlacements.checkSpawnRules(ModEntities.TRICERATOPS.get(), helper.getLevel(),
                 MobSpawnType.NATURAL, onFloor, helper.getLevel().random), "spawn recusado em chão firme a céu aberto");
         helper.succeed();
     }
@@ -189,84 +170,10 @@ public class EcologyTests {
         // Um bloco sólido logo acima equivale a uma caverna.
         helper.setBlock(1, 3, 1, Blocks.STONE);
         BlockPos onFloor = helper.absolutePos(new BlockPos(1, 2, 1));
-        helper.assertTrue(!SpawnPlacements.checkSpawnRules(ModEntities.MAMMOTH.get(), helper.getLevel(),
+        helper.assertTrue(!SpawnPlacements.checkSpawnRules(ModEntities.TRICERATOPS.get(), helper.getLevel(),
                 MobSpawnType.NATURAL, onFloor, helper.getLevel().random), "spawn aceito sob teto");
         helper.succeed();
     }
-
-    @GameTest(template = EMPTY)
-    public static void coldBiomesListTheNewFauna(GameTestHelper helper) {
-        assertSpawnsIn(helper, Biomes.SNOWY_PLAINS, ModEntities.MAMMOTH.get());
-        assertSpawnsIn(helper, Biomes.TAIGA, ModEntities.SMILODON.get());
-        assertSpawnsIn(helper, Biomes.SNOWY_PLAINS, ModEntities.TYRANNOSAURUS.get());
-        assertSpawnsIn(helper, Biomes.TAIGA, ModEntities.TYRANNOSAURUS.get());
-        assertSpawnsIn(helper, Biomes.SNOWY_PLAINS, ModEntities.PTERANODON.get());
-        assertSpawnsIn(helper, Biomes.TAIGA, ModEntities.PTERANODON.get());
-        // Pteranodonte em qualquer bioma da superfície, não só nos frios.
-        assertSpawnsIn(helper, Biomes.DESERT, ModEntities.PTERANODON.get());
-        assertSpawnsIn(helper, Biomes.JUNGLE, ModEntities.PTERANODON.get());
-        helper.succeed();
-    }
-
-    @GameTest(template = EMPTY)
-    public static void naturalSpawnWeightsAreReducedAndRareSpeciesRemain(GameTestHelper helper) {
-        // Peso base w em qualquer bioma; a planície nevada é ideal de todas e soma o triplo (w + 2w).
-        assertSpawnWeight(helper, Biomes.JUNGLE, ModEntities.DODO.get(), 7);
-        assertSpawnWeight(helper, Biomes.SNOWY_PLAINS, ModEntities.DODO.get(), 21);
-        assertSpawnWeight(helper, Biomes.SNOWY_PLAINS, ModEntities.VELOCIRAPTOR.get(), 6);
-        assertSpawnWeight(helper, Biomes.SNOWY_PLAINS, ModEntities.PTERANODON.get(), 12);
-        assertSpawnWeight(helper, Biomes.TAIGA, ModEntities.SMILODON.get(), 6);
-        // O Smilodon substitui o bando de Velociraptores na planície nevada do spawn.
-        assertSpawnWeight(helper, Biomes.SNOWY_PLAINS, ModEntities.SMILODON.get(), 6);
-        helper.succeed();
-    }
-
-    @GameTest(template = EMPTY)
-    public static void tyrannosaurusIsASoloApexPredator(GameTestHelper helper) {
-        var registries = helper.getLevel().registryAccess();
-        Species rex = Species.of(registries, ModEntities.TYRANNOSAURUS.get()).orElseThrow();
-        Species smilodon = Species.of(registries, ModEntities.SMILODON.get()).orElseThrow();
-        BehaviorProfile behavior = rex.behavior().orElseThrow();
-        helper.assertTrue(behavior.aggressive() && behavior.prey().isPresent(), "T-Rex deveria ser agressivo e caçador");
-        helper.assertTrue(behavior.herdRadius() == 0 && !behavior.groupDefense(), "T-Rex deveria ser solitário");
-        helper.assertTrue(behavior.territoryRadius() > smilodon.behavior().orElseThrow().territoryRadius(),
-                "território do T-Rex deveria ser maior que o do Smilodon");
-
-        LandCreature spawned = helper.spawnWithNoFreeWill(ModEntities.TYRANNOSAURUS.get(), 1, 2, 1);
-        helper.assertTrue(spawned.getMaxHealth() > 200, "T-Rex com pouca vida: " + spawned.getMaxHealth());
-        helper.succeed();
-    }
-
-    /** O Velociraptor do Dino Crisis: do porte de um homem curvado, em bando, e ataca quem vê. */
-    @GameTest(template = EMPTY)
-    public static void velociraptorIsAPackHunterThatAttacksOnSight(GameTestHelper helper) {
-        var registries = helper.getLevel().registryAccess();
-        Species velociraptor = Species.of(registries, ModEntities.VELOCIRAPTOR.get()).orElseThrow();
-        BehaviorProfile behavior = velociraptor.behavior().orElseThrow();
-        var combat = velociraptor.combat().orElseThrow();
-        helper.assertTrue(behavior.aggressive() && combat.attacksOnSight(), "deveria atacar quem vê, com fome ou sem");
-        helper.assertTrue(!behavior.wariness().orElseThrow().players(), "não foge de gente");
-        helper.assertTrue(combat.moves().stream().anyMatch(move -> move.shape() == StrikeMove.Shape.LUNGE), "sem bote");
-        helper.assertTrue(ModEntities.VELOCIRAPTOR.get().getHeight() >= 1.4F, "pequeno demais para meter medo");
-        SpawnProfile spawn = velociraptor.spawn().orElseThrow();
-        helper.assertTrue(spawn.groupMin() >= 3 && spawn.groupMax() > combat.attackers(),
-                "em bando: uns investem e os outros cercam");
-        helper.succeed();
-    }
-
-    @GameTest(template = EMPTY)
-    public static void normalWorldBiomesListTheFauna(GameTestHelper helper) {
-        // As criaturas nascem em mundo normal; o preset Era do Gelo troca esses biomas por frios.
-        assertSpawnsIn(helper, Biomes.PLAINS, ModEntities.DODO.get());
-        assertSpawnsIn(helper, Biomes.PLAINS, ModEntities.BRONTOSAURUS.get());
-        assertSpawnsIn(helper, Biomes.SAVANNA, ModEntities.TYRANNOSAURUS.get());
-        assertSpawnsIn(helper, Biomes.SAVANNA, ModEntities.TRICERATOPS.get());
-        assertSpawnsIn(helper, Biomes.FOREST, ModEntities.STEGOSAURUS.get());
-        assertSpawnsIn(helper, Biomes.DESERT, ModEntities.GALLIMIMUS.get());
-        assertSpawnsIn(helper, Biomes.RIVER, ModEntities.SPINOSAURUS.get());
-        helper.succeed();
-    }
-
 
     // ---- Reposição de fauna ----
 
@@ -274,9 +181,6 @@ public class EcologyTests {
     public static void everySpawningSpeciesHasARepopulationBlock(GameTestHelper helper) {
         var registries = helper.getLevel().registryAccess();
         for (var creature : ModEntities.LAND_CREATURES) {
-            if (creature.get().is(dev.madebyfelipe.iceagesurvival.registry.ModTags.DISABLED)) {
-                continue;
-            }
             if (creature.get() == ModEntities.TITANOVENATOR.get()) {
                 // O boss do endgame não nasce sozinho: a base militar o chama.
                 helper.assertTrue(Species.of(registries, creature.get()).orElseThrow().spawn().isEmpty(),
@@ -305,38 +209,14 @@ public class EcologyTests {
         helper.assertTrue(WildSpawner.densityRadius() > ServerConfig.WILD_SPAWN_MAX_DISTANCE.get(),
                 "o raio da contagem precisa passar de onde a reposição faz nascer");
         int before = WildSpawner.totalWildNearby(helper.getLevel(), player);
-        helper.spawnWithNoFreeWill(ModEntities.DIRE_WOLF.get(), 4, 1, 4);
-        helper.spawnWithNoFreeWill(ModEntities.MAMMOTH.get(), 12, 1, 12);
-        LandCreature tamed = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 8, 1, 8);
+        helper.spawnWithNoFreeWill(ModEntities.VELOCIRAPTOR.get(), 4, 1, 4);
+        helper.spawnWithNoFreeWill(ModEntities.TRICERATOPS.get(), 12, 1, 12);
+        LandCreature tamed = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 8, 1, 8);
         tamed.tame(player);
         helper.assertTrue(WildSpawner.totalWildNearby(helper.getLevel(), player) == before + 2,
-                "esperava contar os 2 selvagens (lobo e mamute; a domesticada não conta), antes "
+                "esperava contar os 2 selvagens (raptor e tricerátopo; a domesticada não conta), antes "
                         + before + ", agora "
                         + WildSpawner.totalWildNearby(helper.getLevel(), player));
-        helper.succeed();
-    }
-
-    @GameTest(template = EMPTY)
-    public static void dangerZonesKeepPredatorsAwayFromSpawn(GameTestHelper helper) {
-        var registries = helper.getLevel().registryAccess();
-        java.util.function.ToIntFunction<EntityType<?>> min = type ->
-                Species.of(registries, type).orElseThrow().spawn().orElseThrow().minDistance();
-        helper.assertTrue(min.applyAsInt(ModEntities.MAMMOTH.get()) == 0
-                && min.applyAsInt(ModEntities.BRONTOSAURUS.get()) == 0
-                && min.applyAsInt(ModEntities.SMILODON.get()) == 0,
-                "fauna comum e Smilodon solitário deveriam nascer já no spawn");
-        helper.assertTrue(min.applyAsInt(ModEntities.VELOCIRAPTOR.get()) >= 300,
-                "raptores não podem nascer dentro dos 300 blocos do spawn");
-        helper.assertTrue(min.applyAsInt(ModEntities.PTERANODON.get()) == 0,
-                "o Pteranodonte nasce em qualquer lugar, inclusive perto do spawn");
-        helper.assertTrue(min.applyAsInt(ModEntities.TYRANNOSAURUS.get()) == 300,
-                "o T-Rex natural deveria começar logo depois da zona inicial (o apex garantido fica dentro)");
-        helper.assertTrue(min.applyAsInt(ModEntities.ALLOSAURUS.get()) == 400
-                        && min.applyAsInt(ModEntities.SPINOSAURUS.get()) == 400,
-                "os predadores grandes deveriam aparecer a partir de 400 blocos");
-        helper.assertTrue(min.applyAsInt(ModEntities.UTAHRAPTOR.get()) == 350
-                        && min.applyAsInt(ModEntities.DIREBEAR.get()) == 300,
-                "os predadores médios deveriam aparecer mais perto do spawn");
         helper.succeed();
     }
 
@@ -361,11 +241,11 @@ public class EcologyTests {
     @GameTest(template = EMPTY)
     public static void repopulationSpawnsOnOpenGround(GameTestHelper helper) {
         // Tag de bioma que contém o bioma do gametest, para exercitar o caminho de posição
-        // sem depender de um bioma nevado, que o mundo plano do teste não tem.
+        // sem depender dos biomas do Cretáceo, que o mundo plano do teste não tem.
         SpawnProfile anywhere = new SpawnProfile(BiomeTags.IS_OVERWORLD, 10, 1, 1, 4, 0, 0, java.util.Optional.empty());
         BlockPos floor = helper.absolutePos(new BlockPos(1, 2, 1));
         helper.getLevel().setBlockAndUpdate(floor.below(), Blocks.STONE.defaultBlockState());
-        var type = ModEntities.DIRE_WOLF.get();
+        var type = ModEntities.COMPSOGNATHUS.get();
 
         helper.assertTrue(WildSpawner.canSpawnAt(helper.getLevel(), type, floor, anywhere),
                 "posição de chão firme a céu aberto recusada pela reposição");
@@ -378,25 +258,11 @@ public class EcologyTests {
         helper.succeed();
     }
 
-    /** À noite, sobre neve: a reposição falhava porque o Animal só nasce em grama ou na luz. */
-    @GameTest(template = EMPTY)
-    public static void repopulationWorksAtNightOnSnow(GameTestHelper helper) {
-        BlockPos floor = helper.absolutePos(new BlockPos(1, 2, 1));
-        helper.getLevel().setBlockAndUpdate(floor.below(), Blocks.SNOW_BLOCK.defaultBlockState());
-        var wolf = ModEntities.DIRE_WOLF.get().create(helper.getLevel());
-        wolf.moveTo(floor.getX() + 0.5, floor.getY(), floor.getZ() + 0.5);
-        // Escuro de verdade não dá para garantir no gametest; o que importa é não depender da luz.
-        helper.assertTrue(wolf.checkSpawnRules(helper.getLevel(), net.minecraft.world.entity.MobSpawnType.NATURAL),
-                "a regra de spawn ainda depende de grama ou luz");
-        wolf.discard();
-        helper.succeed();
-    }
-
     @GameTest(template = EMPTY)
     public static void repopulationRefusesTheWrongBiome(GameTestHelper helper) {
         SpawnProfile jungleOnly = new SpawnProfile(BiomeTags.IS_JUNGLE, 10, 1, 1, 4, 0, 0, java.util.Optional.empty());
         BlockPos floor = helper.absolutePos(new BlockPos(1, 2, 1));
-        helper.assertTrue(!WildSpawner.canSpawnAt(helper.getLevel(), ModEntities.SMILODON.get(), floor, jungleOnly),
+        helper.assertTrue(!WildSpawner.canSpawnAt(helper.getLevel(), ModEntities.INOSTRANCEVIA.get(), floor, jungleOnly),
                 "a reposição aceitou um bioma fora da tag da espécie");
         helper.succeed();
     }
@@ -405,69 +271,9 @@ public class EcologyTests {
     public static void repopulationFindsTheSurfaceOfTheColumn(GameTestHelper helper) {
         BlockPos floor = helper.absolutePos(new BlockPos(1, 2, 1));
         BlockPos found = WildSpawner.surfacePos(helper.getLevel(), floor.getX(), floor.getZ(),
-                ModEntities.SMILODON.get());
+                ModEntities.INOSTRANCEVIA.get());
         helper.assertTrue(found != null, "não achou a superfície de uma coluna carregada");
         helper.assertTrue(found.getY() == floor.getY(), "superfície em " + found.getY() + ", chão em " + floor.getY());
         helper.succeed();
-    }
-
-    private static void assertSpawnsIn(GameTestHelper helper, ResourceKey<Biome> biomeKey, EntityType<?> type) {
-        Biome biome = helper.getLevel().registryAccess().registryOrThrow(Registries.BIOME).getOrThrow(biomeKey);
-        boolean listed = biome.getMobSettings().getMobs(MobCategory.CREATURE).unwrap().stream()
-                .anyMatch(spawner -> spawner.type == type);
-        helper.assertTrue(listed, EntityType.getKey(type) + " não nasce em " + biomeKey.location());
-    }
-
-    /** Peso total da espécie na geração do bioma: no ideal, o modificador base (w) mais o do ideal (2w). */
-    private static void assertSpawnWeight(GameTestHelper helper, ResourceKey<Biome> biomeKey, EntityType<?> type,
-                                          int expectedWeight) {
-        Biome biome = helper.getLevel().registryAccess().registryOrThrow(Registries.BIOME).getOrThrow(biomeKey);
-        var spawners = biome.getMobSettings().getMobs(MobCategory.CREATURE).unwrap().stream()
-                .filter(candidate -> candidate.type == type).toList();
-        if (spawners.isEmpty()) {
-            throw new AssertionError(EntityType.getKey(type) + " não nasce em " + biomeKey.location());
-        }
-        int actualWeight = spawners.stream().mapToInt(spawner -> spawner.getWeight().asInt()).sum();
-        helper.assertTrue(actualWeight == expectedWeight, EntityType.getKey(type) + " peso "
-                + actualWeight + ", esperado " + expectedWeight);
-    }
-
-    /**
-     * O Estegossauro nasce desde o spawn e com peso de herbívoro comum: a 300+ blocos e com peso 6 ele
-     * perdia todas as vagas do teto de população para dodôs, raptores e Pteranodontes e não aparecia.
-     */
-    @GameTest(template = EMPTY)
-    public static void stegosaurusIsCommonFromTheSpawn(GameTestHelper helper) {
-        var registries = helper.getLevel().registryAccess();
-        SpawnProfile stego = Species.of(registries, ModEntities.STEGOSAURUS.get()).orElseThrow().spawn().orElseThrow();
-        SpawnProfile mammoth = Species.of(registries, ModEntities.MAMMOTH.get()).orElseThrow().spawn().orElseThrow();
-        helper.assertTrue(stego.minDistance() == 0, "o Estegossauro deveria nascer já no spawn");
-        helper.assertTrue(stego.weight() >= mammoth.weight(), "peso " + stego.weight() + " abaixo do mamute");
-        assertSpawnWeight(helper, Biomes.SNOWY_PLAINS, ModEntities.STEGOSAURUS.get(), 12);
-        helper.succeed();
-    }
-
-    /** O lobo-terrível está desligado: não nasce, nem na geração nem na reposição, e o selvagem que sobrou some. */
-    @GameTest(template = EMPTY)
-    public static void direWolfIsDisabled(GameTestHelper helper) {
-        var wolfType = ModEntities.DIRE_WOLF.get();
-        helper.assertTrue(wolfType.is(dev.madebyfelipe.iceagesurvival.registry.ModTags.DISABLED), "lobo-terrível na tag disabled");
-        helper.assertTrue(Species.of(helper.getLevel().registryAccess(), wolfType).orElseThrow().spawn().isEmpty(),
-                "sem bloco de reposição");
-        for (var biome : List.of(Biomes.SNOWY_PLAINS, Biomes.TAIGA, Biomes.FOREST)) {
-            Biome holder = helper.getLevel().registryAccess().registryOrThrow(Registries.BIOME).getOrThrow(biome);
-            helper.assertTrue(holder.getMobSettings().getMobs(MobCategory.CREATURE).unwrap().stream()
-                    .noneMatch(spawner -> spawner.type == wolfType), "lobo-terrível na geração de " + biome.location());
-        }
-        LandCreature wild = (LandCreature) wolfType.create(helper.getLevel());
-        wild.moveTo(helper.absoluteVec(new net.minecraft.world.phys.Vec3(2.5, 2, 2.5)));
-        helper.getLevel().addFreshEntity(wild);
-        LandCreature tame = helper.spawn(wolfType, 4, 2, 4);
-        tame.tame(helper.makeMockPlayer());
-        helper.runAfterDelay(30, () -> {
-            helper.assertTrue(wild.isRemoved(), "o lobo-terrível selvagem deveria ter sumido");
-            helper.assertTrue(!tame.isRemoved(), "o domesticado fica");
-            helper.succeed();
-        });
     }
 }

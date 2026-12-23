@@ -30,7 +30,7 @@ class EcologyCoreTest {
 
     @Test
     void temperamentScalesWhatStressesNotWhatCalms() {
-        assertEquals(50.0, Stress.apply(0, Stress.Event.HURT, 2.0), 1e-9, "o dodô se assusta em dobro");
+        assertEquals(50.0, Stress.apply(0, Stress.Event.HURT, 2.0), 1e-9, "o Compsognathus se assusta em dobro");
         assertEquals(12.5, Stress.apply(0, Stress.Event.HURT, 0.5), 1e-9, "o T-Rex, pela metade");
         assertEquals(10.0, Stress.apply(50, Stress.Event.FED, 2.0), 1e-9, "comer acalma igual");
     }
@@ -54,12 +54,12 @@ class EcologyCoreTest {
 
     @Test
     void huntedByAPackTheHerdRuns() {
-        // Alossauros (menores que o mamute) em bando: a manada dispara em vez de encarar.
+        // Alossauros (menores que o tricerátopo) em bando: a manada dispara em vez de encarar.
         Situation pack = new Situation(20, true, false, false, false, 0.4, true, 3, 30);
         assertEquals(Reaction.FLEE, ThreatResponse.react(pack, MAMMOTH, () -> 0.99));
-        // Um lobo sozinho, bem menor: o mamute encara.
-        Situation wolf = new Situation(20, false, false, false, false, 0.1, true, 1, 0);
-        assertEquals(Reaction.ALERT, ThreatResponse.react(wolf, MAMMOTH, () -> 0.99));
+        // Um raptor sozinho, bem menor: o tricerátopo encara.
+        Situation raptor = new Situation(20, false, false, false, false, 0.1, true, 1, 0);
+        assertEquals(Reaction.ALERT, ThreatResponse.react(raptor, MAMMOTH, () -> 0.99));
     }
 
     @Test
@@ -95,30 +95,30 @@ class EcologyCoreTest {
     }
 
     /**
-     * O T-Rex sozinho e com fome: a manada de Tricerátopos (a favorita) ele não encara, mas o dodô no meio do bando,
+     * O T-Rex sozinho e com fome: a manada de Tricerátopos (a favorita) ele não encara, mas o Compsognathus no meio do bando,
      * sim — antes o solitário descartava toda presa de manada e ficava só espreitando.
      */
     @Test
     void soloHunterTakesEasyPreyFromAHerd() {
         HuntChoice.Prey triceratopsHerd = new HuntChoice.Prey(20, 1.9, false, 1.0, false, 3, 3);
-        HuntChoice.Prey dodoInFlock = new HuntChoice.Prey(30, 0.05, false, 1.0, false, 0, 5);
+        HuntChoice.Prey compyInFlock = new HuntChoice.Prey(30, 0.05, false, 1.0, false, 0, 5);
         assertEquals(-1, HuntChoice.choose(List.of(triceratopsHerd), 72, 1, Hunger.Drive.HUNTING));
-        assertEquals(1, HuntChoice.choose(List.of(triceratopsHerd, dodoInFlock), 72, 1, Hunger.Drive.HUNTING));
+        assertEquals(1, HuntChoice.choose(List.of(triceratopsHerd, compyInFlock), 72, 1, Hunger.Drive.HUNTING));
     }
 
     @Test
     void packTakesOnBiggerPreyThanALoneHunter() {
-        // Mamute ~2,4× o alossauro: um sozinho não encara; três, sim.
+        // Tricerátopo ~2,4× o alossauro: um sozinho não encara; três, sim.
         List<HuntChoice.Prey> mammoths = List.of(adult(20, 2.4, false));
         assertEquals(-1, HuntChoice.choose(mammoths, 64, 1, Hunger.Drive.HUNTING));
         assertEquals(0, HuntChoice.choose(mammoths, 64, 3, Hunger.Drive.HUNTING));
     }
 
     @Test
-    void fourHuntersCanTakeAnIsolatedElasmotherium() {
-        List<HuntChoice.Prey> elasmotherium = List.of(adult(16, 5.93, true));
-        assertEquals(-1, HuntChoice.choose(elasmotherium, 64, 3, Hunger.Drive.HUNTING));
-        assertEquals(0, HuntChoice.choose(elasmotherium, 64, 4, Hunger.Drive.HUNTING));
+    void fourHuntersCanTakeAnIsolatedStegosaurus() {
+        List<HuntChoice.Prey> stegosaurus = List.of(adult(16, 5.93, true));
+        assertEquals(-1, HuntChoice.choose(stegosaurus, 64, 3, Hunger.Drive.HUNTING));
+        assertEquals(0, HuntChoice.choose(stegosaurus, 64, 4, Hunger.Drive.HUNTING));
     }
 
     @Test

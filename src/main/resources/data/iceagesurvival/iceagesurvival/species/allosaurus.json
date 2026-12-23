@@ -38,13 +38,6 @@
         "value": 40
       },
       {
-        "items": [
-          "iceagesurvival:jerky"
-        ],
-        "value": 25,
-        "quality": 0.9
-      },
-      {
         "items": "#iceagesurvival:taming/raw_small_meat",
         "value": 20,
         "quality": 0.7
@@ -97,15 +90,13 @@
       },
       {
         "prey": [
-          "iceagesurvival:brontosaurus",
-          "iceagesurvival:elasmotherium"
+          "iceagesurvival:brontosaurus"
         ],
         "preference": 2
       },
       {
         "prey": [
           "iceagesurvival:triceratops",
-          "iceagesurvival:mammoth",
           "minecraft:cow",
           "minecraft:horse",
           "minecraft:donkey",
@@ -118,7 +109,7 @@
       },
       {
         "prey": [
-          "iceagesurvival:dodo",
+          "iceagesurvival:compsognathus",
           "minecraft:sheep",
           "minecraft:pig",
           "minecraft:goat",
@@ -160,7 +151,6 @@
     "volume": 2.0
   },
   "breeding": {
-    "offspring": "egg",
     "incubation_seconds": 600,
     "maturation_seconds": 2400,
     "cooldown_seconds": 1200

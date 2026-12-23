@@ -27,14 +27,13 @@ class ConfrontationTableTest {
 
     private static double[] body(String species) {
         return switch (species) {
-            case "dodo" -> new double[] {0.7, 0.9};
-            case "velociraptor" -> new double[] {0.6, 0.9};
-            case "smilodon" -> new double[] {1.3, 2.3};
+            case "compy" -> new double[] {0.5, 0.7};
+            case "velociraptor" -> new double[] {0.9, 1.6};
+            case "inostrancevia" -> new double[] {1.5, 1.9};
             case "utahraptor" -> new double[] {1.2, 2.3};
-            case "elasmotherium" -> new double[] {1.8, 2.4};
+            case "stegosaurus" -> new double[] {1.8, 2.4};
             case "allosaurus" -> new double[] {1.8, 3.4};
-            case "direbear" -> new double[] {2.0, 3.0};
-            case "mammoth" -> new double[] {3.0, 4.65};
+            case "triceratops" -> new double[] {3.0, 4.65};
             case "tyrannosaurus" -> new double[] {2.7, 5.4};
             default -> throw new IllegalArgumentException(species);
         };
@@ -49,27 +48,27 @@ class ConfrontationTableTest {
     @ParameterizedTest(name = "{1} {0} × {3} {2} (fome {4})")
     @CsvSource({
             // herbívoro,  n, predador,      n, fome,  herbívoro foge, cede ao bufo, cede à investida
-            // Velociraptor do tamanho real (um peru grande): nem um bando de quatro encara um rinoceronte.
-            "elasmotherium, 1, velociraptor,  4, true,  false, true,  true",
-            "elasmotherium, 1, velociraptor,  4, false, false, true,  true",
-            "elasmotherium, 1, velociraptor,  1, false, false, true,  true",
-            "elasmotherium, 1, velociraptor,  1, true,  false, true,  true",
-            "elasmotherium, 1, smilodon,      1, true,  true,  false, false",
-            "elasmotherium, 1, smilodon,      1, false, false, false, true",
-            "mammoth,       1, utahraptor,    1, true,  false, true,  true",
-            "mammoth,       1, smilodon,      1, true,  false, true,  true",
-            "mammoth,       2, allosaurus,    3, true,  true,  false, false",
-            "mammoth,       4, tyrannosaurus, 1, true,  false, true,  true",
-            "mammoth,       1, tyrannosaurus, 1, true,  true,  false, false",
-            "elasmotherium, 1, tyrannosaurus, 1, true,  true,  false, false",
-            "dodo,          6, smilodon,      1, true,  true,  false, false",
+            // O Velociraptor daqui tem porte de Utahraptor: sozinho respeita o estegossauro; em bando, não.
+            "stegosaurus, 1, velociraptor,  4, true,  true,  false, false",
+            "stegosaurus, 1, velociraptor,  4, false, false, false, true",
+            "stegosaurus, 1, velociraptor,  1, false, false, true,  true",
+            "stegosaurus, 1, velociraptor,  1, true,  false, true,  true",
+            "stegosaurus, 1, inostrancevia,      1, true,  true,  false, false",
+            "stegosaurus, 1, inostrancevia,      1, false, false, false, true",
+            "triceratops, 1, utahraptor,    1, true,  false, true,  true",
+            "triceratops, 1, inostrancevia,      1, true,  false, true,  true",
+            "triceratops, 2, allosaurus,    3, true,  true,  false, false",
+            "triceratops, 4, tyrannosaurus, 1, true,  false, true,  true",
+            "triceratops, 1, tyrannosaurus, 1, true,  true,  false, false",
+            "stegosaurus, 1, tyrannosaurus, 1, true,  true,  false, false",
+            "compy,          6, inostrancevia,      1, true,  true,  false, false",
     })
     void confrontation(String herbivore, int herd, String predator, int pack, boolean committed,
                        boolean herbivoreFlees, boolean staredDown, boolean chargedOff) {
         // Do lado do herbívoro: o caçador e o bando dele contra a manada. Com fome, ele está caçando.
         Situation hunted = new Situation(DISTANCE, true, false, false, false,
                 size(herbivore, predator), committed, pack, 0.0);
-        Tuning tuning = herbivore.equals("dodo") ? new Tuning(16, 0, 0, 0, 0, 0.4, 16) : HERBIVORE;
+        Tuning tuning = herbivore.equals("compy") ? new Tuning(16, 0, 0, 0, 0, 0.4, 16) : HERBIVORE;
         Reaction reaction = ThreatResponse.reactToHunter(hunted, tuning, herd, NO_LUCK);
         assertEquals(herbivoreFlees, reaction == Reaction.FLEE, "reação do herbívoro: " + reaction);
 

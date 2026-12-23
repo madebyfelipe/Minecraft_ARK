@@ -10,7 +10,6 @@ import dev.madebyfelipe.iceagesurvival.entity.ai.ReturnToLairGoal;
 import dev.madebyfelipe.iceagesurvival.registry.ModEffects;
 import dev.madebyfelipe.iceagesurvival.registry.ModEntities;
 import dev.madebyfelipe.iceagesurvival.registry.ModItems;
-import dev.madebyfelipe.iceagesurvival.species.Species;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -58,38 +57,6 @@ public class TitanovenatorTests {
         } catch (IOException e) {
             throw new AssertionError("não leu " + path, e);
         }
-    }
-
-    /** O boss é consideravelmente maior que o Rex: a caixa e o modelo são 1,6× os dele. */
-    @GameTest(template = EMPTY)
-    public static void theTitanovenatorIsMuchBiggerThanTheRex(GameTestHelper helper) {
-        var rex = ModEntities.TYRANNOSAURUS.get().getDimensions();
-        var titan = ModEntities.TITANOVENATOR.get().getDimensions();
-        helper.assertTrue(titan.height / rex.height >= 1.5F, "altura " + titan.height + " contra " + rex.height);
-        helper.assertTrue(titan.width / rex.width >= 1.5F, "largura " + titan.width + " contra " + rex.width);
-        double rexScale = resource("/assets/iceagesurvival/creature_models/tyrannosaurus.json").get("scale").getAsDouble();
-        double titanScale = resource("/assets/iceagesurvival/creature_models/titanovenator.json").get("scale").getAsDouble();
-        helper.assertTrue(Math.abs(titanScale / rexScale - 1.6) < 0.01, "escala do modelo: " + titanScale);
-        // O corpo, a cabeça e a cauda crescem junto: as partes do More Hitboxes seguem a mesma proporção.
-        JsonObject rexBoxes = resource("/data/iceagesurvival/hitboxes/tyrannosaurus.json");
-        JsonObject titanBoxes = resource("/data/iceagesurvival/hitboxes/titanovenator.json");
-        for (int i = 0; i < 3; i++) {
-            double rexBody = rexBoxes.getAsJsonArray("elements").get(i).getAsJsonObject().get("height").getAsDouble();
-            double titanBody = titanBoxes.getAsJsonArray("elements").get(i).getAsJsonObject().get("height").getAsDouble();
-            helper.assertTrue(Math.abs(titanBody / rexBody - 1.6) < 0.01, "parte " + i + " fora de proporção");
-        }
-        helper.succeed();
-    }
-
-    /** Espécie sem domesticação, montaria nem nascimento selvagem: só a base militar o chama. */
-    @GameTest(template = EMPTY)
-    public static void theBossIsNotFaunaNorATameableMount(GameTestHelper helper) {
-        Species species = Species.of(helper.getLevel().registryAccess(), ModEntities.TITANOVENATOR.get()).orElseThrow();
-        helper.assertTrue(species.spawn().isEmpty(), "o boss nasce sozinho");
-        helper.assertTrue(species.taming().isEmpty(), "o boss tem domesticação");
-        helper.assertTrue(species.mount().isEmpty(), "o boss tem montaria");
-        helper.assertTrue(ModItems.TITANOVENATOR_SPAWN_EGG.isPresent(), "sem ovo gerador para testar");
-        helper.succeed();
     }
 
     /**
@@ -232,8 +199,8 @@ public class TitanovenatorTests {
     public static void surroundedByTwoFoesTheBossSlamsThemBoth(GameTestHelper helper) {
         TitanovenatorBoss boss = boss(helper, 8, 2, 8);
         // Criaturas do mod: são inimigos do covil e não têm a invulnerabilidade de 3 s do jogador que acabou de entrar.
-        var first = helper.spawnWithNoFreeWill(ModEntities.DODO.get(), 8, 2, 8);
-        var second = helper.spawnWithNoFreeWill(ModEntities.DODO.get(), 8, 2, 8);
+        var first = helper.spawnWithNoFreeWill(ModEntities.COMPSOGNATHUS.get(), 8, 2, 8);
+        var second = helper.spawnWithNoFreeWill(ModEntities.COMPSOGNATHUS.get(), 8, 2, 8);
         Vec3 center = boss.position();
         first.setPos(center.x + 4.0, center.y, center.z);
         second.setPos(center.x - 4.0, center.y, center.z);

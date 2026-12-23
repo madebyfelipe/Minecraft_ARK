@@ -1,0 +1,46 @@
+{
+  "type": "iceagesurvival:ground",
+  "config": {
+    "biomes": [
+      "iceagesurvival:fern_prairie"
+    ],
+    "top": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:grass_block",
+        "Properties": {
+          "snowy": "false"
+        }
+      }
+    },
+    "patch": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:coarse_dirt"
+          },
+          "weight": 3
+        },
+        {
+          "data": {
+            "Name": "minecraft:grass_block",
+            "Properties": {
+              "snowy": "false"
+            }
+          },
+          "weight": 2
+        }
+      ]
+    },
+    "under": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:dirt"
+      }
+    },
+    "depth": 2,
+    "patch_threshold": 0.65,
+    "pools": false
+  }
+}

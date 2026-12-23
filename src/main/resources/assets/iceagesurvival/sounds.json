@@ -127,5 +127,71 @@
         "pitch": 0.85
       }
     ]
+  },
+  "ambient.jungle": {
+    "sounds": [
+      {
+        "name": "iceagesurvival:ambient/jungle",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.prairie": {
+    "sounds": [
+      {
+        "name": "iceagesurvival:ambient/prairie",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.marsh": {
+    "sounds": [
+      {
+        "name": "iceagesurvival:ambient/marsh",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.shore": {
+    "sounds": [
+      {
+        "name": "iceagesurvival:ambient/shore",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.volcano": {
+    "sounds": [
+      {
+        "name": "iceagesurvival:ambient/volcano",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.distant_call": {
+    "subtitle": "subtitles.iceagesurvival.ambient.distant_call",
+    "sounds": [
+      {
+        "name": "iceagesurvival:ambient/distant_call1",
+        "stream": true
+      },
+      {
+        "name": "iceagesurvival:ambient/distant_call2",
+        "stream": true
+      },
+      {
+        "name": "iceagesurvival:ambient/distant_call3",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.eruption": {
+    "subtitle": "subtitles.iceagesurvival.ambient.eruption",
+    "sounds": [
+      {
+        "name": "iceagesurvival:ambient/eruption",
+        "stream": true
+      }
+    ]
   }
 }

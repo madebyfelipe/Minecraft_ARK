@@ -28,12 +28,12 @@ import net.minecraft.world.entity.EntityType;
  *                           casa vale, e presa da tag fora da tabela tem preferência 1
  * @param wariness           reação a ameaças (lutar ou fugir); ausente = ignora quem chega perto
  * @param ecology            fome, raio de caça, rivais e temperamento
- * @param huntSpecial        o golpe próprio do caçador: {@code ambush} (Smilodon), {@code pack_leap} (Utahraptor),
- *                           {@code beak_strike} (ave-terrível), {@code grab} (Ornitholestes), {@code gaff} (Baryonyx),
- *                           {@code swallow} (Quetzalcoatlus), {@code venom} (Megalania); {@code none} por padrão
+ * @param huntSpecial        o golpe próprio do caçador: {@code ambush} (Inostrancevia), {@code pack_leap} (Utahraptor),
+ *                           {@code grab} (Ornitholestes), {@code gaff} (Baryonyx),
+ *                           {@code swallow} (Quetzalcoatlus), {@code venom} (Oviraptor); {@code none} por padrão
  * @param habits             horário, camuflagem, carniça, sentinela e pesca ({@link HabitsProfile})
  * @param fearsWater         selvagem, tem pavor de água: não entra nem segue presa para dentro dela e, se cair, nada
- *                           direto para a margem (Smilodon)
+ *                           direto para a margem (Inostrancevia)
  */
 public record BehaviorProfile(
         boolean aggressive,
@@ -61,8 +61,6 @@ public record BehaviorProfile(
         AMBUSH("ambush"),
         /** Salto: no bote, pula sobre a presa a média distância. */
         PACK_LEAP("pack_leap"),
-        /** Bicada: parte do dano ignora armadura, e depois de acertar recua um instante (golpe e recua). */
-        BEAK_STRIKE("beak_strike"),
         /** Agarrão: sem arrancada; o primeiro golpe do bote prende a presa pequena (a presa fica lenta). */
         GRAB("grab"),
         /**
@@ -75,11 +73,6 @@ public record BehaviorProfile(
          * ({@code entity/SwallowStrike}).
          */
         SWALLOW("swallow"),
-        /**
-         * Peçonha (Megalania): morde, solta e segue o rastro da presa envenenada até ela cair
-         * ({@code entity/VenomBite}).
-         */
-        VENOM("venom"),
         /**
          * Mordida que corta (Giganotosaurus, dentes serrilhados de faca): cada golpe que acerta abre sangramento, que
          * empilha até {@code HuntSpecials.BLEED_LEVEL_CAP} níveis ({@code effect/BleedingEffect}).

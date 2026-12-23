@@ -1,45 +1,11 @@
 {
   "replace": false,
   "values": [
+    "iceagesurvival:mist_marsh",
+    "iceagesurvival:jungle_river",
+    "iceagesurvival:dark_shore",
     "minecraft:river",
     "minecraft:swamp",
-    "minecraft:beach",
-    "minecraft:snowy_plains",
-    {
-      "id": "tfc:river",
-      "required": false
-    },
-    {
-      "id": "tfc:lake",
-      "required": false
-    },
-    {
-      "id": "tfc:mountain_lake",
-      "required": false
-    },
-    {
-      "id": "tfc:old_mountain_lake",
-      "required": false
-    },
-    {
-      "id": "tfc:plateau_lake",
-      "required": false
-    },
-    {
-      "id": "tfc:shore",
-      "required": false
-    },
-    {
-      "id": "tfc:salt_marsh",
-      "required": false
-    },
-    {
-      "id": "tfc:tidal_flats",
-      "required": false
-    },
-    {
-      "id": "tfc:lowlands",
-      "required": false
-    }
+    "minecraft:beach"
   ]
 }

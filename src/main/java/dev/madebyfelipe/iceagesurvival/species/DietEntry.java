@@ -7,7 +7,7 @@ import net.minecraft.world.entity.EntityType;
 
 /**
  * Uma linha da tabela de dieta do predador ({@code behavior.diet}): o quanto ele prefere aquela presa.
- * A presa mais fácil nem sempre é a mais vantajosa — o Alossauro não fica caçando dodô.
+ * A presa mais fácil nem sempre é a mais vantajosa — o Alossauro não fica caçando Compsognathus.
  *
  * @param prey       espécie, lista de espécies ou tag ({@code "#namespace:tag"})
  * @param preference 3 = favorita, 2 = boa, 1 = aceitável, 0 = último recurso (só sem nada melhor perto)

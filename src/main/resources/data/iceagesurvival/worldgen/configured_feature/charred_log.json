@@ -1,0 +1,28 @@
+{
+  "type": "iceagesurvival:fallen_log",
+  "config": {
+    "log": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:stripped_dark_oak_log",
+        "Properties": {
+          "axis": "x"
+        }
+      }
+    },
+    "cover": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:air"
+      }
+    },
+    "length": {
+      "type": "minecraft:uniform",
+      "value": {
+        "min_inclusive": 3,
+        "max_inclusive": 6
+      }
+    },
+    "cover_chance": 0.0
+  }
+}

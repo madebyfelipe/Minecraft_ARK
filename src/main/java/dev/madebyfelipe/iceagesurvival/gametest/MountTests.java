@@ -31,47 +31,16 @@ public class MountTests {
         return player;
     }
 
-    /** Smilodon domesticado, selado e com afinidade cheia: pronto para montar. */
+    /** Inostrancevia domesticado, selado e com afinidade cheia: pronto para montar. */
     private static LandCreature readyToRide(GameTestHelper helper, Player owner) {
-        LandCreature smilodon = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 1, 2, 1);
-        smilodon.tame(owner);
-        smilodon.setAffinity(PrehistoricCreature.MAX_AFFINITY);
-        smilodon.setSaddled(true);
-        return smilodon;
+        LandCreature inostrancevia = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 1, 2, 1);
+        inostrancevia.tame(owner);
+        inostrancevia.setAffinity(PrehistoricCreature.MAX_AFFINITY);
+        inostrancevia.setSaddled(true);
+        return inostrancevia;
     }
 
     // ---- Dados ----
-
-    @GameTest(template = EMPTY)
-    public static void mountDataMatchesTheDesign(GameTestHelper helper) {
-        var registries = helper.getLevel().registryAccess();
-        MountProfile smilodon = Species.of(registries, ModEntities.SMILODON.get()).orElseThrow().mount().orElseThrow();
-        MountProfile mammoth = Species.of(registries, ModEntities.MAMMOTH.get()).orElseThrow().mount().orElseThrow();
-        helper.assertTrue(Species.of(registries, ModEntities.DIRE_WOLF.get()).orElseThrow().mount().isEmpty(),
-                "lobo-terrível não deveria ser montável");
-        helper.assertTrue(smilodon.seatHeight(2.3F) > 2.0, "assento do Smilodon baixo: " + smilodon.seatHeight(2.3F));
-        helper.assertTrue(mammoth.seatHeight(3.1F) > smilodon.seatHeight(2.3F), "mamute com assento mais baixo que o Smilodon");
-        helper.assertTrue(smilodon.speedMultiplier() > mammoth.speedMultiplier() * 0.5, "Smilodon devia ser o mais rápido");
-        helper.assertTrue(smilodon.jumpStrength() > mammoth.jumpStrength(), "mamute pula mais que o Smilodon");
-        helper.succeed();
-    }
-
-    /** Sem barra de carga do cavalo; as grandes não pulam e o Smilodon salta mais longe que alto. */
-    @GameTest(template = EMPTY)
-    public static void bigMountsDoNotJumpAndSmilodonLeapsForward(GameTestHelper helper) {
-        var registries = helper.getLevel().registryAccess();
-        for (var big : java.util.List.of(ModEntities.TYRANNOSAURUS, ModEntities.MAMMOTH, ModEntities.BRONTOSAURUS,
-                ModEntities.SPINOSAURUS, ModEntities.ALLOSAURUS, ModEntities.DIREBEAR, ModEntities.ELASMOTHERIUM)) {
-            MountProfile mount = Species.of(registries, big.get()).orElseThrow().mount().orElseThrow();
-            helper.assertTrue(mount.jumpStrength() == 0.0, big.getId() + " não deveria pular");
-        }
-        MountProfile smilodon = Species.of(registries, ModEntities.SMILODON.get()).orElseThrow().mount().orElseThrow();
-        helper.assertTrue(smilodon.jumpForward() > smilodon.jumpStrength(), "o bote do Smilodon deveria ser horizontal");
-        LandCreature rex = helper.spawnWithNoFreeWill(ModEntities.TYRANNOSAURUS.get(), 1, 2, 1);
-        helper.assertFalse(rex instanceof net.minecraft.world.entity.PlayerRideableJumping,
-                "a barra de carga de pulo do cavalo não deveria aparecer");
-        helper.succeed();
-    }
 
     /** O voo é decidido no cliente de quem monta; o servidor só aceita com sela e alguém em cima. */
     @GameTest(template = EMPTY)
@@ -173,59 +142,35 @@ public class MountTests {
         helper.succeed();
     }
 
-    @GameTest(template = EMPTY, batch = "mount_clear_1")
-    public static void mammothBiteHarvestsWoodButNotStone(GameTestHelper helper) {
-        Player owner = PredatorTests.survivalPlayer(helper);
-        LandCreature mammoth = mounted(helper, owner, ModEntities.MAMMOTH.get());
-        helper.setBlock(4, 1, 6, Blocks.OAK_LOG);
-        helper.setBlock(3, 2, 7, Blocks.OAK_LEAVES);
-        helper.setBlock(5, 0, 6, Blocks.STONE);
-        helper.setBlock(4, 0, 7, Blocks.DIRT);
-
-        helper.assertTrue(mammoth.attackAsMount(owner, null), "a mordida deveria sair sem alvo");
-
-        // Folha cai na hora; o tronco é madeira, a golpes (D44): dois de gigante.
-        helper.assertBlockPresent(Blocks.OAK_LOG, 4, 1, 6);
-        helper.assertBlockNotPresent(Blocks.OAK_LEAVES, 3, 2, 7);
-        helper.runAfterDelay(21, () -> {
-            helper.assertTrue(mammoth.attackAsMount(owner, null), "a recarga deveria ter passado");
-            helper.assertBlockNotPresent(Blocks.OAK_LOG, 4, 1, 6);
-            helper.assertBlockPresent(Blocks.STONE, 5, 0, 6);
-            helper.assertBlockPresent(Blocks.DIRT, 4, 0, 7);
-            helper.assertItemEntityPresent(Items.OAK_LOG, new BlockPos(4, 1, 6), 2.0);
-            helper.succeed();
-        });
-    }
-
     @GameTest(template = EMPTY)
     public static void smallMountBiteLeavesTheTerrain(GameTestHelper helper) {
         Player owner = helper.makeMockSurvivalPlayer();
-        LandCreature smilodon = readyToRide(helper, owner);
-        smilodon.setYRot(0.0F);
-        owner.setPos(smilodon.position());
-        helper.assertTrue(smilodon.ride(owner), "deveria montar");
+        LandCreature inostrancevia = readyToRide(helper, owner);
+        inostrancevia.setYRot(0.0F);
+        owner.setPos(inostrancevia.position());
+        helper.assertTrue(inostrancevia.ride(owner), "deveria montar");
         helper.setBlock(1, 2, 3, Blocks.DIRT);
-        helper.assertTrue(smilodon.attackAsMount(owner, null), "a mordida deveria sair sem alvo");
+        helper.assertTrue(inostrancevia.attackAsMount(owner, null), "a mordida deveria sair sem alvo");
         helper.assertBlockPresent(Blocks.DIRT, 1, 2, 3);
         helper.succeed();
     }
 
-    /** O Smilodon montado acerta, sem mira, o dodô baixo à frente e na diagonal; o de trás, não. */
+    /** O Inostrancevia montado acerta, sem mira, o Compsognathus baixo à frente e na diagonal; o de trás, não. */
     @GameTest(template = EMPTY, batch = "mount_bite")
-    public static void smilodonBiteReachesADodoInFront(GameTestHelper helper) {
+    public static void smilodonBiteReachesACompyInFront(GameTestHelper helper) {
         Player owner = PredatorTests.survivalPlayer(helper);
-        LandCreature smilodon = mounted(helper, owner, ModEntities.SMILODON.get());
-        LandCreature ahead = helper.spawnWithNoFreeWill(ModEntities.DODO.get(), 4, 0, 9);
-        LandCreature behind = helper.spawnWithNoFreeWill(ModEntities.DODO.get(), 4, 0, 1);
-        helper.assertTrue(smilodon.attackAsMount(owner, null), "a mordida deveria sair sem alvo");
-        helper.assertTrue(ahead.getHealth() < ahead.getMaxHealth(), "dodô 5 blocos à frente não foi mordido");
-        helper.assertTrue(behind.getHealth() == behind.getMaxHealth(), "dodô atrás foi mordido");
+        LandCreature inostrancevia = mounted(helper, owner, ModEntities.INOSTRANCEVIA.get());
+        LandCreature ahead = helper.spawnWithNoFreeWill(ModEntities.COMPSOGNATHUS.get(), 4, 0, 9);
+        LandCreature behind = helper.spawnWithNoFreeWill(ModEntities.COMPSOGNATHUS.get(), 4, 0, 1);
+        helper.assertTrue(inostrancevia.attackAsMount(owner, null), "a mordida deveria sair sem alvo");
+        helper.assertTrue(ahead.getHealth() < ahead.getMaxHealth(), "Compsognathus 5 blocos à frente não foi mordido");
+        helper.assertTrue(behind.getHealth() == behind.getMaxHealth(), "Compsognathus atrás foi mordido");
 
-        LandCreature diagonal = helper.spawnWithNoFreeWill(ModEntities.DODO.get(), 7, 0, 8);
+        LandCreature diagonal = helper.spawnWithNoFreeWill(ModEntities.COMPSOGNATHUS.get(), 7, 0, 8);
         ahead.discard();
         helper.runAfterDelay(21, () -> {
-            helper.assertTrue(smilodon.attackAsMount(owner, null), "a recarga deveria ter passado");
-            helper.assertTrue(diagonal.getHealth() < diagonal.getMaxHealth(), "dodô na diagonal não foi mordido");
+            helper.assertTrue(inostrancevia.attackAsMount(owner, null), "a recarga deveria ter passado");
+            helper.assertTrue(diagonal.getHealth() < diagonal.getMaxHealth(), "Compsognathus na diagonal não foi mordido");
             helper.succeed();
         });
     }
@@ -233,12 +178,12 @@ public class MountTests {
     @GameTest(template = EMPTY)
     public static void seatComesFromTheSpeciesData(GameTestHelper helper) {
         Player owner = helper.makeMockSurvivalPlayer();
-        LandCreature smilodon = readyToRide(helper, owner);
-        MountProfile mount = smilodon.mountProfile().orElseThrow();
+        LandCreature inostrancevia = readyToRide(helper, owner);
+        MountProfile mount = inostrancevia.mountProfile().orElseThrow();
 
-        double seat = smilodon.getPassengersRidingOffset();
-        helper.assertTrue(Math.abs(seat - mount.seatHeight(smilodon.getBbHeight())) < 0.01,
-                "assento em " + seat + ", esperado " + mount.seatHeight(smilodon.getBbHeight()));
+        double seat = inostrancevia.getPassengersRidingOffset();
+        helper.assertTrue(Math.abs(seat - mount.seatHeight(inostrancevia.getBbHeight())) < 0.01,
+                "assento em " + seat + ", esperado " + mount.seatHeight(inostrancevia.getBbHeight()));
         helper.succeed();
     }
 
@@ -247,21 +192,21 @@ public class MountTests {
     @GameTest(template = EMPTY)
     public static void ownerSaddlesWithASaddleInHand(GameTestHelper helper) {
         Player owner = helper.makeMockSurvivalPlayer();
-        LandCreature smilodon = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 1, 2, 1);
-        smilodon.tame(owner);
-        owner.setPos(smilodon.position());
+        LandCreature inostrancevia = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 1, 2, 1);
+        inostrancevia.tame(owner);
+        owner.setPos(inostrancevia.position());
         owner.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.SADDLE));
 
-        smilodon.mobInteract(owner, InteractionHand.MAIN_HAND);
+        inostrancevia.mobInteract(owner, InteractionHand.MAIN_HAND);
 
-        helper.assertTrue(smilodon.isSaddled(), "não selou");
+        helper.assertTrue(inostrancevia.isSaddled(), "não selou");
         helper.assertTrue(owner.getItemInHand(InteractionHand.MAIN_HAND).isEmpty(), "a sela não foi consumida");
         helper.succeed();
     }
 
     @GameTest(template = EMPTY)
     public static void wildCreatureRefusesTheSaddle(GameTestHelper helper) {
-        LandCreature wild = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 1, 2, 1);
+        LandCreature wild = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 1, 2, 1);
         Player player = playerAt(helper, wild);
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.SADDLE));
 
@@ -275,15 +220,15 @@ public class MountTests {
     @GameTest(template = EMPTY)
     public static void unrideableSpeciesNeverAcceptsARider(GameTestHelper helper) {
         Player owner = helper.makeMockSurvivalPlayer();
-        LandCreature wolf = helper.spawnWithNoFreeWill(ModEntities.DIRE_WOLF.get(), 1, 2, 1);
-        wolf.tame(owner);
-        wolf.setAffinity(PrehistoricCreature.MAX_AFFINITY);
-        owner.setPos(wolf.position());
+        LandCreature raptor = helper.spawnWithNoFreeWill(ModEntities.VELOCIRAPTOR.get(), 1, 2, 1);
+        raptor.tame(owner);
+        raptor.setAffinity(PrehistoricCreature.MAX_AFFINITY);
+        owner.setPos(raptor.position());
 
-        helper.assertTrue(!wolf.canBeSaddled(), "lobo aceita sela");
-        wolf.setSaddled(true);
-        helper.assertTrue(!wolf.canBeRiddenBy(owner), "lobo aceitou ser montado com a sela forçada");
-        helper.assertTrue(!wolf.ride(owner), "lobo deixou montar");
+        helper.assertTrue(!raptor.canBeSaddled(), "raptor aceita sela");
+        raptor.setSaddled(true);
+        helper.assertTrue(!raptor.canBeRiddenBy(owner), "raptor aceitou ser montado com a sela forçada");
+        helper.assertTrue(!raptor.ride(owner), "raptor deixou montar");
         helper.succeed();
     }
 
@@ -292,7 +237,7 @@ public class MountTests {
         Player owner = helper.makeMockSurvivalPlayer();
         LandCreature original = readyToRide(helper, owner);
 
-        LandCreature loaded = ModEntities.SMILODON.get().create(helper.getLevel());
+        LandCreature loaded = ModEntities.INOSTRANCEVIA.get().create(helper.getLevel());
         loaded.load(original.saveWithoutId(new CompoundTag()));
 
         helper.assertTrue(loaded.isSaddled(), "a sela não persistiu");
@@ -302,8 +247,8 @@ public class MountTests {
     @GameTest(template = EMPTY)
     public static void saddleDropsOnDeath(GameTestHelper helper) {
         Player owner = helper.makeMockSurvivalPlayer();
-        LandCreature smilodon = readyToRide(helper, owner);
-        smilodon.kill();
+        LandCreature inostrancevia = readyToRide(helper, owner);
+        inostrancevia.kill();
         helper.assertItemEntityPresent(Items.SADDLE, new BlockPos(1, 2, 1), 3.0);
         helper.succeed();
     }
@@ -313,101 +258,101 @@ public class MountTests {
     @GameTest(template = EMPTY)
     public static void ownerRidesASaddledCreature(GameTestHelper helper) {
         Player owner = helper.makeMockSurvivalPlayer();
-        LandCreature smilodon = readyToRide(helper, owner);
-        owner.setPos(smilodon.position());
+        LandCreature inostrancevia = readyToRide(helper, owner);
+        owner.setPos(inostrancevia.position());
 
-        helper.assertTrue(smilodon.canBeRiddenBy(owner), "dono não pode montar");
-        helper.assertTrue(smilodon.ride(owner), "montaria recusada");
-        helper.assertTrue(owner.getVehicle() == smilodon, "o jogador não subiu");
-        helper.assertTrue(smilodon.getControllingPassenger() == owner, "quem monta não está no controle");
+        helper.assertTrue(inostrancevia.canBeRiddenBy(owner), "dono não pode montar");
+        helper.assertTrue(inostrancevia.ride(owner), "montaria recusada");
+        helper.assertTrue(owner.getVehicle() == inostrancevia, "o jogador não subiu");
+        helper.assertTrue(inostrancevia.getControllingPassenger() == owner, "quem monta não está no controle");
         helper.succeed();
     }
 
     @GameTest(template = EMPTY)
     public static void ridingReleasesACreatureToldToStay(GameTestHelper helper) {
         Player owner = helper.makeMockSurvivalPlayer();
-        LandCreature smilodon = readyToRide(helper, owner);
-        owner.setPos(smilodon.position());
-        smilodon.setMovement(Movement.STAY);
+        LandCreature inostrancevia = readyToRide(helper, owner);
+        owner.setPos(inostrancevia.position());
+        inostrancevia.setMovement(Movement.STAY);
 
-        helper.assertTrue(smilodon.ride(owner), "montaria recusada");
-        helper.assertTrue(smilodon.movement() == Movement.FOLLOW && !smilodon.isOrderedToSit(),
-                "continuou mandada ficar: " + smilodon.movement());
+        helper.assertTrue(inostrancevia.ride(owner), "montaria recusada");
+        helper.assertTrue(inostrancevia.movement() == Movement.FOLLOW && !inostrancevia.isOrderedToSit(),
+                "continuou mandada ficar: " + inostrancevia.movement());
         helper.succeed();
     }
 
     @GameTest(template = EMPTY)
     public static void withoutSaddleTheCreatureRefuses(GameTestHelper helper) {
         Player owner = helper.makeMockSurvivalPlayer();
-        LandCreature smilodon = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 1, 2, 1);
-        smilodon.tame(owner);
-        smilodon.setAffinity(PrehistoricCreature.MAX_AFFINITY);
-        owner.setPos(smilodon.position());
+        LandCreature inostrancevia = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 1, 2, 1);
+        inostrancevia.tame(owner);
+        inostrancevia.setAffinity(PrehistoricCreature.MAX_AFFINITY);
+        owner.setPos(inostrancevia.position());
 
-        helper.assertTrue(!smilodon.ride(owner), "montou sem sela");
+        helper.assertTrue(!inostrancevia.ride(owner), "montou sem sela");
         helper.succeed();
     }
 
     @GameTest(template = EMPTY)
     public static void lowAffinityRefusesTheRider(GameTestHelper helper) {
         Player owner = helper.makeMockSurvivalPlayer();
-        LandCreature smilodon = readyToRide(helper, owner);
-        owner.setPos(smilodon.position());
-        smilodon.setAffinity(smilodon.mountProfile().orElseThrow().minAffinity() - 1.0F);
+        LandCreature inostrancevia = readyToRide(helper, owner);
+        owner.setPos(inostrancevia.position());
+        inostrancevia.setAffinity(inostrancevia.mountProfile().orElseThrow().minAffinity() - 1.0F);
 
-        helper.assertTrue(!smilodon.canBeRiddenBy(owner), "montou com afinidade abaixo do mínimo");
-        helper.assertTrue(!smilodon.ride(owner), "montaria aceita com afinidade baixa");
+        helper.assertTrue(!inostrancevia.canBeRiddenBy(owner), "montou com afinidade abaixo do mínimo");
+        helper.assertTrue(!inostrancevia.ride(owner), "montaria aceita com afinidade baixa");
         helper.succeed();
     }
 
     @GameTest(template = EMPTY)
     public static void strangerCannotRide(GameTestHelper helper) {
         Player owner = helper.makeMockSurvivalPlayer();
-        LandCreature smilodon = readyToRide(helper, owner);
-        Player stranger = playerAt(helper, smilodon);
+        LandCreature inostrancevia = readyToRide(helper, owner);
+        Player stranger = playerAt(helper, inostrancevia);
 
-        helper.assertTrue(!smilodon.canBeRiddenBy(stranger), "estranho pode montar");
-        helper.assertTrue(!smilodon.ride(stranger), "estranho montou");
+        helper.assertTrue(!inostrancevia.canBeRiddenBy(stranger), "estranho pode montar");
+        helper.assertTrue(!inostrancevia.ride(stranger), "estranho montou");
         helper.succeed();
     }
 
     @GameTest(template = EMPTY)
     public static void onlyOneRiderAtATime(GameTestHelper helper) {
         Player owner = helper.makeMockSurvivalPlayer();
-        LandCreature smilodon = readyToRide(helper, owner);
-        owner.setPos(smilodon.position());
-        helper.assertTrue(smilodon.ride(owner), "montaria recusada");
+        LandCreature inostrancevia = readyToRide(helper, owner);
+        owner.setPos(inostrancevia.position());
+        helper.assertTrue(inostrancevia.ride(owner), "montaria recusada");
 
         // Já ocupada: nem o próprio dono sobe duas vezes, nem um estranho entra na garupa.
-        helper.assertTrue(!smilodon.ride(owner), "o dono montou duas vezes");
-        helper.assertTrue(!smilodon.ride(playerAt(helper, smilodon)), "aceitou um segundo passageiro");
-        helper.assertTrue(smilodon.getPassengers().size() == 1, "passageiros: " + smilodon.getPassengers().size());
+        helper.assertTrue(!inostrancevia.ride(owner), "o dono montou duas vezes");
+        helper.assertTrue(!inostrancevia.ride(playerAt(helper, inostrancevia)), "aceitou um segundo passageiro");
+        helper.assertTrue(inostrancevia.getPassengers().size() == 1, "passageiros: " + inostrancevia.getPassengers().size());
         helper.succeed();
     }
 
     @GameTest(template = EMPTY)
     public static void knockoutThrowsTheRiderOff(GameTestHelper helper) {
         Player owner = helper.makeMockSurvivalPlayer();
-        LandCreature smilodon = readyToRide(helper, owner);
-        owner.setPos(smilodon.position());
-        helper.assertTrue(smilodon.ride(owner), "montaria recusada");
+        LandCreature inostrancevia = readyToRide(helper, owner);
+        owner.setPos(inostrancevia.position());
+        helper.assertTrue(inostrancevia.ride(owner), "montaria recusada");
 
-        smilodon.setTorpor(smilodon.maxTorpor());
+        inostrancevia.setTorpor(inostrancevia.maxTorpor());
 
-        helper.assertTrue(smilodon.isUnconscious(), "não caiu");
+        helper.assertTrue(inostrancevia.isUnconscious(), "não caiu");
         helper.assertTrue(!owner.isPassenger(), "continuou montado numa criatura inconsciente");
-        helper.assertTrue(smilodon.getControllingPassenger() == null, "criatura inconsciente ainda tem controlador");
+        helper.assertTrue(inostrancevia.getControllingPassenger() == null, "criatura inconsciente ainda tem controlador");
         helper.succeed();
     }
 
     @GameTest(template = EMPTY)
     public static void removingTheSaddleThrowsTheRiderOff(GameTestHelper helper) {
         Player owner = helper.makeMockSurvivalPlayer();
-        LandCreature smilodon = readyToRide(helper, owner);
-        owner.setPos(smilodon.position());
-        helper.assertTrue(smilodon.ride(owner), "montaria recusada");
+        LandCreature inostrancevia = readyToRide(helper, owner);
+        owner.setPos(inostrancevia.position());
+        helper.assertTrue(inostrancevia.ride(owner), "montaria recusada");
 
-        smilodon.setSaddled(false);
+        inostrancevia.setSaddled(false);
 
         helper.assertTrue(!owner.isPassenger(), "continuou montado sem sela");
         helper.succeed();
@@ -416,27 +361,27 @@ public class MountTests {
     @GameTest(template = EMPTY)
     public static void debugTameGivesAUsableCreature(GameTestHelper helper) {
         Player owner = helper.makeMockSurvivalPlayer();
-        LandCreature smilodon = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 1, 2, 1);
-        owner.setPos(smilodon.position());
-        int wildLevel = smilodon.creatureLevel();
+        LandCreature inostrancevia = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 1, 2, 1);
+        owner.setPos(inostrancevia.position());
+        int wildLevel = inostrancevia.creatureLevel();
 
-        smilodon.debugTame(owner);
+        inostrancevia.debugTame(owner);
 
-        helper.assertTrue(smilodon.isTame() && smilodon.isOwner(owner), "não domesticou para quem chamou");
-        helper.assertTrue(smilodon.affinity() == PrehistoricCreature.MAX_AFFINITY,
-                "afinidade " + smilodon.affinity());
-        helper.assertTrue(smilodon.creatureLevel() > wildLevel, "sem os níveis bônus da domesticação perfeita");
-        helper.assertTrue(smilodon.torpor() == 0 && !smilodon.isUnconscious(), "ficou inconsciente");
+        helper.assertTrue(inostrancevia.isTame() && inostrancevia.isOwner(owner), "não domesticou para quem chamou");
+        helper.assertTrue(inostrancevia.affinity() == PrehistoricCreature.MAX_AFFINITY,
+                "afinidade " + inostrancevia.affinity());
+        helper.assertTrue(inostrancevia.creatureLevel() > wildLevel, "sem os níveis bônus da domesticação perfeita");
+        helper.assertTrue(inostrancevia.torpor() == 0 && !inostrancevia.isUnconscious(), "ficou inconsciente");
         helper.succeed();
     }
 
     @GameTest(template = EMPTY)
     public static void setCreatureLevelRerollsTheStats(GameTestHelper helper) {
-        LandCreature smilodon = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 1, 2, 1);
-        smilodon.setCreatureLevel(150);
-        helper.assertTrue(smilodon.creatureLevel() == 150, "nível " + smilodon.creatureLevel());
-        helper.assertTrue(smilodon.getHealth() == smilodon.getMaxHealth(), "não veio com a vida cheia");
-        helper.assertTrue(smilodon.torpor() <= smilodon.maxTorpor(), "torpor acima do novo máximo");
+        LandCreature inostrancevia = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 1, 2, 1);
+        inostrancevia.setCreatureLevel(150);
+        helper.assertTrue(inostrancevia.creatureLevel() == 150, "nível " + inostrancevia.creatureLevel());
+        helper.assertTrue(inostrancevia.getHealth() == inostrancevia.getMaxHealth(), "não veio com a vida cheia");
+        helper.assertTrue(inostrancevia.torpor() <= inostrancevia.maxTorpor(), "torpor acima do novo máximo");
         helper.succeed();
     }
 }

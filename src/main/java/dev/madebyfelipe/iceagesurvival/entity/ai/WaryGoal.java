@@ -403,7 +403,7 @@ public class WaryGoal extends Goal {
     /**
      * A ameaça que mais pesa no raio: a de maior porte relativo, e quem está investindo pesa mais
      * ({@value #ACTIVE_DANGER}×); a distância só desempata. Antes era a mais próxima, e o jogador que fugia de um
-     * Tricerátopo em direção ao mamute virava o alvo do mamute, com o Tricerátopo logo atrás (pedido do Felipe,
+     * Tricerátopo em direção ao tricerátopo virava o alvo do tricerátopo, com o Tricerátopo logo atrás (pedido do Felipe,
      * 2026-10-03).
      */
     @Nullable
@@ -492,7 +492,7 @@ public class WaryGoal extends Goal {
      * Ameaça ativa: um caçador investindo, ou um animal que não caça confrontando esta criatura com
      * força para afastá-la. Investida de herbívoro contra quem não se impressiona (o bando que pode
      * abatê-lo, o predador faminto de força parecida) não conta: o porte individual sozinho fazia
-     * cada raptor do bando fugir do Elasmotério.
+     * cada raptor do bando fugir do Estegossauro.
      */
     private boolean isActivelyThreatening(LivingEntity entity) {
         if (!(entity instanceof PrehistoricCreature wild) || !wild.isAlive() || wild.isBaby() || wild.isTame()
@@ -507,7 +507,7 @@ public class WaryGoal extends Goal {
 
     /**
      * Encarado por um animal que não caça: só conta como ameaça se o afastaria ({@link ThreatResponse#deters}).
-     * Um bando que pode abater o Elasmotério não recua de um bufo.
+     * Um bando que pode abater o Estegossauro não recua de um bufo.
      */
     private boolean deterredBy(PrehistoricCreature confronter) {
         double power = ThreatResponse.confrontationPower(creature.sizeRatioOf(confronter),
@@ -531,7 +531,7 @@ public class WaryGoal extends Goal {
     }
 
     /**
-     * Se esta ameaça já foi avisada. Só o jogador tem aviso a dar: uma criatura (ou um lobo do vanilla) que chega
+     * Se esta ameaça já foi avisada. Só o jogador tem aviso a dar: uma criatura (ou um raptor do vanilla) que chega
      * colada leva a investida sem blefe, como antes.
      */
     private boolean warned(LivingEntity threat) {
@@ -539,7 +539,7 @@ public class WaryGoal extends Goal {
                 || player.getUUID().equals(warnedPlayer) && creature.level().getGameTime() <= warnedUntil;
     }
 
-    /** Distância entre as bordas dos corpos: os raios valem igual para um dodô e para um Brontossauro. */
+    /** Distância entre as bordas dos corpos: os raios valem igual para um Compsognathus e para um Brontossauro. */
     private double gap(LivingEntity other) {
         return Math.max(0.0, creature.distanceTo(other) - (creature.getBbWidth() + other.getBbWidth()) / 2.0);
     }

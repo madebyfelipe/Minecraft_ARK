@@ -44,7 +44,7 @@ public class CryoCapsuleTests {
 
     @GameTest(template = ARENA, batch = "cryo_1")
     public static void storageFreezesAndReleasesTheWholeCreature(GameTestHelper helper) {
-        LandCreature original = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 4, 1, 4);
+        LandCreature original = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 4, 1, 4);
         Player owner = ownerNear(helper, original);
         Genome genome = new Genome(StatPoints.NONE.with(Stat.HEALTH, 5), new int[]{1, 0, 0, 0, 0, 0}, true);
         original.setGenome(genome);
@@ -80,7 +80,7 @@ public class CryoCapsuleTests {
 
     @GameTest(template = ARENA, batch = "cryo_2")
     public static void onlyTheOwnerFreezesAndBlockedSpotKeepsTheEntry(GameTestHelper helper) {
-        LandCreature creature = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 4, 1, 4);
+        LandCreature creature = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 4, 1, 4);
         Player owner = ownerNear(helper, creature);
         Player stranger = helper.makeMockSurvivalPlayer();
         stranger.setPos(creature.position());
@@ -108,7 +108,7 @@ public class CryoCapsuleTests {
 
     @GameTest(template = ARENA, batch = "cryo_3")
     public static void frozenClocksAreStoredAsTimeLeft(GameTestHelper helper) {
-        LandCreature creature = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 4, 1, 4);
+        LandCreature creature = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 4, 1, 4);
         Player owner = ownerNear(helper, creature);
         helper.assertTrue(CryoStorage.freeze(owner, creature), "não congelou");
         CompoundTag tag = CryoStorage.entries(owner).get(0).data();
@@ -120,7 +120,7 @@ public class CryoCapsuleTests {
 
     @GameTest(template = ARENA, batch = "cryo_4")
     public static void legacyCapsulesBecomeEntriesOnce(GameTestHelper helper) {
-        LandCreature creature = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 4, 1, 4);
+        LandCreature creature = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 4, 1, 4);
         Player owner = ownerNear(helper, creature);
         creature.setCustomName(Component.literal("Antigo"));
         UUID id = creature.getUUID();
@@ -157,7 +157,7 @@ public class CryoCapsuleTests {
 
     @GameTest(template = ARENA, batch = "cryo_5")
     public static void storageSurvivesSaveAndLoad(GameTestHelper helper) {
-        LandCreature creature = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 4, 1, 4);
+        LandCreature creature = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 4, 1, 4);
         Player owner = ownerNear(helper, creature);
         creature.setCustomName(Component.literal("Salvo"));
         helper.assertTrue(CryoStorage.freeze(owner, creature), "não congelou");

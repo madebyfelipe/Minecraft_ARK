@@ -85,7 +85,7 @@
     "min_affinity": 25,
     "speed_multiplier": 0.7,
     "break_hardness": 2.0,
-    "break_blocks": "#iceagesurvival:mammoth_harvestable"
+    "break_blocks": "#iceagesurvival:log_harvestable"
   },
   "storage": {
     "slots": 216
@@ -111,7 +111,6 @@
     "volume": 4.0
   },
   "breeding": {
-    "offspring": "egg",
     "incubation_seconds": 1200,
     "maturation_seconds": 5400,
     "cooldown_seconds": 2400

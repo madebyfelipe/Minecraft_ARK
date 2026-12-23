@@ -97,7 +97,7 @@ public class BaseTests {
         helper.setBlock(core, Outposts.CONTAINMENT_CORE.get());
         helper.setBlock(first, Outposts.STASIS_GENERATOR.get());
         helper.setBlock(second, Outposts.STASIS_GENERATOR.get());
-        LandCreature held = helper.spawn(ModEntities.SMILODON.get(), new Vec3(14.5, 1, 12.5));
+        LandCreature held = helper.spawn(ModEntities.INOSTRANCEVIA.get(), new Vec3(14.5, 1, 12.5));
         helper.runAfterDelay(25, () -> {
             helper.assertTrue(held.isNoAi() && held.isInvulnerable(), "a criatura no campo devia estar parada e"
                     + " invulnerável: noAi=" + held.isNoAi() + " invulnerável=" + held.isInvulnerable());
@@ -147,7 +147,7 @@ public class BaseTests {
         helper.setBlock(core, Outposts.CONTAINMENT_CORE.get());
         helper.setBlock(emitter, Outposts.STASIS_GENERATOR.get());
         helper.setBlock(console, Outposts.CONTAINMENT_CONSOLE.get());
-        LandCreature held = helper.spawn(ModEntities.SMILODON.get(), new Vec3(14.5, 1, 12.5));
+        LandCreature held = helper.spawn(ModEntities.INOSTRANCEVIA.get(), new Vec3(14.5, 1, 12.5));
         ServerPlayer operator = serverPlayer(helper, "operador");
         operator.moveTo(helper.absoluteVec(new Vec3(12.5, 1, 23.5)));
         BlockPos at = helper.absolutePos(console);
@@ -193,7 +193,7 @@ public class BaseTests {
     @GameTest(template = EMPTY)
     public static void deathOfTheContainedUnlocksTheDossierForWhoIsNear(GameTestHelper helper) {
         ServerPlayer near = serverPlayer(helper, "biologo");
-        LandCreature specimen = helper.spawnWithNoFreeWill(ModEntities.DODO.get(), 1, 2, 1);
+        LandCreature specimen = helper.spawnWithNoFreeWill(ModEntities.COMPSOGNATHUS.get(), 1, 2, 1);
         try {
             near.moveTo(helper.absoluteVec(new Vec3(2.5, 2, 2.5)));
             helper.assertTrue(DinoFileData.records(near, Manual.DOSSIER) == 0, "o dossiê já estava destravado");
@@ -201,7 +201,7 @@ public class BaseTests {
             specimen.kill();
             helper.assertTrue(DinoFileData.records(near, Manual.DOSSIER) == 1,
                     "a morte do espécime não destravou o dossiê: " + DinoFileData.records(near, Manual.DOSSIER));
-            LandCreature common = helper.spawnWithNoFreeWill(ModEntities.DODO.get(), 1, 2, 1);
+            LandCreature common = helper.spawnWithNoFreeWill(ModEntities.COMPSOGNATHUS.get(), 1, 2, 1);
             common.kill();
             helper.assertTrue(DinoFileData.records(near, Manual.DOSSIER) == 1, "o dossiê subiu de novo");
         } finally {

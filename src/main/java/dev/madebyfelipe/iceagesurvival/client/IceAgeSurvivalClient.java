@@ -4,7 +4,6 @@ import dev.madebyfelipe.iceagesurvival.item.CreatureEggItem;
 import dev.madebyfelipe.iceagesurvival.registry.ModMenus;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.client.gui.screens.MenuScreens;
-import dev.madebyfelipe.iceagesurvival.network.ColdStatusPayload;
 import dev.madebyfelipe.iceagesurvival.network.CreatureLocationsPayload;
 import dev.madebyfelipe.iceagesurvival.network.CreatureStatusPayload;
 import dev.madebyfelipe.iceagesurvival.registry.ModEntities;
@@ -38,14 +37,13 @@ public class IceAgeSurvivalClient {
         MinecraftForge.EVENT_BUS.addListener(AnalyzerSlotClient::onClientTick);
         MinecraftForge.EVENT_BUS.addListener(AnalyzerSlotClient::onScreenRender);
         MinecraftForge.EVENT_BUS.addListener(AnalyzerSlotClient::onMouseClick);
-        MinecraftForge.EVENT_BUS.addListener(FrozenHearts::onGuiOverlay);
         MinecraftForge.EVENT_BUS.addListener(OwnerHearts::onRenderLevel);
         CreatureStatusPayload.setClientHandler(CreatureStatusScreen::receive);
         CreatureLocationsPayload.setClientHandler(CreatureTracker::receive);
         MinecraftForge.EVENT_BUS.addListener(CreatureTracker::onClientTick);
         dev.madebyfelipe.iceagesurvival.client.hud.FieldHud.init(modEventBus);
-        MinecraftForge.EVENT_BUS.addListener(Thermometer::onLoggingOut);
-        ColdStatusPayload.setClientHandler(Thermometer::receive);
+        MinecraftForge.EVENT_BUS.addListener(JungleFog::onClientTick);
+        MinecraftForge.EVENT_BUS.addListener(JungleFog::onRenderFog);
         dev.madebyfelipe.iceagesurvival.network.DinoFilePayload.setClientHandler(
                 dev.madebyfelipe.iceagesurvival.client.dex.DinoFileClient::receive);
         dev.madebyfelipe.iceagesurvival.network.ScanResultPayload.setClientHandler(
@@ -64,7 +62,6 @@ public class IceAgeSurvivalClient {
                 dev.madebyfelipe.iceagesurvival.client.dex.AnalyzerScreen::open);
         dev.madebyfelipe.iceagesurvival.item.AnalyzerItem.setScanningCheck(
                 dev.madebyfelipe.iceagesurvival.client.item.AnalyzerRenderer::isScanning);
-        PrimalStationsClient.init(modEventBus);
         DefensesClient.init(modEventBus);
         WeaponsClient.init(modEventBus);
         dev.madebyfelipe.iceagesurvival.client.firearm.FirearmsClient.init(modEventBus);
@@ -103,8 +100,6 @@ public class IceAgeSurvivalClient {
         event.enqueueWork(() -> {
             MenuScreens.register(ModMenus.INCUBATOR.get(), IncubatorScreen::new);
             MenuScreens.register(ModMenus.CHEMISTRY_BENCH.get(), ChemistryBenchScreen::new);
-            MenuScreens.register(ModMenus.PREP_STATION.get(), ChemistryBenchScreen::new);
-            MenuScreens.register(ModMenus.REVIVE_TABLE.get(), ChemistryBenchScreen::new);
             MenuScreens.register(ModMenus.CREATURE_STORAGE.get(), CreatureStorageScreen::new);
         });
     }

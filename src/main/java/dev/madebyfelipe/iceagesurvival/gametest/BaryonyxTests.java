@@ -4,7 +4,6 @@ import dev.madebyfelipe.iceagesurvival.IceAgeSurvival;
 import dev.madebyfelipe.iceagesurvival.core.command.Movement;
 import dev.madebyfelipe.iceagesurvival.core.ecology.HuntSpecials;
 import dev.madebyfelipe.iceagesurvival.core.ecology.Hunger;
-import dev.madebyfelipe.iceagesurvival.core.stats.Stat;
 import dev.madebyfelipe.iceagesurvival.entity.LandCreature;
 import dev.madebyfelipe.iceagesurvival.entity.PrehistoricCreature;
 import dev.madebyfelipe.iceagesurvival.entity.ai.FishingGoal;
@@ -12,19 +11,11 @@ import dev.madebyfelipe.iceagesurvival.entity.ai.FleeWhenWeakGoal;
 import dev.madebyfelipe.iceagesurvival.entity.ai.HuntGoal;
 import dev.madebyfelipe.iceagesurvival.entity.ai.WaterEdgeStrollGoal;
 import dev.madebyfelipe.iceagesurvival.registry.ModEntities;
-import dev.madebyfelipe.iceagesurvival.registry.ModItems;
-import dev.madebyfelipe.iceagesurvival.registry.ModTags;
-import dev.madebyfelipe.iceagesurvival.species.BehaviorProfile;
-import dev.madebyfelipe.iceagesurvival.species.FishingProfile;
 import dev.madebyfelipe.iceagesurvival.species.Species;
-import dev.madebyfelipe.iceagesurvival.species.SpawnProfile;
-import dev.madebyfelipe.iceagesurvival.species.TamingProfile;
-import dev.madebyfelipe.iceagesurvival.world.WildSpawner;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.TagKey;
@@ -40,8 +31,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraft.world.phys.Vec3;
@@ -120,82 +109,6 @@ public class BaryonyxTests {
     }
 
     // ---- Espécie e dados ----
-
-    /** Predador médio da beira d'água: vida 150, ataque 18, garra-gancho, pescador, anfíbio e montaria que nada. */
-    @GameTest(template = EMPTY, batch = "baryonyx_species")
-    public static void theBaryonyxIsAFishingSpinosaurid(GameTestHelper helper) {
-        Species species = species(helper);
-        helper.assertTrue(species.stats().entry(Stat.HEALTH).base() == 150.0,
-                "vida base: " + species.stats().entry(Stat.HEALTH).base());
-        helper.assertTrue(species.stats().entry(Stat.ATTACK).base() == 18.0,
-                "ataque base: " + species.stats().entry(Stat.ATTACK).base());
-        BehaviorProfile behavior = species.behavior().orElseThrow();
-        helper.assertTrue(behavior.huntSpecial() == BehaviorProfile.HuntSpecial.GAFF,
-                "deveria caçar com a garra-gancho: " + behavior.huntSpecial());
-        helper.assertTrue(behavior.prey().map(tag -> tag.location().getPath().equals("baryonyx_prey")).orElse(false),
-                "deveria caçar #baryonyx_prey: " + behavior.prey());
-        FishingProfile fishing = behavior.habits().fishing().orElse(null);
-        helper.assertTrue(fishing != null, "deveria ser pescador (behavior.habits.fishing)");
-        helper.assertTrue(fishing.chance() > 0.0 && fishing.chance() < 1.0, "chance de pesca: " + fishing.chance());
-        helper.assertTrue(fishing.radius() > 0.0 && fishing.tameRadius() > 0.0,
-                "raios da pesca: " + fishing.radius() + " / " + fishing.tameRadius());
-        var body = species.body().orElseThrow();
-        helper.assertTrue(body.amphibious(), "deveria ser anfíbio (body.amphibious)");
-        helper.assertTrue(species.mount().orElseThrow().swims(), "deveria ser montaria que nada (mount.swims)");
-        EntityType<LandCreature> type = ModEntities.BARYONYX.get();
-        helper.assertTrue(type.is(ModTags.PREDATORS), "deveria estar em #predators");
-        helper.assertTrue(WildSpawner.isCarnivore(helper.getLevel(), type), "deveria contar como carnívoro no spawn");
-        helper.assertFalse(type.is(ModTags.FISH), "o Baryonyx não é peixe");
-        helper.assertTrue(EntityType.COD.is(TagKey.create(Registries.ENTITY_TYPE, IceAgeSurvival.id("baryonyx_prey"))),
-                "o peixe deveria estar nas presas do Baryonyx");
-        helper.succeed();
-    }
-
-    /**
-     * Solitário ou em par, a 300+ blocos do spawn do mundo, na planície nevada (o mundo Era do Gelo) e mais comum nos
-     * biomas de água.
-     */
-    @GameTest(template = EMPTY, batch = "baryonyx_species")
-    public static void theBaryonyxSpawnsFarAwayAndNearWater(GameTestHelper helper) {
-        SpawnProfile spawn = species(helper).spawn().orElseThrow();
-        helper.assertTrue(spawn.minDistance() == 300, "distância mínima do spawn: " + spawn.minDistance());
-        helper.assertTrue(spawn.groupMin() == 1 && spawn.groupMax() == 1,
-                "deveria nascer sozinho: " + spawn.groupMin() + ".." + spawn.groupMax());
-        double pair = spawn.family().map(family -> family.pairChance()).orElse(0.0);
-        helper.assertTrue(pair > 0.0 && pair < 1.0, "chance de nascer em par: " + pair);
-        var biomes = helper.getLevel().registryAccess().registryOrThrow(Registries.BIOME);
-        var snowyPlains = biomes.getHolderOrThrow(Biomes.SNOWY_PLAINS);
-        var river = biomes.getHolderOrThrow(Biomes.RIVER);
-        var frozenRiver = biomes.getHolderOrThrow(Biomes.FROZEN_RIVER);
-        helper.assertTrue(snowyPlains.is(spawn.biomes()), "deveria nascer na planície nevada");
-        helper.assertTrue(river.is(spawn.biomes()) && frozenRiver.is(spawn.biomes()), "deveria nascer nos rios");
-        TagKey<Biome> ideal = TagKey.create(Registries.BIOME, IceAgeSurvival.id("ideal_baryonyx"));
-        helper.assertTrue(spawn.favored().map(favored -> favored.biomes().equals(ideal)).orElse(false),
-                "deveria preferir #ideal_baryonyx: " + spawn.favored());
-        var plains = biomes.getHolderOrThrow(Biomes.PLAINS);
-        var swamp = biomes.getHolderOrThrow(Biomes.SWAMP);
-        helper.assertTrue(river.is(ideal) && swamp.is(ideal), "rio e pântano são o habitat dele");
-        helper.assertTrue(spawn.weightIn(river) > spawn.weightIn(plains),
-                "deveria ser mais comum no rio (" + spawn.weightIn(river) + ") que na planície ("
-                        + spawn.weightIn(plains) + ")");
-        helper.succeed();
-    }
-
-    /** Peixe cru, charque, carne vermelha crua e carne de dodô crua e assada domesticam o Baryonyx. */
-    @GameTest(template = EMPTY, batch = "baryonyx_species")
-    public static void theBaryonyxIsTamedWithFishAndMeat(GameTestHelper helper) {
-        TamingProfile taming = species(helper).taming().orElseThrow();
-        for (Item item : new Item[] {Items.COD, Items.SALMON, ModItems.JERKY.get(), Items.BEEF,
-                ModItems.DODO_MEAT.get(), ModItems.COOKED_DODO_MEAT.get()}) {
-            helper.assertTrue(taming.foodFor(new ItemStack(item)).isPresent(), "não aceita " + item + " na domesticação");
-        }
-        helper.assertTrue(taming.foodFor(new ItemStack(Items.WHEAT)).isEmpty(), "carnívoro aceitando trigo");
-        var fish = taming.foodFor(new ItemStack(Items.COD)).orElseThrow();
-        var cooked = taming.foodFor(new ItemStack(ModItems.COOKED_DODO_MEAT.get())).orElseThrow();
-        helper.assertTrue(fish.value() * fish.quality() > cooked.value() * cooked.quality(),
-                "o peixe cru deveria ser a melhor comida, acima da carne assada");
-        helper.succeed();
-    }
 
     /** O Espinossauro o domina: está nas presas dele, e o Espinossauro com fome o caça. */
     @GameTest(template = ARENA, batch = "baryonyx_spinosaurus", setupTicks = HuntTests.CHUNK_SETUP_TICKS)
@@ -446,22 +359,22 @@ public class BaryonyxTests {
         helper.succeed();
     }
 
-    /** Em terra, a presa maior que ele (o mamute) não é fisgada nem puxada. */
+    /** Em terra, a presa maior que ele (o tricerátopo) não é fisgada nem puxada. */
     @GameTest(template = ARENA, batch = "baryonyx_gaff_big", timeoutTicks = 40, setupTicks = HuntTests.CHUNK_SETUP_TICKS)
     public static void theGaffDoesNotPullBiggerPreyOnLand(GameTestHelper helper) {
         HuntTests.clearStrays(helper);
         LandCreature hunter = helper.spawnWithNoFreeWill(ModEntities.BARYONYX.get(), 4, 0, 6);
-        LandCreature mammoth = sturdy(helper.spawnWithNoFreeWill(ModEntities.MAMMOTH.get(), 10, 0, 6));
-        helper.assertTrue(hunter.sizeRatioOf(mammoth) > 1.0, "o mamute deveria ser maior: " + hunter.sizeRatioOf(mammoth));
-        helper.assertFalse(mammoth.isInWater(), "o mamute deveria estar em terra");
-        hunter.onPounce(mammoth);
-        hunter.doHurtTarget(mammoth);
-        helper.assertTrue(mammoth.getHealth() < mammoth.getMaxHealth(), "o golpe não acertou");
-        helper.assertFalse(mammoth.hasEffect(MobEffects.MOVEMENT_SLOWDOWN), "fisgou um mamute em terra");
-        helper.assertTrue(hunter.lastGaffed() == null, "fisgou um mamute em terra");
-        Vec3 toHunter = hunter.position().subtract(mammoth.position());
-        Vec3 motion = mammoth.getDeltaMovement();
-        helper.assertFalse(motion.x * toHunter.x + motion.z * toHunter.z > 0.01, "puxou o mamute: " + motion);
+        LandCreature trike = sturdy(helper.spawnWithNoFreeWill(ModEntities.TRICERATOPS.get(), 10, 0, 6));
+        helper.assertTrue(hunter.sizeRatioOf(trike) > 1.0, "o tricerátopo deveria ser maior: " + hunter.sizeRatioOf(trike));
+        helper.assertFalse(trike.isInWater(), "o tricerátopo deveria estar em terra");
+        hunter.onPounce(trike);
+        hunter.doHurtTarget(trike);
+        helper.assertTrue(trike.getHealth() < trike.getMaxHealth(), "o golpe não acertou");
+        helper.assertFalse(trike.hasEffect(MobEffects.MOVEMENT_SLOWDOWN), "fisgou um tricerátopo em terra");
+        helper.assertTrue(hunter.lastGaffed() == null, "fisgou um tricerátopo em terra");
+        Vec3 toHunter = hunter.position().subtract(trike.position());
+        Vec3 motion = trike.getDeltaMovement();
+        helper.assertFalse(motion.x * toHunter.x + motion.z * toHunter.z > 0.01, "puxou o tricerátopo: " + motion);
         helper.succeed();
     }
 

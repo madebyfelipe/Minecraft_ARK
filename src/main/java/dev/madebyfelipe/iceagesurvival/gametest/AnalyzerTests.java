@@ -54,9 +54,9 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 public class AnalyzerTests {
     private static final String EMPTY = "empty";
     private static final String ARENA = "arena";
-    private static final ResourceLocation DODO = IceAgeSurvival.id("dodo");
-    private static final ResourceLocation SMILODON = IceAgeSurvival.id("smilodon");
-    private static final ResourceLocation MAMMOTH = IceAgeSurvival.id("mammoth");
+    private static final ResourceLocation COMPSOGNATHUS = IceAgeSurvival.id("compsognathus");
+    private static final ResourceLocation INOSTRANCEVIA = IceAgeSurvival.id("inostrancevia");
+    private static final ResourceLocation MAMMOTH = IceAgeSurvival.id("triceratops");
 
     // ---- Item ----
 
@@ -81,21 +81,21 @@ public class AnalyzerTests {
         try {
             helper.assertTrue(DinoFileData.registered(first).isEmpty(), "jogador novo já tem DINO FILE: "
                     + DinoFileData.registered(first));
-            helper.assertTrue(DinoFileData.register(first, DODO), "o primeiro registro do dodô não contou como novo");
-            helper.assertFalse(DinoFileData.register(first, DODO), "o dodô contou como novo duas vezes");
-            helper.assertTrue(DinoFileData.register(first, SMILODON), "o smilodon não contou como novo");
-            helper.assertFalse(DinoFileData.register(first, DODO), "o dodô voltou a contar como novo");
-            helper.assertTrue(DinoFileData.registered(first).equals(List.of(DODO, SMILODON)),
-                    "a DINO FILE devia ter dodô e smilodon, nessa ordem, uma vez cada: " + DinoFileData.registered(first));
+            helper.assertTrue(DinoFileData.register(first, COMPSOGNATHUS), "o primeiro registro do Compsognathus não contou como novo");
+            helper.assertFalse(DinoFileData.register(first, COMPSOGNATHUS), "o Compsognathus contou como novo duas vezes");
+            helper.assertTrue(DinoFileData.register(first, INOSTRANCEVIA), "o inostrancevia não contou como novo");
+            helper.assertFalse(DinoFileData.register(first, COMPSOGNATHUS), "o Compsognathus voltou a contar como novo");
+            helper.assertTrue(DinoFileData.registered(first).equals(List.of(COMPSOGNATHUS, INOSTRANCEVIA)),
+                    "a DINO FILE devia ter Compsognathus e inostrancevia, nessa ordem, uma vez cada: " + DinoFileData.registered(first));
 
             helper.assertTrue(DinoFileData.registered(second).isEmpty(),
                     "o registro de um jogador apareceu na DINO FILE de outro: " + DinoFileData.registered(second));
-            helper.assertTrue(DinoFileData.register(second, SMILODON),
-                    "o smilodon de outro jogador não contou como novo para este");
-            helper.assertTrue(DinoFileData.register(second, MAMMOTH), "o mamute não contou como novo");
-            helper.assertTrue(DinoFileData.registered(second).equals(List.of(SMILODON, MAMMOTH)),
+            helper.assertTrue(DinoFileData.register(second, INOSTRANCEVIA),
+                    "o inostrancevia de outro jogador não contou como novo para este");
+            helper.assertTrue(DinoFileData.register(second, MAMMOTH), "o tricerátopo não contou como novo");
+            helper.assertTrue(DinoFileData.registered(second).equals(List.of(INOSTRANCEVIA, MAMMOTH)),
                     "DINO FILE do segundo jogador: " + DinoFileData.registered(second));
-            helper.assertTrue(DinoFileData.registered(first).equals(List.of(DODO, SMILODON)),
+            helper.assertTrue(DinoFileData.registered(first).equals(List.of(COMPSOGNATHUS, INOSTRANCEVIA)),
                     "o registro do segundo jogador mexeu na DINO FILE do primeiro: " + DinoFileData.registered(first));
         } finally {
             logOut(helper, first);
@@ -107,21 +107,21 @@ public class AnalyzerTests {
     @GameTest(template = EMPTY)
     public static void completingAScanRegistersTheSpecies(GameTestHelper helper) {
         ServerPlayer player = serverPlayer(helper, "analista");
-        LandCreature dodo = helper.spawnWithNoFreeWill(ModEntities.DODO.get(), 1, 2, 1);
-        LandCreature smilodon = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 1, 2, 1);
+        LandCreature compy = helper.spawnWithNoFreeWill(ModEntities.COMPSOGNATHUS.get(), 1, 2, 1);
+        LandCreature inostrancevia = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 1, 2, 1);
         try {
-            AnalyzerItem.complete(player, dodo);
-            helper.assertTrue(DinoFileData.registered(player).equals(List.of(DODO)),
-                    "escanear o dodô não o registrou: " + DinoFileData.registered(player));
-            AnalyzerItem.complete(player, dodo);
-            helper.assertTrue(DinoFileData.registered(player).equals(List.of(DODO)),
-                    "escanear o dodô de novo duplicou o registro: " + DinoFileData.registered(player));
-            AnalyzerItem.complete(player, smilodon);
-            helper.assertTrue(DinoFileData.registered(player).equals(List.of(DODO, SMILODON)),
-                    "o smilodon escaneado devia entrar depois do dodô: " + DinoFileData.registered(player));
+            AnalyzerItem.complete(player, compy);
+            helper.assertTrue(DinoFileData.registered(player).equals(List.of(COMPSOGNATHUS)),
+                    "escanear o Compsognathus não o registrou: " + DinoFileData.registered(player));
+            AnalyzerItem.complete(player, compy);
+            helper.assertTrue(DinoFileData.registered(player).equals(List.of(COMPSOGNATHUS)),
+                    "escanear o Compsognathus de novo duplicou o registro: " + DinoFileData.registered(player));
+            AnalyzerItem.complete(player, inostrancevia);
+            helper.assertTrue(DinoFileData.registered(player).equals(List.of(COMPSOGNATHUS, INOSTRANCEVIA)),
+                    "o inostrancevia escaneado devia entrar depois do Compsognathus: " + DinoFileData.registered(player));
         } finally {
-            dodo.discard();
-            smilodon.discard();
+            compy.discard();
+            inostrancevia.discard();
             logOut(helper, player);
         }
         helper.succeed();
@@ -269,14 +269,14 @@ public class AnalyzerTests {
     @GameTest(template = EMPTY)
     public static void clickingACreatureWithTheAnalyzerPassesToTheItem(GameTestHelper helper) {
         ServerPlayer player = serverPlayer(helper, "analista");
-        LandCreature wild = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 1, 2, 1);
-        LandCreature tamed = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 1, 2, 1);
-        LandCreature knockedOut = helper.spawnWithNoFreeWill(ModEntities.DODO.get(), 1, 2, 1);
+        LandCreature wild = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 1, 2, 1);
+        LandCreature tamed = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 1, 2, 1);
+        LandCreature knockedOut = helper.spawnWithNoFreeWill(ModEntities.COMPSOGNATHUS.get(), 1, 2, 1);
         try {
             tamed.tame(player);
             knockedOut.setTorpor(knockedOut.maxTorpor());
-            helper.assertTrue(tamed.isOwner(player), "o smilodon não ficou do jogador");
-            helper.assertTrue(knockedOut.isUnconscious(), "o dodô não desmaiou");
+            helper.assertTrue(tamed.isOwner(player), "o inostrancevia não ficou do jogador");
+            helper.assertTrue(knockedOut.isUnconscious(), "o Compsognathus não desmaiou");
             player.getInventory().clearContent();
             player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.ANALYZER.get()));
             for (LandCreature creature : List.of(wild, tamed, knockedOut)) {
@@ -306,24 +306,24 @@ public class AnalyzerTests {
     @GameTest(template = EMPTY)
     public static void scanOfAWildPredatorIsDangerous(GameTestHelper helper) {
         ServerPlayer player = serverPlayer(helper, "analista");
-        LandCreature smilodon = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 1, 2, 1);
+        LandCreature inostrancevia = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 1, 2, 1);
         LandCreature ornitholestes = helper.spawnWithNoFreeWill(ModEntities.ORNITHOLESTES.get(), 1, 2, 1);
         try {
-            ScanResultPayload scan = ScanResultPayload.of(player, smilodon, true);
-            helper.assertTrue(scan.state() == ScanResultPayload.State.WILD, "smilodon selvagem lido como " + scan.state());
-            helper.assertTrue(scan.danger() == 2, "smilodon selvagem (agressivo e caçador) devia ter perigo 2, tem "
+            ScanResultPayload scan = ScanResultPayload.of(player, inostrancevia, true);
+            helper.assertTrue(scan.state() == ScanResultPayload.State.WILD, "inostrancevia selvagem lido como " + scan.state());
+            helper.assertTrue(scan.danger() == 2, "inostrancevia selvagem (agressivo e caçador) devia ter perigo 2, tem "
                     + scan.danger());
-            helper.assertTrue(scan.species().equals(SMILODON), "espécie lida: " + scan.species());
-            helper.assertTrue(scan.entityId() == smilodon.getId(), "a leitura aponta para outra entidade");
+            helper.assertTrue(scan.species().equals(INOSTRANCEVIA), "espécie lida: " + scan.species());
+            helper.assertTrue(scan.entityId() == inostrancevia.getId(), "a leitura aponta para outra entidade");
             helper.assertTrue(scan.newEntry(), "o registro novo não chegou na leitura");
-            helper.assertTrue(scan.level() == smilodon.creatureLevel(), "nível lido " + scan.level() + ", real "
-                    + smilodon.creatureLevel());
-            helper.assertTrue(scan.female() == smilodon.isFemale(), "sexo lido errado");
-            helper.assertTrue(scan.health() == smilodon.getHealth() && scan.maxHealth() == smilodon.getMaxHealth(),
-                    "vida lida " + scan.health() + "/" + scan.maxHealth() + ", real " + smilodon.getHealth() + "/"
-                            + smilodon.getMaxHealth());
+            helper.assertTrue(scan.level() == inostrancevia.creatureLevel(), "nível lido " + scan.level() + ", real "
+                    + inostrancevia.creatureLevel());
+            helper.assertTrue(scan.female() == inostrancevia.isFemale(), "sexo lido errado");
+            helper.assertTrue(scan.health() == inostrancevia.getHealth() && scan.maxHealth() == inostrancevia.getMaxHealth(),
+                    "vida lida " + scan.health() + "/" + scan.maxHealth() + ", real " + inostrancevia.getHealth() + "/"
+                            + inostrancevia.getMaxHealth());
             helper.assertTrue(scan.owner().isEmpty(), "selvagem com dono na leitura: " + scan.owner());
-            helper.assertFalse(ScanResultPayload.of(player, smilodon, false).newEntry(),
+            helper.assertFalse(ScanResultPayload.of(player, inostrancevia, false).newEntry(),
                     "um scan repetido chegou como registro novo");
 
             ScanResultPayload hunter = ScanResultPayload.of(player, ornitholestes, false);
@@ -332,7 +332,7 @@ public class AnalyzerTests {
             helper.assertTrue(hunter.danger() == 2,
                     "ornitholestes caça (mesmo sem ser agressivo): devia ter perigo 2, tem " + hunter.danger());
         } finally {
-            smilodon.discard();
+            inostrancevia.discard();
             ornitholestes.discard();
             logOut(helper, player);
         }
@@ -342,15 +342,15 @@ public class AnalyzerTests {
     @GameTest(template = EMPTY)
     public static void scanOfACalmWildHerbivoreOnlyDefends(GameTestHelper helper) {
         ServerPlayer player = serverPlayer(helper, "analista");
-        LandCreature dodo = helper.spawnWithNoFreeWill(ModEntities.DODO.get(), 1, 2, 1);
+        LandCreature compy = helper.spawnWithNoFreeWill(ModEntities.COMPSOGNATHUS.get(), 1, 2, 1);
         try {
-            ScanResultPayload scan = ScanResultPayload.of(player, dodo, true);
-            helper.assertTrue(scan.state() == ScanResultPayload.State.WILD, "dodô selvagem lido como " + scan.state());
-            helper.assertTrue(scan.danger() == 1, "dodô selvagem (não caça nem é agressivo) devia ter perigo 1, tem "
+            ScanResultPayload scan = ScanResultPayload.of(player, compy, true);
+            helper.assertTrue(scan.state() == ScanResultPayload.State.WILD, "Compsognathus selvagem lido como " + scan.state());
+            helper.assertTrue(scan.danger() == 1, "Compsognathus selvagem (não caça nem é agressivo) devia ter perigo 1, tem "
                     + scan.danger());
-            helper.assertTrue(scan.species().equals(DODO), "espécie lida: " + scan.species());
+            helper.assertTrue(scan.species().equals(COMPSOGNATHUS), "espécie lida: " + scan.species());
         } finally {
-            dodo.discard();
+            compy.discard();
             logOut(helper, player);
         }
         helper.succeed();
@@ -359,18 +359,18 @@ public class AnalyzerTests {
     @GameTest(template = EMPTY)
     public static void scanOfYourTamedCreatureIsHarmlessAndYours(GameTestHelper helper) {
         ServerPlayer player = serverPlayer(helper, "analista");
-        LandCreature smilodon = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 1, 2, 1);
+        LandCreature inostrancevia = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 1, 2, 1);
         try {
-            smilodon.tame(player);
-            ScanResultPayload scan = ScanResultPayload.of(player, smilodon, false);
+            inostrancevia.tame(player);
+            ScanResultPayload scan = ScanResultPayload.of(player, inostrancevia, false);
             helper.assertTrue(scan.state() == ScanResultPayload.State.YOURS,
-                    "smilodon domesticado pelo jogador lido como " + scan.state());
+                    "inostrancevia domesticado pelo jogador lido como " + scan.state());
             helper.assertTrue(scan.danger() == 0, "domesticado devia ter perigo 0 (mesmo sendo predador), tem "
                     + scan.danger());
             helper.assertTrue(scan.owner().equals(player.getName().getString()),
                     "dono lido: '" + scan.owner() + "'");
         } finally {
-            smilodon.discard();
+            inostrancevia.discard();
             logOut(helper, player);
         }
         helper.succeed();
@@ -380,21 +380,21 @@ public class AnalyzerTests {
     public static void scanTellsOthersCreaturesAndUnconsciousOnes(GameTestHelper helper) {
         ServerPlayer player = serverPlayer(helper, "analista");
         ServerPlayer other = serverPlayer(helper, "outro-dono");
-        LandCreature others = helper.spawnWithNoFreeWill(ModEntities.DODO.get(), 1, 2, 1);
-        LandCreature knockedOut = helper.spawnWithNoFreeWill(ModEntities.DODO.get(), 1, 2, 1);
+        LandCreature others = helper.spawnWithNoFreeWill(ModEntities.COMPSOGNATHUS.get(), 1, 2, 1);
+        LandCreature knockedOut = helper.spawnWithNoFreeWill(ModEntities.COMPSOGNATHUS.get(), 1, 2, 1);
         try {
             others.tame(other);
             ScanResultPayload scan = ScanResultPayload.of(player, others, false);
             helper.assertTrue(scan.state() == ScanResultPayload.State.OTHERS,
-                    "dodô de outro jogador lido como " + scan.state());
+                    "Compsognathus de outro jogador lido como " + scan.state());
             helper.assertTrue(scan.owner().equals("outro-dono"), "dono lido: '" + scan.owner() + "'");
             helper.assertTrue(scan.danger() == 0, "domesticado (de outro) devia ter perigo 0, tem " + scan.danger());
 
             knockedOut.setTorpor(knockedOut.maxTorpor());
-            helper.assertTrue(knockedOut.isUnconscious(), "o dodô não desmaiou");
+            helper.assertTrue(knockedOut.isUnconscious(), "o Compsognathus não desmaiou");
             ScanResultPayload unconscious = ScanResultPayload.of(player, knockedOut, false);
             helper.assertTrue(unconscious.state() == ScanResultPayload.State.UNCONSCIOUS,
-                    "dodô selvagem desmaiado lido como " + unconscious.state());
+                    "Compsognathus selvagem desmaiado lido como " + unconscious.state());
             helper.assertTrue(unconscious.torpor() > 0.99F, "torpor lido do desmaiado: " + unconscious.torpor());
         } finally {
             others.discard();
@@ -410,17 +410,17 @@ public class AnalyzerTests {
     @GameTest(template = EMPTY)
     public static void payloadsSurviveEncodeAndDecode(GameTestHelper helper) {
         ServerPlayer player = serverPlayer(helper, "analista");
-        LandCreature smilodon = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 1, 2, 1);
+        LandCreature inostrancevia = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 1, 2, 1);
         try {
             List<Object> messages = new ArrayList<>();
             messages.add(new DinoFilePayload(
-                    List.of(DODO, SMILODON, ResourceLocation.fromNamespaceAndPath("minecraft", "wolf")),
+                    List.of(COMPSOGNATHUS, INOSTRANCEVIA, ResourceLocation.fromNamespaceAndPath("minecraft", "raptor")),
                     java.util.Map.of("postos", 3, "base", 1)));
             messages.add(new DinoFilePayload(List.of(), java.util.Map.of()));
-            messages.add(ScanResultPayload.of(player, smilodon, true));
-            messages.add(new ScanResultPayload(1234, MAMMOTH, false, "Mamute-Lanoso", 60, true, 87.5F, 120.0F, 0.25F,
+            messages.add(ScanResultPayload.of(player, inostrancevia, true));
+            messages.add(new ScanResultPayload(1234, MAMMOTH, false, "Tricerátopo", 60, true, 87.5F, 120.0F, 0.25F,
                     14.5F, 6.0F, ScanResultPayload.State.OTHERS, "outro-dono", "uneasy", 0));
-            messages.add(new ScanResultPayload(7, DODO, true, "Dodô", 10, false, 0.0F, 10.0F, 1.0F, 0.0F, 0.0F,
+            messages.add(new ScanResultPayload(7, COMPSOGNATHUS, true, "Compsognathus", 10, false, 0.0F, 10.0F, 1.0F, 0.0F, 0.0F,
                     ScanResultPayload.State.UNCONSCIOUS, "", "panicked", 1));
 
             for (Object message : messages) {
@@ -434,7 +434,7 @@ public class AnalyzerTests {
                 helper.assertTrue(message.equals(back), "ida e volta mudou o pacote: " + message + " → " + back);
             }
         } finally {
-            smilodon.discard();
+            inostrancevia.discard();
             logOut(helper, player);
         }
         helper.succeed();
@@ -445,19 +445,19 @@ public class AnalyzerTests {
     @GameTest(template = ARENA)
     public static void aimFindsTheCreatureInFront(GameTestHelper helper) {
         ServerPlayer player = serverPlayer(helper, "analista");
-        LandCreature dodo = helper.spawnWithNoFreeWill(ModEntities.DODO.get(), new Vec3(12.5, 0, 12.5));
+        LandCreature compy = helper.spawnWithNoFreeWill(ModEntities.COMPSOGNATHUS.get(), new Vec3(12.5, 0, 12.5));
         try {
             player.moveTo(helper.absoluteVec(new Vec3(3.5, 0, 12.5)));
-            player.lookAt(EntityAnchorArgument.Anchor.EYES, dodo.getBoundingBox().getCenter());
+            player.lookAt(EntityAnchorArgument.Anchor.EYES, compy.getBoundingBox().getCenter());
             PrehistoricCreature aimed = AnalyzerItem.aimed(player);
-            helper.assertTrue(aimed == dodo, "o dodô a 9 blocos, bem na mira, não foi achado: " + aimed);
+            helper.assertTrue(aimed == compy, "o Compsognathus a 9 blocos, bem na mira, não foi achado: " + aimed);
 
-            // Olhando para o céu: o raio não passa perto do dodô nem sai para a área de outro teste.
+            // Olhando para o céu: o raio não passa perto do Compsognathus nem sai para a área de outro teste.
             player.lookAt(EntityAnchorArgument.Anchor.EYES, helper.absoluteVec(new Vec3(3.5, 30, 13.5)));
             helper.assertTrue(AnalyzerItem.aimed(player) == null,
-                    "olhando para cima, longe do dodô, achou " + AnalyzerItem.aimed(player));
+                    "olhando para cima, longe do Compsognathus, achou " + AnalyzerItem.aimed(player));
         } finally {
-            dodo.discard();
+            compy.discard();
             logOut(helper, player);
         }
         helper.succeed();
@@ -466,7 +466,7 @@ public class AnalyzerTests {
     @GameTest(template = ARENA)
     public static void aimDoesNotSeeThroughAWall(GameTestHelper helper) {
         ServerPlayer player = serverPlayer(helper, "analista");
-        LandCreature dodo = helper.spawnWithNoFreeWill(ModEntities.DODO.get(), new Vec3(12.5, 0, 12.5));
+        LandCreature compy = helper.spawnWithNoFreeWill(ModEntities.COMPSOGNATHUS.get(), new Vec3(12.5, 0, 12.5));
         List<BlockPos> wall = new ArrayList<>();
         for (int y = 0; y <= 3; y++) {
             for (int z = 10; z <= 15; z++) {
@@ -475,44 +475,44 @@ public class AnalyzerTests {
         }
         try {
             player.moveTo(helper.absoluteVec(new Vec3(3.5, 0, 12.5)));
-            player.lookAt(EntityAnchorArgument.Anchor.EYES, dodo.getBoundingBox().getCenter());
+            player.lookAt(EntityAnchorArgument.Anchor.EYES, compy.getBoundingBox().getCenter());
             wall.forEach(pos -> helper.setBlock(pos, Blocks.STONE));
             helper.assertTrue(AnalyzerItem.aimed(player) == null,
-                    "achou o dodô através de uma parede de pedra: " + AnalyzerItem.aimed(player));
+                    "achou o Compsognathus através de uma parede de pedra: " + AnalyzerItem.aimed(player));
 
             wall.forEach(pos -> helper.setBlock(pos, Blocks.AIR));
-            helper.assertTrue(AnalyzerItem.aimed(player) == dodo,
-                    "sem a parede, o mesmo dodô na mira devia ser achado: " + AnalyzerItem.aimed(player));
+            helper.assertTrue(AnalyzerItem.aimed(player) == compy,
+                    "sem a parede, o mesmo Compsognathus na mira devia ser achado: " + AnalyzerItem.aimed(player));
         } finally {
             wall.forEach(pos -> helper.setBlock(pos, Blocks.AIR));
-            dodo.discard();
+            compy.discard();
             logOut(helper, player);
         }
         helper.succeed();
     }
 
-    // Batch próprio: no lote padrão, um dodô de um teste vizinho às vezes ficava dentro do alcance medido.
+    // Batch próprio: no lote padrão, um Compsognathus de um teste vizinho às vezes ficava dentro do alcance medido.
     @GameTest(template = ARENA, batch = "analyzer_aim_range")
     public static void aimReachesOnly24Blocks(GameTestHelper helper) {
         ServerPlayer player = serverPlayer(helper, "analista");
         player.moveTo(helper.absoluteVec(new Vec3(3.5, 0, 3.5)));
         // Na diagonal da arena: ~27 blocos (fora do alcance) e ~18 blocos (dentro).
-        LandCreature far = helper.spawnWithNoFreeWill(ModEntities.DODO.get(), new Vec3(22.5, 0, 22.5));
+        LandCreature far = helper.spawnWithNoFreeWill(ModEntities.COMPSOGNATHUS.get(), new Vec3(22.5, 0, 22.5));
         LandCreature near = null;
         try {
             player.lookAt(EntityAnchorArgument.Anchor.EYES, far.getBoundingBox().getCenter());
             double distance = player.getEyePosition().distanceTo(far.getBoundingBox().getCenter());
-            helper.assertTrue(distance > AnalyzerItem.RANGE + 2, "montagem errada: dodô longe a " + distance);
+            helper.assertTrue(distance > AnalyzerItem.RANGE + 2, "montagem errada: Compsognathus longe a " + distance);
             helper.assertTrue(AnalyzerItem.aimed(player) == null,
-                    "achou um dodô a " + (int) distance + " blocos, além do alcance de 24");
+                    "achou um Compsognathus a " + (int) distance + " blocos, além do alcance de 24");
             far.discard();
 
-            near = helper.spawnWithNoFreeWill(ModEntities.DODO.get(), new Vec3(16.5, 0, 16.5));
+            near = helper.spawnWithNoFreeWill(ModEntities.COMPSOGNATHUS.get(), new Vec3(16.5, 0, 16.5));
             player.lookAt(EntityAnchorArgument.Anchor.EYES, near.getBoundingBox().getCenter());
             distance = player.getEyePosition().distanceTo(near.getBoundingBox().getCenter());
-            helper.assertTrue(distance < AnalyzerItem.RANGE - 2, "montagem errada: dodô perto a " + distance);
+            helper.assertTrue(distance < AnalyzerItem.RANGE - 2, "montagem errada: Compsognathus perto a " + distance);
             helper.assertTrue(AnalyzerItem.aimed(player) == near,
-                    "não achou o dodô a " + (int) distance + " blocos, dentro do alcance: " + AnalyzerItem.aimed(player));
+                    "não achou o Compsognathus a " + (int) distance + " blocos, dentro do alcance: " + AnalyzerItem.aimed(player));
         } finally {
             far.discard();
             if (near != null) {

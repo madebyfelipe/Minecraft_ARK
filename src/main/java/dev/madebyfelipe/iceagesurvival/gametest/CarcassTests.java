@@ -42,18 +42,18 @@ public class CarcassTests {
         });
     }
 
-    /** Morto pelo jogador: o loot é dele, sem carcaça. Presa pequena (dodô) também não deixa carcaça. */
+    /** Morto pelo jogador: o loot é dele, sem carcaça. Presa pequena (Compsognathus) também não deixa carcaça. */
     @GameTest(template = EMPTY, batch = "carcass_player")
     public static void killedByThePlayerOrSmallLeavesNoCarcass(GameTestHelper helper) {
         LandCreature prey = helper.spawnWithNoFreeWill(ModEntities.GALLIMIMUS.get(), 2, 0, 2);
-        LandCreature dodo = helper.spawnWithNoFreeWill(ModEntities.DODO.get(), 5, 0, 2);
+        LandCreature compy = helper.spawnWithNoFreeWill(ModEntities.COMPSOGNATHUS.get(), 5, 0, 2);
         LandCreature hunter = helper.spawnWithNoFreeWill(ModEntities.ALLOSAURUS.get(), 2, 0, 5);
         ServerPlayer player = PredatorTests.survivalPlayer(helper);
         prey.hurt(helper.getLevel().damageSources().playerAttack(player), 10_000.0F);
-        dodo.hurt(helper.getLevel().damageSources().mobAttack(hunter), 10_000.0F);
+        compy.hurt(helper.getLevel().damageSources().mobAttack(hunter), 10_000.0F);
         helper.runAtTickTime(5, () -> {
             helper.assertFalse(prey.isCarcass(), "morto pelo jogador virou carcaça");
-            helper.assertFalse(dodo.isCarcass(), "o dodô virou carcaça");
+            helper.assertFalse(compy.isCarcass(), "o Compsognathus virou carcaça");
             helper.succeed();
         });
     }
@@ -63,7 +63,7 @@ public class CarcassTests {
     public static void aHungryPredatorEatsFromTheCarcass(GameTestHelper helper) {
         HuntTests.clearStrays(helper);
         LandCreature prey = helper.spawnWithNoFreeWill(ModEntities.TRICERATOPS.get(), 6, 0, 6);
-        LandCreature killer = helper.spawnWithNoFreeWill(ModEntities.DODO.get(), 1, 0, 1);
+        LandCreature killer = helper.spawnWithNoFreeWill(ModEntities.COMPSOGNATHUS.get(), 1, 0, 1);
         prey.hurt(helper.getLevel().damageSources().mobAttack(killer), 10_000.0F);
         killer.discard();
         LandCreature hunter = helper.spawn(ModEntities.ALLOSAURUS.get(), 20, 0, 20);
@@ -80,7 +80,7 @@ public class CarcassTests {
 
     /**
      * A carne segue o porte da criatura (tools/gen_meat_loot.py): a vaca larga 1–3, o T-Rex morto pelo jogador bem
-     * mais (o mínimo da regra é 14), e o Urso-terrível, que antes não largava nada, agora larga carne.
+     * mais (o mínimo da regra é 14), e o Alossauro, que antes não largava nada, agora larga carne.
      */
     @GameTest(template = EMPTY, batch = "carcass_meat")
     public static void aBigKillDropsFarMoreMeatThanACow(GameTestHelper helper) {
@@ -90,18 +90,6 @@ public class CarcassTests {
         helper.runAfterDelay(3, () -> {
             int beef = meatAround(helper, rex, Items.BEEF);
             helper.assertTrue(beef >= 10, "o T-Rex deveria largar bem mais que a vaca (1–3): " + beef);
-            helper.succeed();
-        });
-    }
-
-    @GameTest(template = EMPTY, batch = "carcass_meat")
-    public static void aDirebearKillDropsMeat(GameTestHelper helper) {
-        ServerPlayer player = PredatorTests.survivalPlayer(helper);
-        LandCreature bear = helper.spawnWithNoFreeWill(ModEntities.DIREBEAR.get(), 4, 2, 4);
-        bear.hurt(helper.getLevel().damageSources().playerAttack(player), 100_000.0F);
-        helper.runAfterDelay(3, () -> {
-            int beef = meatAround(helper, bear, Items.BEEF);
-            helper.assertTrue(beef >= 4, "o Urso-terrível deveria largar carne, mais que a vaca: " + beef);
             helper.succeed();
         });
     }

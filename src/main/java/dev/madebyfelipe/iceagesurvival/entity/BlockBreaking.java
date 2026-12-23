@@ -28,14 +28,14 @@ import net.minecraftforge.event.ForgeEventFactory;
 /**
  * O que a fauna quebra (D44), por espécie em {@code body.breaks}:
  * <ul>
- *   <li>{@code none} — nada (raptores, Ornitholestes, dodô, pterossauros, Megalania; o padrão);</li>
- *   <li>{@code plants} — folhas e plantas, ao esbarrar (Smilodon, urso-terrível, Galimimo, Kelenken);</li>
+ *   <li>{@code none} — nada (raptores, Ornitholestes, Compsognathus, pterossauros, Oviraptor; o padrão);</li>
+ *   <li>{@code plants} — folhas e plantas, ao esbarrar (Inostrancevia, Alossauro, Galimimo, Kelenken);</li>
  *   <li>{@code wood} — também madeira, a golpes, só para alcançar o alvo: muro e portão nossos em
  *   {@link #DEFENSE_HITS} golpes ({@link #DEFENSE_HITS_GIANT} nos gigantes), madeira vanilla (tag
  *   {@link #CREATURE_BREAKABLE_WOOD}: tronco, tábua, cerca, porteira, porta, alçapão, escada e laje) em
  *   {@link #WOOD_HITS} ({@link #WOOD_HITS_GIANT}).</li>
  * </ul>
- * Os <b>gigantes</b> ({@code body.giant}: T-Rex, Espinossauro, Brontossauro, Tricerátopo, Mamute, Estegossauro)
+ * Os <b>gigantes</b> ({@code body.giant}: T-Rex, Espinossauro, Brontossauro, Tricerátopo, Tricerátopo, Estegossauro)
  * golpeiam com menos golpes e derrubam o tronco esbarrando. Pedra, nenhuma selvagem. Filhote não quebra madeira nem
  * tronco. Tudo respeita {@code mobGriefing}; a mordida de quem monta segue os mesmos golpes na madeira e passa pelo
  * evento de quebra como o jogador que monta (o resto do terreno segue {@code mount.break_hardness}, como antes).

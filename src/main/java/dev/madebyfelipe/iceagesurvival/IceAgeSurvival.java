@@ -7,8 +7,6 @@ import dev.madebyfelipe.iceagesurvival.command.DebugCommands;
 import dev.madebyfelipe.iceagesurvival.client.IceAgeSurvivalClient;
 import dev.madebyfelipe.iceagesurvival.config.ServerConfig;
 import dev.madebyfelipe.iceagesurvival.network.ModPayloads;
-import dev.madebyfelipe.iceagesurvival.registry.ModArmorMaterials;
-import dev.madebyfelipe.iceagesurvival.registry.ModAttachments;
 import dev.madebyfelipe.iceagesurvival.registry.ModBlockEntities;
 import dev.madebyfelipe.iceagesurvival.registry.ModBlocks;
 import dev.madebyfelipe.iceagesurvival.registry.ModMenus;
@@ -16,8 +14,6 @@ import dev.madebyfelipe.iceagesurvival.registry.ModEffects;
 import dev.madebyfelipe.iceagesurvival.registry.ModEntities;
 import dev.madebyfelipe.iceagesurvival.registry.ModItems;
 import dev.madebyfelipe.iceagesurvival.species.Species;
-import dev.madebyfelipe.iceagesurvival.temperature.ColdExposure;
-import dev.madebyfelipe.iceagesurvival.world.RemappedBiomeSource;
 import dev.madebyfelipe.iceagesurvival.world.GroupSpacing;
 import dev.madebyfelipe.iceagesurvival.world.VillageInteractions;
 import dev.madebyfelipe.iceagesurvival.world.StarterApexKeeper;
@@ -43,16 +39,14 @@ public class IceAgeSurvival {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
         ModContainer modContainer = ModLoadingContext.get().getActiveContainer();
         dev.madebyfelipe.iceagesurvival.entity.HealthCap.raise();
-        ModAttachments.ATTACHMENT_TYPES.register(modEventBus);
         ModBlocks.BLOCKS.register(modEventBus);
         ModBlockEntities.BLOCK_ENTITIES.register(modEventBus);
         ModMenus.MENUS.register(modEventBus);
-        RemappedBiomeSource.BIOME_SOURCES.register(modEventBus);
         ModEntities.ENTITY_TYPES.register(modEventBus);
-        ModArmorMaterials.ARMOR_MATERIALS.register(modEventBus);
         ModItems.ITEMS.register(modEventBus);
+        dev.madebyfelipe.iceagesurvival.registry.ModSounds.SOUNDS.register(modEventBus);
+        dev.madebyfelipe.iceagesurvival.world.gen.ModFeatures.FEATURES.register(modEventBus);
         ModEffects.EFFECTS.register(modEventBus);
-        dev.madebyfelipe.iceagesurvival.primal.PrimalStations.register(modEventBus);
         dev.madebyfelipe.iceagesurvival.defense.Defenses.register(modEventBus);
         dev.madebyfelipe.iceagesurvival.outpost.Outposts.register(modEventBus);
         dev.madebyfelipe.iceagesurvival.firearm.Firearms.register(modEventBus);
@@ -60,7 +54,6 @@ public class IceAgeSurvival {
 
         modEventBus.addListener(Species::registerRegistry);
         modEventBus.addListener(ModEntities::registerAttributes);
-        modEventBus.addListener(dev.madebyfelipe.iceagesurvival.compat.tfc.TfcCompat::addPackFinders);
         modEventBus.addListener(ModEntities::registerSpawnPlacements);
         modEventBus.addListener(ModItems::addToCreativeTabs);
         modEventBus.addListener(EventPriority.LOWEST, RevivalCleanup::hideRevivalItems);
@@ -68,7 +61,6 @@ public class IceAgeSurvival {
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
                 () -> () -> IceAgeSurvivalClient.init(modEventBus, modContainer));
 
-        MinecraftForge.EVENT_BUS.addListener(ColdExposure::onPlayerTick);
         MinecraftForge.EVENT_BUS.addListener(dev.madebyfelipe.iceagesurvival.item.AnalyzerItem::onLoggedIn);
         MinecraftForge.EVENT_BUS.addListener(dev.madebyfelipe.iceagesurvival.item.AnalyzerItem::onLoggedOut);
         MinecraftForge.EVENT_BUS.addListener(dev.madebyfelipe.iceagesurvival.item.CryoCapsuleItem::onLoggedIn);
@@ -84,7 +76,6 @@ public class IceAgeSurvival {
         MinecraftForge.EVENT_BUS.addListener(dev.madebyfelipe.iceagesurvival.item.SignalReceiverItem::onLoggedOut);
         MinecraftForge.EVENT_BUS.addListener(WildSpawner::onServerTick);
         MinecraftForge.EVENT_BUS.addListener(StarterApexKeeper::onServerTick);
-        MinecraftForge.EVENT_BUS.addListener(dev.madebyfelipe.iceagesurvival.compat.tfc.TfcCompat::onLevelLoad);
         MinecraftForge.EVENT_BUS.addListener(GroupSpacing::onServerTick);
         MinecraftForge.EVENT_BUS.addListener(VillageInteractions::onEntityJoin);
         MinecraftForge.EVENT_BUS.addListener(GroupSpacing::onLevelLoad);

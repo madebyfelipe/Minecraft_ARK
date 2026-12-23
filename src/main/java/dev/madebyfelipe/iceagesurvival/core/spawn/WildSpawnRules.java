@@ -18,7 +18,7 @@ public final class WildSpawnRules {
 
     /**
      * Fração do teto total que os herbívoros podem ocupar. O resto fica para os carnívoros: com pesos e
-     * manadas maiores, os herbívoros enchiam o teto e o Smilodon e o Utahraptor quase nunca tinham vaga.
+     * manadas maiores, os herbívoros enchiam o teto e o Inostrancevia e o Utahraptor quase nunca tinham vaga.
      */
     public static final double HERBIVORE_SHARE = 0.75;
 
@@ -52,7 +52,7 @@ public final class WildSpawnRules {
 
     /**
      * Peso de uma espécie no sorteio, com a regra de diversidade. Antes o sorteio era só pelo peso e a fauna não some
-     * sozinha: as espécies de peso alto e bando grande (dodô, mamute, Galimimo, Pteranodonte) enchiam o teto primeiro
+     * sozinha: as espécies de peso alto e bando grande (Compsognathus, tricerátopo, Galimimo, Pteranodonte) enchiam o teto primeiro
      * e a composição congelava — cada espécie nova diluía as outras e as raras (Estegossauro, Tricerátopo, Quetzal)
      * quase nunca entravam.
      *

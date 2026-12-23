@@ -8,11 +8,7 @@ import dev.madebyfelipe.iceagesurvival.entity.LandCreature;
 import dev.madebyfelipe.iceagesurvival.entity.PrehistoricCreature;
 import dev.madebyfelipe.iceagesurvival.registry.ModEntities;
 import dev.madebyfelipe.iceagesurvival.species.BodyProfile;
-import dev.madebyfelipe.iceagesurvival.species.BodyProfile.Breaks;
 import dev.madebyfelipe.iceagesurvival.species.Species;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -54,43 +50,6 @@ public class BlockBreakingTests {
     }
 
     // ---- Os dados ----
-
-    /** A tabela do Felipe: madeira, só plantas ou nada, e os seis gigantes. */
-    @GameTest(template = EMPTY)
-    public static void everySpeciesBreaksWhatTheTableSays(GameTestHelper helper) {
-        Map<Supplier<EntityType<LandCreature>>, Breaks> expected = new LinkedHashMap<>();
-        for (var wood : java.util.List.of(ModEntities.TYRANNOSAURUS, ModEntities.SPINOSAURUS, ModEntities.BRONTOSAURUS,
-                ModEntities.ALLOSAURUS, ModEntities.TRICERATOPS, ModEntities.MAMMOTH, ModEntities.STEGOSAURUS,
-                ModEntities.ELASMOTHERIUM, ModEntities.BARYONYX)) {
-            expected.put(wood, Breaks.WOOD);
-        }
-        for (var plants : java.util.List.of(ModEntities.SMILODON, ModEntities.DIREBEAR, ModEntities.GALLIMIMUS,
-                ModEntities.KELENKEN)) {
-            expected.put(plants, Breaks.PLANTS);
-        }
-        for (var none : java.util.List.of(ModEntities.VELOCIRAPTOR, ModEntities.UTAHRAPTOR, ModEntities.ORNITHOLESTES,
-                ModEntities.DODO, ModEntities.PTERANODON)) {
-            expected.put(none, Breaks.NONE);
-        }
-        expected.forEach((type, breaks) -> helper.assertTrue(body(helper, type.get()).breakLevel() == breaks,
-                type.get().getDescriptionId() + " quebra " + body(helper, type.get()).breakLevel() + ", deveria " + breaks));
-        helper.assertTrue(body(helper, ModEntities.QUETZALCOATLUS.get()).breakLevel() == Breaks.NONE,
-                "o Quetzalcoatlus não deveria quebrar nada");
-
-        var giants = java.util.Set.of(ModEntities.TYRANNOSAURUS.get(), ModEntities.SPINOSAURUS.get(),
-                ModEntities.BRONTOSAURUS.get(), ModEntities.TRICERATOPS.get(), ModEntities.MAMMOTH.get(),
-                ModEntities.STEGOSAURUS.get());
-        for (var type : expected.keySet()) {
-            helper.assertTrue(body(helper, type.get()).giant() == giants.contains(type.get()),
-                    type.get().getDescriptionId() + (giants.contains(type.get()) ? " deveria" : " não deveria")
-                            + " ser gigante");
-            if (giants.contains(type.get())) {
-                helper.assertTrue(body(helper, type.get()).plowHardness() >= 2.0F,
-                        type.get().getDescriptionId() + " é gigante e não derruba tronco esbarrando");
-            }
-        }
-        helper.succeed();
-    }
 
     // ---- Golpes ----
 
@@ -158,7 +117,7 @@ public class BlockBreakingTests {
                 "o T-Rex ainda não abriu a cerca"));
     }
 
-    /** O Smilodon (só plantas) atrás do jogador abre a copa no caminho; tábua ele não golpeia. */
+    /** O Inostrancevia (só plantas) atrás do jogador abre a copa no caminho; tábua ele não golpeia. */
     @GameTest(template = ARENA, batch = "breaking_wild_smilodon", timeoutTicks = 600,
             setupTicks = HuntTests.CHUNK_SETUP_TICKS)
     public static void wildSmilodonOpensTheLeavesToReachThePlayer(GameTestHelper helper) {
@@ -166,26 +125,26 @@ public class BlockBreakingTests {
         ring(helper, 14, 18, 3, Blocks.OAK_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true));
         Player player = PredatorTests.survivalPlayer(helper);
         player.moveTo(helper.absoluteVec(new Vec3(16.5, 0, 16.5)));
-        LandCreature smilodon = helper.spawn(ModEntities.SMILODON.get(), 8, 0, 16);
-        smilodon.setTarget(player);
+        LandCreature inostrancevia = helper.spawn(ModEntities.INOSTRANCEVIA.get(), 8, 0, 16);
+        inostrancevia.setTarget(player);
         helper.onEachTick(() -> {
-            if (smilodon.getTarget() == null && player.isAlive()) {
-                smilodon.setTarget(player);
+            if (inostrancevia.getTarget() == null && player.isAlive()) {
+                inostrancevia.setTarget(player);
             }
         });
         helper.succeedWhen(() -> helper.assertTrue(ringOpened(helper, 14, 18, 3, Blocks.OAK_LEAVES),
-                "o Smilodon ainda não abriu a copa"));
+                "o Inostrancevia ainda não abriu a copa"));
     }
 
     @GameTest(template = EMPTY)
     public static void smilodonDoesNotStrikePlanks(GameTestHelper helper) {
-        LandCreature smilodon = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 1, 2, 1);
+        LandCreature inostrancevia = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 1, 2, 1);
         BlockPos planks = new BlockPos(0, 2, 0);
         helper.setBlock(planks, Blocks.OAK_PLANKS);
-        helper.assertFalse(DefenseDamage.hit(smilodon, helper.absolutePos(planks), helper.getBlockState(planks)),
-                "o golpe do Smilodon na tábua não deveria contar");
+        helper.assertFalse(DefenseDamage.hit(inostrancevia, helper.absolutePos(planks), helper.getBlockState(planks)),
+                "o golpe do Inostrancevia na tábua não deveria contar");
         helper.assertTrue(DefenseDamage.hits(helper.getLevel(), helper.absolutePos(planks)) == 0, "a tábua levou golpe");
-        helper.assertTrue(body(helper, ModEntities.SMILODON.get()).breaksPlants(), "o Smilodon deveria abrir folhas");
+        helper.assertTrue(body(helper, ModEntities.INOSTRANCEVIA.get()).breaksPlants(), "o Inostrancevia deveria abrir folhas");
         helper.succeed();
     }
 

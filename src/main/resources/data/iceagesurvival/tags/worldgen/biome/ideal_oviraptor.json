@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "iceagesurvival:fern_prairie",
+    "iceagesurvival:mist_marsh",
+    "minecraft:savanna",
+    "minecraft:savanna_plateau",
+    "minecraft:swamp"
+  ]
+}

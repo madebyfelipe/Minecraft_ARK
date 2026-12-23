@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "iceagesurvival:dense_jungle",
+    "iceagesurvival:dark_shore",
+    "iceagesurvival:mist_marsh",
+    "minecraft:jungle",
+    "minecraft:sparse_jungle",
+    "minecraft:beach",
+    "minecraft:forest"
+  ]
+}

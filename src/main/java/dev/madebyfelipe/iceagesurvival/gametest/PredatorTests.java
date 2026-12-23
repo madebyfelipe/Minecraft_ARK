@@ -98,8 +98,8 @@ public class PredatorTests {
 
     private static final net.minecraft.tags.TagKey<EntityType<?>> REX_PREY = net.minecraft.tags.TagKey.create(
             net.minecraft.core.registries.Registries.ENTITY_TYPE, IceAgeSurvival.id("tyrannosaurus_prey"));
-    private static final net.minecraft.tags.TagKey<EntityType<?>> WOLF_PREY = net.minecraft.tags.TagKey.create(
-            net.minecraft.core.registries.Registries.ENTITY_TYPE, IceAgeSurvival.id("dire_wolf_prey"));
+    private static final net.minecraft.tags.TagKey<EntityType<?>> RAPTOR_PREY = net.minecraft.tags.TagKey.create(
+            net.minecraft.core.registries.Registries.ENTITY_TYPE, IceAgeSurvival.id("velociraptor_prey"));
 
     @GameTest(template = ARENA, batch = "rex_prey", setupTicks = HuntTests.CHUNK_SETUP_TICKS)
     public static void rexOnlyHuntsABrontosaurusOutOfItsHerd(GameTestHelper helper) {
@@ -114,24 +114,24 @@ public class PredatorTests {
     }
 
     @GameTest(template = ARENA)
-    public static void wolfPackHuntsAMammothTogether(GameTestHelper helper) {
-        LandCreature first = helper.spawnWithNoFreeWill(ModEntities.DIRE_WOLF.get(), 2, 0, 2);
-        LandCreature second = helper.spawnWithNoFreeWill(ModEntities.DIRE_WOLF.get(), 4, 0, 2);
-        LandCreature mammoth = helper.spawnWithNoFreeWill(ModEntities.MAMMOTH.get(), 14, 0, 14);
-        helper.spawnWithNoFreeWill(ModEntities.MAMMOTH.get(), 16, 0, 14);
-        helper.assertTrue(HuntGoal.isPrey(first, mammoth, WOLF_PREY), "mamute é presa da matilha");
-        first.setTarget(mammoth);
-        first.rallyPack(mammoth);
-        helper.assertTrue(second.getTarget() == mammoth, "o resto da matilha não partiu atrás da presa");
+    public static void raptorPackHuntsATriceratopsTogether(GameTestHelper helper) {
+        LandCreature first = helper.spawnWithNoFreeWill(ModEntities.VELOCIRAPTOR.get(), 2, 0, 2);
+        LandCreature second = helper.spawnWithNoFreeWill(ModEntities.VELOCIRAPTOR.get(), 4, 0, 2);
+        LandCreature trike = helper.spawnWithNoFreeWill(ModEntities.TRICERATOPS.get(), 14, 0, 14);
+        helper.spawnWithNoFreeWill(ModEntities.TRICERATOPS.get(), 16, 0, 14);
+        helper.assertTrue(HuntGoal.isPrey(first, trike, RAPTOR_PREY), "tricerátopo é presa do bando");
+        first.setTarget(trike);
+        first.rallyPack(trike);
+        helper.assertTrue(second.getTarget() == trike, "o resto do bando não partiu atrás da presa");
         helper.succeed();
     }
 
     @GameTest(template = ARENA)
     public static void predatorsLeaveTamedCreaturesAlone(GameTestHelper helper) {
         LandCreature rex = helper.spawnWithNoFreeWill(ModEntities.TYRANNOSAURUS.get(), 2, 0, 2);
-        LandCreature mammoth = helper.spawnWithNoFreeWill(ModEntities.MAMMOTH.get(), 14, 0, 14);
-        mammoth.tame(helper.makeMockPlayer());
-        helper.assertFalse(HuntGoal.isPrey(rex, mammoth, REX_PREY), "T-Rex caçando mamute domesticado");
+        LandCreature trike = helper.spawnWithNoFreeWill(ModEntities.TRICERATOPS.get(), 14, 0, 14);
+        trike.tame(helper.makeMockPlayer());
+        helper.assertFalse(HuntGoal.isPrey(rex, trike, REX_PREY), "T-Rex caçando tricerátopo domesticado");
         helper.succeed();
     }
 
@@ -184,11 +184,6 @@ public class PredatorTests {
     @GameTest(template = ARENA, batch = "predator_3", timeoutTicks = 400)
     public static void allosaurusHuntsThePlayer(GameTestHelper helper) {
         huntsThePlayer(helper, ModEntities.ALLOSAURUS.get());
-    }
-
-    @GameTest(template = ARENA, batch = "predator_4", timeoutTicks = 400)
-    public static void direbearHuntsThePlayer(GameTestHelper helper) {
-        huntsThePlayer(helper, ModEntities.DIREBEAR.get());
     }
 
     @GameTest(template = ARENA, batch = "predator_5", timeoutTicks = 400)
@@ -245,21 +240,21 @@ public class PredatorTests {
         });
     }
 
-    /** Jogador de costas: o Smilodon espreita, devagar, e só dá o bote quando chega perto. */
-    @GameTest(template = ARENA, batch = "smilodon_stalk", timeoutTicks = 400)
+    /** Jogador de costas: o Inostrancevia espreita, devagar, e só dá o bote quando chega perto. */
+    @GameTest(template = ARENA, batch = "inostrancevia_stalk", timeoutTicks = 400)
     public static void smilodonStalksAPlayerWhoIsNotLooking(GameTestHelper helper) {
         HuntTests.clearStrays(helper);
-        LandCreature smilodon = helper.spawn(ModEntities.SMILODON.get(), 6, 0, 2);
+        LandCreature inostrancevia = helper.spawn(ModEntities.INOSTRANCEVIA.get(), 6, 0, 2);
         Player player = survivalPlayer(helper);
         player.moveTo(helper.absoluteVec(new Vec3(6.5, 0, 20.5)));
-        // Olha sempre para o lado oposto ao Smilodon.
+        // Olha sempre para o lado oposto ao Inostrancevia.
         helper.onEachTick(() -> player.lookAt(EntityAnchorArgument.Anchor.EYES,
-                player.getEyePosition().scale(2.0).subtract(smilodon.getEyePosition())));
-        smilodon.setTarget(player);
-        helper.runAtTickTime(20, () -> helper.assertTrue(smilodon.isStalking(), "deveria estar espreitando"));
+                player.getEyePosition().scale(2.0).subtract(inostrancevia.getEyePosition())));
+        inostrancevia.setTarget(player);
+        helper.runAtTickTime(20, () -> helper.assertTrue(inostrancevia.isStalking(), "deveria estar espreitando"));
         helper.onEachTick(() -> {
             if (player.getHealth() < player.getMaxHealth()) {
-                helper.assertFalse(smilodon.isStalking(), "mordeu ainda espreitando");
+                helper.assertFalse(inostrancevia.isStalking(), "mordeu ainda espreitando");
                 helper.succeed();
             }
         });
@@ -268,20 +263,20 @@ public class PredatorTests {
     /** Jogador olhando para ele: acaba a espreita e vem o bote. */
     @GameTest(template = ARENA, batch = "predator_8", timeoutTicks = 100)
     public static void smilodonPouncesWhenSeen(GameTestHelper helper) {
-        LandCreature smilodon = helper.spawn(ModEntities.SMILODON.get(), 6, 0, 2);
+        LandCreature inostrancevia = helper.spawn(ModEntities.INOSTRANCEVIA.get(), 6, 0, 2);
         Player player = survivalPlayer(helper);
         player.moveTo(helper.absoluteVec(new Vec3(6.5, 0, 20.5)));
-        helper.onEachTick(() -> player.lookAt(EntityAnchorArgument.Anchor.EYES, smilodon.getEyePosition()));
-        smilodon.setTarget(player);
+        helper.onEachTick(() -> player.lookAt(EntityAnchorArgument.Anchor.EYES, inostrancevia.getEyePosition()));
+        inostrancevia.setTarget(player);
         helper.runAtTickTime(10, () -> {
-            helper.assertFalse(smilodon.isStalking(), "visto, deveria ter partido para o ataque");
-            helper.assertTrue(smilodon.getTarget() == player, "perdeu o alvo");
+            helper.assertFalse(inostrancevia.isStalking(), "visto, deveria ter partido para o ataque");
+            helper.assertTrue(inostrancevia.getTarget() == player, "perdeu o alvo");
             helper.succeed();
         });
     }
 
     @GameTest(template = ARENA, batch = "predator_9", timeoutTicks = 400)
     public static void smilodonHuntsThePlayer(GameTestHelper helper) {
-        huntsThePlayer(helper, ModEntities.SMILODON.get());
+        huntsThePlayer(helper, ModEntities.INOSTRANCEVIA.get());
     }
 }

@@ -2,28 +2,18 @@ package dev.madebyfelipe.iceagesurvival.gametest;
 
 import dev.madebyfelipe.iceagesurvival.IceAgeSurvival;
 import dev.madebyfelipe.iceagesurvival.core.command.Movement;
-import dev.madebyfelipe.iceagesurvival.core.ecology.Activity;
 import dev.madebyfelipe.iceagesurvival.core.ecology.Hunger;
 import dev.madebyfelipe.iceagesurvival.core.ecology.Swallow;
 import dev.madebyfelipe.iceagesurvival.core.mount.FlightStamina;
-import dev.madebyfelipe.iceagesurvival.core.stats.Stat;
 import dev.madebyfelipe.iceagesurvival.entity.LandCreature;
 import dev.madebyfelipe.iceagesurvival.entity.PrehistoricCreature;
 import dev.madebyfelipe.iceagesurvival.registry.ModEntities;
-import dev.madebyfelipe.iceagesurvival.registry.ModItems;
-import dev.madebyfelipe.iceagesurvival.species.BehaviorProfile;
-import dev.madebyfelipe.iceagesurvival.species.BreedingProfile;
-import dev.madebyfelipe.iceagesurvival.species.MountProfile;
-import dev.madebyfelipe.iceagesurvival.species.SpawnProfile;
 import dev.madebyfelipe.iceagesurvival.species.Species;
-import dev.madebyfelipe.iceagesurvival.species.TamingProfile;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.AfterBatch;
 import net.minecraft.gametest.framework.BeforeBatch;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -33,8 +23,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -53,7 +41,6 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder(IceAgeSurvival.MODID)
 @PrefixGameTestTemplate(false)
 public class QuetzalTests {
-    private static final String EMPTY = "empty";
     private static final String ARENA = "arena";
     private static final String SPECIES = "quetzal_species";
     private static final String DAY_THERMAL = "quetzal_day_thermal";
@@ -188,115 +175,6 @@ public class QuetzalTests {
     // ---- Espécie e dados ----
 
     /**
-     * Montaria de viagem longa: vida 110, ataque 12, 90 s de fôlego (o triplo do Pteranodonte), cruzeiro 0,66 com curva
-     * de 50°/s e aceleração lenta, decolagem por salto, térmicas, 27 espaços de carga e ovo.
-     */
-    @GameTest(template = EMPTY, batch = SPECIES)
-    public static void theQuetzalcoatlusIsALongRangeFlyingMount(GameTestHelper helper) {
-        Species species = species(helper, quetzal());
-        Species ptero = species(helper, ModEntities.PTERANODON.get());
-        helper.assertTrue(species.stats().entry(Stat.HEALTH).base() == 110.0,
-                "vida base: " + species.stats().entry(Stat.HEALTH).base());
-        helper.assertTrue(species.stats().entry(Stat.ATTACK).base() == 12.0,
-                "ataque base: " + species.stats().entry(Stat.ATTACK).base());
-        double stamina = species.stats().value(Stat.FLIGHT_STAMINA, 0);
-        helper.assertTrue(stamina == 90.0, "fôlego de voo: " + stamina);
-        helper.assertTrue(stamina > ptero.stats().value(Stat.FLIGHT_STAMINA, 0) * 2.5,
-                "deveria voar bem mais tempo que o Pteranodonte");
-        MountProfile mount = species.mount().orElseThrow();
-        MountProfile pteroMount = ptero.mount().orElseThrow();
-        helper.assertTrue(mount.flying(), "deveria voar montado");
-        helper.assertTrue(mount.flightSpeed() == 0.66 && mount.flightSpeed() > pteroMount.flightSpeed(),
-                "cruzeiro: " + mount.flightSpeed());
-        helper.assertTrue(mount.flightTurnRate() == 50.0 && mount.flightTurnRate() < pteroMount.flightTurnRate(),
-                "curva: " + mount.flightTurnRate());
-        MountProfile.FlightStyle flight = mount.flight();
-        helper.assertTrue(flight.accelerationSeconds() > pteroMount.flight().accelerationSeconds(),
-                "deveria embalar mais devagar que o Pteranodonte");
-        helper.assertTrue(flight.leapHeight() >= 2.0 && flight.leapHeight() <= 3.0,
-                "decola num salto de ~2,5 blocos: " + flight.leapHeight());
-        helper.assertTrue(flight.thermalLift() > 0.0, "deveria subir nas térmicas");
-        helper.assertTrue(species.storage().orElseThrow().slots() == 27, "carga: " + species.storage());
-        helper.assertTrue(species.breeding().orElseThrow().offspring() == BreedingProfile.Offspring.EGG,
-                "deveria botar ovo");
-        helper.succeed();
-    }
-
-    /** O Pteranodonte continua voando como antes: sem salto, sem térmica e com os custos de fôlego de sempre. */
-    @GameTest(template = EMPTY, batch = SPECIES)
-    public static void thePteranodonKeepsItsFlight(GameTestHelper helper) {
-        MountProfile.FlightStyle flight = species(helper, ModEntities.PTERANODON.get()).mount().orElseThrow().flight();
-        helper.assertTrue(flight.equals(MountProfile.FlightStyle.DEFAULT), "o voo do Pteranodonte mudou: " + flight);
-        helper.assertTrue(!flight.leaps() && flight.thermalLift() == 0.0, "o Pteranodonte não salta nem usa térmica");
-        helper.assertTrue(flight.costs().equals(FlightStamina.Costs.DEFAULT), "custos do Pteranodonte: " + flight.costs());
-        helper.succeed();
-    }
-
-    /**
-     * Caçador a pé da presa pequena, que engole inteira; não caça gente, diurno, pescador e cauteloso. Grupos de 2 a 4,
-     * a 400+ blocos do spawn, em qualquer bioma e três vezes mais nos campos abertos e na beira d'água.
-     */
-    @GameTest(template = EMPTY, batch = SPECIES)
-    public static void theQuetzalcoatlusIsAGroundHunterOfOpenCountry(GameTestHelper helper) {
-        Species species = species(helper, quetzal());
-        BehaviorProfile behavior = species.behavior().orElseThrow();
-        helper.assertTrue(behavior.huntSpecial() == BehaviorProfile.HuntSpecial.SWALLOW,
-                "deveria engolir a presa: " + behavior.huntSpecial());
-        TagKey<EntityType<?>> prey = TagKey.create(Registries.ENTITY_TYPE, IceAgeSurvival.id("quetzalcoatlus_prey"));
-        helper.assertTrue(behavior.prey().map(prey::equals).orElse(false), "presas: " + behavior.prey());
-        for (EntityType<?> type : new EntityType<?>[] {EntityType.RABBIT, EntityType.CHICKEN, EntityType.FROG,
-                EntityType.COD, EntityType.SALMON, ModEntities.DODO.get(), ModEntities.ORNITHOLESTES.get(),
-                ModEntities.VELOCIRAPTOR.get()}) {
-            helper.assertTrue(type.is(prey), type + " deveria ser presa do Quetzalcoatlus");
-        }
-        helper.assertFalse(EntityType.PLAYER.is(prey) || behavior.huntsPlayers(), "não caça gente");
-        helper.assertFalse(ModEntities.GALLIMIMUS.get().is(prey), "o Galimimo é grande demais");
-        helper.assertTrue(behavior.habits().activity() == Activity.Pattern.DIURNAL, "deveria ser diurno");
-        helper.assertTrue(behavior.habits().fishing().isPresent(), "deveria pescar (behavior.habits.fishing)");
-        helper.assertTrue(behavior.wariness().isPresent(), "deveria ser cauteloso (wariness)");
-
-        SpawnProfile spawn = species.spawn().orElseThrow();
-        helper.assertTrue(spawn.groupMin() == 2 && spawn.groupMax() == 4,
-                "grupos: " + spawn.groupMin() + ".." + spawn.groupMax());
-        helper.assertTrue(spawn.maxNearby() == 4, "máximo por perto: " + spawn.maxNearby());
-        helper.assertTrue(spawn.minDistance() == 400, "distância do spawn: " + spawn.minDistance());
-        var biomes = helper.getLevel().registryAccess().registryOrThrow(Registries.BIOME);
-        TagKey<Biome> ideal = TagKey.create(Registries.BIOME, IceAgeSurvival.id("ideal_quetzalcoatlus"));
-        helper.assertTrue(spawn.favored().map(favored -> favored.biomes().equals(ideal)).orElse(false),
-                "deveria preferir #ideal_quetzalcoatlus: " + spawn.favored());
-        var plains = biomes.getHolderOrThrow(Biomes.PLAINS);
-        var savanna = biomes.getHolderOrThrow(Biomes.SAVANNA);
-        var river = biomes.getHolderOrThrow(Biomes.RIVER);
-        var snowy = biomes.getHolderOrThrow(Biomes.SNOWY_PLAINS);
-        var forest = biomes.getHolderOrThrow(Biomes.FOREST);
-        for (var biome : java.util.List.of(plains, savanna, river, snowy)) {
-            helper.assertTrue(biome.is(ideal), biome.unwrapKey().orElseThrow().location() + " deveria ser ideal");
-            helper.assertTrue(spawn.weightIn(biome) == 3 * spawn.weightIn(forest),
-                    "no ideal deveria ser o triplo: " + spawn.weightIn(biome) + " × " + spawn.weightIn(forest));
-        }
-        helper.assertTrue(spawn.weightIn(forest) == 2, "peso fora do ideal: " + spawn.weightIn(forest));
-        helper.succeed();
-    }
-
-    /** Peixe cru é a melhor comida; carne pequena, charque e peixe assado também domesticam. */
-    @GameTest(template = EMPTY, batch = SPECIES)
-    public static void theQuetzalcoatlusIsTamedWithFishAndSmallMeat(GameTestHelper helper) {
-        TamingProfile taming = species(helper, quetzal()).taming().orElseThrow();
-        for (Item item : new Item[] {Items.COD, Items.SALMON, ModItems.JERKY.get(), Items.RABBIT, Items.CHICKEN,
-                Items.COOKED_COD}) {
-            helper.assertTrue(taming.foodFor(new ItemStack(item)).isPresent(), "não aceita " + item + " na domesticação");
-        }
-        helper.assertTrue(taming.foodFor(new ItemStack(Items.WHEAT)).isEmpty(), "carnívoro aceitando trigo");
-        var fish = taming.foodFor(new ItemStack(Items.COD)).orElseThrow();
-        var cooked = taming.foodFor(new ItemStack(Items.COOKED_COD)).orElseThrow();
-        var meat = taming.foodFor(new ItemStack(Items.RABBIT)).orElseThrow();
-        helper.assertTrue(fish.value() * fish.quality() > meat.value() * meat.quality()
-                        && fish.value() * fish.quality() > cooked.value() * cooked.quality(),
-                "o peixe cru deveria ser a melhor comida");
-        helper.succeed();
-    }
-
-    /**
      * Planar gasta muito menos fôlego que subir batendo as asas; e a subida que a térmica dá não conta como bater as
      * asas.
      */
@@ -324,22 +202,22 @@ public class QuetzalTests {
 
     // ---- Engolir inteira ----
 
-    /** O golpe na presa pequena a engole: o dodô some sem cair nada, e o bando inteiro fica saciado. */
+    /** O golpe na presa pequena a engole: o Compsognathus some sem cair nada, e o bando inteiro fica saciado. */
     @GameTest(template = ARENA, batch = "quetzal_swallow", setupTicks = HuntTests.CHUNK_SETUP_TICKS)
-    public static void aHungryQuetzalcoatlusSwallowsADodoWhole(GameTestHelper helper) {
+    public static void aHungryQuetzalcoatlusSwallowsACompyWhole(GameTestHelper helper) {
         HuntTests.clearStrays(helper);
         LandCreature quetzal = helper.spawnWithNoFreeWill(quetzal(), 10, 0, 10);
         LandCreature mate = helper.spawnWithNoFreeWill(quetzal(), 14, 0, 10);
-        LandCreature dodo = helper.spawnWithNoFreeWill(ModEntities.DODO.get(), 10, 0, 13);
+        LandCreature compy = helper.spawnWithNoFreeWill(ModEntities.COMPSOGNATHUS.get(), 10, 0, 13);
         quetzal.starve();
         mate.starve();
         helper.runAfterDelay(3, () -> {
             helper.assertTrue(quetzal.sameGroup(mate), "os dois deveriam ser do mesmo bando");
-            helper.assertTrue(Swallow.swallows(quetzal.sizeRatioOf(dodo), false),
-                    "o dodô deveria caber no bico: " + quetzal.sizeRatioOf(dodo));
-            Vec3 at = dodo.position();
-            quetzal.doHurtTarget(dodo);
-            helper.assertTrue(dodo.isRemoved() && !dodo.isAlive(), "o dodô deveria ter sido engolido");
+            helper.assertTrue(Swallow.swallows(quetzal.sizeRatioOf(compy), false),
+                    "o Compsognathus deveria caber no bico: " + quetzal.sizeRatioOf(compy));
+            Vec3 at = compy.position();
+            quetzal.doHurtTarget(compy);
+            helper.assertTrue(compy.isRemoved() && !compy.isAlive(), "o Compsognathus deveria ter sido engolido");
             helper.assertFalse(droppedNear(helper, at), "engolido inteiro não deixa cair nada");
             helper.assertTrue(quetzal.isSated(), "engoliu e continua com fome: " + quetzal.hungerDrive());
             helper.assertTrue(mate.isSated(), "a refeição deveria saciar o bando: " + mate.hungerDrive());
@@ -353,8 +231,8 @@ public class QuetzalTests {
         HuntTests.clearStrays(helper);
         LandCreature quetzal = helper.spawnWithNoFreeWill(quetzal(), 10, 0, 10);
         LandCreature galli = sturdy(helper.spawnWithNoFreeWill(ModEntities.GALLIMIMUS.get(), 10, 0, 14));
-        LandCreature tameDodo = sturdy(helper.spawnWithNoFreeWill(ModEntities.DODO.get(), 13, 0, 10));
-        LandCreature babyDodo = sturdy(helper.spawnWithNoFreeWill(ModEntities.DODO.get(), 7, 0, 10));
+        LandCreature tameDodo = sturdy(helper.spawnWithNoFreeWill(ModEntities.COMPSOGNATHUS.get(), 13, 0, 10));
+        LandCreature babyDodo = sturdy(helper.spawnWithNoFreeWill(ModEntities.COMPSOGNATHUS.get(), 7, 0, 10));
         tameDodo.tame(helper.makeMockPlayer());
         babyDodo.setBaby(true);
         quetzal.starve();

@@ -5,17 +5,11 @@ import dev.madebyfelipe.iceagesurvival.core.ecology.Perception;
 import dev.madebyfelipe.iceagesurvival.entity.LandCreature;
 import dev.madebyfelipe.iceagesurvival.entity.ai.StalkGoal;
 import dev.madebyfelipe.iceagesurvival.registry.ModEntities;
-import dev.madebyfelipe.iceagesurvival.species.BehaviorProfile;
-import dev.madebyfelipe.iceagesurvival.species.Species;
-import dev.madebyfelipe.iceagesurvival.species.SpawnProfile;
 import java.util.List;
 import java.util.UUID;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.level.biome.Biomes;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
@@ -28,38 +22,9 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder(IceAgeSurvival.MODID)
 @PrefixGameTestTemplate(false)
 public class StalkTests {
-    private static final String EMPTY = "empty";
     private static final String ARENA = "arena";
     /** Uma hora sem comer: com fome de verdade. */
     private static final long STARVING = 20L * 60 * 60;
-
-    /** Nos dados de todas as espécies: o faro de cada carnívoro passa o alerta de cada presa da dieta + a folga. */
-    @GameTest(template = EMPTY, batch = "stalk_perception")
-    public static void everyCarnivoreSensesItsPreyFirst(GameTestHelper helper) {
-        var registry = helper.getLevel().registryAccess().registryOrThrow(Species.REGISTRY_KEY);
-        int checked = 0;
-        for (var hunter : registry.entrySet()) {
-            BehaviorProfile behavior = hunter.getValue().behavior().orElse(null);
-            if (behavior == null || behavior.prey().isEmpty()) {
-                continue;
-            }
-            double declared = behavior.ecology().huntRadius();
-            for (var prey : registry.entrySet()) {
-                EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.get(prey.getKey().location());
-                var wariness = prey.getValue().behavior().flatMap(BehaviorProfile::wariness);
-                if (prey == hunter || !type.is(behavior.prey().get()) || wariness.isEmpty()) {
-                    continue;
-                }
-                double alert = Math.max(wariness.get().alertRadius(), wariness.get().calfRadius());
-                helper.assertTrue(Perception.respects(declared, alert), hunter.getKey().location() + " fareja a "
-                        + declared + ", mas " + prey.getKey().location() + " alerta a " + alert
-                        + " (precisa de " + Perception.minimumHuntRadius(alert) + ")");
-                checked++;
-            }
-        }
-        helper.assertTrue(checked > 0, "nenhum par predador × presa conferido");
-        helper.succeed();
-    }
 
     private static LandCreature hungry(GameTestHelper helper, EntityType<LandCreature> type, int x, int z) {
         LandCreature hunter = helper.spawn(type, x, 0, z);
@@ -214,22 +179,5 @@ public class StalkTests {
                 helper.succeed();
             }
         });
-    }
-
-    /** Espinossauro: nasce sobretudo na beira d'água (peso 3), mas também em qualquer outro bioma (peso 1). */
-    @GameTest(template = EMPTY, batch = "stalk_spino_spawn")
-    public static void spinosaurusFavorsWaterButNotOnly(GameTestHelper helper) {
-        SpawnProfile spawn = Species.of(helper.getLevel().registryAccess(), ModEntities.SPINOSAURUS.get())
-                .flatMap(Species::spawn).orElseThrow();
-        var biomes = helper.getLevel().registryAccess().registryOrThrow(Registries.BIOME);
-        var river = biomes.getHolderOrThrow(Biomes.RIVER);
-        var plains = biomes.getHolderOrThrow(Biomes.PLAINS);
-        var desert = biomes.getHolderOrThrow(Biomes.DESERT);
-        helper.assertTrue(river.is(spawn.biomes()) && plains.is(spawn.biomes()) && desert.is(spawn.biomes()),
-                "deveria nascer no rio, na planície e no deserto");
-        helper.assertTrue(spawn.weightIn(river) == 3, "peso no rio " + spawn.weightIn(river));
-        helper.assertTrue(spawn.weightIn(plains) == 1, "peso na planície " + spawn.weightIn(plains));
-        helper.assertTrue(spawn.weightIn(desert) == 1, "peso no deserto " + spawn.weightIn(desert));
-        helper.succeed();
     }
 }

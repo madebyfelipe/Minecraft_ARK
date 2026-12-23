@@ -37,13 +37,6 @@
         "value": 20
       },
       {
-        "items": [
-          "iceagesurvival:jerky"
-        ],
-        "value": 25,
-        "quality": 0.9
-      },
-      {
         "items": "#iceagesurvival:taming/raw_red_meat",
         "value": 25,
         "quality": 0.8
@@ -92,22 +85,30 @@
     "diet": [
       {
         "prey": [
-          "minecraft:rabbit"
+          "iceagesurvival:gallimimus",
+          "iceagesurvival:oviraptor",
+          "minecraft:pig",
+          "minecraft:sheep",
+          "minecraft:goat"
         ],
         "preference": 3
       },
       {
         "prey": [
-          "iceagesurvival:dodo",
+          "minecraft:player",
+          "iceagesurvival:compsognathus",
+          "iceagesurvival:ornitholestes",
+          "minecraft:rabbit",
           "minecraft:chicken"
         ],
         "preference": 2
       },
       {
         "prey": [
-          "minecraft:frog",
+          "iceagesurvival:stegosaurus",
+          "iceagesurvival:triceratops",
           "minecraft:fox",
-          "iceagesurvival:ornitholestes"
+          "minecraft:frog"
         ],
         "preference": 1
       }
@@ -133,7 +134,6 @@
     "volume": 1.0
   },
   "breeding": {
-    "offspring": "egg",
     "incubation_seconds": 300,
     "maturation_seconds": 900,
     "cooldown_seconds": 600

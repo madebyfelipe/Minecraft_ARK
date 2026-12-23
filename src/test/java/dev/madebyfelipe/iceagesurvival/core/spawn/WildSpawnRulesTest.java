@@ -126,7 +126,7 @@ class WildSpawnRulesTest {
      */
     @Test
     void fillingTheHerbivoreCapKeepsEverySpecies() {
-        // dodô, Elasmotério, Galimimo, mamute, Brontossauro, Estegossauro, Tricerátopo: peso, bando mín./máx., teto
+        // Compsognathus, Estegossauro, Galimimo, tricerátopo, Brontossauro, Estegossauro, Tricerátopo: peso, bando mín./máx., teto
         int[][] species = {{14, 2, 5, 10}, {12, 1, 1, 1}, {7, 3, 5, 5}, {10, 3, 5, 5}, {6, 2, 4, 4}, {12, 2, 4, 4},
                 {8, 2, 4, 4}};
         int cap = WildSpawnRules.herbivoreCap(36);

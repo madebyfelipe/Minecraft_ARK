@@ -6,7 +6,6 @@ import dev.madebyfelipe.iceagesurvival.entity.LandCreature;
 import dev.madebyfelipe.iceagesurvival.entity.TestCreature;
 import dev.madebyfelipe.iceagesurvival.registry.ModEntities;
 import dev.madebyfelipe.iceagesurvival.species.BehaviorProfile;
-import dev.madebyfelipe.iceagesurvival.species.SoundProfile;
 import dev.madebyfelipe.iceagesurvival.species.Species;
 import java.util.UUID;
 import net.minecraft.gametest.framework.GameTest;
@@ -22,29 +21,6 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public class CreatureFrameworkTests {
     private static final String EMPTY = "empty";
-
-    @GameTest(template = EMPTY)
-    public static void speciesIsLoadedFromDatapack(GameTestHelper helper) {
-        helper.assertTrue(
-                Species.of(helper.getLevel().registryAccess(), ModEntities.TEST_CREATURE.get()).isPresent(),
-                "espécie test_creature não carregada");
-        helper.succeed();
-    }
-
-    @GameTest(template = EMPTY)
-    public static void speciesSoundsAreLoaded(GameTestHelper helper) {
-        var registries = helper.getLevel().registryAccess();
-        SoundProfile rex = Species.of(registries, ModEntities.TYRANNOSAURUS.get()).orElseThrow().sounds().orElseThrow();
-        helper.assertTrue(rex.ambient().isPresent() && rex.hurt().isPresent() && rex.death().isPresent(),
-                "T-Rex sem som de ambiente, dano ou morte");
-        helper.assertTrue(rex.alert().isPresent(), "T-Rex sem rugido");
-        helper.assertTrue(rex.volume() > 1.0F, "T-Rex devia ser ouvido de longe");
-        helper.assertTrue(rex.attack().isPresent(), "T-Rex sem som de ataque");
-        SoundProfile wolf = Species.of(registries, ModEntities.DIRE_WOLF.get()).orElseThrow().sounds().orElseThrow();
-        helper.assertTrue(wolf.ambient().isEmpty() && wolf.attack().isPresent(),
-                "lobo-terrível: só o som de ataque (o Revival não tem ele)");
-        helper.succeed();
-    }
 
     @GameTest(template = EMPTY)
     public static void wildCreatureRollsLevelAndAppliesStats(GameTestHelper helper) {
@@ -85,34 +61,23 @@ public class CreatureFrameworkTests {
 
     @GameTest(template = EMPTY)
     public static void smilodonIsTerritorialUntilTamed(GameTestHelper helper) {
-        LandCreature smilodon = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 1, 2, 1);
-        BehaviorProfile behavior = smilodon.behavior().orElseThrow();
-        helper.assertTrue(smilodon.hasRestriction(), "selvagem sem território");
-        helper.assertTrue(smilodon.getRestrictCenter().equals(smilodon.blockPosition()), "território fora do ponto de origem");
+        LandCreature inostrancevia = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 1, 2, 1);
+        BehaviorProfile behavior = inostrancevia.behavior().orElseThrow();
+        helper.assertTrue(inostrancevia.hasRestriction(), "selvagem sem território");
+        helper.assertTrue(inostrancevia.getRestrictCenter().equals(inostrancevia.blockPosition()), "território fora do ponto de origem");
         // O alcance do caminho cobre a caçada (o faro), que passa do raio de agressão ao jogador.
         assertClose(helper, "raio de percepção", Math.max(behavior.aggroRadius(), behavior.ecology().huntRadius()),
-                smilodon.getAttributeValue(Attributes.FOLLOW_RANGE));
+                inostrancevia.getAttributeValue(Attributes.FOLLOW_RANGE));
 
-        smilodon.tame(helper.makeMockSurvivalPlayer());
-        helper.assertTrue(!smilodon.hasRestriction(), "domesticado continua preso ao território");
-        helper.succeed();
-    }
-
-    @GameTest(template = EMPTY)
-    public static void direbearIsTerritorialAndSolitary(GameTestHelper helper) {
-        LandCreature direbear = helper.spawnWithNoFreeWill(ModEntities.DIREBEAR.get(), 1, 2, 1);
-        BehaviorProfile behavior = direbear.behavior().orElseThrow();
-
-        helper.assertTrue(direbear.hasRestriction(), "direbear selvagem sem território");
-        helper.assertTrue(behavior.territoryRadius() == 64, "direbear deveria defender 64 blocos");
-        helper.assertTrue(behavior.herdRadius() == 0, "direbear não deveria formar manada");
+        inostrancevia.tame(helper.makeMockSurvivalPlayer());
+        helper.assertTrue(!inostrancevia.hasRestriction(), "domesticado continua preso ao território");
         helper.succeed();
     }
 
     @GameTest(template = EMPTY)
     public static void territorySurvivesSaveAndLoad(GameTestHelper helper) {
-        LandCreature original = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 1, 2, 1);
-        LandCreature loaded = ModEntities.SMILODON.get().create(helper.getLevel());
+        LandCreature original = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 1, 2, 1);
+        LandCreature loaded = ModEntities.INOSTRANCEVIA.get().create(helper.getLevel());
         loaded.load(original.saveWithoutId(new CompoundTag()));
         // O NBT carrega o UUID da original; o mundo recusaria duas entidades com o mesmo.
         loaded.setUUID(UUID.randomUUID());

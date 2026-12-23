@@ -1,0 +1,9 @@
+id: oviraptor
+nome: Oviraptor
+selos: Onívoro, Agressivo
+
+O nome quer dizer ladrão de ovos, e é uma injustiça: o primeiro foi achado sobre um ninho que, depois se viu, era de um parente dele. Oviraptorídeos morreram sentados sobre os próprios ovos, braços abertos, chocando como uma ave. Ninho com um adulto em cima não é oportunidade, é aviso.
+
+Tem bico, crista e um palato que esmaga casca dura. Come de tudo: folha, semente, molusco, lagarto.
+
+> Longe do ninho, sai do caminho. Perto dele, avança de asas abertas e não recua. Conte os passos que ele dá para trás; se não der nenhum, você está em cima dos ovos.

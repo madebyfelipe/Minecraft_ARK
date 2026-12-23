@@ -8,9 +8,9 @@ import org.junit.jupiter.api.Test;
 class MountedReachTest {
     @Test
     void biggerMountsReachFarther() {
-        double smilodon = MountedReach.reach(1.3);
+        double inostrancevia = MountedReach.reach(1.3);
         double rex = MountedReach.reach(2.7);
-        assertTrue(smilodon >= 5.0, "Smilodon alcança " + smilodon);
+        assertTrue(inostrancevia >= 5.0, "Inostrancevia alcança " + inostrancevia);
         assertTrue(rex >= 6.8, "T-Rex alcança " + rex);
         assertTrue(MountedReach.breakDepth(2.7) >= 4.5, "T-Rex quebra pouco à frente");
     }

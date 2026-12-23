@@ -72,7 +72,7 @@ public final class HuntChoice {
         }
         // Presa no meio de um grupo que se defende junto e pesa (a manada com defesa em grupo, o jogador com os
         // aliados): o caçador solitário não arrisca; o bando, sim. Grupo miúdo para ele (porte somado abaixo de
-        // SOLO_GROUP_RISK: os dodôs para o T-Rex) é presa — antes o solitário descartava toda presa de manada e o
+        // SOLO_GROUP_RISK: os Compsognathus para o T-Rex) é presa — antes o solitário descartava toda presa de manada e o
         // T-Rex com fome passava por eles (2026-10-03).
         if (!prey.isolated() && !prey.baby() && pack <= 1 && prey.defenders() > 1 && defended >= SOLO_GROUP_RISK) {
             return -1.0;
@@ -92,7 +92,7 @@ public final class HuntChoice {
         // Mais perto, melhor: perde até 1 ponto na borda do raio.
         score -= prey.distance() / Math.max(1.0, huntRadius);
         // Não vetada, nunca abaixo do mínimo: a de preferência 0 é o último recurso, não presa proibida (a nota dela
-        // ficava negativa e o T-Rex faminto nunca pegava um dodô).
+        // ficava negativa e o T-Rex faminto nunca pegava um Compsognathus).
         return Math.max(MIN_VALID_SCORE, score);
     }
 

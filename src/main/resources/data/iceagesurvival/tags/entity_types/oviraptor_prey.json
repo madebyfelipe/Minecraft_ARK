@@ -1,0 +1,20 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:sheep",
+    "minecraft:pig",
+    "minecraft:goat",
+    "minecraft:cow",
+    "minecraft:horse",
+    "minecraft:donkey",
+    "minecraft:llama",
+    "minecraft:rabbit",
+    "minecraft:chicken",
+    "minecraft:villager",
+    "minecraft:wandering_trader",
+    "iceagesurvival:compsognathus",
+    "iceagesurvival:gallimimus",
+    "iceagesurvival:velociraptor",
+    "iceagesurvival:ornitholestes"
+  ]
+}

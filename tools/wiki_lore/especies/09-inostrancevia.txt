@@ -1,0 +1,11 @@
+id: inostrancevia
+nome: Inostrancevia
+selos: Carnívoro, Montável, Agressivo
+
+Não é dinossauro. É muito mais velho que qualquer um deles: viveu no fim do Permiano, uns duzentos e cinquenta milhões de anos atrás, e está mais perto da nossa linhagem que da dos répteis. Que o portal tenha puxado um deles para cá diz muito sobre o tamanho do estrago.
+
+É um gorgonopsídeo do porte de um urso, com caninos do comprimento da minha mão. As pernas ficam quase embaixo do corpo, mas não é bicho de corrida longa: chega perto encoberto, dá uma arrancada curta, morde fundo e segura. Se a primeira investida falha, desiste cedo.
+
+Anda sozinho, ou em casal, pelo terreno quebrado das cinzas e pela mata alta.
+
+> Evita água funda. Um rio largo é um bom lugar para esperar que ele perca o interesse.

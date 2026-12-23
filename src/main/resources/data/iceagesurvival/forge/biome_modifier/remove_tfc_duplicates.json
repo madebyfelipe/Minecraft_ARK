@@ -1,5 +1,0 @@
-{
-  "type": "forge:remove_spawns",
-  "biomes": "#iceagesurvival:tfc_biomes",
-  "entity_types": "#iceagesurvival:tfc_duplicates"
-}

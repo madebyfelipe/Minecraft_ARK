@@ -127,7 +127,6 @@
     "volume": 1.6
   },
   "breeding": {
-    "offspring": "egg",
     "incubation_seconds": 900,
     "maturation_seconds": 3600,
     "cooldown_seconds": 1800

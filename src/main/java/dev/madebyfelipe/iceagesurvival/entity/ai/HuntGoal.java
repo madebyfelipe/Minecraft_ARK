@@ -24,7 +24,7 @@ import net.minecraft.world.entity.player.Player;
  *   <li>Faminto, procura pelo faro em todo o {@code hunt_radius} (não precisa ver a presa);
  *       oportunista, só pega presa fácil e perto; saciado, descansa.</li>
  *   <li>Nunca caça criatura domesticada: os animais da base do jogador não viram comida.</li>
- *   <li>Caçador de bando arrasta o bando, e o bando encara presa maior (a manada de mamutes).</li>
+ *   <li>Caçador de bando arrasta o bando, e o bando encara presa maior (a manada de tricerátopos).</li>
  *   <li>A presa e a manada dela ficam sabendo ({@link PrehistoricCreature#onHunted}) e disparam — quem
  *       espreita ({@link StalkGoal}) só se revela no bote.</li>
  *   <li>A perseguição tem fôlego ({@code chase_seconds}) e alcance: a presa que abre

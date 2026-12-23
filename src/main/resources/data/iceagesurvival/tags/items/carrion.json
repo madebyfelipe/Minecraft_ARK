@@ -6,7 +6,6 @@
     "minecraft:mutton",
     "minecraft:chicken",
     "minecraft:rabbit",
-    "minecraft:rotten_flesh",
-    "iceagesurvival:dodo_meat"
+    "minecraft:rotten_flesh"
   ]
 }

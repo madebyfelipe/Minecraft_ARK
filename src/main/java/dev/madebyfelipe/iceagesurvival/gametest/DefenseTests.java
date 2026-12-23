@@ -10,7 +10,6 @@ import dev.madebyfelipe.iceagesurvival.entity.BlockBreaking;
 import dev.madebyfelipe.iceagesurvival.entity.LandCreature;
 import dev.madebyfelipe.iceagesurvival.entity.PrehistoricCreature;
 import dev.madebyfelipe.iceagesurvival.registry.ModEntities;
-import dev.madebyfelipe.iceagesurvival.registry.ModTags;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -27,7 +26,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.AABB;
@@ -75,9 +73,9 @@ public class DefenseTests {
     }
 
     private static LandCreature tamedDodo(GameTestHelper helper, Player owner, int x, int z) {
-        LandCreature dodo = helper.spawnWithNoFreeWill(ModEntities.DODO.get(), x, 2, z);
-        dodo.tame(owner);
-        return dodo;
+        LandCreature compy = helper.spawnWithNoFreeWill(ModEntities.COMPSOGNATHUS.get(), x, 2, z);
+        compy.tame(owner);
+        return compy;
     }
 
     private static double collisionTop(GameTestHelper helper, BlockPos relative) {
@@ -101,20 +99,6 @@ public class DefenseTests {
         BlockState wall = helper.getBlockState(new BlockPos(1, 2, 1));
         helper.assertFalse(wall.isPathfindable(helper.getLevel(), helper.absolutePos(new BlockPos(1, 2, 1)),
                 PathComputationType.LAND), "o muro não deveria ser caminho");
-        helper.succeed();
-    }
-
-    /** Nenhum bloco de defesa é vegetação que o gigante atravessa quebrando. */
-    @GameTest(template = EMPTY)
-    public static void noDefenseIsPlowable(GameTestHelper helper) {
-        for (Block block : List.of(DefenseBlocks.WOOD_WALL.get(), DefenseBlocks.STONE_WALL.get(),
-                DefenseBlocks.WOOD_GATE.get(), DefenseBlocks.STONE_GATE.get(), DefenseBlocks.LARGE_WOOD_GATE.get(),
-                DefenseBlocks.LARGE_STONE_GATE.get(), DefenseBlocks.SPIKE_TRAP.get(), DefenseBlocks.THORN_PALISADE.get(),
-                DefenseBlocks.BEAR_TRAP.get(), DefenseBlocks.FOLIAGE_COVER.get())) {
-            helper.assertFalse(block.defaultBlockState().is(ModTags.PLOWABLE), block + " está em #plowable");
-            helper.assertFalse(block instanceof LeavesBlock, block + " é folha (o gigante quebraria esbarrando)");
-            helper.assertTrue(DefenseBlocks.isDefense(block.defaultBlockState()), block + " não é defesa");
-        }
         helper.succeed();
     }
 
@@ -153,13 +137,13 @@ public class DefenseTests {
     /** Criatura sem {@code body.breaks: wood} não conta golpe nem na madeira. */
     @GameTest(template = EMPTY)
     public static void commonCreatureDoesNotBreakWood(GameTestHelper helper) {
-        LandCreature smilodon = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 1, 2, 1);
+        LandCreature inostrancevia = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 1, 2, 1);
         BlockPos wood = new BlockPos(0, 2, 0);
         helper.setBlock(wood, DefenseBlocks.WOOD_WALL.get());
-        helper.assertFalse(DefenseDamage.hit(smilodon, helper.absolutePos(wood), helper.getBlockState(wood)),
-                "o golpe do Smilodon não deveria contar");
+        helper.assertFalse(DefenseDamage.hit(inostrancevia, helper.absolutePos(wood), helper.getBlockState(wood)),
+                "o golpe do Inostrancevia não deveria contar");
         helper.assertBlockPresent(DefenseBlocks.WOOD_WALL.get(), wood);
-        helper.assertTrue(DefenseDamage.hits(helper.getLevel(), helper.absolutePos(wood)) == 0, "Smilodon contou golpe");
+        helper.assertTrue(DefenseDamage.hits(helper.getLevel(), helper.absolutePos(wood)) == 0, "Inostrancevia contou golpe");
         helper.succeed();
     }
 

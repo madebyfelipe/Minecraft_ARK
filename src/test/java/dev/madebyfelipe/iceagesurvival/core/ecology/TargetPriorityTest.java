@@ -29,7 +29,7 @@ class TargetPriorityTest {
     @Test
     void aSmallDistantCreatureDoesNotOutrankThePlayerAttackingNow() {
         double player = TargetPriority.danger(1.0, 1, true, 2.0);
-        double dodo = TargetPriority.danger(0.3, 1, false, 14.0);
-        assertTrue(!TargetPriority.outranks(dodo, player));
+        double compy = TargetPriority.danger(0.3, 1, false, 14.0);
+        assertTrue(!TargetPriority.outranks(compy, player));
     }
 }

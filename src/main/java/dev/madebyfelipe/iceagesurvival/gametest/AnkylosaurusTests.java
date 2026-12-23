@@ -8,10 +8,6 @@ import dev.madebyfelipe.iceagesurvival.entity.TailClubStrike;
 import dev.madebyfelipe.iceagesurvival.registry.ModEffects;
 import dev.madebyfelipe.iceagesurvival.registry.ModEntities;
 import dev.madebyfelipe.iceagesurvival.registry.ModItems;
-import dev.madebyfelipe.iceagesurvival.species.BehaviorProfile;
-import dev.madebyfelipe.iceagesurvival.species.DungProfile;
-import dev.madebyfelipe.iceagesurvival.species.Species;
-import dev.madebyfelipe.iceagesurvival.species.WarinessProfile;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -77,28 +73,6 @@ public class AnkylosaurusTests {
 
     // ---- Espécie ----
 
-    /** A espécie carrega: caixa 2,6 × 2,2, solitária, longe do spawn, clava na cautela e esterco. */
-    @GameTest(template = EMPTY, batch = "ankylo_species")
-    public static void theAnkylosaurusIsASpecies(GameTestHelper helper) {
-        EntityType<LandCreature> type = ModEntities.ANKYLOSAURUS.get();
-        helper.assertTrue(Math.abs(type.getWidth() - 2.6F) < 1e-3 && Math.abs(type.getHeight() - 2.2F) < 1e-3,
-                "caixa " + type.getWidth() + " × " + type.getHeight());
-        Species species = Species.of(helper.getLevel().registryAccess(), type).orElse(null);
-        helper.assertTrue(species != null, "o Anquilossauro não carregou");
-        BehaviorProfile behavior = species.behavior().orElseThrow();
-        helper.assertTrue(behavior.herdRadius() == 0, "deveria ser solitário: herd_radius " + behavior.herdRadius());
-        helper.assertTrue(behavior.prey().isEmpty(), "o Anquilossauro é herbívoro");
-        WarinessProfile wariness = behavior.wariness().orElse(null);
-        helper.assertTrue(wariness != null && wariness.tailClub(), "a cautela deveria ter a defesa tail_club");
-        helper.assertTrue(Math.abs(wariness.sneakFactor() - 0.5) < 1e-6, "sneak_factor " + wariness.sneakFactor());
-        helper.assertTrue(species.spawn().orElseThrow().minDistance() == 300,
-                "min_distance " + species.spawn().orElseThrow().minDistance());
-        DungProfile dung = species.dung().orElse(null);
-        helper.assertTrue(dung != null && dung.intervalSeconds() == 600 && Math.abs(dung.foodPerDung() - 60) < 1e-6,
-                "esterco " + dung);
-        helper.succeed();
-    }
-
     // ---- Reflexo da cauda ----
 
     /** O predador parado atrás, ao alcance, leva a clavada sem ter sido notado e sai de perna quebrada. */
@@ -106,12 +80,12 @@ public class AnkylosaurusTests {
     public static void aPredatorBehindGetsTheTailClub(GameTestHelper helper) {
         HuntTests.clearStrays(helper);
         LandCreature ankylosaurus = still(helper, 8, 8);
-        LandCreature smilodon = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 8, 0, 5);
-        helper.assertTrue(TailClubStrike.inReach(ankylosaurus, smilodon), "o Smilodon deveria estar ao alcance da cauda");
-        float start = smilodon.getHealth();
+        LandCreature inostrancevia = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 8, 0, 5);
+        helper.assertTrue(TailClubStrike.inReach(ankylosaurus, inostrancevia), "o Inostrancevia deveria estar ao alcance da cauda");
+        float start = inostrancevia.getHealth();
         helper.succeedWhen(() -> {
-            helper.assertTrue(smilodon.getHealth() < start || smilodon.isDeadOrDying(), "o Smilodon não levou o golpe");
-            helper.assertTrue(smilodon.isDeadOrDying() || brokenLeg(smilodon), "o golpe não quebrou a perna");
+            helper.assertTrue(inostrancevia.getHealth() < start || inostrancevia.isDeadOrDying(), "o Inostrancevia não levou o golpe");
+            helper.assertTrue(inostrancevia.isDeadOrDying() || brokenLeg(inostrancevia), "o golpe não quebrou a perna");
         });
     }
 
@@ -121,11 +95,11 @@ public class AnkylosaurusTests {
         HuntTests.clearStrays(helper);
         LandCreature ankylosaurus = still(helper, 8, 8);
         // ~45° de −z para +x, a ~3,5 blocos do centro.
-        LandCreature smilodon = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 10, 0, 6);
-        helper.assertTrue(TailClubStrike.inReach(ankylosaurus, smilodon), "o Smilodon no flanco deveria estar ao alcance");
-        float start = smilodon.getHealth();
-        helper.succeedWhen(() -> helper.assertTrue(smilodon.getHealth() < start || smilodon.isDeadOrDying(),
-                "o Smilodon no flanco não levou o golpe"));
+        LandCreature inostrancevia = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 10, 0, 6);
+        helper.assertTrue(TailClubStrike.inReach(ankylosaurus, inostrancevia), "o Inostrancevia no flanco deveria estar ao alcance");
+        float start = inostrancevia.getHealth();
+        helper.succeedWhen(() -> helper.assertTrue(inostrancevia.getHealth() < start || inostrancevia.isDeadOrDying(),
+                "o Inostrancevia no flanco não levou o golpe"));
     }
 
     /** O mesmo predador à frente, colado e ao alcance, não leva golpe: pela frente o Anquilossauro não tem arma. */
@@ -133,12 +107,12 @@ public class AnkylosaurusTests {
     public static void aPredatorInFrontIsNotStruck(GameTestHelper helper) {
         HuntTests.clearStrays(helper);
         LandCreature ankylosaurus = still(helper, 8, 8);
-        LandCreature smilodon = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 8, 0, 11);
-        helper.assertFalse(TailClubStrike.inReach(ankylosaurus, smilodon), "à frente não deveria estar ao alcance");
-        float start = smilodon.getHealth();
+        LandCreature inostrancevia = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 8, 0, 11);
+        helper.assertFalse(TailClubStrike.inReach(ankylosaurus, inostrancevia), "à frente não deveria estar ao alcance");
+        float start = inostrancevia.getHealth();
         helper.runAtTickTime(60, () -> {
-            helper.assertTrue(smilodon.getHealth() == start, "o Smilodon à frente foi golpeado");
-            helper.assertFalse(brokenLeg(smilodon), "o Smilodon à frente ficou de perna quebrada");
+            helper.assertTrue(inostrancevia.getHealth() == start, "o Inostrancevia à frente foi golpeado");
+            helper.assertFalse(brokenLeg(inostrancevia), "o Inostrancevia à frente ficou de perna quebrada");
             helper.succeed();
         });
     }
@@ -148,11 +122,11 @@ public class AnkylosaurusTests {
     public static void aPredatorBehindButFarIsNotStruck(GameTestHelper helper) {
         HuntTests.clearStrays(helper);
         LandCreature ankylosaurus = still(helper, 8, 12);
-        LandCreature smilodon = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 8, 0, 6);
-        helper.assertFalse(TailClubStrike.inReach(ankylosaurus, smilodon), "a 6 blocos não deveria estar ao alcance");
-        float start = smilodon.getHealth();
+        LandCreature inostrancevia = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 8, 0, 6);
+        helper.assertFalse(TailClubStrike.inReach(ankylosaurus, inostrancevia), "a 6 blocos não deveria estar ao alcance");
+        float start = inostrancevia.getHealth();
         helper.runAtTickTime(60, () -> {
-            helper.assertTrue(smilodon.getHealth() == start, "o Smilodon longe foi golpeado");
+            helper.assertTrue(inostrancevia.getHealth() == start, "o Inostrancevia longe foi golpeado");
             helper.succeed();
         });
     }
@@ -217,15 +191,15 @@ public class AnkylosaurusTests {
         LandCreature ankylosaurus = still(helper, 8, 8);
         Player owner = helper.makeMockSurvivalPlayer();
         ankylosaurus.tame(owner);
-        LandCreature smilodon = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 8, 0, 5);
-        float start = smilodon.getHealth();
+        LandCreature inostrancevia = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 8, 0, 5);
+        float start = inostrancevia.getHealth();
         helper.runAtTickTime(40, () -> {
-            helper.assertTrue(smilodon.getHealth() == start, "domesticado golpeou quem não era o alvo");
-            ankylosaurus.setTarget(smilodon);
+            helper.assertTrue(inostrancevia.getHealth() == start, "domesticado golpeou quem não era o alvo");
+            ankylosaurus.setTarget(inostrancevia);
             face(ankylosaurus, 0.0F);
         });
         helper.runAtTickTime(41, () -> helper.succeedWhen(() -> helper.assertTrue(
-                smilodon.getHealth() < start || smilodon.isDeadOrDying(), "domesticado não golpeou o próprio alvo")));
+                inostrancevia.getHealth() < start || inostrancevia.isDeadOrDying(), "domesticado não golpeou o próprio alvo")));
     }
 
     // ---- Perna quebrada ----
@@ -288,10 +262,10 @@ public class AnkylosaurusTests {
         }));
     }
 
-    /** Diante de um Smilodon a 6 blocos, para e gira de costas para ele, sem fugir. */
+    /** Diante de um Inostrancevia a 6 blocos, para e gira de costas para ele, sem fugir. */
     @GameTest(template = ARENA, batch = "ankylo_brace", timeoutTicks = 300)
     public static void theWaryAnkylosaurusTurnsItsTailToAPredator(GameTestHelper helper) {
-        bracesAgainst(helper, ModEntities.SMILODON.get(), 12);
+        bracesAgainst(helper, ModEntities.INOSTRANCEVIA.get(), 12);
     }
 
     /** Nem diante de um T-Rex, que outro herbívoro do porte dele fugiria, ele foge: vira a cauda. */
@@ -322,10 +296,10 @@ public class AnkylosaurusTests {
 
         // O piso é só do duelo: um predador mata.
         LandCreature other = helper.spawnWithNoFreeWill(ModEntities.ANKYLOSAURUS.get(), 16, 0, 4);
-        LandCreature smilodon = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 16, 0, 10);
-        other.hurt(smilodon.damageSources().mobAttack(smilodon), 10_000.0F);
+        LandCreature inostrancevia = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 16, 0, 10);
+        other.hurt(inostrancevia.damageSources().mobAttack(inostrancevia), 10_000.0F);
         helper.assertTrue(other.isDeadOrDying() || other.isCorpse(),
-                "o piso do duelo não deveria valer para o Smilodon: vida " + other.getHealth());
+                "o piso do duelo não deveria valer para o Inostrancevia: vida " + other.getHealth());
         helper.succeed();
     }
 

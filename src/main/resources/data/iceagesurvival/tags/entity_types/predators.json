@@ -1,21 +1,18 @@
 {
   "replace": false,
   "values": [
-    "iceagesurvival:dire_wolf",
-    "iceagesurvival:smilodon",
-    "iceagesurvival:direbear",
+    "iceagesurvival:inostrancevia",
     "iceagesurvival:tyrannosaurus",
     "iceagesurvival:giganotosaurus",
     "iceagesurvival:allosaurus",
     "iceagesurvival:velociraptor",
     "iceagesurvival:utahraptor",
     "iceagesurvival:spinosaurus",
-    "iceagesurvival:kelenken",
     "iceagesurvival:baryonyx",
     "minecraft:wolf",
     "minecraft:polar_bear",
     "iceagesurvival:ornitholestes",
     "iceagesurvival:quetzalcoatlus",
-    "iceagesurvival:megalania"
+    "iceagesurvival:oviraptor"
   ]
 }

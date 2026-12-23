@@ -1,0 +1,12 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#iceagesurvival:ideal_compsognathus",
+  "spawners": [
+    {
+      "type": "iceagesurvival:compsognathus",
+      "weight": 14,
+      "minCount": 4,
+      "maxCount": 7
+    }
+  ]
+}

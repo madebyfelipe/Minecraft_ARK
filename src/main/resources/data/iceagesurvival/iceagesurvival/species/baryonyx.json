@@ -40,19 +40,12 @@
         "value": 30
       },
       {
-        "items": [
-          "iceagesurvival:jerky"
-        ],
-        "value": 25,
-        "quality": 0.85
-      },
-      {
-        "items": "#iceagesurvival:taming/raw_red_meat_and_dodo",
+        "items": "#iceagesurvival:taming/raw_red_meat",
         "value": 25,
         "quality": 0.6
       },
       {
-        "items": "#iceagesurvival:taming/cooked_fish_and_dodo",
+        "items": "#iceagesurvival:taming/cooked_fish",
         "value": 15,
         "quality": 0.4
       }
@@ -101,7 +94,7 @@
       },
       {
         "prey": [
-          "iceagesurvival:dodo",
+          "iceagesurvival:compsognathus",
           "iceagesurvival:gallimimus",
           "iceagesurvival:ornitholestes",
           "minecraft:sheep",
@@ -156,7 +149,6 @@
     "volume": 1.5
   },
   "breeding": {
-    "offspring": "egg",
     "incubation_seconds": 600,
     "maturation_seconds": 2400,
     "cooldown_seconds": 1200

@@ -1167,72 +1167,24 @@
     }
    ]
   },
-  "iceagesurvival:kelenken": {
-   "name": "Kelenken",
+  "iceagesurvival:oviraptor": {
+   "name": "Oviraptor",
    "badges": [
-    "Carnívoro",
-    "Montável",
+    "Onívoro",
     "Agressivo"
    ],
    "blocks": [
     {
      "type": "paragraph",
-     "text": "Uma ave-do-terror da Patagônia, de uns quinze milhões de anos atrás. Tem o maior crânio conhecido entre as aves e um bico em forma de machado. Corre mais que um cavalo. Não voa. Não precisa."
+     "text": "O nome quer dizer ladrão de ovos, e é uma injustiça: o primeiro foi achado sobre um ninho que, depois se viu, era de um parente dele. Oviraptorídeos morreram sentados sobre os próprios ovos, braços abertos, chocando como uma ave. Ninho com um adulto em cima não é oportunidade, é aviso."
     },
     {
      "type": "paragraph",
-     "text": "Caça sozinha ou em par nas savanas, planícies e terras áridas. Prefere dodôs, cabras, coelhos, ovelhas e porcos; ataca também galimimos e raptores pequenos. Gente, quando sente fome."
-    },
-    {
-     "type": "paragraph",
-     "text": "A bicada atravessa armadura. Ela golpeia, recua um passo e golpeia de novo. Tem fôlego para uma perseguição longa: fugir a pé raramente funciona."
+     "text": "Tem bico, crista e um palato que esmaga casca dura. Come de tudo: folha, semente, molusco, lagarto."
     },
     {
      "type": "note",
-     "text": "Um escudo erguido é a melhor defesa: a bicada que acerta o escudo trava o bico dela por um instante. Amansei uma com carne vermelha crua ou charque. Montada, corre e salta muito bem."
-    }
-   ]
-  },
-  "iceagesurvival:dire_wolf": {
-   "name": "Lobo-Terrível",
-   "badges": [
-    "Carnívoro",
-    "Desligado",
-    "Agressivo"
-   ],
-   "blocks": [
-    {
-     "type": "paragraph",
-     "text": "O lobo-terrível caçou nas Américas durante a última era do gelo. Era maior e tinha a mordida mais forte que qualquer lobo de hoje."
-    },
-    {
-     "type": "paragraph",
-     "text": "Encontrei uma pegada que só pode ser dele, e mais nada. Se o portal trouxe algum, ainda não o vi vivo."
-    }
-   ]
-  },
-  "iceagesurvival:megalania": {
-   "name": "Megalania",
-   "badges": [
-    "Carnívoro",
-    "Agressivo"
-   ],
-   "blocks": [
-    {
-     "type": "paragraph",
-     "text": "Um lagarto do tamanho de um crocodilo grande, parente gigante do dragão-de-komodo. Viveu na Austrália até poucas dezenas de milhares de anos atrás, ao lado dos primeiros humanos que chegaram lá."
-    },
-    {
-     "type": "paragraph",
-     "text": "É diurna e solitária. Vive em savanas e terras áridas. À noite se esconde e dorme pesado: só acorda se for ferida. Prefere dodôs, cabras, ovelhas e porcos, mas morde gado e gente também."
-    },
-    {
-     "type": "paragraph",
-     "text": "Ela não persegue: morde, recua e segue o rastro da vítima, provando o ar com a língua, até o veneno fazer efeito. Em nós, o veneno faz a ferida sangrar sem fechar. Nos outros animais pré-históricos, o veneno provoca um sono pesado, e ela vai lá terminar o serviço."
-    },
-    {
-     "type": "note",
-     "text": "O antídoto se faz na mesa química, com carvão e um frasco. Amansei uma com carne vermelha ou charque; ela aceita até carne podre, com menos resistência que os outros carnívoros. Mansa, a mordida dela derruba as presas em nosso nome, prontas para serem amansadas. Não aceita sela."
+     "text": "Longe do ninho, sai do caminho. Perto dele, avança de asas abertas e não recua. Conte os passos que ele dá para trás; se não der nenhum, você está em cima dos ovos."
     }
    ]
   },
@@ -1289,8 +1241,8 @@
     }
    ]
   },
-  "iceagesurvival:smilodon": {
-   "name": "Smilodon",
+  "iceagesurvival:inostrancevia": {
+   "name": "Inostrancevia",
    "badges": [
     "Carnívoro",
     "Montável",
@@ -1299,19 +1251,19 @@
    "blocks": [
     {
      "type": "paragraph",
-     "text": "O tigre-dentes-de-sabre das Américas, da última era do gelo. Não é o mais pesado dos felinos, mas tem as patas dianteiras mais fortes que as de qualquer felino vivo: agarra, derruba e só então usa os caninos."
+     "text": "Não é dinossauro. É muito mais velho que qualquer um deles: viveu no fim do Permiano, uns duzentos e cinquenta milhões de anos atrás, e está mais perto da nossa linhagem que da dos répteis. Que o portal tenha puxado um deles para cá diz muito sobre o tamanho do estrago."
     },
     {
      "type": "paragraph",
-     "text": "Caça sozinho, por emboscada. Fica escondido, e no bote dá uma arrancada que nada aqui alcança; o primeiro golpe agarra e segura a presa. O fôlego, porém, é curto. Prefere elasmotérios, cavalos, lhamas, cabras, vacas e burros; gente também, se estiver com fome."
+     "text": "É um gorgonopsídeo do porte de um urso, com caninos do comprimento da minha mão. As pernas ficam quase embaixo do corpo, mas não é bicho de corrida longa: chega perto encoberto, dá uma arrancada curta, morde fundo e segura. Se a primeira investida falha, desiste cedo."
     },
     {
      "type": "paragraph",
-     "text": "Vive em savanas, florestas e taigas, e anda pela mata abrindo caminho só entre folhas e plantas."
+     "text": "Anda sozinho, ou em casal, pelo terreno quebrado das cinzas e pela mata alta."
     },
     {
      "type": "note",
-     "text": "Ele detesta água. Não entra nem para terminar uma caçada: um rio ou um lago é o refúgio mais seguro contra ele. Amansei um com carne vermelha crua ou charque. Montado, salta longe. A pele dele faz roupa quente."
+     "text": "Evita água funda. Um rio largo é um bom lugar para esperar que ele perca o interesse."
     }
    ]
   },
@@ -1343,32 +1295,6 @@
     {
      "type": "note",
      "text": "Vencido o duelo, ele desaba e aceita ser amansado com carne vermelha crua ou charque. Montado, abre caminho até pela pedra."
-    }
-   ]
-  },
-  "iceagesurvival:direbear": {
-   "name": "Urso-Terrível",
-   "badges": [
-    "Carnívoro",
-    "Montável",
-    "Agressivo"
-   ],
-   "blocks": [
-    {
-     "type": "paragraph",
-     "text": "Um urso de focinho curto da última era do gelo, na América do Norte. De pé, passava dos três metros. Por muito tempo se discutiu se caçava ou só roubava carcaças. Aqui, ele caça."
-    },
-    {
-     "type": "paragraph",
-     "text": "Vive sozinho nas taigas e florestas. Anda muito e ocupa um território grande. Prefere cabras, ovelhas, porcos e vacas, mas ataca dodôs, galimimos e gente quando tem fome. Os grandes herbívoros, só em desespero."
-    },
-    {
-     "type": "paragraph",
-     "text": "Raramente foge, mesmo bem ferido. Abre caminho pela mata derrubando folhagem e plantas."
-    },
-    {
-     "type": "note",
-     "text": "Amansei um com carne vermelha crua ou charque. Aceita sela, e é uma montaria robusta para as florestas frias."
     }
    ]
   },
@@ -1476,52 +1402,23 @@
     }
    ]
   },
-  "iceagesurvival:dodo": {
-   "name": "Dodô",
+  "iceagesurvival:compsognathus": {
+   "name": "Compsognathus",
    "badges": [
-    "Herbívoro"
+    "Carnívoro"
    ],
    "blocks": [
     {
      "type": "paragraph",
-     "text": "De todos, o mais recente: o dodô viveu na ilha Maurício e foi extinto por gente como nós há poucos séculos. Ver um bando deles correndo na neve, ao lado de dinossauros, me fez rir pela primeira vez desde o incidente."
+     "text": "Do tamanho de um peru, com metade do comprimento em cauda. Os dois esqueletos conhecidos, da Alemanha e da França, tinham lagartos inteiros na barriga: caçador de coisa miúda, rápido e de vista boa."
     },
     {
      "type": "paragraph",
-     "text": "Anda em bandos de dois a cinco, é lento e não nos teme. Diante de qualquer ameaça, foge. Praticamente todo caçador daqui come dodô, e por isso eles continuam aparecendo por toda parte."
-    },
-    {
-     "type": "paragraph",
-     "text": "A carne é boa e as penas fazem a primeira roupa contra o frio."
+     "text": "Aqui andam soltos pela mata e pela costa, vários no mesmo lugar, atrás de insetos, rãs e restos. Se vivem em grupo por escolha ou só porque a comida está ali, não sei dizer; os fósseis também não dizem. Correm de tudo o que é maior, e tudo é maior."
     },
     {
      "type": "note",
-     "text": "É o animal mais fácil de amansar: um pouco de sono e algumas frutas silvestres, sementes ou trigo bastam. Pequeno demais para montar."
-    }
-   ]
-  },
-  "iceagesurvival:elasmotherium": {
-   "name": "Elasmotério",
-   "badges": [
-    "Herbívoro",
-    "Montável"
-   ],
-   "blocks": [
-    {
-     "type": "paragraph",
-     "text": "O unicórnio-siberiano: um rinoceronte peludo, de várias toneladas, com um chifre enorme na testa. Viveu nas estepes da Eurásia durante a era do gelo e conviveu com os primeiros humanos modernos."
-    },
-    {
-     "type": "paragraph",
-     "text": "Vive sozinho nas planícies, nevadas ou não. É nervoso e desconfia de nós: blefa, investe e só foge quando está à beira da morte. É a presa favorita do smilodon."
-    },
-    {
-     "type": "paragraph",
-     "text": "Abre caminho por paredes de madeira quando quer passar."
-    },
-    {
-     "type": "note",
-     "text": "O corpo dele é tão quente que aquece quem está por perto, e mais ainda quem vai montado: atravessei noites geladas assim. Pode ser amansado depressa com fardo de feno, trigo, frutas silvestres ou raízes. Aceita ser montado sem sela e sem precisar de muita confiança."
+     "text": "Quando vários somem de uma vez para dentro das samambaias, não olhe para eles. Olhe para o lado oposto."
     }
    ]
   },
@@ -1600,31 +1497,6 @@
     {
      "type": "note",
      "text": "Pode ser amansado como qualquer caçador: primeiro é preciso fazê-lo dormir, depois alimentá-lo com carne crua. Os dentes que deixa, quando cai, têm o fio de uma serra."
-    }
-   ]
-  },
-  "iceagesurvival:mammoth": {
-   "name": "Mamute-Lanoso",
-   "badges": [
-    "Herbívoro",
-    "Montável"
-   ],
-   "blocks": [
-    {
-     "type": "paragraph",
-     "text": "O símbolo da era do gelo. Os últimos sobreviveram numa ilha do Ártico até cerca de quatro mil anos atrás, quando as pirâmides já estavam de pé. Neste frio, ele está em casa."
-    },
-    {
-     "type": "paragraph",
-     "text": "Anda em manadas de três a cinco, que migram e se defendem juntas. Desconfia de nós e blefa muito antes de investir de verdade. O tiranossauro o caça; os outros, só os desgarrados."
-    },
-    {
-     "type": "paragraph",
-     "text": "Vive nas planícies nevadas, nos campos de gelo e nas taigas nevadas. Derruba paredes de madeira e troncos de árvore sem esforço."
-    },
-    {
-     "type": "note",
-     "text": "Amansei um com fardo de feno; trigo e folhas também servem. Quando vou montado, ele colhe troncos e folhagem com a tromba. A pele dele faz as roupas mais quentes que conheço."
     }
    ]
   },

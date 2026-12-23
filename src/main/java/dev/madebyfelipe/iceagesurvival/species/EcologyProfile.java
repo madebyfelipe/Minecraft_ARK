@@ -11,7 +11,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
  * @param hungerSeconds tempo desde a última refeição até sair caçando
  * @param chaseSeconds  quanto fôlego tem a perseguição; depois disso a presa escapou
  * @param rivalRadius   a que distância machos adultos da mesma espécie disputam uma fêmea
- * @param nervousness   temperamento: multiplica o que estressa (dodô 1,8; T-Rex 0,4)
+ * @param nervousness   temperamento: multiplica o que estressa (Compsognathus 1,8; T-Rex 0,4)
  * @param carcassPortions porções de carne da carcaça que fica quando morre selvagem sem jogador; 0 = não deixa
  *                        carcaça (presa pequena). Pelo peso do animal real: Galimimo 6, Tricerátopo 30, Bronto 60
  */

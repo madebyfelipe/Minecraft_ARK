@@ -204,7 +204,7 @@ public abstract class PrehistoricCreature extends TamableAnimal {
     private static final String TAG_GROUP = "Group";
     /** Raio em que se procura o bando: longe assim, o membro ainda volta para junto dos outros. */
     public static final double GROUP_RANGE = 64.0;
-    /** Bando sem {@code group_max} na espécie (lobo desligado, criatura de teste). */
+    /** Bando sem {@code group_max} na espécie (raptor desligado, criatura de teste). */
     private static final int DEFAULT_GROUP_MAX = 6;
     /** Ordem única de antes dos assobios; só lida, para converter mundos antigos. */
     private static final String TAG_LEGACY_ORDER = "Order";
@@ -223,8 +223,6 @@ public abstract class PrehistoricCreature extends TamableAnimal {
     private static final String TAG_CARCASS_TOTAL = "CarcassTotal";
     private static final String TAG_MATING = "Mating";
     private static final String TAG_NEXT_MATING = "NextMating";
-    private static final String TAG_GESTATION_END = "GestationEnd";
-    private static final String TAG_GESTATION_CHILD = "GestationChild";
     private static final String TAG_ZONE_CHECKED = "ZoneChecked";
     private static final String TAG_SPACING_CHECKED = "SpacingChecked";
     /** Quem do bando está a até este raio come junto e reparte a presa. */
@@ -327,10 +325,6 @@ public abstract class PrehistoricCreature extends TamableAnimal {
     private int matingProgress;
     /** Game time a partir do qual a fêmea pode cruzar de novo. */
     private long nextMatingTime;
-    /** Game time do parto; 0 = não está prenhe. */
-    private long gestationEnd;
-    @Nullable
-    private Genome gestationChild;
     private float affinity;
     /** Centro do território: onde a criatura entrou no mundo pela primeira vez. */
     @Nullable
@@ -418,7 +412,7 @@ public abstract class PrehistoricCreature extends TamableAnimal {
     /** Só no cliente: a inclinação do corpo em voo (graus, + sobe o bico), seguindo a trajetória. */
     private float bodyFlightPitch;
     private float prevBodyFlightPitch;
-    /** Emboscada (Smilodon): ticks de arrancada que restam, e se o próximo golpe agarra. */
+    /** Emboscada (Inostrancevia): ticks de arrancada que restam, e se o próximo golpe agarra. */
     private int ambushTicks;
     private boolean grabReady;
     /** Agarrão: o bote deixa o golpe pronto por este tempo. */
@@ -438,17 +432,11 @@ public abstract class PrehistoricCreature extends TamableAnimal {
     private long lastSentinelWarning = Long.MIN_VALUE;
     /** Fim do gesto em curso ({@link #startAction}), em game time; 0 = nenhum. Só no servidor. */
     private long actionUntil;
-    /** Bicada (ave-terrível): ticks de recuo depois de acertar, e de quem se afasta. */
-    private int retreatTicks;
-    @Nullable
-    private LivingEntity retreatFrom;
     private static final java.util.UUID AMBUSH_SPEED_MODIFIER =
             java.util.UUID.fromString("6d2b7c1a-3a8e-4c55-9b77-2a7d3e9c1f10");
     /** O desafio em curso, se um caçador trouxe a cabeça de outro da espécie (só apex). */
     @Nullable
     private dev.madebyfelipe.iceagesurvival.core.ecology.ApexDuel duel;
-    /** Ticks que o bico ainda fica travado depois de bater num escudo (Kelenken). */
-    private int beakStuckTicks;
     /** Recarga da clava da cauda, em ticks ({@link TailClubStrike}). */
     int tailCooldown;
     /** Alimento comido que ainda não virou esterco ({@code species.dung}). */
@@ -945,15 +933,13 @@ public abstract class PrehistoricCreature extends TamableAnimal {
 
     @Override
     public boolean doHurtTarget(Entity target) {
-        if (isBeakStuck() || duel != null && duel.roaring()) {
+        if (duel != null && duel.roaring()) {
             return false;
         }
         setStalking(false);
         if (!attackSwung) {
             swingAttack();
         }
-        boolean shielded = huntSpecial() == BehaviorProfile.HuntSpecial.BEAK_STRIKE && target instanceof Player player
-                && player.isBlocking() && player.isDamageSourceBlocked(damageSources().mobAttack(this));
         boolean hit = super.doHurtTarget(target);
         if (hit && target instanceof LivingEntity living) {
             hornToss(living);
@@ -961,32 +947,8 @@ public abstract class PrehistoricCreature extends TamableAnimal {
             if (TailClubStrike.has(this)) {
                 TailClubStrike.afterHit(this, living);
             }
-        } else if (shielded) {
-            beakStuck();
         }
         return hit;
-    }
-
-    /**
-     * A bicada que bate num escudo erguido: o bico, fundido ao crânio, trava — a ave fica parada e sem atacar por
-     * {@link HuntSpecials#BEAK_STUCK_TICKS}. A fraqueza da Kelenken: quem defende no tempo certo ganha a janela.
-     */
-    private void beakStuck() {
-        beakStuckTicks = HuntSpecials.BEAK_STUCK_TICKS;
-        retreatTicks = 0;
-        retreatFrom = null;
-        getNavigation().stop();
-        setDeltaMovement(0.0, getDeltaMovement().y, 0.0);
-        playSound(SoundEvents.ANVIL_LAND, 0.6F, 1.6F);
-        if (level() instanceof ServerLevel serverLevel) {
-            serverLevel.sendParticles(net.minecraft.core.particles.ParticleTypes.CRIT, getX(), getEyeY(), getZ(), 12,
-                    0.4, 0.3, 0.4, 0.1);
-        }
-    }
-
-    /** Bico travado depois de bater num escudo: parada, sem atacar. */
-    public boolean isBeakStuck() {
-        return beakStuckTicks > 0;
     }
 
     /** Os golpes com preparo da espécie; nulo se ela só encosta e morde. Só no servidor. */
@@ -1056,7 +1018,6 @@ public abstract class PrehistoricCreature extends TamableAnimal {
             }
             case GAFF -> armGaff();
             case SWALLOW -> SwallowStrike.onPounce(this, target);
-            case VENOM -> VenomBite.onPounce(this, target);
             case PACK_LEAP -> {
                 if (onGround() && HuntSpecials.inLeapRange(distanceTo(target))) {
                     double[] leap = HuntSpecials.leapVelocity(target.getX() - getX(), target.getZ() - getZ());
@@ -1095,18 +1056,7 @@ public abstract class PrehistoricCreature extends TamableAnimal {
                     gaff(target);
                 }
             }
-            case BEAK_STRIKE -> {
-                double pierce = HuntSpecials.beakPierce(getAttributeValue(Attributes.ATTACK_DAMAGE));
-                if (pierce > 0.0 && target.isAlive()) {
-                    // O mesmo golpe: sem a janela de invulnerabilidade, a parte que atravessa a armadura.
-                    target.invulnerableTime = 0;
-                    target.hurt(damageSources().magic(), (float) pierce);
-                }
-                retreatTicks = HuntSpecials.RETREAT_TICKS;
-                retreatFrom = target;
-            }
             case SWALLOW -> SwallowStrike.onStrike(this, target);
-            case VENOM -> VenomBite.onStrike(this, target);
             case BLEED -> dev.madebyfelipe.iceagesurvival.effect.BleedingEffect.cut(target, this,
                     HuntSpecials.BLEED_LEVELS_PER_BITE, HuntSpecials.BLEED_LEVEL_CAP, HuntSpecials.BLEED_TICKS);
             default -> {
@@ -1205,28 +1155,11 @@ public abstract class PrehistoricCreature extends TamableAnimal {
         return defenseNearby;
     }
 
-    /** Bicada: depois de acertar, recua de {@link #retreatTarget()} por um instante. */
-    public boolean isRetreatingAfterStrike() {
-        return retreatTicks > 0 && retreatFrom != null && retreatFrom.isAlive();
-    }
-
-    @Nullable
-    public LivingEntity retreatTarget() {
-        return retreatFrom;
-    }
-
     public boolean isAmbushing() {
         return ambushTicks > 0;
     }
 
     private void tickHuntSpecials() {
-        if (beakStuckTicks > 0) {
-            beakStuckTicks--;
-            getNavigation().stop();
-        }
-        if (retreatTicks > 0 && --retreatTicks == 0) {
-            retreatFrom = null;
-        }
         if (grabTicks > 0 && --grabTicks == 0 && (huntSpecial() == BehaviorProfile.HuntSpecial.GRAB
                 || huntSpecial() == BehaviorProfile.HuntSpecial.GAFF)) {
             grabReady = false;
@@ -1499,7 +1432,7 @@ public abstract class PrehistoricCreature extends TamableAnimal {
 
     /**
      * Selvagem e agressiva atrás de um jogador — investindo nele pela cautela ou perseguindo-o como alvo. Para quem
-     * está em volta, é a ameaça que vem junto com o jogador que foge: o mamute encara o Tricerátopo, não quem corre
+     * está em volta, é a ameaça que vem junto com o jogador que foge: o tricerátopo encara o Tricerátopo, não quem corre
      * dele.
      */
     public boolean isPursuingPlayer() {
@@ -2040,7 +1973,7 @@ public abstract class PrehistoricCreature extends TamableAnimal {
         boolean speciesPrey = behavior.flatMap(BehaviorProfile::prey).map(victim.getType()::is).orElse(false);
         if (!isTame() && behavior.isPresent() && (speciesPrey || playerMeal)) {
             // Comeu: recupera vida e passa um tempo sem caçar, perto de onde abateu. A saciedade é do bando e
-            // vem do tamanho da presa dividido por quem come: um dodô repartido por três Alossauros quase não
+            // vem do tamanho da presa dividido por quem come: um Compsognathus repartido por três Alossauros quase não
             // mata a fome. O jogador conta como refeição inteira: quem o matou não ataca de novo sem ser provocado.
             List<PrehistoricCreature> eaters = groupMembers(MEAL_SHARE_RADIUS);
             double fraction = victim instanceof Player ? 1.0
@@ -2186,7 +2119,7 @@ public abstract class PrehistoricCreature extends TamableAnimal {
         } else {
             clearRestriction();
         }
-        // Pavor de água (Smilodon selvagem): o caminho nunca passa pela água e foge da beira.
+        // Pavor de água (Inostrancevia selvagem): o caminho nunca passa pela água e foge da beira.
         // Anfíbio (Baryonyx): a água e a beira são caminho como a terra.
         boolean dread = fearsWater();
         boolean amphibious = !dread && isAmphibious();
@@ -2413,7 +2346,7 @@ public abstract class PrehistoricCreature extends TamableAnimal {
 
     @Override
     protected boolean isImmobile() {
-        return super.isImmobile() || isUnconscious() || isBeakStuck();
+        return super.isImmobile() || isUnconscious();
     }
 
     // Inconsciente, a criatura não sai do lugar: nem empurrada, nem por recuo de golpe.
@@ -2503,12 +2436,6 @@ public abstract class PrehistoricCreature extends TamableAnimal {
         }
         if (!level().isClientSide && groupId == null && !isTame() && (tickCount == 1 || tickCount % 100 == 0)) {
             adoptGroup();
-        }
-        if (!level().isClientSide && tickCount % 20 == 0 && getType().is(ModTags.DISABLED)
-                && !isTame() && tamerUUID == null && !isPersistenceRequired() && !isVehicle()) {
-            // Espécie desligada (o lobo-terrível): a selvagem que sobrou de antes some.
-            discard();
-            return;
         }
         if (level() instanceof ServerLevel serverLevel && countsForGroupSpacing()
                 && (!spacingChecked || (tickCount + getId()) % SPACING_REPORT_INTERVAL == 0)) {
@@ -2807,7 +2734,6 @@ public abstract class PrehistoricCreature extends TamableAnimal {
 
     // ---- Cápsula criogênica ----
 
-    private static final String TAG_FROZEN_GESTATION = "FrozenGestationLeft";
     private static final String TAG_FROZEN_MATING = "FrozenMatingLeft";
     private static final String TAG_FROZEN_FEED = "FrozenFeedLeft";
 
@@ -2820,7 +2746,7 @@ public abstract class PrehistoricCreature extends TamableAnimal {
 
     /**
      * A criatura inteira para a cápsula, com identidade, inventário e sela. Congelada o tempo não passa: os
-     * relógios absolutos (gestação, acasalamento, alimentação) vão como tempo restante; idade e fome já são
+     * relógios absolutos (acasalamento, alimentação) vão como tempo restante; idade e fome já são
      * relativas. Desmonta quem estiver nela e solta a guia antes.
      */
     public CompoundTag freezeData() {
@@ -2832,10 +2758,6 @@ public abstract class PrehistoricCreature extends TamableAnimal {
             tag.remove(key);
         }
         long now = level().getGameTime();
-        if (gestationChild != null) {
-            tag.remove(TAG_GESTATION_END);
-            tag.putLong(TAG_FROZEN_GESTATION, Math.max(0L, gestationEnd - now));
-        }
         tag.remove(TAG_NEXT_MATING);
         tag.putLong(TAG_FROZEN_MATING, Math.max(0L, nextMatingTime - now));
         tag.remove(TAG_NEXT_FEED_TIME);
@@ -2854,12 +2776,8 @@ public abstract class PrehistoricCreature extends TamableAnimal {
         }
         CompoundTag tag = frozen.copy();
         long now = level.getGameTime();
-        if (tag.contains(TAG_FROZEN_GESTATION)) {
-            tag.putLong(TAG_GESTATION_END, now + tag.getLong(TAG_FROZEN_GESTATION));
-        }
         tag.putLong(TAG_NEXT_MATING, now + tag.getLong(TAG_FROZEN_MATING));
         tag.putLong(TAG_NEXT_FEED_TIME, now + tag.getLong(TAG_FROZEN_FEED));
-        tag.remove(TAG_FROZEN_GESTATION);
         tag.remove(TAG_FROZEN_MATING);
         tag.remove(TAG_FROZEN_FEED);
         creature.load(tag);
@@ -3154,19 +3072,6 @@ public abstract class PrehistoricCreature extends TamableAnimal {
         }
     }
 
-    public boolean isPregnant() {
-        return gestationEnd > 0;
-    }
-
-    /** Fração da gestação cumprida, de 0 a 1; −1 se não estiver prenhe. Só no servidor. */
-    public float gestationProgress() {
-        if (!isPregnant()) {
-            return -1.0F;
-        }
-        int total = breedingProfile().map(BreedingProfile::incubationSeconds).orElse(1) * 20;
-        return Mth.clamp(1.0F - (gestationEnd - level().getGameTime()) / (float) total, 0.0F, 1.0F);
-    }
-
     /** Fração do crescimento cumprida, de 0 a 1 (1 = adulto). Só no servidor. */
     public float maturationProgress() {
         int total = breedingProfile().map(profile -> profile.maturationSeconds() * 20).orElse(DEFAULT_MATURATION_TICKS);
@@ -3206,15 +3111,9 @@ public abstract class PrehistoricCreature extends TamableAnimal {
 
     /**
      * Uma vez por segundo: a fêmea com o acasalamento ligado, perto de um macho da mesma espécie
-     * e do mesmo dono também com ele ligado, soma um segundo; em {@link #MATING_SECONDS} concebe.
+     * e do mesmo dono também com ele ligado, soma um segundo; em {@link #MATING_SECONDS} põe um ovo.
      */
     private void tickBreeding() {
-        if (isPregnant()) {
-            if (level().getGameTime() >= gestationEnd) {
-                giveBirth();
-            }
-            return;
-        }
         Optional<BreedingProfile> breeding = breedingProfile();
         PrehistoricCreature partner = breeding.isPresent() && canMate() && isFemale()
                 && level().getGameTime() >= nextMatingTime ? findMate() : null;
@@ -3226,7 +3125,7 @@ public abstract class PrehistoricCreature extends TamableAnimal {
         level().broadcastEntityEvent(this, (byte) 18);
         level().broadcastEntityEvent(partner, (byte) 18);
         if (matingProgress >= MATING_SECONDS) {
-            conceive(partner, breeding.get());
+            layEgg(partner, breeding.get());
         }
     }
 
@@ -3242,33 +3141,16 @@ public abstract class PrehistoricCreature extends TamableAnimal {
                 .stream().min(java.util.Comparator.comparingDouble(this::distanceToSqr)).orElse(null);
     }
 
-    private void conceive(PrehistoricCreature father, BreedingProfile breeding) {
+    private void layEgg(PrehistoricCreature father, BreedingProfile breeding) {
         Genome child = Genetics.inherit(genome(), father.genome(), randomGenerator(), mutationTuning());
         long now = level().getGameTime();
         matingProgress = 0;
         nextMatingTime = now + breeding.cooldownSeconds() * 20L;
         Player owner = getOwnerUUID() == null ? null : level().getPlayerByUUID(getOwnerUUID());
-        if (breeding.offspring() == BreedingProfile.Offspring.EGG) {
-            spawnAtLocation(CreatureEggItem.create(getType(), child, getOwnerUUID()));
-            playSound(SoundEvents.TURTLE_LAY_EGG, 1.0F, 1.0F);
-            if (owner != null) {
-                owner.displayClientMessage(Component.translatable("iceagesurvival.breeding.egg", getName()), true);
-            }
-        } else {
-            gestationEnd = now + breeding.incubationSeconds() * 20L;
-            gestationChild = child;
-            if (owner != null) {
-                owner.displayClientMessage(Component.translatable("iceagesurvival.breeding.pregnant", getName()), true);
-            }
-        }
-    }
-
-    private void giveBirth() {
-        Genome child = gestationChild;
-        gestationEnd = 0;
-        gestationChild = null;
-        if (child != null && level() instanceof ServerLevel serverLevel) {
-            spawnOffspring(serverLevel, getType(), child, getOwnerUUID(), position());
+        spawnAtLocation(CreatureEggItem.create(getType(), child, getOwnerUUID()));
+        playSound(SoundEvents.TURTLE_LAY_EGG, 1.0F, 1.0F);
+        if (owner != null) {
+            owner.displayClientMessage(Component.translatable("iceagesurvival.breeding.egg", getName()), true);
         }
     }
 
@@ -3279,7 +3161,7 @@ public abstract class PrehistoricCreature extends TamableAnimal {
 
     /**
      * Põe um filhote no mundo: com o genoma dado, sexo sorteado, domesticado pelo dono (se
-     * houver), seguindo e passivo. Usado pelo parto e pela incubadora.
+     * houver), seguindo e passivo. Usado pela incubadora.
      */
     @Nullable
     public static PrehistoricCreature spawnOffspring(ServerLevel level, EntityType<?> type, Genome genome,
@@ -3430,7 +3312,7 @@ public abstract class PrehistoricCreature extends TamableAnimal {
      */
     /**
      * Caça em bando: os da mesma espécie por perto, selvagens e sem alvo, partem atrás da presa
-     * que esta escolheu. Só para espécies de manada (lobos, raptores, alossauros).
+     * que esta escolheu. Só para espécies de manada (raptores, raptores, alossauros).
      */
     public void rallyPack(@Nullable LivingEntity prey) {
         int herdRadius = behavior().map(BehaviorProfile::herdRadius).orElse(0);
@@ -3932,7 +3814,7 @@ public abstract class PrehistoricCreature extends TamableAnimal {
 
     /**
      * Pulo na hora, sem a barra de carga do cavalo. A altura e o avanço vêm da espécie: as grandes
-     * não pulam ({@code jump_strength} 0) e o Smilodon dá um bote longo e baixo.
+     * não pulam ({@code jump_strength} 0) e o Inostrancevia dá um bote longo e baixo.
      */
     private void riderJump() {
         MountProfile mount = mountProfile().orElse(null);
@@ -4565,10 +4447,6 @@ public abstract class PrehistoricCreature extends TamableAnimal {
         if (territoryOverride > 0) {
             compound.putInt(TAG_TERRITORY, territoryOverride);
         }
-        if (gestationChild != null) {
-            compound.putLong(TAG_GESTATION_END, gestationEnd);
-            compound.put(TAG_GESTATION_CHILD, GenomeNbt.write(gestationChild));
-        }
     }
 
     @Override
@@ -4598,10 +4476,6 @@ public abstract class PrehistoricCreature extends TamableAnimal {
         zoneChecked = compound.getBoolean(TAG_ZONE_CHECKED);
         spacingChecked = compound.getBoolean(TAG_SPACING_CHECKED);
         territoryOverride = compound.getInt(TAG_TERRITORY);
-        if (compound.contains(TAG_GESTATION_CHILD, Tag.TAG_COMPOUND)) {
-            gestationEnd = compound.getLong(TAG_GESTATION_END);
-            gestationChild = GenomeNbt.read(compound.getCompound(TAG_GESTATION_CHILD));
-        }
         // Antes dos pontos do genoma: o nível e os atributos somam os distribuídos.
         incubatorBorn = compound.getBoolean(TAG_INCUBATOR_BORN);
         incubatorPointsGranted = compound.getBoolean(TAG_INCUBATOR_GRANTED);

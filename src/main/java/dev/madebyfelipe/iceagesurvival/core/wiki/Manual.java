@@ -8,7 +8,7 @@ import java.util.Optional;
  * a partir do texto de lore em {@code tools/wiki_lore/}): capítulos com páginas para a aba MANUAL e uma ficha por
  * espécie para a DINO FILE, e as séries de registros (postos, base, dossiê), cada uma na ordem em que se destrava.
  *
- * <p>Sem classes do Minecraft (D10): as espécies são o id da entidade em texto ({@code iceagesurvival:smilodon}).
+ * <p>Sem classes do Minecraft (D10): as espécies são o id da entidade em texto ({@code iceagesurvival:inostrancevia}).
  */
 public record Manual(List<Chapter> chapters, List<Sheet> sheets, List<Series> series) {
     public static final Manual EMPTY = new Manual(List.of(), List.of(), List.of());

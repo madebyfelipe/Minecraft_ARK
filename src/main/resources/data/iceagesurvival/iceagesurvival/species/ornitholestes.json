@@ -37,13 +37,6 @@
         "value": 20
       },
       {
-        "items": [
-          "iceagesurvival:jerky"
-        ],
-        "value": 20,
-        "quality": 0.9
-      },
-      {
         "items": "#iceagesurvival:taming/raw_red_meat",
         "value": 20,
         "quality": 0.8
@@ -100,7 +93,7 @@
       {
         "prey": [
           "minecraft:chicken",
-          "iceagesurvival:dodo"
+          "iceagesurvival:compsognathus"
         ],
         "preference": 2
       },
@@ -141,7 +134,6 @@
     "volume": 0.9
   },
   "breeding": {
-    "offspring": "egg",
     "incubation_seconds": 240,
     "maturation_seconds": 900,
     "cooldown_seconds": 600

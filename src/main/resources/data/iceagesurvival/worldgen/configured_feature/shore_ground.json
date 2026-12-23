@@ -1,0 +1,58 @@
+{
+  "type": "iceagesurvival:ground",
+  "config": {
+    "biomes": [
+      "iceagesurvival:dark_shore",
+      "iceagesurvival:jungle_river"
+    ],
+    "top": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:sand"
+          },
+          "weight": 6
+        },
+        {
+          "data": {
+            "Name": "minecraft:gravel"
+          },
+          "weight": 1
+        }
+      ]
+    },
+    "patch": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:gravel"
+          },
+          "weight": 2
+        },
+        {
+          "data": {
+            "Name": "minecraft:coarse_dirt"
+          },
+          "weight": 2
+        },
+        {
+          "data": {
+            "Name": "minecraft:sand"
+          },
+          "weight": 1
+        }
+      ]
+    },
+    "under": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:sand"
+      }
+    },
+    "depth": 3,
+    "patch_threshold": 0.45,
+    "pools": false
+  }
+}

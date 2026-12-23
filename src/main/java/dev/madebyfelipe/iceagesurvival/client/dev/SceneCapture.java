@@ -12,15 +12,18 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.LevelSettings;
 import net.minecraft.world.level.WorldDataConfiguration;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.TickEvent;
@@ -34,8 +37,9 @@ import org.slf4j.Logger;
  *
  * <p>Uma instrução por linha; {@code #} comenta:
  * <pre>
- * world minecraft:flat 7     cria o mundo com este preset e esta semente (primeira linha)
+ * world minecraft:flat 7 12  cria o mundo com este preset, esta semente e este alcance de visão (primeira linha)
  * cmd time set noon          comando, como operador, a partir do jogador
+ * biome iceagesurvival:mist_marsh 6   vai voando ao bioma mais perto, a essa altura do chão
  * wait 40                    espera ticks do cliente
  * look 180 10                vira o jogador (yaw pitch)
  * hud off                    esconde a interface
@@ -104,8 +108,8 @@ public final class SceneCapture {
         ResourceLocation preset = new ResourceLocation(words[1]);
         long seed = words.length > 2 ? Long.parseLong(words[2]) : 7L;
         minecraft.options.pauseOnLostFocus = false;
-        minecraft.options.renderDistance().set(12);
-        minecraft.options.simulationDistance().set(8);
+        minecraft.options.renderDistance().set(words.length > 3 ? Integer.parseInt(words[3]) : 12);
+        minecraft.options.simulationDistance().set(6);
         LevelSettings settings = new LevelSettings("cena", GameType.CREATIVE, false, Difficulty.NORMAL, true,
                 new GameRules(), WorldDataConfiguration.DEFAULT);
         minecraft.createWorldOpenFlows().createFreshLevel("cena-" + System.currentTimeMillis(), settings,
@@ -124,6 +128,9 @@ public final class SceneCapture {
                 CommandSourceStack source = player.createCommandSourceStack().withPermission(4);
                 minecraft.getSingleplayerServer().getCommands().performPrefixedCommand(source, rest);
             });
+            case "biome" -> minecraft.getSingleplayerServer().execute(() -> goToBiome(
+                    minecraft.getSingleplayerServer().getPlayerList().getPlayer(minecraft.player.getUUID()),
+                    new ResourceLocation(words[1]), Integer.parseInt(words[2])));
             case "wait" -> waiting = Integer.parseInt(words[1]);
             case "look" -> {
                 minecraft.player.setYRot(Float.parseFloat(words[1]));
@@ -153,6 +160,23 @@ public final class SceneCapture {
             case "quit" -> script.clear();
             default -> LOGGER.warn("Instrução de cena desconhecida: {}", line);
         }
+    }
+
+    private static void goToBiome(ServerPlayer player, ResourceLocation id, int height) {
+        ServerLevel level = player.serverLevel();
+        var key = ResourceKey.create(Registries.BIOME, id);
+        var found = level.findClosestBiome3d(biome -> biome.is(key), player.blockPosition(), 6400, 64, 64);
+        if (found == null) {
+            LOGGER.error("cena: bioma {} não encontrado", id);
+            return;
+        }
+        BlockPos pos = found.getFirst();
+        level.getChunk(pos);
+        int ground = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, pos.getX(), pos.getZ());
+        player.getAbilities().flying = true;
+        player.onUpdateAbilities();
+        player.teleportTo(level, pos.getX() + 0.5, ground + height, pos.getZ() + 0.5, 0.0F, 0.0F);
+        LOGGER.info("cena: {} em {}", id, player.blockPosition());
     }
 
     private static void shoot(Minecraft minecraft, String name) {

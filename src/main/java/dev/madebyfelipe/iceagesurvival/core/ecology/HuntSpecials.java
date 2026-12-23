@@ -3,7 +3,7 @@ package dev.madebyfelipe.iceagesurvival.core.ecology;
 /**
  * O golpe próprio de cada caçador, pela biologia real:
  * <ul>
- *   <li><b>Emboscada</b> (Smilodon, 160–280 kg, patas dianteiras mais fortes que as de qualquer felino vivo): a
+ *   <li><b>Emboscada</b> (Inostrancevia, 160–280 kg, patas dianteiras mais fortes que as de qualquer felino vivo): a
  *   arrancada mais rápida dos três, curta; o primeiro golpe agarra e prende a presa.</li>
  *   <li><b>Salto</b> (Utahraptor, caçador de bando): pula sobre a presa a média distância.</li>
  *   <li><b>Bicada</b> (Kelenken, a maior ave-terrível): o bico fundido ao crânio golpeia como uma marreta (parte do
@@ -22,16 +22,10 @@ public final class HuntSpecials {
     /** O agarrão: lentidão forte (nível 5) por 2 s. */
     public static final int GRAB_TICKS = 40;
     public static final int GRAB_AMPLIFIER = 4;
-    /** Bicada: fração do dano que ignora armadura, somada ao golpe. */
-    public static final double BEAK_PIERCE = 0.3;
-    /** A bicada que bate num escudo trava o bico: a ave fica parada e sem atacar por 2 s. */
-    public static final int BEAK_STUCK_TICKS = 40;
     /** Mordida que corta ({@code bleed}): níveis de sangramento por golpe, teto e duração (ticks). */
     public static final int BLEED_LEVELS_PER_BITE = 1;
     public static final int BLEED_LEVEL_CAP = 3;
     public static final int BLEED_TICKS = 120;
-    /** Recuo depois da bicada, em ticks. */
-    public static final int RETREAT_TICKS = 30;
     /** Salto: só a esta distância da presa (perto demais, morde; longe demais, corre). */
     public static final double LEAP_MIN = 3.0;
     public static final double LEAP_MAX = 10.0;
@@ -107,11 +101,6 @@ public final class HuntSpecials {
     /** O agarrão segura presa do porte do caçador para baixo; a maior se solta. */
     public static boolean grabs(double sizeRatio) {
         return sizeRatio <= GRAB_MAX_SIZE_RATIO;
-    }
-
-    /** O dano extra da bicada, que ignora armadura. */
-    public static double beakPierce(double attackDamage) {
-        return attackDamage * BEAK_PIERCE;
     }
 
     /**

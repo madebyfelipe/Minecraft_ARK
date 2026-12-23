@@ -64,7 +64,7 @@ public class LandCreature extends PrehistoricCreature implements GeoEntity, Geck
     private static final String CALL_TRIGGER = "call";
     /**
      * Gestos de uma vez pedidos pelo servidor ({@link #gesture}), pelo nome da animação do modelo: comer, a língua
-     * da Megalania e a segunda mordida. Espécie sem a animação simplesmente não a toca.
+     * da Oviraptor e a segunda mordida. Espécie sem a animação simplesmente não a toca.
      */
     private static final java.util.List<String> GESTURES = java.util.List.of("eat", "tongueflick", "attack_2", "speak",
             "roar_phase");
@@ -126,14 +126,6 @@ public class LandCreature extends PrehistoricCreature implements GeoEntity, Geck
         if (behavior.prey().isPresent() && behavior.huntStyle() == BehaviorProfile.HuntStyle.STALK) {
             // Abaixo do WaryGoal: quem espreita também cede a um herbívoro que o encara.
             goalSelector.addGoal(3, new StalkGoal(this, STALK_SPEED));
-        }
-        if (behavior.huntSpecial() == BehaviorProfile.HuntSpecial.VENOM) {
-            // Peçonha: depois da mordida, segue o rastro da presa envenenada em vez de persegui-la.
-            goalSelector.addGoal(2, new dev.madebyfelipe.iceagesurvival.entity.ai.VenomTrackGoal(this, calm * 1.2));
-        }
-        if (behavior.huntSpecial() == BehaviorProfile.HuntSpecial.BEAK_STRIKE) {
-            // Acima da perseguição: depois da bicada, recua um instante.
-            goalSelector.addGoal(2, new dev.madebyfelipe.iceagesurvival.entity.ai.StrikeRetreatGoal(this, FLEE_SPEED));
         }
         // Espécie cautelosa persegue quem a feriu na velocidade da investida.
         double chase = behavior.wariness().map(WarinessProfile::chargeSpeed).orElse(CHASE_SPEED);
@@ -380,7 +372,7 @@ public class LandCreature extends PrehistoricCreature implements GeoEntity, Geck
         AnimationController<LandCreature> gestures = new AnimationController<>(this, ATTACK_CONTROLLER, 0, state -> PlayState.STOP)
                 .triggerableAnim(CALL_TRIGGER, RawAnimation.begin().then(prefix + CALL_TRIGGER, Animation.LoopType.PLAY_ONCE));
         for (String phase : phases) {
-            // PLAY_ONCE explícito: o thenPlay usa o "loop" do arquivo, e o ataque do T-Rex e do Elasmotério
+            // PLAY_ONCE explícito: o thenPlay usa o "loop" do arquivo, e o ataque do T-Rex e do Estegossauro
             // no Revival vem marcado como loop — o golpe ficava repetindo para sempre.
             gestures.triggerableAnim(ATTACK_TRIGGER + phase,
                     RawAnimation.begin().then(prefix + attackName + phase, Animation.LoopType.PLAY_ONCE));

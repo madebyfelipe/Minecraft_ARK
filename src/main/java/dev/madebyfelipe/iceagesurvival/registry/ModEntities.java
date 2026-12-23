@@ -31,9 +31,7 @@ public final class ModEntities {
 
     // Espécie nova: uma linha aqui (id e caixa de colisão), um ovo em ModItems, o JSON em
     // data/.../species/ e os assets gerados por tools/gen_<especie>.py.
-    public static final RegistryObject<EntityType<LandCreature>> SMILODON = landCreature("smilodon", 1.3F, 2.3F);
-    public static final RegistryObject<EntityType<LandCreature>> MAMMOTH = landCreature("mammoth", 3.0F, 4.65F);
-    public static final RegistryObject<EntityType<LandCreature>> DIRE_WOLF = landCreature("dire_wolf", 0.8F, 1.2F);
+    public static final RegistryObject<EntityType<LandCreature>> INOSTRANCEVIA = landCreature("inostrancevia", 1.5F, 1.9F);
     public static final RegistryObject<EntityType<LandCreature>> TYRANNOSAURUS = landCreature("tyrannosaurus", 2.7F, 5.4F);
     public static final RegistryObject<EntityType<LandCreature>> VELOCIRAPTOR = landCreature("velociraptor", 0.9F, 1.6F);
     public static final RegistryObject<EntityType<LandCreature>> UTAHRAPTOR = landCreature("utahraptor", 1.2F, 2.3F);
@@ -42,13 +40,9 @@ public final class ModEntities {
     public static final RegistryObject<EntityType<LandCreature>> BRONTOSAURUS = landCreature("brontosaurus", 4.0F, 8.0F);
     public static final RegistryObject<EntityType<LandCreature>> STEGOSAURUS = landCreature("stegosaurus", 4.35F, 5.45F);
     public static final RegistryObject<EntityType<LandCreature>> PTERANODON = landCreature("pteranodon", 1.6F, 2.0F);
-    public static final RegistryObject<EntityType<LandCreature>> DIREBEAR = landCreature("direbear", 2.0F, 3.0F);
-    public static final RegistryObject<EntityType<LandCreature>> DODO = landCreature("dodo", 0.7F, 0.9F);
+    public static final RegistryObject<EntityType<LandCreature>> COMPSOGNATHUS = landCreature("compsognathus", 0.5F, 0.7F);
     public static final RegistryObject<EntityType<LandCreature>> GALLIMIMUS = landCreature("gallimimus", 1.2F, 2.3F);
     public static final RegistryObject<EntityType<LandCreature>> TRICERATOPS = landCreature("triceratops", 5.2F, 5.5F);
-    public static final RegistryObject<EntityType<LandCreature>> ELASMOTHERIUM = landCreature("elasmotherium", 1.8F, 2.4F);
-    /** Kelenken, a maior ave-terrível: 2,5–3 m de altura. */
-    public static final RegistryObject<EntityType<LandCreature>> KELENKEN = landCreature("kelenken", 1.8F, 4.0F);
     /** Ornitholestes, pequeno terópode do sub-bosque: ~2 m de comprimento e 15 kg, do porte do Velociraptor. */
     public static final RegistryObject<EntityType<LandCreature>> ORNITHOLESTES = landCreature("ornitholestes", 0.7F, 1.1F);
     /**
@@ -64,10 +58,10 @@ public final class ModEntities {
     public static final RegistryObject<EntityType<LandCreature>> QUETZALCOATLUS =
             landCreature("quetzalcoatlus", 2.2F, 4.5F);
     /**
-     * Megalania (Varanus priscus), o lagarto-monitor gigante do Pleistoceno australiano: 3,5–5,5 m, até ~600 kg, baixo
+     * Oviraptor (Varanus priscus), o lagarto-monitor gigante do Pleistoceno australiano: 3,5–5,5 m, até ~600 kg, baixo
      * e comprido. Modelo, animações e sons do Revival em runtime.
      */
-    public static final RegistryObject<EntityType<LandCreature>> MEGALANIA = landCreature("megalania", 1.5F, 1.1F);
+    public static final RegistryObject<EntityType<LandCreature>> OVIRAPTOR = landCreature("oviraptor", 0.9F, 1.7F);
     /**
      * Ankylosaurus magniventris, o maior anquilossaurídeo: 6–8 m, ~5–8 t (Arbour &amp; Mallon 2017), baixo e largo, com a
      * clava na cauda. Modelo, animações e sons do Revival em runtime (escala 1,7: ~7,6 blocos de comprimento).

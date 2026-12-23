@@ -39,13 +39,6 @@
         "value": 40
       },
       {
-        "items": [
-          "iceagesurvival:jerky"
-        ],
-        "value": 25,
-        "quality": 0.9
-      },
-      {
         "items": "#iceagesurvival:taming/raw_small_meat",
         "value": 20,
         "quality": 0.7
@@ -96,9 +89,7 @@
       },
       {
         "prey": [
-          "iceagesurvival:stegosaurus",
-          "iceagesurvival:mammoth",
-          "iceagesurvival:elasmotherium"
+          "iceagesurvival:stegosaurus"
         ],
         "preference": 2
       },
@@ -118,7 +109,7 @@
       },
       {
         "prey": [
-          "iceagesurvival:dodo",
+          "iceagesurvival:compsognathus",
           "minecraft:sheep",
           "minecraft:pig",
           "minecraft:goat"
@@ -150,7 +141,6 @@
     "volume": 3.0
   },
   "breeding": {
-    "offspring": "egg",
     "incubation_seconds": 900,
     "maturation_seconds": 3600,
     "cooldown_seconds": 1800

@@ -13,7 +13,7 @@ class SwallowTest {
 
     @Test
     void smallPreyFitsInTheBeak() {
-        assertTrue(Swallow.swallows(ratio(0.7, 0.9), false), "dodô");
+        assertTrue(Swallow.swallows(ratio(0.7, 0.9), false), "Compsognathus");
         assertTrue(Swallow.swallows(ratio(0.7, 1.1), false), "Velociraptor e Ornitholestes");
         assertTrue(Swallow.swallows(ratio(0.4, 0.5), false), "coelho");
         assertTrue(Swallow.swallows(ratio(0.4, 0.7), false), "galinha");
@@ -31,6 +31,6 @@ class SwallowTest {
 
     @Test
     void neverAYoungOne() {
-        assertFalse(Swallow.swallows(ratio(0.35, 0.45), true), "filhote de dodô");
+        assertFalse(Swallow.swallows(ratio(0.35, 0.45), true), "filhote de Compsognathus");
     }
 }

@@ -1,27 +1,10 @@
 {
   "replace": false,
   "values": [
+    "iceagesurvival:fern_prairie",
+    "iceagesurvival:mist_marsh",
     "minecraft:plains",
-    "minecraft:sunflower_plains",
     "minecraft:savanna",
-    "minecraft:savanna_plateau",
-    "minecraft:meadow",
-    "minecraft:snowy_plains",
-    {
-      "id": "tfc:plains",
-      "required": false
-    },
-    {
-      "id": "tfc:lowlands",
-      "required": false
-    },
-    {
-      "id": "tfc:hills",
-      "required": false
-    },
-    {
-      "id": "tfc:rolling_hills",
-      "required": false
-    }
+    "minecraft:meadow"
   ]
 }

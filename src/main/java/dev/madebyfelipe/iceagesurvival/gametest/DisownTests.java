@@ -25,47 +25,47 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 public class DisownTests {
     private static final String EMPTY = "empty";
 
-    private static LandCreature tamedSmilodon(GameTestHelper helper, Player owner) {
-        LandCreature smilodon = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 1, 2, 1);
-        smilodon.tame(owner);
-        smilodon.setAffinity(PrehistoricCreature.MAX_AFFINITY);
-        return smilodon;
+    private static LandCreature tamedInostrancevia(GameTestHelper helper, Player owner) {
+        LandCreature inostrancevia = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 1, 2, 1);
+        inostrancevia.tame(owner);
+        inostrancevia.setAffinity(PrehistoricCreature.MAX_AFFINITY);
+        return inostrancevia;
     }
 
     @GameTest(template = EMPTY, batch = "disown")
     public static void onlyTheOwnerDisownsAndTheGearDrops(GameTestHelper helper) {
         Player owner = helper.makeMockSurvivalPlayer();
         Player stranger = helper.makeMockSurvivalPlayer();
-        LandCreature smilodon = tamedSmilodon(helper, owner);
-        smilodon.setSaddled(true);
-        smilodon.inventory().setItem(0, new ItemStack(Items.BONE, 7));
+        LandCreature inostrancevia = tamedInostrancevia(helper, owner);
+        inostrancevia.setSaddled(true);
+        inostrancevia.inventory().setItem(0, new ItemStack(Items.BONE, 7));
 
-        helper.assertFalse(smilodon.disown(stranger), "um estranho deserdou a criatura");
-        helper.assertTrue(smilodon.isOwner(owner), "perdeu o dono pela mão de um estranho");
-        helper.assertTrue(smilodon.disown(owner), "o dono não conseguiu deserdar");
+        helper.assertFalse(inostrancevia.disown(stranger), "um estranho deserdou a criatura");
+        helper.assertTrue(inostrancevia.isOwner(owner), "perdeu o dono pela mão de um estranho");
+        helper.assertTrue(inostrancevia.disown(owner), "o dono não conseguiu deserdar");
 
-        helper.assertTrue(smilodon.isAbandoned() && smilodon.getOwnerUUID() == null && smilodon.isTame(),
+        helper.assertTrue(inostrancevia.isAbandoned() && inostrancevia.getOwnerUUID() == null && inostrancevia.isTame(),
                 "não ficou mansa e sem dono");
-        helper.assertTrue(smilodon.stance() == Stance.PASSIVE, "postura: " + smilodon.stance());
-        helper.assertFalse(smilodon.isSaddled(), "a sela continua nela");
-        helper.assertTrue(smilodon.inventory().isEmpty(), "o inventário continua nela");
+        helper.assertTrue(inostrancevia.stance() == Stance.PASSIVE, "postura: " + inostrancevia.stance());
+        helper.assertFalse(inostrancevia.isSaddled(), "a sela continua nela");
+        helper.assertTrue(inostrancevia.inventory().isEmpty(), "o inventário continua nela");
         List<ItemEntity> drops = helper.getLevel().getEntitiesOfClass(ItemEntity.class,
-                new AABB(smilodon.blockPosition()).inflate(4));
+                new AABB(inostrancevia.blockPosition()).inflate(4));
         helper.assertTrue(drops.stream().anyMatch(drop -> drop.getItem().is(Items.SADDLE)), "a sela não caiu");
         helper.assertTrue(drops.stream().anyMatch(drop -> drop.getItem().is(Items.BONE)
                 && drop.getItem().getCount() == 7), "o inventário não caiu");
-        helper.assertFalse(smilodon.canCommand(owner), "o antigo dono ainda comanda");
+        helper.assertFalse(inostrancevia.canCommand(owner), "o antigo dono ainda comanda");
         helper.succeed();
     }
 
     @GameTest(template = EMPTY, batch = "disown")
     public static void theAbandonedStateSurvivesReload(GameTestHelper helper) {
         Player owner = helper.makeMockSurvivalPlayer();
-        LandCreature smilodon = tamedSmilodon(helper, owner);
-        smilodon.disown(owner);
+        LandCreature inostrancevia = tamedInostrancevia(helper, owner);
+        inostrancevia.disown(owner);
 
-        LandCreature loaded = ModEntities.SMILODON.get().create(helper.getLevel());
-        loaded.load(smilodon.saveWithoutId(new CompoundTag()));
+        LandCreature loaded = ModEntities.INOSTRANCEVIA.get().create(helper.getLevel());
+        loaded.load(inostrancevia.saveWithoutId(new CompoundTag()));
         loaded.setUUID(UUID.randomUUID());
         helper.assertTrue(loaded.isAbandoned(), "voltou selvagem ao recarregar: tame=" + loaded.isTame()
                 + " dono=" + loaded.getOwnerUUID());
@@ -76,13 +76,13 @@ public class DisownTests {
     public static void anyoneClaimsTheAbandonedCreatureWithAClick(GameTestHelper helper) {
         Player owner = helper.makeMockSurvivalPlayer();
         Player finder = helper.makeMockSurvivalPlayer();
-        LandCreature smilodon = tamedSmilodon(helper, owner);
-        smilodon.disown(owner);
-        finder.setPos(smilodon.position());
+        LandCreature inostrancevia = tamedInostrancevia(helper, owner);
+        inostrancevia.disown(owner);
+        finder.setPos(inostrancevia.position());
 
-        smilodon.mobInteract(finder, InteractionHand.MAIN_HAND);
-        helper.assertTrue(smilodon.isOwner(finder) && !smilodon.isAbandoned(), "o clique não deu a criatura");
-        helper.assertTrue(smilodon.stance() != Stance.PASSIVE, "ficou passiva com o dono novo");
+        inostrancevia.mobInteract(finder, InteractionHand.MAIN_HAND);
+        helper.assertTrue(inostrancevia.isOwner(finder) && !inostrancevia.isAbandoned(), "o clique não deu a criatura");
+        helper.assertTrue(inostrancevia.stance() != Stance.PASSIVE, "ficou passiva com o dono novo");
         helper.succeed();
     }
 }

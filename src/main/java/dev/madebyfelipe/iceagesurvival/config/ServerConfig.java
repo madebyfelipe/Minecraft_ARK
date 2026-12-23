@@ -85,55 +85,6 @@ public final class ServerConfig {
             .comment("Chance de uma criatura selvagem já carregar o gene de mutação de vida.")
             .defineInRange("wildHealthGeneChance", 0.05, 0.0, 1.0);
 
-    public static final ForgeConfigSpec.EnumValue<dev.madebyfelipe.iceagesurvival.world.IceAgeMode.Setting> ICE_AGE_MODE = BUILDER
-            .comment("Modo Era do Gelo (frio e termômetro). AUTO: só em mundo criado com o preset Era do Gelo;"
-                    + " ON: em qualquer mundo; OFF: nunca. As criaturas nascem em qualquer mundo de todo jeito.")
-            .defineEnum("iceAgeMode", dev.madebyfelipe.iceagesurvival.world.IceAgeMode.Setting.AUTO);
-
-    public static final ForgeConfigSpec.BooleanValue COLD_ENABLED = BUILDER
-            .comment("Se o frio afeta os jogadores. Desligar entrega a mecânica de temperatura a outro mod.")
-            .define("coldEnabled", true);
-
-    public static final ForgeConfigSpec.DoubleValue COLD_ALTITUDE_DROP_PER_BLOCK = BUILDER
-            .comment("Queda de temperatura por bloco acima do nível do mar.")
-            .defineInRange("coldAltitudeDropPerBlock", 0.002, 0.0, 1.0);
-
-    public static final ForgeConfigSpec.DoubleValue COLD_NIGHT_DROP = BUILDER
-            .comment("Queda de temperatura à noite.")
-            .defineInRange("coldNightDrop", 0.2, 0.0, 2.0);
-
-    public static final ForgeConfigSpec.DoubleValue COLD_STORM_DROP = BUILDER
-            .comment("Queda de temperatura sob precipitação a céu aberto.")
-            .defineInRange("coldStormDrop", 0.25, 0.0, 2.0);
-
-    public static final ForgeConfigSpec.DoubleValue COLD_SHELTER_WARMTH = BUILDER
-            .comment("Proteção contra o frio de ter um teto sobre a cabeça.")
-            .defineInRange("coldShelterWarmth", 0.25, 0.0, 2.0);
-
-    public static final ForgeConfigSpec.DoubleValue COLD_HEAT_WARMTH = BUILDER
-            .comment("Proteção de estar em cima de uma fonte de calor; cai com a distância até zero no raio.")
-            .defineInRange("coldHeatWarmth", 0.8, 0.0, 2.0);
-
-    public static final ForgeConfigSpec.IntValue COLD_HEAT_RADIUS = BUILDER
-            .comment("Distância em que uma fonte de calor ainda aquece. Raios maiores custam mais por jogador.")
-            .defineInRange("coldHeatRadius", 4, 1, 8);
-
-    public static final ForgeConfigSpec.DoubleValue COLD_WET_DROP = BUILDER
-            .comment("Queda de temperatura para quem está na água ou tomando chuva. Couro dá 0,2 de isolamento por peça; pele do mod, 0,35.")
-            .defineInRange("coldWetDrop", 0.3, 0.0, 2.0);
-
-    public static final ForgeConfigSpec.DoubleValue COLD_SHIVER_EXHAUSTION = BUILDER
-            .comment("Cansaço (fome) por tick no frio máximo: tremer gasta comida. 0,005 = um ponto de fome a cada 40 s.")
-            .defineInRange("coldShiverExhaustion", 0.005, 0.0, 1.0);
-
-    public static final ForgeConfigSpec.IntValue COLD_SECONDS_TO_FREEZE = BUILDER
-            .comment("Segundos no frio extremo para um jogador sem proteção congelar. Também é o tempo de recuperação no calor.")
-            .defineInRange("coldSecondsToFreeze", 120, 1, 6000);
-
-    public static final ForgeConfigSpec.DoubleValue COLD_DAMAGE = BUILDER
-            .comment("Dano a cada dois segundos enquanto o jogador está congelado.")
-            .defineInRange("coldDamage", 1.0, 0.0, 100.0);
-
     public static final ForgeConfigSpec SPEC = BUILDER.build();
 
     private ServerConfig() {

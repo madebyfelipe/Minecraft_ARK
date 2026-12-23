@@ -9,7 +9,7 @@ import java.util.function.DoubleSupplier;
  * encara; se ela se aproxima, ora se afasta, ora faz uma investida de blefe que para antes, ora
  * investe de verdade. Pego de surpresa perto demais, ou guardando o filhote, investe sem blefar.
  * Uma chance pequena de investir do nada o torna imprevisível. Diante de algo muito maior que ele,
- * foge. Espécies sem investida ({@code chargeRadius} 0) — o dodô — fogem de tudo.
+ * foge. Espécies sem investida ({@code chargeRadius} 0) — o Compsognathus — fogem de tudo.
  *
  * <p>Contra o jogador a resposta comum é o blefe, não o golpe: quem chega colado pela primeira vez leva
  * um blefe de aviso, e só a investida de verdade vem depois, se ele ficar ou voltar ({@link Situation#warned}),
@@ -84,7 +84,7 @@ public final class ThreatResponse {
 
     /**
      * Sendo caçado por algo deste tamanho relativo para cima (ou por um bando), corre: é assim que
-     * a manada de mamutes dispara quando os alossauros vêm.
+     * a manada de tricerátopos dispara quando os alossauros vêm.
      */
     public static final double HUNTED_FLEE_SIZE_RATIO = 0.6;
 
@@ -156,7 +156,7 @@ public final class ThreatResponse {
     public static final double STARE_DOWN_RATIO = 2.0;
 
     /**
-     * Se o confronto de um animal que não é caçador (o mamute, o Estegossauro) afasta o predador.
+     * Se o confronto de um animal que não é caçador (o tricerátopo, o Estegossauro) afasta o predador.
      * Compara a força dos dois lados como {@link #reactToHunter}. Quem tem metade da força do
      * outro lado, ou menos, cede só de ser encarado — mesmo com fome ou no meio da caçada. Em forças
      * parecidas, uma investida (ou blefe) afasta o predador saciado e sem alvo; o faminto, ou o

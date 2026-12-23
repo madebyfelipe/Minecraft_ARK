@@ -9,7 +9,7 @@ package dev.madebyfelipe.iceagesurvival.core.ecology;
  * estressado percebe ameaças de mais longe, foge antes e é mais imprevisível; um predador
  * estressado ataca de mais longe.
  *
- * <p>{@code nervousness} é o temperamento da espécie: multiplica o que estressa (o dodô se assusta
+ * <p>{@code nervousness} é o temperamento da espécie: multiplica o que estressa (o Compsognathus se assusta
  * com tudo; o T-Rex quase com nada). Sem classes do Minecraft (D10).
  */
 public final class Stress {

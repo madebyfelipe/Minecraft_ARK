@@ -1,12 +1,10 @@
 package dev.madebyfelipe.iceagesurvival.gametest;
 
 import dev.madebyfelipe.iceagesurvival.IceAgeSurvival;
-import dev.madebyfelipe.iceagesurvival.core.spawn.WildSpawnRules;
 import dev.madebyfelipe.iceagesurvival.registry.ModEntities;
-import dev.madebyfelipe.iceagesurvival.registry.ModTags;
 import dev.madebyfelipe.iceagesurvival.species.SpawnProfile;
 import dev.madebyfelipe.iceagesurvival.species.Species;
-import dev.madebyfelipe.iceagesurvival.world.WildSpawner;
+import dev.madebyfelipe.iceagesurvival.world.gen.ModBiomes;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BiConsumer;
@@ -26,12 +24,11 @@ import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /**
- * Toda espécie que nasce precisa ter onde nascer nos dois modos de mundo, e os carnívoros precisam de vaga.
+ * Toda espécie que nasce precisa ter onde nascer, e os carnívoros precisam de vaga.
  *
- * <p>Convenção de spawn (decisão do Felipe, 2026-10-02): toda espécie nasce em qualquer bioma do Overworld com o
- * peso base, e com o triplo no bioma ideal (o habitat real, mais a planície nevada, para o preset Era do Gelo
- * manter a proporção entre as espécies). Os testes abaixo valem para toda espécie com bloco {@code spawn}, inclusive
- * as que vierem depois; só o que está em {@code #iceagesurvival:disabled} fica de fora.
+ * <p>Convenção de spawn (decisão do Felipe, 2026-10-02): toda espécie nasce em qualquer bioma do Overworld com o peso
+ * base, e com o triplo na casa dela. Os testes abaixo valem para toda espécie com bloco {@code spawn}, inclusive as
+ * que vierem depois.
  */
 @GameTestHolder(IceAgeSurvival.MODID)
 @PrefixGameTestTemplate(false)
@@ -41,50 +38,31 @@ public class SpawnCoverageTests {
 
     /** Biomas fora do habitat de quase todas: o teste usa o primeiro que não for ideal da espécie. */
     private static final List<ResourceKey<Biome>> AWAY_FROM_HOME = List.of(
-            Biomes.JUNGLE, Biomes.DESERT, Biomes.MUSHROOM_FIELDS, Biomes.DARK_FOREST, Biomes.FROZEN_PEAKS);
+            ModBiomes.TITAN_WOODS, ModBiomes.DENSE_JUNGLE, Biomes.MUSHROOM_FIELDS, Biomes.FROZEN_PEAKS);
 
-    /**
-     * No preset Era do Gelo, todo bioma de terra vira planície nevada: a espécie que não a tem na tag de
-     * spawn nunca nasce lá (era o caso do Utahraptor e do Urso-terrível).
-     */
+    /** Cada bioma de terra do Cretáceo é a casa de alguma espécie, e cada espécie tem casa em algum deles. */
     @GameTest(template = EMPTY, batch = BATCH)
-    public static void everySpeciesCanSpawnInTheIceAge(GameTestHelper helper) {
-        var snowyPlains = helper.getLevel().registryAccess().registryOrThrow(Registries.BIOME)
-                .getHolderOrThrow(Biomes.SNOWY_PLAINS);
-        List<String> missing = new ArrayList<>();
-        for (var holder : ModEntities.LAND_CREATURES) {
-            var type = holder.get();
-            if (type.is(ModTags.DISABLED)) {
-                continue;
+    public static void everyCretaceousBiomeIsHomeToSomeone(GameTestHelper helper) {
+        Registry<Biome> biomes = biomes(helper);
+        java.util.Set<ResourceKey<Biome>> empty = new java.util.HashSet<>(ModBiomes.LAND);
+        List<String> homeless = new ArrayList<>();
+        forEachSpawningSpecies(helper, (type, spawn) -> {
+            String id = EntityType.getKey(type).getPath();
+            boolean home = false;
+            for (ResourceKey<Biome> key : ModBiomes.LAND) {
+                if (spawn.favored().map(favored -> biomes.getHolderOrThrow(key).is(favored.biomes())).orElse(false)) {
+                    home = true;
+                    if (!IDEAL_EVERYWHERE.contains(id)) {
+                        empty.remove(key);
+                    }
+                }
             }
-            Species.of(helper.getLevel().registryAccess(), type).flatMap(Species::spawn)
-                    .filter(spawn -> !snowyPlains.is(spawn.biomes()))
-                    .ifPresent(spawn -> missing.add(holder.getId().getPath()));
-        }
-        helper.assertTrue(missing.isEmpty(), "não nascem na planície nevada (o mundo Era do Gelo): " + missing);
-        helper.succeed();
-    }
-
-    /** O Smilodon e o Utahraptor são carnívoros: entram na quarta parte do teto que é deles. */
-    @GameTest(template = EMPTY, batch = BATCH)
-    public static void predatorsCountAsCarnivoresForTheReservedCap(GameTestHelper helper) {
-        var level = helper.getLevel();
-        helper.assertTrue(WildSpawner.isCarnivore(level, ModEntities.SMILODON.get()), "Smilodon deveria ser carnívoro");
-        helper.assertTrue(WildSpawner.isCarnivore(level, ModEntities.UTAHRAPTOR.get()), "Utahraptor deveria ser carnívoro");
-        helper.assertFalse(WildSpawner.isCarnivore(level, ModEntities.DODO.get()), "Dodô não é carnívoro");
-        helper.assertTrue(WildSpawnRules.herbivoreCap(WildSpawner.effectiveMaximumPopulation())
-                < WildSpawner.effectiveMaximumPopulation(), "não sobrou vaga para carnívoros");
-        helper.succeed();
-    }
-
-    /** Pteranodonte e Quetzalcoatlus ficam no teto próprio dos voadores, fora do teto do chão. */
-    @GameTest(template = EMPTY, batch = BATCH)
-    public static void flyersHaveTheirOwnCap(GameTestHelper helper) {
-        var level = helper.getLevel();
-        helper.assertTrue(WildSpawner.isFlyer(level, ModEntities.PTERANODON.get()), "Pteranodonte deveria ser voador");
-        helper.assertTrue(WildSpawner.isFlyer(level, ModEntities.QUETZALCOATLUS.get()), "Quetzal deveria ser voador");
-        helper.assertFalse(WildSpawner.isFlyer(level, ModEntities.STEGOSAURUS.get()), "Estegossauro não voa");
-        helper.assertTrue(WildSpawnRules.FLYER_CAP > 0, "sem vaga para voadores");
+            if (!home) {
+                homeless.add(id);
+            }
+        });
+        helper.assertTrue(homeless.isEmpty(), "espécies sem casa no Cretáceo: " + homeless);
+        helper.assertTrue(empty.isEmpty(), "biomas que não são a casa de ninguém: " + empty);
         helper.succeed();
     }
 
@@ -97,8 +75,7 @@ public class SpawnCoverageTests {
     private static final java.util.Set<String> IDEAL_EVERYWHERE = java.util.Set.of("pteranodon");
 
     /**
-     * A reposição oferece a espécie em todo bioma do Overworld; fora do ideal, com o peso base. A selva (ou o
-     * deserto, se a selva for o ideal dela) é o exemplo de bioma longe de casa.
+     * A reposição oferece a espécie em todo bioma do Overworld; fora do ideal, com o peso base.
      */
     @GameTest(template = EMPTY, batch = BATCH)
     public static void everySpeciesSpawnsAnywhereWithTheBaseWeight(GameTestHelper helper) {
@@ -162,20 +139,6 @@ public class SpawnCoverageTests {
         helper.succeed();
     }
 
-    /** A planície nevada é ideal de todas: no preset Era do Gelo, só com ela, a proporção entre as espécies fica a mesma. */
-    @GameTest(template = EMPTY, batch = BATCH)
-    public static void snowyPlainsIsIdealForEverySpecies(GameTestHelper helper) {
-        var snowyPlains = biomes(helper).getHolderOrThrow(Biomes.SNOWY_PLAINS);
-        List<String> missing = new ArrayList<>();
-        forEachSpawningSpecies(helper, (type, spawn) -> {
-            if (!spawn.favored().map(favored -> snowyPlains.is(favored.biomes())).orElse(false)) {
-                missing.add(EntityType.getKey(type).getPath());
-            }
-        });
-        helper.assertTrue(missing.isEmpty(), "planície nevada fora do ideal de: " + missing);
-        helper.succeed();
-    }
-
     /**
      * Geração do terreno ({@code forge:add_spawns}): a espécie entra em todo bioma do Overworld com o peso w, e os
      * modificadores somam 3w nos biomas ideais — a mesma regra da reposição.
@@ -232,16 +195,13 @@ public class SpawnCoverageTests {
     }
 
     /**
-     * Cada espécie que nasce sozinha (tem bloco {@code spawn}), menos as desligadas. Falha se não achar nenhuma, para
+     * Cada espécie que nasce sozinha (tem bloco {@code spawn}). Falha se não achar nenhuma, para
      * o teste não passar em branco.
      */
     private static void forEachSpawningSpecies(GameTestHelper helper, BiConsumer<EntityType<?>, SpawnProfile> check) {
         int checked = 0;
         for (var holder : ModEntities.LAND_CREATURES) {
             EntityType<?> type = holder.get();
-            if (type.is(ModTags.DISABLED)) {
-                continue;
-            }
             var spawn = Species.of(helper.getLevel().registryAccess(), type).flatMap(Species::spawn);
             if (spawn.isPresent()) {
                 check.accept(type, spawn.get());

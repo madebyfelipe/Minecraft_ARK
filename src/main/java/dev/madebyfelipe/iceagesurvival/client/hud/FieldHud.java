@@ -4,7 +4,6 @@ import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import dev.madebyfelipe.iceagesurvival.client.HudShapes;
 import dev.madebyfelipe.iceagesurvival.client.TechStyle;
-import dev.madebyfelipe.iceagesurvival.client.Thermometer;
 import dev.madebyfelipe.iceagesurvival.config.ClientConfig;
 import dev.madebyfelipe.iceagesurvival.core.hud.Vitals;
 import dev.madebyfelipe.iceagesurvival.core.hud.Vitals.Condition;
@@ -80,7 +79,7 @@ public final class FieldHud {
 
     /** Se o monitor está no lugar das barras do vanilla. */
     public static boolean active() {
-        return ClientConfig.on(ClientConfig.FIELD_MONITOR) && !ModList.get().isLoaded("tfc");
+        return ClientConfig.on(ClientConfig.FIELD_MONITOR);
     }
 
     private static void onOverlay(RenderGuiOverlayEvent.Pre event) {
@@ -160,7 +159,6 @@ public final class FieldHud {
         } else {
             TechStyle.bar(graphics, infoX, barY, infoRight - infoX, 3, player.getArmorValue() / 20.0F, ARMOR);
         }
-        Thermometer.renderReading(graphics, font, left + 2, top - 10);
     }
 
     /** A janela do eletrocardiograma: grade, traço que varre da esquerda para a direita e se apaga atrás da ponta. */

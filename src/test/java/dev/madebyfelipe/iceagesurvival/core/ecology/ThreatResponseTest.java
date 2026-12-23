@@ -20,7 +20,7 @@ import java.util.function.DoubleSupplier;
 import org.junit.jupiter.api.Test;
 
 class ThreatResponseTest {
-    /** O Elasmotério: alerta a 14, investe a 4, blefa metade das vezes. */
+    /** O Estegossauro: alerta a 14, investe a 4, blefa metade das vezes. */
     private static final Tuning RHINO = new Tuning(14, 4, 0.55, 0.35, 0.04, 0.5, 14);
     private static final Tuning DODO = new Tuning(8, 0, 0, 0, 0, 0.4, 12);
     private static final DoubleSupplier LUCKY = () -> 0.0;
@@ -167,12 +167,12 @@ class ThreatResponseTest {
                 ThreatResponse.reactToIntimidation(hunter(8, 1.2, 1), 1, 1, true, false),
                 "saciado, a investida veio: sai andando");
         assertFalse(ThreatResponse.deters(1.2, true, true), "com fome ou caçando, segura a posição");
-        assertFalse(ThreatResponse.deters(1.62, true, true), "três Alossauros famintos contra dois mamutes");
+        assertFalse(ThreatResponse.deters(1.62, true, true), "três Alossauros famintos contra dois tricerátopos");
     }
 
     @Test
     void aStrongPackIsNotDeterredByASingleHerbivore() {
-        // Elasmotério contra quatro Velociraptores: ~5,9 ÷ 4.
+        // Estegossauro contra quatro Velociraptores: ~5,9 ÷ 4.
         double power = ThreatResponse.confrontationPower(5.9, 1, 4);
         assertFalse(ThreatResponse.deters(power, false, false));
         assertFalse(ThreatResponse.deters(power, true, true));
@@ -187,10 +187,9 @@ class ThreatResponseTest {
 
     private static final Path SPECIES = Path.of("src/main/resources/data/iceagesurvival/iceagesurvival/species");
     /** As que investem com chifres ou cabeça; o Anquilossauro, que vira a cauda, fica à parte. */
-    private static final List<String> CHARGERS = List.of("elasmotherium", "stegosaurus", "brontosaurus",
-            "triceratops", "mammoth");
-    private static final List<String> HERBIVORES = List.of("elasmotherium", "stegosaurus", "ankylosaurus",
-            "brontosaurus", "triceratops", "mammoth");
+    private static final List<String> CHARGERS = List.of("stegosaurus", "brontosaurus", "triceratops");
+    private static final List<String> HERBIVORES = List.of("stegosaurus", "ankylosaurus", "brontosaurus",
+            "triceratops");
     /** Passo do jogador entre duas decisões do animal (uma por segundo): andando 4,3 blocos, correndo 5,6. */
     private static final double WALK = 4.3;
     private static final double SPRINT = 5.6;
@@ -369,22 +368,5 @@ class ThreatResponseTest {
         assertTrue(tuning.chargeRadius() >= TailClub.REACH,
                 "a cauda vira a " + tuning.chargeRadius() + ", e a clava alcança " + TailClub.REACH);
         assertTrue(tuning.alertRadius() <= 12, "alerta a " + tuning.alertRadius());
-    }
-
-    @Test
-    void relativePersonalityIsPreserved() {
-        // Brontossauro e Mamute, os mais tolerantes; Tricerátops e Anquilossauro, os mais esquentados.
-        double tolerant = Math.min(playerTuning("brontosaurus").bluffChance(), playerTuning("mammoth").bluffChance());
-        for (String other : List.of("elasmotherium", "stegosaurus", "triceratops")) {
-            assertTrue(tolerant >= playerTuning(other).bluffChance(), other + " blefa mais que os tolerantes");
-        }
-        for (String hot : List.of("triceratops", "ankylosaurus")) {
-            for (String other : List.of("elasmotherium", "stegosaurus", "brontosaurus", "mammoth")) {
-                assertTrue(playerTuning(hot).chargeRadius() > playerTuning(other).chargeRadius(),
-                        hot + " investe de menos longe que " + other);
-                assertTrue(playerTuning(hot).chargeChance() >= playerTuning(other).chargeChance(),
-                        hot + " investe do nada menos que " + other);
-            }
-        }
     }
 }

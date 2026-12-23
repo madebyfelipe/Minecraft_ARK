@@ -91,7 +91,7 @@
     "min_affinity": 25,
     "speed_multiplier": 0.75,
     "break_hardness": 1.0,
-    "break_blocks": "#iceagesurvival:mammoth_harvestable"
+    "break_blocks": "#iceagesurvival:log_harvestable"
   },
   "spawn": {
     "biomes": "#iceagesurvival:spawns_triceratops",
@@ -113,7 +113,6 @@
     "volume": 2.0
   },
   "breeding": {
-    "offspring": "egg",
     "incubation_seconds": 900,
     "maturation_seconds": 3600,
     "cooldown_seconds": 1800

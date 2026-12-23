@@ -9,7 +9,7 @@ import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.network.simple.SimpleChannel;
 
 public final class ModPayloads {
-    private static final String PROTOCOL_VERSION = "17";
+    private static final String PROTOCOL_VERSION = "18";
     private static int nextMessageId;
 
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
@@ -43,8 +43,6 @@ public final class ModPayloads {
                 AnalyzerHoldPayload::handle);
         registerClientbound(CreatureLocationsPayload.class, CreatureLocationsPayload::encode,
                 CreatureLocationsPayload::decode, CreatureLocationsPayload::handle);
-        registerClientbound(ColdStatusPayload.class, ColdStatusPayload::encode, ColdStatusPayload::decode,
-                ColdStatusPayload::handle);
         registerClientbound(CreatureStatusPayload.class, CreatureStatusPayload::encode, CreatureStatusPayload::decode,
                 CreatureStatusPayload::handle);
         registerClientbound(RifleTracerPayload.class, RifleTracerPayload::encode, RifleTracerPayload::decode,

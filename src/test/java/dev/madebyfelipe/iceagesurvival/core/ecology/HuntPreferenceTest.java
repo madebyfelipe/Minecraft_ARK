@@ -18,16 +18,16 @@ class HuntPreferenceTest {
 
     @Test
     void theFavouriteBeatsTheEasiest() {
-        // O dodô está mais perto e é mais fácil, mas o Galimimo é a presa preferida do Alossauro.
-        Prey dodo = new Prey(8, vsAllosaurus(0.7, 0.9), false, 1.0, true, 0, 1);
+        // O Compsognathus está mais perto e é mais fácil, mas o Galimimo é a presa preferida do Alossauro.
+        Prey compy = new Prey(8, vsAllosaurus(0.7, 0.9), false, 1.0, true, 0, 1);
         Prey gallimimus = new Prey(30, vsAllosaurus(1.2, 2.3), false, 1.0, true, 3, 1);
-        assertEquals(1, HuntChoice.choose(List.of(dodo, gallimimus), RADIUS, 2, Hunger.Drive.HUNTING));
+        assertEquals(1, HuntChoice.choose(List.of(compy, gallimimus), RADIUS, 2, Hunger.Drive.HUNTING));
     }
 
     @Test
     void theLastResortIsTakenWhenNothingElseIsNear() {
-        Prey dodo = new Prey(8, vsAllosaurus(0.7, 0.9), false, 1.0, true, 0, 1);
-        assertEquals(0, HuntChoice.choose(List.of(dodo), RADIUS, 2, Hunger.Drive.HUNTING));
+        Prey compy = new Prey(8, vsAllosaurus(0.7, 0.9), false, 1.0, true, 0, 1);
+        assertEquals(0, HuntChoice.choose(List.of(compy), RADIUS, 2, Hunger.Drive.HUNTING));
     }
 
     @Test
@@ -35,13 +35,13 @@ class HuntPreferenceTest {
         double bronto = vsAllosaurus(4.0, 8.0);
         Prey inHerd = new Prey(20, bronto, false, 1.0, false, 2, 3);
         assertTrue(HuntChoice.score(inHerd, RADIUS, 3) < 0, "a manada de brontos não é presa do bando");
-        Prey mammothPair = new Prey(20, vsAllosaurus(3.0, 4.65), false, 1.0, false, 1, 2);
-        assertTrue(HuntChoice.score(mammothPair, RADIUS, 3) < 0, "nem dois mamutes juntos");
+        Prey triceratopsPair = new Prey(20, vsAllosaurus(3.0, 4.65), false, 1.0, false, 1, 2);
+        assertTrue(HuntChoice.score(triceratopsPair, RADIUS, 3) < 0, "nem dois tricerátopos juntos");
     }
 
     @Test
     void theStragglerStaysOnTheMenu() {
-        // Um mamute desgarrado ainda cabe no bando de três; a manada inteira, não.
+        // Um tricerátopo desgarrado ainda cabe no bando de três; a manada inteira, não.
         Prey straggler = new Prey(20, vsAllosaurus(3.0, 4.65), false, 1.0, true, 1, 1);
         assertTrue(HuntChoice.score(straggler, RADIUS, 3) > 0);
     }

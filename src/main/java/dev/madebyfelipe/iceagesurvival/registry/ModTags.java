@@ -11,16 +11,9 @@ public final class ModTags {
     public static final TagKey<Block> PLOWABLE =
             TagKey.create(Registries.BLOCK, IceAgeSurvival.id("plowable"));
 
-    /** Blocos que aquecem um jogador por perto. */
+    /** Blocos quentes: aquecem a incubadora sem gastar combustível. */
     public static final TagKey<Block> HEAT_SOURCES =
             TagKey.create(Registries.BLOCK, IceAgeSurvival.id("heat_sources"));
-
-    /**
-     * Espécies desligadas: não nascem, não têm ovo na aba criativa e a selvagem que existir num mundo
-     * some ao carregar. A entidade segue registrada para mundos antigos e as domesticadas ficam.
-     */
-    public static final TagKey<net.minecraft.world.entity.EntityType<?>> DISABLED =
-            TagKey.create(Registries.ENTITY_TYPE, IceAgeSurvival.id("disabled"));
 
     /** Apex: só se doma vencendo o desafio, depois de trazer a cabeça de outro da espécie. */
     public static final TagKey<net.minecraft.world.entity.EntityType<?>> APEX =

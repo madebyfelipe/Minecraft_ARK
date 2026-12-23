@@ -21,8 +21,8 @@ import net.minecraft.world.entity.LivingEntity;
  * presa morria pela perda de sangue (Therrien, Henderson e Ruff 2005, sobre a mandíbula de cortar dos carcarodontossaurídeos). Por isso o golpe não precisa ser forte: a ferida faz o
  * resto.
  *
- * <p>Diferente da peçonha da Megalania ({@link VenomEffect}): não é choque nem torpor, não impede a regeneração e
- * vale igual para o jogador e para as criaturas do mod — perde vida a cada segundo, atravessando a armadura (tipo de
+ * <p>Não derruba nem impede a regeneração, e vale igual para o jogador e para as criaturas do mod: perde vida a cada
+ * segundo, atravessando a armadura (tipo de
  * dano {@code iceagesurvival:bleeding}, na tag {@code bypasses_armor}). Cada nível (amplificador + 1) soma:
  *
  * <ul>

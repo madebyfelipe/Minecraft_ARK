@@ -11,17 +11,17 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * Montaria de uma espécie. A ausência do bloco {@code mount} no JSON significa que a
- * espécie não pode ser montada — é assim que o lobo-terrível fica de fora.
+ * espécie não pode ser montada — é assim que o raptor fica de fora.
  *
  * @param seatHeight      altura do assento em blocos a partir dos pés; 0 = 85% da altura da colisão
  * @param seatForward     quanto o assento fica à frente do centro, em blocos (à frente da vela do espinossauro)
  * @param minAffinity     afinidade mínima para deixar montar (0 a {@code MAX_AFFINITY})
  * @param speedMultiplier multiplicador da velocidade quando montada
  * @param jumpStrength     impulso vertical do pulo em blocos/tick; 0 = não pula (padrão: criaturas grandes não pulam)
- * @param jumpForward      impulso horizontal do pulo, para a frente, em blocos/tick — o bote do Smilodon
+ * @param jumpForward      impulso horizontal do pulo, para a frente, em blocos/tick — o bote do Inostrancevia
  * @param breakHardness    dureza máxima dos blocos que a mordida de quem monta quebra; 0 = não quebra
  *                         (terra 0,5; pedra 1,5; tronco e pedregulho 2)
- * @param breakBlocks      se presente, a mordida só quebra blocos desta tag — é o que faz do mamute um
+ * @param breakBlocks      se presente, a mordida só quebra blocos desta tag — é o que faz do tricerátopo um
  *                         coletor de madeira sem que ele cave pedra
  * @param flying           voo montado ({@link dev.madebyfelipe.iceagesurvival.core.mount.FlightModel})
  * @param flightSpeed      velocidade máxima de cruzeiro no voo, em blocos/tick (o impulso multiplica)

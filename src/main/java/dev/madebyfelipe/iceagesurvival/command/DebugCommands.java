@@ -40,7 +40,7 @@ import net.minecraftforge.event.RegisterCommandsEvent;
 /**
  * Comandos de teste, em {@code /ias}. Existem para não refazer a cadeia
  * torpor → alimentar → domesticar a cada recompilação: {@code /ias tame} e
- * {@code /ias spawn smilodon 100 1 tamed} entregam o estado de meio de jogo direto.
+ * {@code /ias spawn inostrancevia 100 1 tamed} entregam o estado de meio de jogo direto.
  *
  * <p>Nível de permissão 2 (operador ou mundo com cheats), como o {@code /gamemode}.
  * Nenhuma mecânica vive aqui: cada subcomando só chama o sistema correspondente.

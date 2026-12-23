@@ -314,8 +314,8 @@ public class TamingTests {
 
     @GameTest(template = EMPTY)
     public static void largeSpeciesStepUpFullBlocks(GameTestHelper helper) {
-        LandCreature smilodon = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 1, 2, 1);
-        helper.assertTrue(smilodon.maxUpStep() >= 1.0F, "Smilodon não sobe um bloco");
+        LandCreature inostrancevia = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 1, 2, 1);
+        helper.assertTrue(inostrancevia.maxUpStep() >= 1.0F, "Inostrancevia não sobe um bloco");
         TestCreature small = spawn(helper);
         helper.assertTrue(small.maxUpStep() == 0.6F, "criatura pequena com degrau alterado");
         helper.succeed();

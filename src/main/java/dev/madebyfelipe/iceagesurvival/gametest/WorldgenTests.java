@@ -1,53 +1,92 @@
 package dev.madebyfelipe.iceagesurvival.gametest;
 
 import dev.madebyfelipe.iceagesurvival.IceAgeSurvival;
+import dev.madebyfelipe.iceagesurvival.world.WildSpawner;
+import dev.madebyfelipe.iceagesurvival.world.gen.ModBiomes;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
-import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.WorldPresetTags;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.dimension.LevelStem;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
 import net.minecraft.world.level.levelgen.presets.WorldPreset;
+import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
-/** Etapa 9: o world preset glacial. Gerar um mundo com ele é teste manual; aqui, os biomas que ele pode dar. */
+/** O mundo do Cretáceo: os biomas que ele pode dar, quem nasce neles e o que cresce. */
 @GameTestHolder(IceAgeSurvival.MODID)
 @PrefixGameTestTemplate(false)
 public class WorldgenTests {
     private static final String EMPTY = "empty";
-    private static final Set<ResourceKey<Biome>> ICE_AGE_BIOMES = Set.of(
-            Biomes.SNOWY_PLAINS, Biomes.SNOWY_BEACH, Biomes.FROZEN_RIVER, Biomes.FROZEN_OCEAN,
-            Biomes.DEEP_FROZEN_OCEAN, Biomes.LUSH_CAVES, Biomes.DRIPSTONE_CAVES, Biomes.DEEP_DARK);
 
+    /** O mundo novo de sempre é o Cretáceo: só os nossos biomas, todos eles, no relevo normal. */
     @GameTest(template = EMPTY)
-    public static void iceAgePresetOnlyHasColdBiomes(GameTestHelper helper) {
+    public static void theDefaultWorldIsTheCretaceous(GameTestHelper helper) {
         var registries = helper.getLevel().registryAccess();
-        WorldPreset preset = registries.registryOrThrow(Registries.WORLD_PRESET).get(IceAgeSurvival.id("ice_age"));
-        helper.assertTrue(preset != null, "preset iceagesurvival:ice_age não carregou");
-        LevelStem overworld = preset.createWorldDimensions().dimensions().get(LevelStem.OVERWORLD);
-        helper.assertTrue(((NoiseBasedChunkGenerator) overworld.generator()).generatorSettings()
-                        .is(NoiseGeneratorSettings.OVERWORLD),
-                "o preset precisa usar o relevo normal minecraft:overworld, não amplified");
-        Set<Holder<Biome>> biomes = overworld.generator().getBiomeSource().possibleBiomes();
-
-        List<String> unexpected = biomes.stream()
-                .filter(biome -> biome.unwrapKey().map(key -> !ICE_AGE_BIOMES.contains(key)).orElse(true))
-                .map(biome -> biome.unwrapKey().map(key -> key.location().toString()).orElse("?"))
-                .collect(Collectors.toList());
-        helper.assertTrue(unexpected.isEmpty(), "biomas fora do conjunto gelado simples: " + unexpected);
-        for (ResourceKey<Biome> gone : List.of(Biomes.PLAINS, Biomes.DESERT, Biomes.JUNGLE, Biomes.OCEAN, Biomes.RIVER)) {
-            helper.assertTrue(biomes.stream().noneMatch(biome -> biome.is(gone)), gone.location() + " sobrou");
+        for (var id : List.of(WorldPresets.NORMAL.location(), IceAgeSurvival.id("cretaceous"))) {
+            WorldPreset preset = registries.registryOrThrow(Registries.WORLD_PRESET).get(id);
+            helper.assertTrue(preset != null, "preset " + id + " não carregou");
+            LevelStem overworld = preset.createWorldDimensions().dimensions().get(LevelStem.OVERWORLD);
+            helper.assertTrue(((NoiseBasedChunkGenerator) overworld.generator()).generatorSettings()
+                    .is(NoiseGeneratorSettings.OVERWORLD), id + " precisa usar o relevo minecraft:overworld");
+            Set<ResourceKey<Biome>> biomes = overworld.generator().getBiomeSource().possibleBiomes().stream()
+                    .map(biome -> biome.unwrapKey().orElseThrow()).collect(Collectors.toSet());
+            helper.assertTrue(biomes.equals(Set.copyOf(ModBiomes.ALL)), id + " com biomas " + biomes);
         }
-        for (ResourceKey<Biome> kept : List.of(Biomes.SNOWY_PLAINS, Biomes.FROZEN_RIVER, Biomes.FROZEN_OCEAN)) {
-            helper.assertTrue(biomes.stream().anyMatch(biome -> biome.is(kept)), kept.location() + " faltando");
+        helper.succeed();
+    }
+
+    /** O mundo do vanilla continua à escolha, com os biomas de hoje. */
+    @GameTest(template = EMPTY)
+    public static void thePresentDayWorldIsStillThere(GameTestHelper helper) {
+        var registries = helper.getLevel().registryAccess();
+        var presets = registries.registryOrThrow(Registries.WORLD_PRESET);
+        WorldPreset preset = presets.get(IceAgeSurvival.id("present_day"));
+        helper.assertTrue(preset != null, "preset present_day não carregou");
+        LevelStem overworld = preset.createWorldDimensions().dimensions().get(LevelStem.OVERWORLD);
+        helper.assertTrue(overworld.generator().getBiomeSource().possibleBiomes().stream()
+                .anyMatch(biome -> biome.is(Biomes.PLAINS)), "o mundo de hoje deveria ter planície");
+        var key = ResourceKey.create(Registries.WORLD_PRESET, IceAgeSurvival.id("present_day"));
+        helper.assertTrue(presets.getHolderOrThrow(key).is(WorldPresetTags.NORMAL),
+                "present_day deveria aparecer na tela de criar mundo");
+        helper.succeed();
+    }
+
+    /**
+     * Quem anda pela selva é dinossauro: nenhum monstro nem bicho de terra do vanilla nos biomas do Cretáceo, e
+     * nenhum bioma de terra sem um carnívoro e um herbívoro nossos.
+     */
+    @GameTest(template = EMPTY)
+    public static void onlyDinosaursWalkTheCretaceous(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var biomes = level.registryAccess().registryOrThrow(Registries.BIOME);
+        for (ResourceKey<Biome> key : ModBiomes.ALL) {
+            var spawns = biomes.getHolderOrThrow(key).value().getMobSettings();
+            boolean carnivore = false;
+            boolean herbivore = false;
+            for (MobCategory category : MobCategory.values()) {
+                for (var spawner : spawns.getMobs(category).unwrap()) {
+                    var id = EntityType.getKey(spawner.type);
+                    if (id.getNamespace().equals(IceAgeSurvival.MODID)) {
+                        carnivore |= WildSpawner.isCarnivore(level, spawner.type);
+                        herbivore |= !WildSpawner.isCarnivore(level, spawner.type);
+                        continue;
+                    }
+                    helper.assertTrue(category == MobCategory.WATER_AMBIENT, id + " nasce em " + key.location());
+                }
+            }
+            helper.assertTrue(!ModBiomes.LAND.contains(key) || carnivore && herbivore,
+                    key.location() + " sem dinossauros: carnívoro " + carnivore + ", herbívoro " + herbivore);
         }
         helper.succeed();
     }
@@ -67,11 +106,11 @@ public class WorldgenTests {
                 "biome modifier que tira os minérios do Revival não carregou");
         var oreKey = net.minecraft.resources.ResourceKey.create(Registries.PLACED_FEATURE,
                 new net.minecraft.resources.ResourceLocation("fossil", "ore_fossil_block_middle"));
-        var plains = registries.registryOrThrow(Registries.BIOME).getHolderOrThrow(Biomes.SNOWY_PLAINS);
+        var plains = registries.registryOrThrow(Registries.BIOME).getHolderOrThrow(Biomes.PLAINS);
         boolean hasOre = plains.value().getGenerationSettings().features().stream()
                 .flatMap(net.minecraft.core.HolderSet::stream)
                 .anyMatch(feature -> feature.is(oreKey));
-        helper.assertFalse(hasOre, "minério de fóssil do Revival continua na planície nevada");
+        helper.assertFalse(hasOre, "minério de fóssil do Revival continua na planície");
         helper.succeed();
     }
 }

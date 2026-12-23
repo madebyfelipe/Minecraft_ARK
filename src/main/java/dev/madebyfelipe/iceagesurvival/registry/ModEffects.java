@@ -1,7 +1,6 @@
 package dev.madebyfelipe.iceagesurvival.registry;
 
 import dev.madebyfelipe.iceagesurvival.IceAgeSurvival;
-import dev.madebyfelipe.iceagesurvival.effect.VenomEffect;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -11,8 +10,7 @@ public final class ModEffects {
     public static final DeferredRegister<MobEffect> EFFECTS =
             DeferredRegister.create(ForgeRegistries.MOB_EFFECTS, IceAgeSurvival.MODID);
 
-    /** Peçonha da Megalania. */
-    public static final RegistryObject<MobEffect> VENOM = EFFECTS.register("venom", VenomEffect::new);
+    /** Peçonha da Oviraptor. */
     /** Sangramento da mordida cortante do Giganotosaurus (D47). */
     public static final RegistryObject<MobEffect> BLEEDING = EFFECTS.register("bleeding",
             dev.madebyfelipe.iceagesurvival.effect.BleedingEffect::new);

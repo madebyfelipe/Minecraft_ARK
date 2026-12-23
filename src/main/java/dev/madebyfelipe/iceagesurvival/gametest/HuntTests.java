@@ -67,20 +67,20 @@ public class HuntTests {
     }
 
     /**
-     * Manada que se defende conta inteira: o bando de Alossauros com fome não vai atrás de dois mamutes
-     * juntos (a manada de brontos, mamutes, é grande demais para ele).
+     * Manada que se defende conta inteira: o bando de Alossauros com fome não vai atrás de dois tricerátopos
+     * juntos (a manada de brontos, tricerátopos, é grande demais para ele).
      */
     @GameTest(template = ARENA, batch = "hunt_allosaurus_herd", timeoutTicks = 60)
     public static void allosaurusPackLeavesADefendedHerdAlone(GameTestHelper helper) {
         clearStrays(helper);
         List<LandCreature> pack = List.of(hungry(helper, ModEntities.ALLOSAURUS.get(), 4, 3),
                 hungry(helper, ModEntities.ALLOSAURUS.get(), 7, 3), hungry(helper, ModEntities.ALLOSAURUS.get(), 10, 3));
-        LandCreature first = helper.spawnWithNoFreeWill(ModEntities.MAMMOTH.get(), 9, 0, 17);
-        helper.spawnWithNoFreeWill(ModEntities.MAMMOTH.get(), 12, 0, 17);
+        LandCreature first = helper.spawnWithNoFreeWill(ModEntities.TRICERATOPS.get(), 9, 0, 17);
+        helper.spawnWithNoFreeWill(ModEntities.TRICERATOPS.get(), 12, 0, 17);
         helper.runAfterDelay(2, () -> {
             helper.assertTrue(!first.isIsolated() && first.fightingGroup() >= 2, "a manada deveria estar junta");
             helper.assertTrue(!HuntGoal.wouldHunt(pack.get(0), first, pack.get(0).behavior().orElseThrow().prey().orElseThrow()),
-                    "o bando de Alossauros não deveria encarar a manada de mamutes");
+                    "o bando de Alossauros não deveria encarar a manada de tricerátopos");
             helper.succeed();
         });
     }
@@ -105,73 +105,48 @@ public class HuntTests {
     }
 
     /**
-     * O T-Rex faminto vai atrás do Elasmotério. Espreita primeiro (o Elasmotério solitário não se desgarra
+     * O T-Rex faminto vai atrás do Estegossauro. Espreita primeiro (o Estegossauro solitário não se desgarra
      * de ninguém): até o bote, a presa não se sabe caçada.
      */
     @GameTest(template = ARENA, batch = "hunt_rex", timeoutTicks = 300)
-    public static void tyrannosaurusHuntsAnElasmotherium(GameTestHelper helper) {
+    public static void tyrannosaurusHuntsAnStegosaurus(GameTestHelper helper) {
         clearStrays(helper);
         LandCreature rex = hungry(helper, ModEntities.TYRANNOSAURUS.get(), 4, 3);
-        LandCreature elasmo = helper.spawn(ModEntities.ELASMOTHERIUM.get(), 14, 0, 18);
-        helper.assertTrue(HuntGoal.wouldHunt(rex, elasmo,
+        LandCreature stego = helper.spawn(ModEntities.STEGOSAURUS.get(), 14, 0, 18);
+        helper.assertTrue(HuntGoal.wouldHunt(rex, stego,
                         rex.behavior().orElseThrow().prey().orElseThrow()),
-                "o T-Rex faminto não considerou o Elasmotério isolado uma presa");
+                "o T-Rex faminto não considerou o Estegossauro isolado uma presa");
         helper.onEachTick(() -> {
-            if (rex.getTarget() == elasmo && rex.isHunting()) {
-                helper.assertTrue(!rex.isStalking() || !elasmo.isHunted(), "a presa se sabe caçada antes do bote");
+            if (rex.getTarget() == stego && rex.isHunting()) {
+                helper.assertTrue(!rex.isStalking() || !stego.isHunted(), "a presa se sabe caçada antes do bote");
                 helper.succeed();
             }
         });
         helper.runAtTickTime(290, () -> helper.fail("T-Rex não iniciou caçada: alvo=" + rex.getTarget()
                 + ", fome=" + rex.hungerDrive() + ", ticks desde refeição=" + rex.ticksSinceMeal()
-                + ", caça ativa=" + rex.isHunting() + ", presa avisada=" + elasmo.isHunted()
+                + ", caça ativa=" + rex.isHunting() + ", presa avisada=" + stego.isHunted()
                 + ", navegação parada=" + rex.getNavigation().isDone()
                 + ", goals=" + rex.targetSelector.getAvailableGoals().stream()
                         .map(goal -> goal.getGoal().getClass().getSimpleName() + (goal.isRunning() ? "*" : ""))
                         .toList()));
     }
 
-    /**
-     * Velociraptor do tamanho real (um peru grande): faminto, ignora o Elasmotério e o jogador e caça
-     * bicho pequeno — o dodô.
-     */
-    @GameTest(template = ARENA, batch = "hunt_raptor", timeoutTicks = 300)
-    public static void hungryVelociraptorHuntsSmallPreyOnly(GameTestHelper helper) {
-        clearStrays(helper);
-        LandCreature raptor = hungry(helper, ModEntities.VELOCIRAPTOR.get(), 4, 3);
-        // Só para a regra: posto no mundo, o Elasmotério investiria contra o raptor e roubaria a cena.
-        LandCreature elasmotherium = ModEntities.ELASMOTHERIUM.get().create(helper.getLevel());
-        var prey = raptor.behavior().orElseThrow().prey().orElseThrow();
-        helper.assertTrue(!HuntGoal.isPrey(raptor, elasmotherium, prey), "o Elasmotério não é presa do Velociraptor");
-        helper.assertTrue(!HuntGoal.wouldHunt(raptor, PredatorTests.survivalPlayer(helper), prey),
-                "o Velociraptor não caça gente");
-        LandCreature dodo = helper.spawn(ModEntities.DODO.get(), 8, 0, 9);
-        helper.onEachTick(() -> {
-            if (raptor.getTarget() == dodo) {
-                helper.succeed();
-            }
-        });
-        helper.runAtTickTime(290, () -> helper.fail("o Velociraptor faminto não caçou o dodô: alvo " + raptor.getTarget()
-                + ", fome " + raptor.hungerDrive()));
-    }
-
-
     /** Barriga cheia: o predador ignora a presa que passa ao lado. */
     @GameTest(template = ARENA, batch = "hunt_sated", timeoutTicks = 120)
     public static void satedPredatorLeavesPreyAlone(GameTestHelper helper) {
         clearStrays(helper);
-        LandCreature wolf = helper.spawn(ModEntities.DIRE_WOLF.get(), 4, 0, 4);
-        wolf.setTicksSinceMeal(0);
+        LandCreature raptor = helper.spawn(ModEntities.VELOCIRAPTOR.get(), 4, 0, 4);
+        raptor.setTicksSinceMeal(0);
         Pig pig = helper.spawnWithNoFreeWill(EntityType.PIG, 8, 0, 4);
-        helper.onEachTick(() -> helper.assertTrue(wolf.getTarget() != pig, "saciado e caçando mesmo assim"));
+        helper.onEachTick(() -> helper.assertTrue(raptor.getTarget() != pig, "saciado e caçando mesmo assim"));
         helper.runAtTickTime(110, helper::succeed);
     }
 
-    /** Ferir um mamute estressa ele e a manada; com o tempo, passa. */
+    /** Ferir um tricerátopo estressa ele e a manada; com o tempo, passa. */
     @GameTest(template = EMPTY, timeoutTicks = 200)
-    public static void hurtingAMammothStressesTheHerdAndItFades(GameTestHelper helper) {
-        LandCreature hurt = helper.spawnWithNoFreeWill(ModEntities.MAMMOTH.get(), 1, 2, 1);
-        LandCreature herdmate = helper.spawnWithNoFreeWill(ModEntities.MAMMOTH.get(), 4, 2, 1);
+    public static void hurtingATriceratopsStressesTheHerdAndItFades(GameTestHelper helper) {
+        LandCreature hurt = helper.spawnWithNoFreeWill(ModEntities.TRICERATOPS.get(), 1, 2, 1);
+        LandCreature herdmate = helper.spawnWithNoFreeWill(ModEntities.TRICERATOPS.get(), 4, 2, 1);
         hurt.hurt(helper.getLevel().damageSources().generic(), 2.0F);
         hurt.invulnerableTime = 0;
         hurt.hurt(helper.getLevel().damageSources().generic(), 2.0F);
@@ -195,7 +170,9 @@ public class HuntTests {
         LandCreature allo = helper.spawnWithNoFreeWill(ModEntities.ALLOSAURUS.get(), 10, 2, 1);
         helper.assertTrue(rex.isRival(rival) && rival.isRival(rex), "machos T-Rex da mesma espécie deveriam rivalizar");
         helper.assertFalse(rex.isRival(allo), "T-Rex e Alossauro não são rivais entre espécies");
-        // Os níveis são sorteados; ferido, o outro macho é sem dúvida o mais fraco.
+        // Os níveis são sorteados: iguala os dois, e aí o ferido é sem dúvida o mais fraco.
+        rex.setGenome(rival.genome());
+        rex.setHealth(rex.getMaxHealth());
         rival.setHealth(rival.getMaxHealth() * 0.4F);
         helper.assertTrue(rex.dominance() > rival.dominance(), "o T-Rex deveria ser o dominante");
         RivalryGoal goal = new RivalryGoal(rex);

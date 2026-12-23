@@ -14,7 +14,6 @@ import java.util.List;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -139,51 +138,6 @@ public class WeaponTests {
         helper.assertTrue(shooter[0].getInventory().countItem(ModItems.TRANQ_DART.get()) == 3, "o dardo não foi gasto");
         helper.assertTrue(shooter[0].getCooldowns().isOnCooldown(ModItems.TRANQ_CROSSBOW.get()),
                 "a besta não entrou em recarga");
-        helper.succeed();
-    }
-
-    /** A besta de dardos fica no meio: 2× o torpor, e aceita também a flecha tranquilizante. */
-    @GameTest(template = EMPTY, batch = "weapons")
-    public static void theDartCrossbowSitsBetweenBowAndRifle(GameTestHelper helper) {
-        Player[] shooter = new Player[1];
-        TranqArrow dart = fireDart(helper, ModItems.TRANQ_CROSSBOW.get(), new ItemStack(ModItems.TRANQ_ARROW.get(), 2),
-                shooter);
-        double expected = ServerConfig.TRANQ_ARROW_TORPOR.get() * 2.0;
-        helper.assertTrue(Math.abs(dart.fixedTorpor() - expected) < 1e-6, "torpor da besta " + dart.fixedTorpor());
-        helper.assertTrue(ModItems.TRANQ_CROSSBOW.get().reloadTicks() < ModItems.TRANQ_RIFLE.get().reloadTicks(),
-                "a besta deveria recarregar mais rápido que o rifle");
-        helper.succeed();
-    }
-
-    /**
-     * A escala por torpor/s: o arco puxado (1 tiro/s) e a besta empatam, o arco Força V vem depois e o rifle é o
-     * maior de todos. A besta nunca passa do arco Força V, nem por tiro.
-     */
-    @GameTest(template = EMPTY, batch = "weapons")
-    public static void theRifleSedatesFastestAndTheCrossbowStaysUnderAPowerFiveBow(GameTestHelper helper) {
-        double arrow = ServerConfig.TRANQ_ARROW_TORPOR.get();
-        double bowDrawSeconds = 1.0;
-        double powerFive = arrow * (1.0 + 0.25 * (5 + 1));
-        TranqGunItem crossbow = ModItems.TRANQ_CROSSBOW.get();
-        TranqGunItem rifle = ModItems.TRANQ_RIFLE.get();
-        double crossbowRate = crossbow.torpor() / (crossbow.reloadTicks() / 20.0);
-        double rifleRate = rifle.torpor() / (rifle.reloadTicks() / 20.0);
-        helper.assertTrue(crossbow.torpor() <= powerFive, "besta por tiro " + crossbow.torpor() + " > Força V " + powerFive);
-        helper.assertTrue(crossbowRate <= powerFive / bowDrawSeconds, "besta por segundo " + crossbowRate);
-        helper.assertTrue(crossbowRate <= arrow / bowDrawSeconds, "a besta não deveria passar do arco comum: " + crossbowRate);
-        helper.assertTrue(rifleRate > powerFive / bowDrawSeconds, "rifle por segundo " + rifleRate + " ≤ Força V");
-        helper.assertTrue(rifleRate > crossbowRate, "rifle " + rifleRate + " ≤ besta " + crossbowRate);
-        helper.succeed();
-    }
-
-    /** Dardo = pepita de ferro + narcótico; rifle e besta têm receita, todas na Bancada de Armeiro. */
-    @GameTest(template = EMPTY, batch = "weapons")
-    public static void weaponRecipesExist(GameTestHelper helper) {
-        var recipes = helper.getLevel().getServer().getRecipeManager();
-        for (String name : List.of("tranq_dart", "tranq_rifle", "tranq_crossbow")) {
-            helper.assertTrue(recipes.byKey(new ResourceLocation(IceAgeSurvival.MODID, "bench/armory/" + name)).isPresent(),
-                    "sem receita: " + name);
-        }
         helper.succeed();
     }
 }

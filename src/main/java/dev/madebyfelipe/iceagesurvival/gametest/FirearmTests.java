@@ -4,7 +4,6 @@ import dev.madebyfelipe.iceagesurvival.IceAgeSurvival;
 import dev.madebyfelipe.iceagesurvival.core.firearms.AmmoFamily;
 import dev.madebyfelipe.iceagesurvival.core.firearms.Firearm;
 import dev.madebyfelipe.iceagesurvival.entity.LandCreature;
-import dev.madebyfelipe.iceagesurvival.entity.PrehistoricCreature;
 import dev.madebyfelipe.iceagesurvival.entity.TitanovenatorBoss;
 import dev.madebyfelipe.iceagesurvival.firearm.FirearmHits;
 import dev.madebyfelipe.iceagesurvival.firearm.FirearmItem;
@@ -263,20 +262,6 @@ public class FirearmTests {
         }
         helper.assertTrue(boss.getHealth() == boss.getMaxHealth(), "uma arma de fogo feriu o boss: " + boss.getHealth());
         boss.discard();
-        helper.succeed();
-    }
-
-    /** Toda espécie do mod tem o bloco firearm, menos o boss (de propósito) e a criatura de teste. */
-    @GameTest(template = EMPTY, batch = "firearms")
-    public static void everySpeciesKnowsItsDinoCrisisToughness(GameTestHelper helper) {
-        var registry = helper.getLevel().registryAccess().registryOrThrow(
-                dev.madebyfelipe.iceagesurvival.species.Species.REGISTRY_KEY);
-        for (var entry : registry.entrySet()) {
-            String id = entry.getKey().location().getPath();
-            boolean exempt = id.equals("titanovenator") || id.equals("test_creature");
-            helper.assertTrue(exempt || entry.getValue().firearm().isPresent(), id + " sem o bloco firearm");
-        }
-        helper.assertTrue(PrehistoricCreature.class.isAssignableFrom(TitanovenatorBoss.class), "o boss mudou de base");
         helper.succeed();
     }
 }

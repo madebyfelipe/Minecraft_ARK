@@ -9,7 +9,7 @@ import net.minecraft.world.level.Level;
 
 /**
  * Criatura provisória, sem assets próprios, usada para validar o framework
- * antes de existir uma espécie real. Remover quando o Smilodon a substituir.
+ * antes de existir uma espécie real. Remover quando o Inostrancevia a substituir.
  */
 public class TestCreature extends PrehistoricCreature {
     public TestCreature(EntityType<? extends TestCreature> type, Level level) {

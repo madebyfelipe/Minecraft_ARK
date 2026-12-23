@@ -27,7 +27,6 @@ import org.junit.jupiter.api.Test;
 class ManualParserTest {
     private static final Path MANUAL = Path.of("src/main/resources/assets/iceagesurvival/wiki/manual.json");
     private static final Path SPECIES = Path.of("src/main/resources/data/iceagesurvival/iceagesurvival/species");
-    private static final String DIRE_WOLF = "iceagesurvival:dire_wolf";
 
     @Test
     void realManualHasTheEcologyAndBehaviorChaptersWithPages() {
@@ -64,27 +63,6 @@ class ManualParserTest {
             assertFalse(sheet.get().name().isBlank(), "ficha sem nome: " + id);
             assertFalse(sheet.get().blocks().isEmpty(), "ficha sem conteúdo: " + id);
         }
-    }
-
-    @Test
-    void dexEntriesLeaveOutTheDisabledSpeciesAndKeepTheFileOrder() {
-        Manual manual = realManual();
-        Optional<Manual.Sheet> wolf = manual.sheet(DIRE_WOLF);
-        assertTrue(wolf.isPresent(), "o lobo-terrível devia ter ficha no manual, mesmo desligado");
-        assertTrue(wolf.get().badges().contains("Desligado"), "o lobo-terrível não nasce: devia ter o selo Desligado");
-
-        List<String> dex = manual.dexEntries().stream().map(Manual.Sheet::species).toList();
-        assertFalse(dex.contains(DIRE_WOLF), "o lobo-terrível (desligado) entrou na DINO FILE");
-        assertTrue(dex.contains("iceagesurvival:smilodon"), "o smilodon sumiu da DINO FILE");
-
-        // A ordem das chaves como estão escritas no arquivo, menos as que têm o selo Desligado.
-        List<String> expected = new ArrayList<>();
-        for (String species : speciesKeysInFileOrder()) {
-            if (!manual.sheet(species).orElseThrow().badges().contains("Desligado")) {
-                expected.add(species);
-            }
-        }
-        assertEquals(expected, dex, "a DINO FILE devia seguir a ordem do manual, sem as espécies desligadas");
     }
 
     @Test

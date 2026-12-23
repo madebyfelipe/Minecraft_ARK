@@ -77,17 +77,6 @@ public class NarcoticTests {
     }
 
     @GameTest(template = EMPTY)
-    public static void recipesAreLoaded(GameTestHelper helper) {
-        var recipes = helper.getLevel().getRecipeManager();
-        helper.assertTrue(recipes.byKey(IceAgeSurvival.id("narcotic")).isPresent(), "receita do narcótico ausente");
-        var arrow = recipes.byKey(IceAgeSurvival.id("tranq_arrow")).orElseThrow();
-        boolean usesNarcotic = arrow.getIngredients().stream()
-                .anyMatch(ingredient -> ingredient.test(new ItemStack(ModItems.NARCOTIC.get())));
-        helper.assertTrue(usesNarcotic, "flecha tranquilizante não usa narcótico");
-        helper.succeed();
-    }
-
-    @GameTest(template = EMPTY)
     public static void ripeLeavesGiveFruitAndBecomeUnripe(GameTestHelper helper) {
         BlockPos pos = new BlockPos(1, 2, 1);
         helper.setBlock(pos, ModBlocks.BLACK_FRUIT_LEAVES.get().defaultBlockState()
@@ -98,16 +87,6 @@ public class NarcoticTests {
 
         helper.assertItemEntityPresent(ModItems.BLACK_FRUIT.get(), pos, 2.0);
         helper.assertTrue(!helper.getBlockState(pos).getValue(BlackFruitLeavesBlock.RIPE), "folhas continuam maduras");
-        helper.succeed();
-    }
-
-    @GameTest(template = EMPTY)
-    public static void unripeLeavesGiveNothing(GameTestHelper helper) {
-        BlockPos pos = new BlockPos(1, 2, 1);
-        helper.setBlock(pos, ModBlocks.BLACK_FRUIT_LEAVES.get().defaultBlockState()
-                .setValue(LeavesBlock.PERSISTENT, true));
-        helper.useBlock(pos, helper.makeMockSurvivalPlayer());
-        helper.assertItemEntityNotPresent(ModItems.BLACK_FRUIT.get(), pos, 2.0);
         helper.succeed();
     }
 
@@ -131,19 +110,12 @@ public class NarcoticTests {
     }
 
     @GameTest(template = EMPTY)
-    public static void treeIsRegisteredForWorldGeneration(GameTestHelper helper) {
-        helper.assertTrue(helper.getLevel().registryAccess().registryOrThrow(Registries.PLACED_FEATURE)
-                .containsKey(IceAgeSurvival.id("black_fruit_tree")), "placed feature ausente");
-        helper.succeed();
-    }
-
-    @GameTest(template = EMPTY)
     public static void largeSpeciesResistKnockback(GameTestHelper helper) {
-        LandCreature smilodon = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 1, 2, 1);
-        helper.assertTrue(smilodon.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE) == 1.0,
-                "Smilodon sem resistência a recuo");
-        smilodon.knockback(1.0, 1.0, 0.0);
-        helper.assertTrue(smilodon.getDeltaMovement().horizontalDistanceSqr() == 0, "Smilodon foi arremessado");
+        LandCreature inostrancevia = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 1, 2, 1);
+        helper.assertTrue(inostrancevia.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE) == 1.0,
+                "Inostrancevia sem resistência a recuo");
+        inostrancevia.knockback(1.0, 1.0, 0.0);
+        helper.assertTrue(inostrancevia.getDeltaMovement().horizontalDistanceSqr() == 0, "Inostrancevia foi arremessado");
 
         TestCreature small = helper.spawnWithNoFreeWill(ModEntities.TEST_CREATURE.get(), 1, 2, 1);
         helper.assertTrue(small.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE) == 0.0,

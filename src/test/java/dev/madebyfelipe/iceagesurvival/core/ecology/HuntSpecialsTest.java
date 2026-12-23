@@ -23,11 +23,6 @@ class HuntSpecialsTest {
     }
 
     @Test
-    void theBeakPiercesPartOfTheDamage() {
-        assertEquals(6.0, HuntSpecials.beakPierce(20.0), 1e-9);
-    }
-
-    @Test
     void bitesStackBleedingUpToTheCap() {
         // Amplificador -1 = sem sangramento; 0 = nível 1.
         int cap = HuntSpecials.BLEED_LEVEL_CAP;

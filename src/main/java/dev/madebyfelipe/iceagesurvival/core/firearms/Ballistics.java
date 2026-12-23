@@ -50,7 +50,7 @@ public final class Ballistics {
         /**
          * Quanto o tiro cresce com a vida do indivíduo: a raiz de vida real ÷ vida base. Um bicho com 4× a vida base
          * leva tiros 2× mais fortes e aguenta 2× mais tiros que no DC2, em vez de 4× (no nível alto as armas ficavam
-         * fracas demais: cinco tiros de pistola num dodô).
+         * fracas demais: cinco tiros de pistola num Compsognathus).
          */
         public double levelFactor() {
             return baseHealth > 0 && health > baseHealth ? Math.sqrt(health / baseHealth) : 1.0;

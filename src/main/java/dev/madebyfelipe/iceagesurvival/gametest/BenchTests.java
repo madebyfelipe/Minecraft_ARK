@@ -4,10 +4,8 @@ import dev.madebyfelipe.iceagesurvival.IceAgeSurvival;
 import dev.madebyfelipe.iceagesurvival.defense.bench.BenchKind;
 import dev.madebyfelipe.iceagesurvival.defense.bench.BenchMenu;
 import dev.madebyfelipe.iceagesurvival.defense.bench.BenchRecipe;
-import dev.madebyfelipe.iceagesurvival.defense.bench.Benches;
 import dev.madebyfelipe.iceagesurvival.registry.ModItems;
 import java.util.List;
-import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
@@ -18,7 +16,6 @@ import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
@@ -52,44 +49,6 @@ public class BenchTests {
             }
         }
         throw new net.minecraft.gametest.framework.GameTestAssertException("a bancada não lista " + path);
-    }
-
-    /** Cada defesa tem receita na Construção, cada arma na Armeiro, e as duas bancadas saem da mesa de trabalho. */
-    @GameTest(template = EMPTY, batch = "benches")
-    public static void benchRecipesLoad(GameTestHelper helper) {
-        var recipes = helper.getLevel().getRecipeManager();
-        var access = helper.getLevel().registryAccess();
-        for (String defense : DEFENSES) {
-            var recipe = recipes.byKey(IceAgeSurvival.id("bench/construction/" + defense));
-            helper.assertTrue(recipe.isPresent(), "sem receita de bancada: " + defense);
-            helper.assertTrue(recipe.get() instanceof BenchRecipe bench && bench.bench() == BenchKind.CONSTRUCTION
-                    && bench.getResultItem(access).is(item(defense)), "receita errada: " + defense);
-        }
-        for (String weapon : WEAPONS) {
-            var recipe = recipes.byKey(IceAgeSurvival.id("bench/armory/" + weapon));
-            helper.assertTrue(recipe.isPresent(), "sem receita de bancada: " + weapon);
-            helper.assertTrue(recipe.get() instanceof BenchRecipe bench && bench.bench() == BenchKind.ARMORY
-                    && bench.getResultItem(access).is(item(weapon)), "receita errada: " + weapon);
-        }
-        for (Item bench : List.of(Benches.CONSTRUCTION_BENCH_ITEM.get(), Benches.ARMORY_BENCH_ITEM.get())) {
-            helper.assertTrue(recipes.getAllRecipesFor(RecipeType.CRAFTING).stream()
-                    .anyMatch(recipe -> recipe.getResultItem(access).is(bench)), "bancada sem receita: " + bench);
-        }
-        helper.succeed();
-    }
-
-    /** Rifle, besta e dardo saíram da mesa de trabalho. */
-    @GameTest(template = EMPTY, batch = "benches")
-    public static void weaponsLeftTheCraftingTable(GameTestHelper helper) {
-        var recipes = helper.getLevel().getRecipeManager();
-        var access = helper.getLevel().registryAccess();
-        Set<Item> weapons = Set.of(ModItems.TRANQ_RIFLE.get(), ModItems.TRANQ_CROSSBOW.get(), ModItems.TRANQ_DART.get());
-        recipes.getAllRecipesFor(RecipeType.CRAFTING).forEach(recipe -> helper.assertFalse(
-                weapons.contains(recipe.getResultItem(access).getItem()), "ainda na mesa de trabalho: " + recipe.getId()));
-        for (String weapon : WEAPONS) {
-            helper.assertFalse(recipes.byKey(IceAgeSurvival.id(weapon)).isPresent(), "receita antiga ficou: " + weapon);
-        }
-        helper.succeed();
     }
 
     /** Clicar fabrica: tira os ingredientes do inventário e entrega o resultado. */

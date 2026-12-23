@@ -3,20 +3,6 @@
   "values": [
     "#iceagesurvival:large_prey",
     "iceagesurvival:brontosaurus",
-    "iceagesurvival:mammoth",
-    "iceagesurvival:elasmotherium",
-    "iceagesurvival:quetzalcoatlus",
-    {
-      "id": "tfc:moose",
-      "required": false
-    },
-    {
-      "id": "tfc:musk_ox",
-      "required": false
-    },
-    {
-      "id": "tfc:yak",
-      "required": false
-    }
+    "iceagesurvival:quetzalcoatlus"
   ]
 }

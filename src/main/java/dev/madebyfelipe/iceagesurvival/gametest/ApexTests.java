@@ -102,7 +102,7 @@ public class ApexTests {
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.TYRANNOSAURUS_HEAD.get()));
         rex.mobInteract(player, InteractionHand.MAIN_HAND);
         for (int i = 0; i <= ApexDuel.MAX_CREATURES; i++) {
-            LandCreature ally = helper.spawnWithNoFreeWill(ModEntities.DODO.get(), 6 + i, 2, 6);
+            LandCreature ally = helper.spawnWithNoFreeWill(ModEntities.COMPSOGNATHUS.get(), 6 + i, 2, 6);
             ally.tame(player);
             helper.assertTrue(rex.isDueling(), "cancelou antes da criatura " + (i + 1));
             rex.invulnerableTime = 0;
@@ -123,7 +123,7 @@ public class ApexTests {
         ServerPlayer player = PredatorTests.survivalPlayer(helper);
         var spot = rex.position().add(6, 0, 0);
         player.moveTo(spot.x, spot.y, spot.z);
-        LandCreature ally = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 4, 0, 12);
+        LandCreature ally = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 4, 0, 12);
         ally.tame(player);
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.TYRANNOSAURUS_HEAD.get()));
         rex.mobInteract(player, InteractionHand.MAIN_HAND);
@@ -147,7 +147,7 @@ public class ApexTests {
         player.moveTo(rex.position().add(3, 0, 0));
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.TYRANNOSAURUS_HEAD.get()));
         rex.mobInteract(player, InteractionHand.MAIN_HAND);
-        LandCreature ally = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 1, 2, 1);
+        LandCreature ally = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 1, 2, 1);
         ally.tame(player);
         ally.setTarget(rex);
         rex.hurt(helper.getLevel().damageSources().mobAttack(ally), 100_000.0F);

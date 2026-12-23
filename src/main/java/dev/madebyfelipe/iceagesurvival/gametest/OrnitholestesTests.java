@@ -1,25 +1,17 @@
 package dev.madebyfelipe.iceagesurvival.gametest;
 
 import dev.madebyfelipe.iceagesurvival.IceAgeSurvival;
-import dev.madebyfelipe.iceagesurvival.core.ecology.Activity;
 import dev.madebyfelipe.iceagesurvival.core.ecology.HuntSpecials;
 import dev.madebyfelipe.iceagesurvival.entity.LandCreature;
 import dev.madebyfelipe.iceagesurvival.entity.PrehistoricCreature;
 import dev.madebyfelipe.iceagesurvival.registry.ModEntities;
-import dev.madebyfelipe.iceagesurvival.registry.ModTags;
-import dev.madebyfelipe.iceagesurvival.species.BehaviorProfile;
-import dev.madebyfelipe.iceagesurvival.species.HabitsProfile;
-import dev.madebyfelipe.iceagesurvival.species.Species;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.AfterBatch;
 import net.minecraft.gametest.framework.BeforeBatch;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -30,8 +22,6 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.SnowLayerBlock;
@@ -155,46 +145,6 @@ public class OrnitholestesTests {
     }
 
     // ---- Espécie ----
-
-    @GameTest(template = EMPTY, batch = "ornitholestes_species")
-    public static void theOrnitholestesIsASpecies(GameTestHelper helper) {
-        var species = Species.of(helper.getLevel().registryAccess(), ModEntities.ORNITHOLESTES.get()).orElse(null);
-        helper.assertTrue(species != null, "o Ornitholestes não carregou");
-        BehaviorProfile behavior = species.behavior().orElseThrow();
-        helper.assertTrue(behavior.huntSpecial() == BehaviorProfile.HuntSpecial.GRAB,
-                "deveria caçar com o agarrão: " + behavior.huntSpecial());
-        helper.assertTrue(behavior.prey().map(tag -> tag.location().getPath().equals("ornitholestes_prey")).orElse(false),
-                "deveria caçar #ornitholestes_prey: " + behavior.prey());
-        HabitsProfile habits = behavior.habits();
-        helper.assertTrue(habits.activity() == Activity.Pattern.NOCTURNAL, "deveria ser noturno: " + habits.activity());
-        helper.assertTrue(Math.abs(habits.camouflage() - 0.5) < 1e-9, "camuflagem: " + habits.camouflage());
-        helper.assertTrue(habits.scavenges(), "deveria comer carniça");
-        helper.assertTrue(Math.abs(habits.sentinelRadius() - 32.0) < 1e-9, "sentinela: " + habits.sentinelRadius());
-        var spawn = species.spawn().orElseThrow();
-        helper.assertTrue(spawn.minDistance() == 0, "deveria nascer perto do spawn: " + spawn.minDistance());
-        TagKey<Biome> biomes = TagKey.create(Registries.BIOME,
-                new ResourceLocation(IceAgeSurvival.MODID, "spawns_ornitholestes"));
-        helper.assertTrue(spawn.biomes().equals(biomes), "bioma de spawn: " + spawn.biomes());
-        helper.assertTrue(helper.getLevel().registryAccess().registryOrThrow(Registries.BIOME)
-                .getHolderOrThrow(Biomes.SNOWY_PLAINS).is(biomes), "deveria nascer na planície nevada");
-        helper.succeed();
-    }
-
-    /** No ecossistema: predador pequeno, presa do Velociraptor e da Kelenken. */
-    @GameTest(template = EMPTY, batch = "ornitholestes_species")
-    public static void theOrnitholestesHasItsPlaceInTheFoodChain(GameTestHelper helper) {
-        EntityType<LandCreature> type = ModEntities.ORNITHOLESTES.get();
-        helper.assertTrue(type.is(ModTags.PREDATORS), "deveria estar em #predators");
-        for (String tag : new String[] {"small_prey", "velociraptor_prey", "kelenken_prey"}) {
-            TagKey<EntityType<?>> key = TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation(IceAgeSurvival.MODID, tag));
-            helper.assertTrue(type.is(key), "deveria estar em #" + tag);
-        }
-        TagKey<EntityType<?>> prey = TagKey.create(Registries.ENTITY_TYPE,
-                new ResourceLocation(IceAgeSurvival.MODID, "ornitholestes_prey"));
-        helper.assertTrue(EntityType.RABBIT.is(prey) && EntityType.CHICKEN.is(prey) && EntityType.FROG.is(prey)
-                && EntityType.FOX.is(prey) && ModEntities.DODO.get().is(prey), "presas do Ornitholestes incompletas");
-        helper.succeed();
-    }
 
     // ---- Agarrão ----
 
@@ -456,20 +406,20 @@ public class OrnitholestesTests {
         LandCreature hunter = helper.spawn(ModEntities.ORNITHOLESTES.get(), 4, 0, 4);
         hunter.starve();
         ItemEntity meat = meat(helper, hunter.position().add(8, 0.2, 0), 3);
-        LandCreature smilodon = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 14, 0, 6);
+        LandCreature inostrancevia = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 14, 0, 6);
         long hungerBefore = hunter.ticksSinceMeal();
-        helper.assertTrue(hunter.sizeRatioOf(smilodon) > 1.0, "o Smilodon deveria ser maior");
+        helper.assertTrue(hunter.sizeRatioOf(inostrancevia) > 1.0, "o Inostrancevia deveria ser maior");
         helper.onEachTick(() -> {
-            helper.assertTrue(hunter.isAlive() && smilodon.isAlive(), "uma das criaturas sumiu");
+            helper.assertTrue(hunter.isAlive() && inostrancevia.isAlive(), "uma das criaturas sumiu");
             helper.assertTrue(hunter.ticksSinceMeal() >= hungerBefore, "comeu alguma coisa");
-            helper.assertTrue(meat.isAlive() && meat.getItem().getCount() == 3, "comeu a carne guardada pelo Smilodon");
+            helper.assertTrue(meat.isAlive() && meat.getItem().getCount() == 3, "comeu a carne guardada pelo Inostrancevia");
         });
         helper.runAtTickTime(300, helper::succeed);
     }
 
     // ---- Sentinela ----
 
-    /** Domesticado, avisa o dono do Smilodon selvagem que chega perto — uma vez só por minuto. */
+    /** Domesticado, avisa o dono do Inostrancevia selvagem que chega perto — uma vez só por minuto. */
     @GameTest(template = ARENA, batch = "ornitholestes_sentinel", timeoutTicks = 200)
     public static void theSentinelWarnsItsOwnerOfAPredator(GameTestHelper helper) {
         HuntTests.clearStrays(helper);
@@ -478,7 +428,7 @@ public class OrnitholestesTests {
         owner.setPos(sentinel.position().add(1, 0, 1));
         sentinel.tame(owner);
         helper.assertTrue(sentinel.lastSentinelWarning() == Long.MIN_VALUE, "avisou antes de ter predador");
-        helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 14, 0, 4);
+        helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 14, 0, 4);
         long[] firstWarning = {Long.MIN_VALUE};
         helper.onEachTick(() -> {
             long warned = sentinel.lastSentinelWarning();
@@ -490,7 +440,7 @@ public class OrnitholestesTests {
             }
         });
         helper.runAtTickTime(150, () -> {
-            helper.assertTrue(firstWarning[0] != Long.MIN_VALUE, "o sentinela não avisou do Smilodon");
+            helper.assertTrue(firstWarning[0] != Long.MIN_VALUE, "o sentinela não avisou do Inostrancevia");
             owner.discard();
             helper.succeed();
         });
@@ -504,7 +454,7 @@ public class OrnitholestesTests {
         ServerPlayer owner = PredatorTests.survivalPlayer(helper);
         owner.setPos(sentinel.position().add(100, 0, 0));
         sentinel.tame(owner);
-        helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 14, 0, 4);
+        helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 14, 0, 4);
         helper.onEachTick(() -> {
             helper.assertTrue(sentinel.isAlive(), "o sentinela sumiu");
             helper.assertTrue(sentinel.lastSentinelWarning() == Long.MIN_VALUE, "avisou um dono a mais de 64 blocos");

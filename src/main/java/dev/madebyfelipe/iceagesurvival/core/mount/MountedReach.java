@@ -2,7 +2,7 @@ package dev.madebyfelipe.iceagesurvival.core.mount;
 
 /**
  * Alcance do golpe de quem monta, proporcional ao corpo da montaria: o T-Rex morde bem mais longe
- * que o Smilodon, e os dois acertam um dodô no chão à frente deles.
+ * que o Inostrancevia, e os dois acertam um Compsognathus no chão à frente deles.
  *
  * <p>Sem classes do Minecraft (D10); distâncias em blocos, medidas a partir da borda do corpo.
  */

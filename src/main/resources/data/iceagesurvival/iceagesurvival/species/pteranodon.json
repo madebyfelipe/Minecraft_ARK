@@ -41,13 +41,6 @@
         "value": 30
       },
       {
-        "items": [
-          "iceagesurvival:jerky"
-        ],
-        "value": 25,
-        "quality": 0.85
-      },
-      {
         "items": "#iceagesurvival:taming/raw_small_meat",
         "value": 20,
         "quality": 0.6
@@ -108,7 +101,6 @@
     "volume": 0.8
   },
   "breeding": {
-    "offspring": "egg",
     "incubation_seconds": 480,
     "maturation_seconds": 1800,
     "cooldown_seconds": 900

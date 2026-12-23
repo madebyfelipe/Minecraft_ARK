@@ -27,11 +27,11 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 public class TitanRewardTests {
     private static final String EMPTY = "empty";
 
-    private static LandCreature tamedSmilodon(GameTestHelper helper, Player owner) {
-        LandCreature smilodon = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 2, 2, 2);
-        smilodon.tame(owner);
-        smilodon.setAffinity(PrehistoricCreature.MAX_AFFINITY);
-        return smilodon;
+    private static LandCreature tamedInostrancevia(GameTestHelper helper, Player owner) {
+        LandCreature inostrancevia = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 2, 2, 2);
+        inostrancevia.tame(owner);
+        inostrancevia.setAffinity(PrehistoricCreature.MAX_AFFINITY);
+        return inostrancevia;
     }
 
     private static ItemStack serumIn(Player player) {
@@ -44,22 +44,22 @@ public class TitanRewardTests {
     @GameTest(template = EMPTY, batch = "titan_reward")
     public static void theSerumRaisesAttackAndHealthOfYourCreature(GameTestHelper helper) {
         Player owner = helper.makeMockSurvivalPlayer();
-        LandCreature smilodon = tamedSmilodon(helper, owner);
-        double attack = smilodon.getAttributeValue(Attributes.ATTACK_DAMAGE);
-        double health = smilodon.getAttributeValue(Attributes.MAX_HEALTH);
-        smilodon.setHealth(1.0F);
+        LandCreature inostrancevia = tamedInostrancevia(helper, owner);
+        double attack = inostrancevia.getAttributeValue(Attributes.ATTACK_DAMAGE);
+        double health = inostrancevia.getAttributeValue(Attributes.MAX_HEALTH);
+        inostrancevia.setHealth(1.0F);
         ItemStack stack = serumIn(owner);
 
-        stack.interactLivingEntity(owner, smilodon, InteractionHand.MAIN_HAND);
+        stack.interactLivingEntity(owner, inostrancevia, InteractionHand.MAIN_HAND);
 
-        helper.assertTrue(TitanSerumItem.has(smilodon), "a criatura não ficou marcada com o soro");
-        helper.assertTrue(Math.abs(smilodon.getAttributeValue(Attributes.ATTACK_DAMAGE)
+        helper.assertTrue(TitanSerumItem.has(inostrancevia), "a criatura não ficou marcada com o soro");
+        helper.assertTrue(Math.abs(inostrancevia.getAttributeValue(Attributes.ATTACK_DAMAGE)
                 - attack * (1 + TitanSerumItem.ATTACK_BONUS)) < 0.01, "ataque: " + attack + " → "
-                + smilodon.getAttributeValue(Attributes.ATTACK_DAMAGE));
+                + inostrancevia.getAttributeValue(Attributes.ATTACK_DAMAGE));
         double expectedHealth = Math.min(dev.madebyfelipe.iceagesurvival.entity.HealthCap.MAX, health * (1 + TitanSerumItem.HEALTH_BONUS));
-        helper.assertTrue(Math.abs(smilodon.getMaxHealth() - expectedHealth) < 0.01,
-                "vida máxima: " + health + " → " + smilodon.getMaxHealth());
-        helper.assertTrue(smilodon.getHealth() == smilodon.getMaxHealth(), "a vida não encheu: " + smilodon.getHealth());
+        helper.assertTrue(Math.abs(inostrancevia.getMaxHealth() - expectedHealth) < 0.01,
+                "vida máxima: " + health + " → " + inostrancevia.getMaxHealth());
+        helper.assertTrue(inostrancevia.getHealth() == inostrancevia.getMaxHealth(), "a vida não encheu: " + inostrancevia.getHealth());
         helper.assertTrue(stack.getCount() == 1, "a dose não foi gasta: " + stack.getCount());
         helper.succeed();
     }
@@ -69,17 +69,17 @@ public class TitanRewardTests {
     public static void theSerumIsOncePerCreatureAndOnlyForYours(GameTestHelper helper) {
         Player owner = helper.makeMockSurvivalPlayer();
         Player stranger = helper.makeMockSurvivalPlayer();
-        LandCreature smilodon = tamedSmilodon(helper, owner);
+        LandCreature inostrancevia = tamedInostrancevia(helper, owner);
         ItemStack stack = serumIn(owner);
-        stack.interactLivingEntity(owner, smilodon, InteractionHand.MAIN_HAND);
-        double attack = smilodon.getAttributeValue(Attributes.ATTACK_DAMAGE);
-        stack.interactLivingEntity(owner, smilodon, InteractionHand.MAIN_HAND);
+        stack.interactLivingEntity(owner, inostrancevia, InteractionHand.MAIN_HAND);
+        double attack = inostrancevia.getAttributeValue(Attributes.ATTACK_DAMAGE);
+        stack.interactLivingEntity(owner, inostrancevia, InteractionHand.MAIN_HAND);
         helper.assertTrue(stack.getCount() == 1, "a segunda dose foi gasta: " + stack.getCount());
-        helper.assertTrue(smilodon.getAttributeValue(Attributes.ATTACK_DAMAGE) == attack, "a segunda dose somou");
+        helper.assertTrue(inostrancevia.getAttributeValue(Attributes.ATTACK_DAMAGE) == attack, "a segunda dose somou");
 
         ItemStack other = serumIn(stranger);
-        LandCreature wild = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 5, 2, 5);
-        other.interactLivingEntity(stranger, smilodon, InteractionHand.MAIN_HAND);
+        LandCreature wild = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 5, 2, 5);
+        other.interactLivingEntity(stranger, inostrancevia, InteractionHand.MAIN_HAND);
         other.interactLivingEntity(stranger, wild, InteractionHand.MAIN_HAND);
         helper.assertTrue(other.getCount() == 2, "o soro pegou em criatura que não é da pessoa");
         helper.assertFalse(TitanSerumItem.has(wild), "o soro pegou numa selvagem");
@@ -90,17 +90,17 @@ public class TitanRewardTests {
     @GameTest(template = EMPTY, batch = "titan_reward")
     public static void theSerumGivesTheBleedingBite(GameTestHelper helper) {
         Player owner = helper.makeMockSurvivalPlayer();
-        LandCreature smilodon = tamedSmilodon(helper, owner);
+        LandCreature inostrancevia = tamedInostrancevia(helper, owner);
         Pig before = helper.spawnWithNoFreeWill(EntityType.PIG, 4, 2, 2);
-        smilodon.doHurtTarget(before);
+        inostrancevia.doHurtTarget(before);
         helper.assertFalse(BleedingEffect.isBleeding(before), "sem o soro, o dente-de-sabre já fazia sangrar");
 
-        serumIn(owner).interactLivingEntity(owner, smilodon, InteractionHand.MAIN_HAND);
+        serumIn(owner).interactLivingEntity(owner, inostrancevia, InteractionHand.MAIN_HAND);
         Pig after = helper.spawnWithNoFreeWill(EntityType.PIG, 4, 2, 4);
         after.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000.0);
         after.setHealth(1000.0F);
         helper.runAfterDelay(12, () -> {
-            smilodon.doHurtTarget(after);
+            inostrancevia.doHurtTarget(after);
             helper.assertTrue(BleedingEffect.isBleeding(after), "a mordida com o soro não fez sangrar");
             helper.succeed();
         });
@@ -109,15 +109,15 @@ public class TitanRewardTests {
     /** Congelada pelo projetor: sem IA, invulnerável; passado o tempo, volta ao normal sozinha. */
     @GameTest(template = EMPTY, batch = "titan_reward", timeoutTicks = 80)
     public static void theProjectorFreezesAndThenReleases(GameTestHelper helper) {
-        LandCreature smilodon = helper.spawn(ModEntities.SMILODON.get(), new BlockPos(2, 2, 2));
-        StasisProjectorItem.freeze(smilodon, 20);
-        helper.assertTrue(smilodon.isNoAi() && smilodon.isInvulnerable(), "não congelou");
-        float health = smilodon.getHealth();
-        smilodon.hurt(helper.getLevel().damageSources().generic(), 10.0F);
-        helper.assertTrue(smilodon.getHealth() == health, "congelada levou dano");
+        LandCreature inostrancevia = helper.spawn(ModEntities.INOSTRANCEVIA.get(), new BlockPos(2, 2, 2));
+        StasisProjectorItem.freeze(inostrancevia, 20);
+        helper.assertTrue(inostrancevia.isNoAi() && inostrancevia.isInvulnerable(), "não congelou");
+        float health = inostrancevia.getHealth();
+        inostrancevia.hurt(helper.getLevel().damageSources().generic(), 10.0F);
+        helper.assertTrue(inostrancevia.getHealth() == health, "congelada levou dano");
         helper.runAfterDelay(30, () -> {
-            helper.assertFalse(StasisProjectorItem.frozen(smilodon), "a marca do congelamento ficou");
-            helper.assertFalse(smilodon.isNoAi() || smilodon.isInvulnerable(), "não descongelou");
+            helper.assertFalse(StasisProjectorItem.frozen(inostrancevia), "a marca do congelamento ficou");
+            helper.assertFalse(inostrancevia.isNoAi() || inostrancevia.isInvulnerable(), "não descongelou");
             helper.succeed();
         });
     }
@@ -128,10 +128,10 @@ public class TitanRewardTests {
         Player player = helper.makeMockSurvivalPlayer();
         LandCreature boss = helper.spawnWithNoFreeWill(ModEntities.TITANOVENATOR.get(), 4, 2, 4);
         helper.assertTrue(boss instanceof TitanovenatorBoss, "o tipo titanovenator não cria o boss");
-        LandCreature smilodon = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 2, 2, 2);
+        LandCreature inostrancevia = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 2, 2, 2);
         helper.assertFalse(StasisProjectorItem.freezable(player), "pessoa congelável");
         helper.assertFalse(StasisProjectorItem.freezable(boss), "o Titanovenator congelável");
-        helper.assertTrue(StasisProjectorItem.freezable(smilodon), "criatura comum não congelável");
+        helper.assertTrue(StasisProjectorItem.freezable(inostrancevia), "criatura comum não congelável");
         boss.discard();
         helper.succeed();
     }

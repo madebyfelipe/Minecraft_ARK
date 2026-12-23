@@ -30,7 +30,7 @@ public class PackTests {
     @GameTest(template = EMPTY, batch = "pack_spawn")
     public static void creaturesSpawnedTogetherShareAPack(GameTestHelper helper) {
         var level = helper.getLevel();
-        var type = ModEntities.DODO.get();
+        var type = ModEntities.COMPSOGNATHUS.get();
         var pack = new PrehistoricCreature.Pack(type, UUID.randomUUID());
         var other = new PrehistoricCreature.Pack(type, UUID.randomUUID());
         helper.setBlock(1, 1, 1, net.minecraft.world.level.block.Blocks.GRASS_BLOCK);
@@ -41,10 +41,10 @@ public class PackTests {
         helper.assertTrue(WildSpawner.spawnAt(level, type, helper.absolutePos(new BlockPos(5, 2, 1)), other), "outro bando");
         List<LandCreature> dodos = level.getEntitiesOfClass(LandCreature.class,
                 new net.minecraft.world.phys.AABB(helper.absolutePos(BlockPos.ZERO)).inflate(8), c -> c.getType() == type);
-        long inPack = dodos.stream().filter(dodo -> pack.id().equals(dodo.groupId())).count();
-        long inOther = dodos.stream().filter(dodo -> other.id().equals(dodo.groupId())).count();
+        long inPack = dodos.stream().filter(compy -> pack.id().equals(compy.groupId())).count();
+        long inOther = dodos.stream().filter(compy -> other.id().equals(compy.groupId())).count();
         helper.assertTrue(inPack == 2 && inOther == 1, "bandos: " + inPack + " e " + inOther);
-        dodos.forEach(dodo -> dodo.discard());
+        dodos.forEach(compy -> compy.discard());
         helper.succeed();
     }
 

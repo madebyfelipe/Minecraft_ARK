@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "iceagesurvival:dense_jungle",
+    "iceagesurvival:fern_prairie",
+    "iceagesurvival:mist_marsh",
+    "iceagesurvival:titan_woods",
+    "iceagesurvival:ash_field",
+    "iceagesurvival:jungle_river",
+    "iceagesurvival:dark_shore",
+    "iceagesurvival:tropic_sea",
+    "iceagesurvival:deep_sea",
+    "iceagesurvival:fern_caverns"
+  ]
+}

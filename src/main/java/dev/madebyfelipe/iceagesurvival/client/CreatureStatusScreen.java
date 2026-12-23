@@ -261,18 +261,14 @@ public class CreatureStatusScreen extends Screen {
     }
 
     /**
-     * Gestação da fêmea ou crescimento do filhote, no alto do quadro da prévia: na coluna das estatísticas a linha
+     * Crescimento do filhote, no alto do quadro da prévia: na coluna das estatísticas a linha
      * encostava nos botões quando a criatura voa e tem dono.
      */
     private void renderProgress(GuiGraphics graphics, int x, int y, int right) {
         String key;
         float progress;
         int color;
-        if (status.gestation() >= 0) {
-            key = "iceagesurvival.status.gestation";
-            progress = status.gestation();
-            color = 0xFFE07BB5;
-        } else if (status.maturation() < 1.0F) {
+        if (status.maturation() < 1.0F) {
             key = "iceagesurvival.status.maturation";
             progress = status.maturation();
             color = TechStyle.ACCENT;

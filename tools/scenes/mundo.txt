@@ -1,0 +1,65 @@
+# Os biomas de terra do Cretáceo, de manhã, dois ângulos cada.
+world minecraft:normal 65 8
+wait 40
+cmd gamerule doDaylightCycle false
+cmd gamerule doWeatherCycle false
+cmd gamerule sendCommandFeedback false
+cmd time set 2000
+hud off
+fov 75
+
+biome iceagesurvival:dense_jungle 3
+wait 120
+look 40 12
+wait 10
+shot mundo-dense_jungle
+look 200 8
+wait 10
+shot mundo-dense_jungle-2
+
+biome iceagesurvival:fern_prairie 4
+wait 120
+look 40 12
+wait 10
+shot mundo-fern_prairie
+look 200 8
+wait 10
+shot mundo-fern_prairie-2
+
+biome iceagesurvival:jungle_river 5
+wait 120
+look 40 12
+wait 10
+shot mundo-jungle_river
+look 200 8
+wait 10
+shot mundo-jungle_river-2
+
+biome iceagesurvival:mist_marsh 3
+wait 120
+look 40 12
+wait 10
+shot mundo-mist_marsh
+look 200 8
+wait 10
+shot mundo-mist_marsh-2
+
+biome iceagesurvival:titan_woods 3
+wait 120
+look 40 12
+wait 10
+shot mundo-titan_woods
+look 200 8
+wait 10
+shot mundo-titan_woods-2
+
+biome iceagesurvival:ash_field 5
+wait 120
+look 40 12
+wait 10
+shot mundo-ash_field
+look 200 8
+wait 10
+shot mundo-ash_field-2
+
+quit

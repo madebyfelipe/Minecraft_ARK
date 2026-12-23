@@ -18,6 +18,10 @@ public final class ClientConfig {
             .comment("Bordas da tela pulsando em vermelho com pouca vida.")
             .define("dangerPulse", true);
 
+    public static final ForgeConfigSpec.BooleanValue JUNGLE_FOG = BUILDER
+            .comment("Névoa úmida nos biomas do Cretáceo. Desligada, vale a distância de visão do vanilla.")
+            .define("jungleFog", true);
+
     public static final ForgeConfigSpec SPEC = BUILDER.build();
 
     private ClientConfig() {

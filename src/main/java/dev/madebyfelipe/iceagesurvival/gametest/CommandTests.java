@@ -33,17 +33,17 @@ public class CommandTests {
         return player;
     }
 
-    /** Smilodon domesticado que sempre obedece. */
-    private static LandCreature tamedSmilodon(GameTestHelper helper, Player owner) {
-        LandCreature smilodon = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 1, 2, 1);
-        smilodon.tame(owner);
-        smilodon.setAffinity(PrehistoricCreature.MAX_AFFINITY);
-        return smilodon;
+    /** Inostrancevia domesticado que sempre obedece. */
+    private static LandCreature tamedInostrancevia(GameTestHelper helper, Player owner) {
+        LandCreature inostrancevia = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 1, 2, 1);
+        inostrancevia.tame(owner);
+        inostrancevia.setAffinity(PrehistoricCreature.MAX_AFFINITY);
+        return inostrancevia;
     }
 
     @GameTest(template = EMPTY)
     public static void ownerCanChangeOrder(GameTestHelper helper) {
-        LandCreature wild = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 1, 2, 1);
+        LandCreature wild = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 1, 2, 1);
         Player owner = playerAt(helper, wild);
         wild.tame(owner);
         wild.setAffinity(PrehistoricCreature.MAX_AFFINITY);
@@ -61,12 +61,12 @@ public class CommandTests {
 
     @GameTest(template = EMPTY)
     public static void whistleWithoutAimReachesAllOwnCreaturesInRange(GameTestHelper helper) {
-        LandCreature first = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 1, 2, 1);
+        LandCreature first = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 1, 2, 1);
         Player owner = playerAt(helper, first);
         first.tame(owner);
         first.setAffinity(PrehistoricCreature.MAX_AFFINITY);
-        LandCreature second = tamedSmilodon(helper, owner);
-        LandCreature stranger = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 1, 2, 1);
+        LandCreature second = tamedInostrancevia(helper, owner);
+        LandCreature stranger = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 1, 2, 1);
 
         helper.assertTrue(CreatureCommands.whistle(owner, Whistle.STAY, null) == 2, "não chegou às duas criaturas");
         helper.assertTrue(first.movement() == Movement.STAY && second.movement() == Movement.STAY, "alguma não parou");
@@ -76,20 +76,20 @@ public class CommandTests {
 
     @GameTest(template = EMPTY)
     public static void strangerCannotCommand(GameTestHelper helper) {
-        LandCreature smilodon = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 1, 2, 1);
-        Player owner = playerAt(helper, smilodon);
-        Player stranger = playerAt(helper, smilodon);
-        smilodon.tame(owner);
-        smilodon.setAffinity(PrehistoricCreature.MAX_AFFINITY);
+        LandCreature inostrancevia = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 1, 2, 1);
+        Player owner = playerAt(helper, inostrancevia);
+        Player stranger = playerAt(helper, inostrancevia);
+        inostrancevia.tame(owner);
+        inostrancevia.setAffinity(PrehistoricCreature.MAX_AFFINITY);
 
-        helper.assertTrue(CreatureCommands.whistle(stranger, Whistle.STAY, smilodon) == 0, "estranho comandou a criatura");
-        helper.assertTrue(smilodon.movement() == Movement.FOLLOW, "ordem mudou por um estranho");
+        helper.assertTrue(CreatureCommands.whistle(stranger, Whistle.STAY, inostrancevia) == 0, "estranho comandou a criatura");
+        helper.assertTrue(inostrancevia.movement() == Movement.FOLLOW, "ordem mudou por um estranho");
         helper.succeed();
     }
 
     @GameTest(template = EMPTY)
     public static void wildCreatureCannotBeCommanded(GameTestHelper helper) {
-        LandCreature wild = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 1, 2, 1);
+        LandCreature wild = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 1, 2, 1);
         Player player = playerAt(helper, wild);
         helper.assertTrue(CreatureCommands.whistle(player, Whistle.STAY, wild) == 0, "criatura selvagem aceitou ordem");
         helper.succeed();
@@ -97,43 +97,43 @@ public class CommandTests {
 
     @GameTest(template = EMPTY)
     public static void ownerTooFarCannotCommand(GameTestHelper helper) {
-        LandCreature smilodon = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 1, 2, 1);
-        Player owner = playerAt(helper, smilodon);
-        smilodon.tame(owner);
-        smilodon.setAffinity(PrehistoricCreature.MAX_AFFINITY);
-        owner.setPos(smilodon.position().add(CreatureCommands.COMMAND_RANGE + 5, 0, 0));
-        helper.assertTrue(CreatureCommands.whistle(owner, Whistle.STAY, smilodon) == 0, "comando aceito de longe demais");
+        LandCreature inostrancevia = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 1, 2, 1);
+        Player owner = playerAt(helper, inostrancevia);
+        inostrancevia.tame(owner);
+        inostrancevia.setAffinity(PrehistoricCreature.MAX_AFFINITY);
+        owner.setPos(inostrancevia.position().add(CreatureCommands.COMMAND_RANGE + 5, 0, 0));
+        helper.assertTrue(CreatureCommands.whistle(owner, Whistle.STAY, inostrancevia) == 0, "comando aceito de longe demais");
         helper.succeed();
     }
 
     @GameTest(template = EMPTY)
     public static void attackOrderTargetsOnlyForCreaturesAllowedToFight(GameTestHelper helper) {
-        LandCreature smilodon = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 1, 2, 1);
-        Player owner = playerAt(helper, smilodon);
-        smilodon.tame(owner);
-        smilodon.setAffinity(PrehistoricCreature.MAX_AFFINITY);
+        LandCreature inostrancevia = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 1, 2, 1);
+        Player owner = playerAt(helper, inostrancevia);
+        inostrancevia.tame(owner);
+        inostrancevia.setAffinity(PrehistoricCreature.MAX_AFFINITY);
         Pig pig = helper.spawnWithNoFreeWill(EntityType.PIG, 1, 2, 1);
 
-        CreatureCommands.whistle(owner, Whistle.FLEE, smilodon);
-        helper.assertTrue(CreatureCommands.orderAttack(owner, pig) == 0 && smilodon.getTarget() == null,
+        CreatureCommands.whistle(owner, Whistle.FLEE, inostrancevia);
+        helper.assertTrue(CreatureCommands.orderAttack(owner, pig) == 0 && inostrancevia.getTarget() == null,
                 "criatura em fuga aceitou ordem de ataque");
 
-        CreatureCommands.whistle(owner, Whistle.NEUTRAL, smilodon);
+        CreatureCommands.whistle(owner, Whistle.NEUTRAL, inostrancevia);
         helper.assertTrue(CreatureCommands.orderAttack(owner, pig) == 1, "criatura neutra não atacou");
-        helper.assertTrue(smilodon.getTarget() == pig, "alvo não definido");
+        helper.assertTrue(inostrancevia.getTarget() == pig, "alvo não definido");
 
-        CreatureCommands.whistle(owner, Whistle.PASSIVE, smilodon);
-        helper.assertTrue(smilodon.getTarget() == null, "passivo não largou o alvo");
+        CreatureCommands.whistle(owner, Whistle.PASSIVE, inostrancevia);
+        helper.assertTrue(inostrancevia.getTarget() == null, "passivo não largou o alvo");
         helper.succeed();
     }
 
     @GameTest(template = EMPTY)
     public static void attackOrderRejectsOwnCreaturesAndTheOwner(GameTestHelper helper) {
-        LandCreature first = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 1, 2, 1);
+        LandCreature first = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 1, 2, 1);
         Player owner = playerAt(helper, first);
         first.tame(owner);
         first.setAffinity(PrehistoricCreature.MAX_AFFINITY);
-        LandCreature second = tamedSmilodon(helper, owner);
+        LandCreature second = tamedInostrancevia(helper, owner);
 
         helper.assertTrue(CreatureCommands.orderAttack(owner, second) == 0, "mandou atacar a própria criatura");
         helper.assertTrue(CreatureCommands.orderAttack(owner, owner) == 0, "mandou atacar o próprio dono");
@@ -143,14 +143,14 @@ public class CommandTests {
 
     @GameTest(template = EMPTY)
     public static void legacyOrderIsConvertedOnLoad(GameTestHelper helper) {
-        LandCreature original = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 1, 2, 1);
+        LandCreature original = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 1, 2, 1);
         original.tame(playerAt(helper, original));
         CompoundTag tag = original.saveWithoutId(new CompoundTag());
         tag.remove("Movement");
         tag.remove("Stance");
         tag.putString("Order", "stay");
 
-        LandCreature loaded = ModEntities.SMILODON.get().create(helper.getLevel());
+        LandCreature loaded = ModEntities.INOSTRANCEVIA.get().create(helper.getLevel());
         loaded.load(tag);
         helper.assertTrue(loaded.movement() == Movement.STAY && loaded.stance() == Stance.PASSIVE,
                 "ordem antiga \"stay\" virou " + loaded.movement() + " " + loaded.stance());
@@ -159,14 +159,14 @@ public class CommandTests {
 
     @GameTest(template = EMPTY)
     public static void orderAndAffinitySurviveSaveAndLoad(GameTestHelper helper) {
-        LandCreature original = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 1, 2, 1);
+        LandCreature original = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 1, 2, 1);
         Player owner = playerAt(helper, original);
         original.tame(owner);
         original.setAffinity(73.0F);
         original.setMovement(Movement.STAY);
         original.setStance(Stance.FLEE);
 
-        LandCreature loaded = ModEntities.SMILODON.get().create(helper.getLevel());
+        LandCreature loaded = ModEntities.INOSTRANCEVIA.get().create(helper.getLevel());
         loaded.load(original.saveWithoutId(new CompoundTag()));
         loaded.setUUID(UUID.randomUUID());
 
@@ -178,19 +178,19 @@ public class CommandTests {
 
     @GameTest(template = EMPTY)
     public static void feedingTamedCreatureHealsAndRaisesAffinityOncePerInterval(GameTestHelper helper) {
-        LandCreature smilodon = helper.spawnWithNoFreeWill(ModEntities.SMILODON.get(), 1, 2, 1);
-        Player owner = playerAt(helper, smilodon);
-        smilodon.tame(owner);
-        smilodon.setAffinity(10.0F);
-        smilodon.setHealth(1.0F);
+        LandCreature inostrancevia = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 1, 2, 1);
+        Player owner = playerAt(helper, inostrancevia);
+        inostrancevia.tame(owner);
+        inostrancevia.setAffinity(10.0F);
+        inostrancevia.setHealth(1.0F);
         owner.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BEEF, 8));
 
-        smilodon.mobInteract(owner, InteractionHand.MAIN_HAND);
-        smilodon.mobInteract(owner, InteractionHand.MAIN_HAND);
+        inostrancevia.mobInteract(owner, InteractionHand.MAIN_HAND);
+        inostrancevia.mobInteract(owner, InteractionHand.MAIN_HAND);
 
         helper.assertTrue(owner.getMainHandItem().getCount() == 7, "comeu " + (8 - owner.getMainHandItem().getCount()) + " vezes");
-        helper.assertTrue(smilodon.affinity() == 15.0F, "afinidade " + smilodon.affinity());
-        helper.assertTrue(smilodon.getHealth() > 1.0F, "não curou");
+        helper.assertTrue(inostrancevia.affinity() == 15.0F, "afinidade " + inostrancevia.affinity());
+        helper.assertTrue(inostrancevia.getHealth() > 1.0F, "não curou");
         helper.succeed();
     }
 }
