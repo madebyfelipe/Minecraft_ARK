@@ -65,6 +65,8 @@ class TriggerTest {
         assertEquals(8, shotgun.loaded(shotgun.reloadTicks(8), 8));
         assertTrue(shotgun.loaded(shotgun.reloadTicks() / 2, 8) >= 3, "a meio caminho já há cartucho dentro");
         assertTrue(shotgun.reloadTicks(2) < shotgun.reloadTicks(8), "faltando dois, é mais rápido");
+        assertEquals(8, shotgun.loaded(shotgun.closesAt(8), 8), "a bomba só fecha com todos dentro");
+        assertEquals(2, shotgun.loaded(shotgun.closesAt(2), 2));
         Firearm handgun = Firearm.HANDGUN;
         assertEquals(0, handgun.loaded(handgun.reloadTicks() / 2, 15), "sem o pente novo não há bala");
         assertEquals(15, handgun.loaded(handgun.reloadTicks(), 15));

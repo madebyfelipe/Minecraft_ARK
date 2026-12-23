@@ -1,6 +1,7 @@
 package dev.madebyfelipe.iceagesurvival.client.item;
 
 import dev.madebyfelipe.iceagesurvival.IceAgeSurvival;
+import dev.madebyfelipe.iceagesurvival.client.GlowLayer;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
@@ -8,7 +9,6 @@ import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import software.bernie.geckolib.animatable.GeoItem;
 import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.renderer.GeoItemRenderer;
-import software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer;
 
 /**
  * As recompensas do Titanovenator em 3D (mão, chão, moldura): o soro, com o sangue aceso, e o projetor de êxtase, com
@@ -18,7 +18,7 @@ import software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer;
 public class TitanRewardRenderer<T extends Item & GeoItem> extends GeoItemRenderer<T> {
     public TitanRewardRenderer(String name) {
         super(new Model<>(name));
-        addRenderLayer(new AutoGlowingGeoLayer<>(this));
+        addRenderLayer(new GlowLayer<>(this));
     }
 
     /** Ligado ao item pelo {@code initializeClient} dele; o renderer nasce no primeiro desenho. */

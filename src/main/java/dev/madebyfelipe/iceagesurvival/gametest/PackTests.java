@@ -39,12 +39,12 @@ public class PackTests {
         helper.assertTrue(WildSpawner.spawnAt(level, type, helper.absolutePos(new BlockPos(1, 2, 1)), pack), "1º membro");
         helper.assertTrue(WildSpawner.spawnAt(level, type, helper.absolutePos(new BlockPos(3, 2, 1)), pack), "2º membro");
         helper.assertTrue(WildSpawner.spawnAt(level, type, helper.absolutePos(new BlockPos(5, 2, 1)), other), "outro bando");
-        List<LandCreature> dodos = level.getEntitiesOfClass(LandCreature.class,
+        List<LandCreature> compies = level.getEntitiesOfClass(LandCreature.class,
                 new net.minecraft.world.phys.AABB(helper.absolutePos(BlockPos.ZERO)).inflate(8), c -> c.getType() == type);
-        long inPack = dodos.stream().filter(compy -> pack.id().equals(compy.groupId())).count();
-        long inOther = dodos.stream().filter(compy -> other.id().equals(compy.groupId())).count();
+        long inPack = compies.stream().filter(compy -> pack.id().equals(compy.groupId())).count();
+        long inOther = compies.stream().filter(compy -> other.id().equals(compy.groupId())).count();
         helper.assertTrue(inPack == 2 && inOther == 1, "bandos: " + inPack + " e " + inOther);
-        dodos.forEach(compy -> compy.discard());
+        compies.forEach(compy -> compy.discard());
         helper.succeed();
     }
 

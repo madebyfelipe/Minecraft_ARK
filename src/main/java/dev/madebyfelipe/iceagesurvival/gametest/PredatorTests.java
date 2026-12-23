@@ -84,12 +84,14 @@ public class PredatorTests {
 
     @GameTest(template = ARENA, batch = "predator_1", timeoutTicks = 400)
     public static void tyrannosaurusHuntsThePlayer(GameTestHelper helper) {
+        HuntTests.clearStrays(helper);
         huntsThePlayer(helper, ModEntities.TYRANNOSAURUS.get());
     }
 
     /** Mata fechada entre o T-Rex e o jogador: troncos soltos, sem passagem de 3 blocos de largura. */
     @GameTest(template = ARENA, batch = "predator_hunt_forest", timeoutTicks = 400)
     public static void tyrannosaurusHuntsThroughTheForest(GameTestHelper helper) {
+        HuntTests.clearStrays(helper);
         for (int x = 0; x < 24; x += 2) {
             for (int y = 0; y < 4; y++) {
                 helper.setBlock(x, y, 9, net.minecraft.world.level.block.Blocks.OAK_LOG);
@@ -140,6 +142,7 @@ public class PredatorTests {
 
     @GameTest(template = ARENA, batch = "predator_hunt_raptor", timeoutTicks = 400)
     public static void velociraptorHuntsThePlayer(GameTestHelper helper) {
+        HuntTests.clearStrays(helper);
         huntsThePlayer(helper, ModEntities.UTAHRAPTOR.get());
     }
 
@@ -172,6 +175,7 @@ public class PredatorTests {
     /** Mesmo saciado, revida quando o jogador o fere. */
     @GameTest(template = ARENA, batch = "predator_2", timeoutTicks = 80)
     public static void carnivoreRetaliatesAgainstPlayerWithoutHuntingThem(GameTestHelper helper) {
+        HuntTests.clearStrays(helper);
         LandCreature predator = helper.spawn(ModEntities.UTAHRAPTOR.get(), 6, 0, 4);
         predator.setTicksSinceMeal(0);
         ServerPlayer player = survivalPlayer(helper);
@@ -186,11 +190,13 @@ public class PredatorTests {
 
     @GameTest(template = ARENA, batch = "predator_3", timeoutTicks = 400)
     public static void allosaurusHuntsThePlayer(GameTestHelper helper) {
+        HuntTests.clearStrays(helper);
         huntsThePlayer(helper, ModEntities.ALLOSAURUS.get());
     }
 
     @GameTest(template = ARENA, batch = "predator_5", timeoutTicks = 400)
     public static void spinosaurusHuntsThePlayer(GameTestHelper helper) {
+        HuntTests.clearStrays(helper);
         huntsThePlayer(helper, ModEntities.SPINOSAURUS.get());
     }
 
@@ -200,11 +206,12 @@ public class PredatorTests {
      */
     @GameTest(template = ARENA, batch = "bronto_player", timeoutTicks = 200)
     public static void brontosaurusLeavesThePlayerAlone(GameTestHelper helper) {
+        HuntTests.clearStrays(helper);
         LandCreature bronto = helper.spawn(ModEntities.BRONTOSAURUS.get(), 6, 0, 4);
         Player player = survivalPlayer(helper);
         player.moveTo(helper.absoluteVec(new Vec3(6.5, 0, 14.5)));
         helper.runAtTickTime(150, () -> {
-            helper.assertTrue(bronto.getTarget() == null, "brontossauro escolheu o jogador como alvo");
+            helper.assertTrue(bronto.getTarget() == null, "brontossauro escolheu um alvo: " + bronto.getTarget());
             helper.succeed();
         });
     }
@@ -245,7 +252,7 @@ public class PredatorTests {
 
     /** Jogador de costas: o Inostrancevia espreita, devagar, e só dá o bote quando chega perto. */
     @GameTest(template = ARENA, batch = "inostrancevia_stalk", timeoutTicks = 400)
-    public static void smilodonStalksAPlayerWhoIsNotLooking(GameTestHelper helper) {
+    public static void inostranceviaStalksAPlayerWhoIsNotLooking(GameTestHelper helper) {
         HuntTests.clearStrays(helper);
         LandCreature inostrancevia = helper.spawn(ModEntities.INOSTRANCEVIA.get(), 6, 0, 2);
         Player player = survivalPlayer(helper);
@@ -265,7 +272,8 @@ public class PredatorTests {
 
     /** Jogador olhando para ele: acaba a espreita e vem o bote. */
     @GameTest(template = ARENA, batch = "predator_8", timeoutTicks = 100)
-    public static void smilodonPouncesWhenSeen(GameTestHelper helper) {
+    public static void inostranceviaPouncesWhenSeen(GameTestHelper helper) {
+        HuntTests.clearStrays(helper);
         LandCreature inostrancevia = helper.spawn(ModEntities.INOSTRANCEVIA.get(), 6, 0, 2);
         Player player = survivalPlayer(helper);
         player.moveTo(helper.absoluteVec(new Vec3(6.5, 0, 20.5)));
@@ -279,7 +287,8 @@ public class PredatorTests {
     }
 
     @GameTest(template = ARENA, batch = "predator_9", timeoutTicks = 400)
-    public static void smilodonHuntsThePlayer(GameTestHelper helper) {
+    public static void inostranceviaHuntsThePlayer(GameTestHelper helper) {
+        HuntTests.clearStrays(helper);
         huntsThePlayer(helper, ModEntities.INOSTRANCEVIA.get());
     }
 }

@@ -22,7 +22,7 @@ public class DriftParticle extends TextureSheetParticle {
         super(level, x, y, z);
         pickSprite(sprites);
         lifetime = 70 + random.nextInt(60);
-        quadSize = 0.045F + random.nextFloat() * 0.045F;
+        quadSize = 0.05F + random.nextFloat() * 0.06F;
         gravity = 0.0F;
         hasPhysics = true;
         alpha = 0.0F;

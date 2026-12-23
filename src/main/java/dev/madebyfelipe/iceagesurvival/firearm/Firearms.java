@@ -57,6 +57,16 @@ public final class Firearms {
     public static final RegistryObject<SoundEvent> EMPTY = sound("firearm.empty");
     /** A esfera do canhão sólido estourando no alvo: a vibração que destrói as células. */
     public static final RegistryObject<SoundEvent> SOLID_IMPACT = sound("firearm.solid_impact");
+    /** Um cartucho entra no tubo da escopeta. */
+    public static final RegistryObject<SoundEvent> SHELL_IN = sound("firearm.shell_in");
+    /** A bomba da escopeta, para trás e para a frente. */
+    public static final RegistryObject<SoundEvent> PUMP = sound("firearm.pump");
+    /** O estojo vazio batendo no chão: latão ou plástico. */
+    public static final RegistryObject<SoundEvent> CASING = sound("firearm.casing");
+    public static final RegistryObject<SoundEvent> HULL = sound("firearm.hull");
+    /** O que a mata devolve depois do tiro; e o que devolvem as paredes. */
+    public static final RegistryObject<SoundEvent> TAIL_OPEN = sound("firearm.tail.open");
+    public static final RegistryObject<SoundEvent> TAIL_CLOSED = sound("firearm.tail.closed");
     /** O bicho entrou em fúria. */
     public static final RegistryObject<SoundEvent> RAGE = sound("firearm.rage");
 

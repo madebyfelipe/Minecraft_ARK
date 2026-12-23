@@ -76,8 +76,7 @@ final class WeaponPanel {
         graphics.pose().pushPose();
         graphics.pose().translate(x, y, 0);
         graphics.pose().scale(1.4F, 1.4F, 1.0F);
-        // Acima de 1 clareia: as armas são de metal escuro, e a silhueta precisa ler contra a mata.
-        graphics.setColor(1.5F, 3.4F, 1.9F, 0.95F);
+        graphics.setColor(0.45F, 1.25F, 0.62F, 0.95F);
         graphics.renderFakeItem(stack, 0, 0);
         graphics.flush();
         graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);

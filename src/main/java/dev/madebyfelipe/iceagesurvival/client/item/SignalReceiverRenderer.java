@@ -1,13 +1,13 @@
 package dev.madebyfelipe.iceagesurvival.client.item;
 
 import dev.madebyfelipe.iceagesurvival.IceAgeSurvival;
+import dev.madebyfelipe.iceagesurvival.client.GlowLayer;
 import dev.madebyfelipe.iceagesurvival.item.SignalReceiverItem;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.renderer.GeoItemRenderer;
-import software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer;
 
 /**
  * O Receptor de Sinal em 3D (mão, chão, moldura), com a tela, o ponto do sinal e o LED acesos no escuro (camada
@@ -29,7 +29,7 @@ public class SignalReceiverRenderer extends GeoItemRenderer<SignalReceiverItem> 
 
     public SignalReceiverRenderer() {
         super(new Model());
-        addRenderLayer(new AutoGlowingGeoLayer<>(this));
+        addRenderLayer(new GlowLayer<>(this));
     }
 
     /** Caminhos fixos: a textura do modelo não é a do ícone ({@code textures/item/signal_receiver.png}). */

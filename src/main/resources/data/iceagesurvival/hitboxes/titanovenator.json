@@ -1,37 +1,11 @@
 {
   "elements": [
-    {
-      "name": "body",
-      "pos": [
-        0,
-        0,
-        0
-      ],
-      "width": 44.8,
-      "height": 68.8,
-      "ref": "body_hitbox"
-    },
-    {
-      "name": "head",
-      "pos": [
-        0,
-        44.8,
-        46.4
-      ],
-      "width": 32.0,
-      "height": 25.6,
-      "ref": "head_hitbox"
-    },
-    {
-      "name": "tail",
-      "pos": [
-        0,
-        32.0,
-        -56.0
-      ],
-      "width": 30.4,
-      "height": 22.4,
-      "ref": "tail_hitbox"
-    }
+    {"name": "body", "pos": [0.0, 0.0, 28.9], "width": 87.2, "height": 142.5},
+    {"name": "neck", "pos": [0.0, 87.7, 112.7], "width": 54.4, "height": 79.6},
+    {"name": "tail_1", "pos": [0.0, 82.1, -53.7], "width": 71.6, "height": 59.0},
+    {"name": "tail_2", "pos": [0.0, 87.5, -121.8], "width": 51.2, "height": 47.8},
+    {"name": "tail_3", "pos": [0.0, 96.9, -197.4], "width": 32.6, "height": 35.7},
+    {"name": "tail_4", "pos": [0.0, 93.2, -269.5], "width": 21.8, "height": 34.3},
+    {"name": "head", "pos": [0.0, 111.6, 169.6], "width": 77.5, "height": 57.4}
   ]
 }

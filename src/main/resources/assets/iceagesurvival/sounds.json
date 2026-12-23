@@ -3,7 +3,13 @@
     "subtitle": "subtitles.iceagesurvival.firearm.shot",
     "sounds": [
       {
-        "name": "iceagesurvival:firearm/shot_handgun"
+        "name": "iceagesurvival:firearm/shot_handgun_0"
+      },
+      {
+        "name": "iceagesurvival:firearm/shot_handgun_1"
+      },
+      {
+        "name": "iceagesurvival:firearm/shot_handgun_2"
       }
     ]
   },
@@ -11,7 +17,13 @@
     "subtitle": "subtitles.iceagesurvival.firearm.shot",
     "sounds": [
       {
-        "name": "iceagesurvival:firearm/shot_shotgun"
+        "name": "iceagesurvival:firearm/shot_shotgun_0"
+      },
+      {
+        "name": "iceagesurvival:firearm/shot_shotgun_1"
+      },
+      {
+        "name": "iceagesurvival:firearm/shot_shotgun_2"
       }
     ]
   },
@@ -19,7 +31,16 @@
     "subtitle": "subtitles.iceagesurvival.firearm.shot",
     "sounds": [
       {
-        "name": "iceagesurvival:firearm/shot_submachine_gun"
+        "name": "iceagesurvival:firearm/shot_submachine_gun_0"
+      },
+      {
+        "name": "iceagesurvival:firearm/shot_submachine_gun_1"
+      },
+      {
+        "name": "iceagesurvival:firearm/shot_submachine_gun_2"
+      },
+      {
+        "name": "iceagesurvival:firearm/shot_submachine_gun_3"
       }
     ]
   },
@@ -27,7 +48,16 @@
     "subtitle": "subtitles.iceagesurvival.firearm.shot",
     "sounds": [
       {
-        "name": "iceagesurvival:firearm/shot_heavy_machine_gun"
+        "name": "iceagesurvival:firearm/shot_heavy_machine_gun_0"
+      },
+      {
+        "name": "iceagesurvival:firearm/shot_heavy_machine_gun_1"
+      },
+      {
+        "name": "iceagesurvival:firearm/shot_heavy_machine_gun_2"
+      },
+      {
+        "name": "iceagesurvival:firearm/shot_heavy_machine_gun_3"
       }
     ]
   },
@@ -35,7 +65,13 @@
     "subtitle": "subtitles.iceagesurvival.firearm.shot",
     "sounds": [
       {
-        "name": "iceagesurvival:firearm/shot_anti_tank_rifle"
+        "name": "iceagesurvival:firearm/shot_anti_tank_rifle_0"
+      },
+      {
+        "name": "iceagesurvival:firearm/shot_anti_tank_rifle_1"
+      },
+      {
+        "name": "iceagesurvival:firearm/shot_anti_tank_rifle_2"
       }
     ]
   },
@@ -43,7 +79,13 @@
     "subtitle": "subtitles.iceagesurvival.firearm.shot.solid_cannon",
     "sounds": [
       {
-        "name": "iceagesurvival:firearm/shot_solid_cannon"
+        "name": "iceagesurvival:firearm/shot_solid_cannon_0"
+      },
+      {
+        "name": "iceagesurvival:firearm/shot_solid_cannon_1"
+      },
+      {
+        "name": "iceagesurvival:firearm/shot_solid_cannon_2"
       }
     ]
   },
@@ -107,7 +149,10 @@
     "subtitle": "subtitles.iceagesurvival.firearm.solid_impact",
     "sounds": [
       {
-        "name": "iceagesurvival:firearm/solid_impact"
+        "name": "iceagesurvival:firearm/solid_impact_0"
+      },
+      {
+        "name": "iceagesurvival:firearm/solid_impact_1"
       }
     ]
   },
@@ -191,6 +236,83 @@
       {
         "name": "iceagesurvival:ambient/eruption",
         "stream": true
+      }
+    ]
+  },
+  "firearm.shell_in": {
+    "subtitle": "subtitles.iceagesurvival.firearm.reload",
+    "sounds": [
+      {
+        "name": "iceagesurvival:firearm/shell_in_0"
+      },
+      {
+        "name": "iceagesurvival:firearm/shell_in_1"
+      },
+      {
+        "name": "iceagesurvival:firearm/shell_in_2"
+      }
+    ]
+  },
+  "firearm.pump": {
+    "subtitle": "subtitles.iceagesurvival.firearm.reload",
+    "sounds": [
+      {
+        "name": "iceagesurvival:firearm/pump_0"
+      },
+      {
+        "name": "iceagesurvival:firearm/pump_1"
+      }
+    ]
+  },
+  "firearm.casing": {
+    "sounds": [
+      {
+        "name": "iceagesurvival:firearm/casing_0"
+      },
+      {
+        "name": "iceagesurvival:firearm/casing_1"
+      },
+      {
+        "name": "iceagesurvival:firearm/casing_2"
+      },
+      {
+        "name": "iceagesurvival:firearm/casing_3"
+      }
+    ]
+  },
+  "firearm.hull": {
+    "sounds": [
+      {
+        "name": "iceagesurvival:firearm/hull_0"
+      },
+      {
+        "name": "iceagesurvival:firearm/hull_1"
+      },
+      {
+        "name": "iceagesurvival:firearm/hull_2"
+      }
+    ]
+  },
+  "firearm.tail.open": {
+    "sounds": [
+      {
+        "name": "iceagesurvival:firearm/tail_open_0"
+      },
+      {
+        "name": "iceagesurvival:firearm/tail_open_1"
+      },
+      {
+        "name": "iceagesurvival:firearm/tail_open_2"
+      }
+    ]
+  },
+  "firearm.tail.closed": {
+    "sounds": [
+      {
+        "name": "iceagesurvival:firearm/tail_closed_0"
+      },
+      {
+        "name": "iceagesurvival:firearm/tail_closed_1"
       }
     ]
   }

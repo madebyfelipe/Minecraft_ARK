@@ -15,6 +15,14 @@ public final class ModParticles {
     public static final RegistryObject<SimpleParticleType> DRIFT = PARTICLES.register("drift",
             () -> new SimpleParticleType(false));
 
+    /** Os estojos que a arma cospe: o latão da pistola, o comprido do antitanque e o plástico da escopeta. */
+    public static final RegistryObject<SimpleParticleType> CASING = PARTICLES.register("casing",
+            () -> new SimpleParticleType(false));
+    public static final RegistryObject<SimpleParticleType> LONG_CASING = PARTICLES.register("long_casing",
+            () -> new SimpleParticleType(false));
+    public static final RegistryObject<SimpleParticleType> HULL = PARTICLES.register("hull",
+            () -> new SimpleParticleType(false));
+
     private ModParticles() {
     }
 }

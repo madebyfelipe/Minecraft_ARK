@@ -172,10 +172,12 @@ public class FirearmItem extends Item implements GeoItem, HandGun {
                 .withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.translatable("item.iceagesurvival.firearm.ammo",
                 Firearms.ammo(gun.ammo()).getDescription()).withStyle(ChatFormatting.GRAY));
-        // Os tiros para matar do DC2: o raptor marrom, o raptor vermelho e o Alossauro (couro).
+        tooltip.add(Component.translatable("item.iceagesurvival.firearm.reach", (int) gun.fullRange(), (int) gun.range())
+                .withStyle(ChatFormatting.GRAY));
+        // Pela vida que cada um tem no DC2: o raptor marrom, o raptor vermelho e o Alossauro (couro).
         tooltip.add(Component.translatable("item.iceagesurvival.firearm.hits",
-                Ballistics.hitsToKill(gun, 10.0, 800, false), Ballistics.hitsToKill(gun, 10.0, 1600, false),
-                Ballistics.hitsToKill(gun, 10.0, 5000, true)).withStyle(ChatFormatting.DARK_GRAY));
+                Ballistics.hitsToKill(gun, 0.0, 800, false), Ballistics.hitsToKill(gun, 0.0, 1600, false),
+                Ballistics.hitsToKill(gun, 0.0, 5000, true)).withStyle(ChatFormatting.DARK_GRAY));
         tooltip.add(Component.translatable("item.iceagesurvival." + gun.id() + ".tooltip")
                 .withStyle(ChatFormatting.DARK_GRAY));
     }
@@ -191,9 +193,25 @@ public class FirearmItem extends Item implements GeoItem, HandGun {
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         String prefix = "animation." + gun.id() + ".";
-        controllers.add(new AnimationController<>(this, CONTROLLER, 0, state -> PlayState.STOP)
-                .triggerableAnim("fire", RawAnimation.begin().thenPlay(prefix + "fire"))
-                .triggerableAnim("reload", RawAnimation.begin().thenPlay(prefix + "reload")));
+        AnimationController<FirearmItem> controller = new AnimationController<>(this, CONTROLLER, 0,
+                state -> state.setAndContinue(RawAnimation.begin().thenLoop(prefix + "idle")));
+        controller.triggerableAnim("fire", RawAnimation.begin().thenPlay(prefix + "fire"));
+        if (gun.loadsSingly()) {
+            // Uma recarga para cada quantidade de cartuchos que falta: abre, põe um a um, fecha.
+            for (int need = 1; need <= gun.magazine(); need++) {
+                controller.triggerableAnim(reloadAnimation(gun, need), RawAnimation.begin()
+                        .thenPlay(prefix + "reload_open").thenPlayXTimes(prefix + "reload_shell", need)
+                        .thenPlay(prefix + "reload_close"));
+            }
+        } else {
+            controller.triggerableAnim("reload", RawAnimation.begin().thenPlay(prefix + "reload"));
+        }
+        controllers.add(controller);
+    }
+
+    /** O nome da animação que recarrega {@code need} tiros. */
+    public static String reloadAnimation(Firearm gun, int need) {
+        return gun.loadsSingly() ? "reload_" + Math.max(1, Math.min(gun.magazine(), need)) : "reload";
     }
 
     @Override

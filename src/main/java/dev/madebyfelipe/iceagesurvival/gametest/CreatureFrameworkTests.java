@@ -60,7 +60,7 @@ public class CreatureFrameworkTests {
     }
 
     @GameTest(template = EMPTY)
-    public static void smilodonIsTerritorialUntilTamed(GameTestHelper helper) {
+    public static void inostranceviaIsTerritorialUntilTamed(GameTestHelper helper) {
         LandCreature inostrancevia = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 1, 2, 1);
         BehaviorProfile behavior = inostrancevia.behavior().orElseThrow();
         helper.assertTrue(inostrancevia.hasRestriction(), "selvagem sem território");

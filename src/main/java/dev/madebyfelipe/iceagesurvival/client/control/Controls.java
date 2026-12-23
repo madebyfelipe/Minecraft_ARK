@@ -1,5 +1,6 @@
 package dev.madebyfelipe.iceagesurvival.client.control;
 
+import dev.madebyfelipe.iceagesurvival.client.firearm.ScopeOverlay;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
 import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
@@ -30,6 +31,7 @@ public final class Controls {
     }
 
     private static void registerOverlays(RegisterGuiOverlaysEvent event) {
+        event.registerBelowAll("scope", ScopeOverlay::render);
         event.registerAbove(VanillaGuiOverlay.CROSSHAIR.id(), "reticle", Reticle::render);
     }
 

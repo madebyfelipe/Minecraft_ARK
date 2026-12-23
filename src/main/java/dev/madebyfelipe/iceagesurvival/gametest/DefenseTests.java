@@ -72,7 +72,7 @@ public class DefenseTests {
         return entity.getHealth() < entity.getMaxHealth();
     }
 
-    private static LandCreature tamedDodo(GameTestHelper helper, Player owner, int x, int z) {
+    private static LandCreature tamedCompy(GameTestHelper helper, Player owner, int x, int z) {
         LandCreature compy = helper.spawnWithNoFreeWill(ModEntities.COMPSOGNATHUS.get(), x, 2, z);
         compy.tame(owner);
         return compy;
@@ -378,17 +378,17 @@ public class DefenseTests {
         BlockPos trap = new BlockPos(1, 2, 1);
         place(helper, owner, DefenseBlocks.SPIKE_TRAP.get(), trap);
         Pig pig = helper.spawnWithNoFreeWill(EntityType.PIG, 0, 2, 0);
-        LandCreature ownersDodo = tamedDodo(helper, owner, 2, 0);
-        LandCreature strangersDodo = tamedDodo(helper, stranger, 0, 2);
-        for (LivingEntity entity : List.of(pig, owner, stranger, ownersDodo, strangersDodo)) {
+        LandCreature ownersCompy = tamedCompy(helper, owner, 2, 0);
+        LandCreature strangersCompy = tamedCompy(helper, stranger, 0, 2);
+        for (LivingEntity entity : List.of(pig, owner, stranger, ownersCompy, strangersCompy)) {
             touch(helper, trap, entity);
         }
         helper.assertTrue(Math.abs(pig.getMaxHealth() - pig.getHealth() - 3.0F) < 1e-3, "o porco deveria levar 3: " + pig.getHealth());
         helper.assertTrue(pig.hasEffect(MobEffects.MOVEMENT_SLOWDOWN), "o porco deveria ficar lento");
         helper.assertTrue(hurt(stranger), "o estranho deveria se ferir");
-        helper.assertTrue(hurt(strangersDodo), "a domesticada do estranho deveria se ferir");
+        helper.assertTrue(hurt(strangersCompy), "a domesticada do estranho deveria se ferir");
         helper.assertFalse(hurt(owner), "o dono se feriu");
-        helper.assertFalse(hurt(ownersDodo), "a domesticada do dono se feriu");
+        helper.assertFalse(hurt(ownersCompy), "a domesticada do dono se feriu");
         helper.succeed();
     }
 
@@ -498,15 +498,15 @@ public class DefenseTests {
         BlockPos cover = new BlockPos(1, 3, 1);
         place(helper, owner, DefenseBlocks.FOLIAGE_COVER.get(), cover);
         Pig pig = helper.spawnWithNoFreeWill(EntityType.PIG, 0, 2, 0);
-        LandCreature ownersDodo = tamedDodo(helper, owner, 2, 0);
-        LandCreature strangersDodo = tamedDodo(helper, stranger, 0, 2);
+        LandCreature ownersCompy = tamedCompy(helper, owner, 2, 0);
+        LandCreature strangersCompy = tamedCompy(helper, stranger, 0, 2);
         BlockState state = helper.getBlockState(cover);
         BlockPos pos = helper.absolutePos(cover);
-        for (LivingEntity walker : List.of(owner, stranger, ownersDodo)) {
+        for (LivingEntity walker : List.of(owner, stranger, ownersCompy)) {
             helper.assertFalse(state.getCollisionShape(helper.getLevel(), pos, CollisionContext.of(walker)).isEmpty(),
                     walker + " deveria andar por cima");
         }
-        for (LivingEntity faller : List.of(pig, strangersDodo)) {
+        for (LivingEntity faller : List.of(pig, strangersCompy)) {
             helper.assertTrue(state.getCollisionShape(helper.getLevel(), pos, CollisionContext.of(faller)).isEmpty(),
                     faller + " deveria atravessar");
         }

@@ -118,9 +118,9 @@ public class BlockBreakingTests {
     }
 
     /** O Inostrancevia (só plantas) atrás do jogador abre a copa no caminho; tábua ele não golpeia. */
-    @GameTest(template = ARENA, batch = "breaking_wild_smilodon", timeoutTicks = 600,
+    @GameTest(template = ARENA, batch = "breaking_wild_inostrancevia", timeoutTicks = 600,
             setupTicks = HuntTests.CHUNK_SETUP_TICKS)
-    public static void wildSmilodonOpensTheLeavesToReachThePlayer(GameTestHelper helper) {
+    public static void wildInostranceviaOpensTheLeavesToReachThePlayer(GameTestHelper helper) {
         HuntTests.clearStrays(helper);
         ring(helper, 14, 18, 3, Blocks.OAK_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true));
         Player player = PredatorTests.survivalPlayer(helper);
@@ -137,7 +137,7 @@ public class BlockBreakingTests {
     }
 
     @GameTest(template = EMPTY)
-    public static void smilodonDoesNotStrikePlanks(GameTestHelper helper) {
+    public static void inostranceviaDoesNotStrikePlanks(GameTestHelper helper) {
         LandCreature inostrancevia = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 1, 2, 1);
         BlockPos planks = new BlockPos(0, 2, 0);
         helper.setBlock(planks, Blocks.OAK_PLANKS);

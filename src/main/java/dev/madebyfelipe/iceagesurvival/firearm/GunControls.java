@@ -9,6 +9,7 @@ import java.util.Map;
 import java.util.UUID;
 import javax.annotation.Nullable;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
@@ -24,7 +25,7 @@ import net.minecraftforge.fml.LogicalSide;
  * um por jogador e é quem manda; o cliente tem o do jogador local, para o coice sair no mesmo instante do clique.
  *
  * <p>A recarga não prende: atirar, esquivar ou trocar de arma a interrompe, e a munição só sai da mochila quando entra
- * no pente. Na escopeta e no canhão entra uma por uma; nas de pente, todas de uma vez, perto do fim.
+ * no pente. Na escopeta entra uma por uma; nas de pente, todas de uma vez, perto do fim.
  */
 public final class GunControls {
     private static final Map<UUID, GunControls> SERVER = new HashMap<>();
@@ -142,10 +143,9 @@ public final class GunControls {
         if (HandGun.aiming(player)) {
             player.stopUsingItem();
         }
-        player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
-                Firearms.RELOAD_SOUNDS.get(gun).get(), SoundSource.PLAYERS, 0.9F, 1.0F);
+        sound(player, Firearms.RELOAD_SOUNDS.get(gun).get());
         ModPayloads.sendToTrackingAndSelf(player, new FirearmReloadPayload(player.getId(), gun,
-                hand == InteractionHand.MAIN_HAND, gun.reloadTicks(need)));
+                hand == InteractionHand.MAIN_HAND, gun.reloadTicks(need), need));
     }
 
     private void tickReload(Player player, long now) {
@@ -157,6 +157,12 @@ public final class GunControls {
                     : FirearmShots.take(player, Firearms.ammo(reload.gun.ammo()), due);
             reload.loaded += due;
             FirearmItem.setRounds(stack, FirearmItem.rounds(stack) + taken);
+            if (reload.gun.loadsSingly()) {
+                sound(player, Firearms.SHELL_IN.get());
+            }
+        }
+        if (reload.gun.loadsSingly() && elapsed == reload.gun.closesAt(reload.need)) {
+            sound(player, Firearms.PUMP.get());
         }
         if (elapsed >= reload.gun.reloadTicks(reload.need)) {
             reload = null;
@@ -170,8 +176,13 @@ public final class GunControls {
             return;
         }
         ModPayloads.sendToTrackingAndSelf(player, new FirearmReloadPayload(player.getId(), reload.gun,
-                reload.hand == InteractionHand.MAIN_HAND, 0));
+                reload.hand == InteractionHand.MAIN_HAND, 0, 0));
         reload = null;
+    }
+
+    private static void sound(Player player, SoundEvent sound) {
+        player.level().playSound(null, player.getX(), player.getY(), player.getZ(), sound, SoundSource.PLAYERS, 0.9F,
+                0.97F + player.getRandom().nextFloat() * 0.06F);
     }
 
     public static void onPlayerTick(TickEvent.PlayerTickEvent event) {

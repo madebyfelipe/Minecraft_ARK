@@ -1,7 +1,17 @@
-# O vento da mata: folhas passando, e o vulto de quem acompanha.
-world novo
+# O vento da mata: folhas passando.
+world iceagesurvival:cretaceous 11 6
+wait 30
 hud off
-biome dense_jungle
-wait 80
+cmd time set 2500
+cmd weather clear
+cmd gamerule doMobSpawning false
+cmd gamerule doDaylightCycle false
+cmd gamerule sendCommandFeedback false
+biome iceagesurvival:dense_jungle 0
+terrain
+vista 2 2
+wait 120
 shot caca-1-folhas
+wait 20
+shot caca-2-folhas
 quit

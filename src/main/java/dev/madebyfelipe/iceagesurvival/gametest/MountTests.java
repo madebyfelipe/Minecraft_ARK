@@ -157,7 +157,7 @@ public class MountTests {
 
     /** O Inostrancevia montado acerta, sem mira, o Compsognathus baixo à frente e na diagonal; o de trás, não. */
     @GameTest(template = EMPTY, batch = "mount_bite")
-    public static void smilodonBiteReachesACompyInFront(GameTestHelper helper) {
+    public static void inostranceviaBiteReachesACompyInFront(GameTestHelper helper) {
         Player owner = PredatorTests.survivalPlayer(helper);
         LandCreature inostrancevia = mounted(helper, owner, ModEntities.INOSTRANCEVIA.get());
         LandCreature ahead = helper.spawnWithNoFreeWill(ModEntities.COMPSOGNATHUS.get(), 4, 0, 9);

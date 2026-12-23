@@ -1,8 +1,10 @@
 {
   "elements": [
-    { "name": "body", "pos": [0, 0, 0], "width": 13, "height": 24, "ref": "body_hitbox" },
-    { "name": "head", "pos": [0, 14, 14], "width": 10, "height": 8, "ref": "head_hitbox" },
-    { "name": "left_wing", "pos": [-23, 8, -1], "width": 29, "height": 5, "ref": "WingL1Child" },
-    { "name": "right_wing", "pos": [23, 8, -1], "width": 29, "height": 5, "ref": "WingR1Child" }
+    {"name": "body", "pos": [0.0, 0.0, -6.8], "width": 11.2, "height": 27.4},
+    {"name": "neck_1", "pos": [0.0, 23.8, 1.3], "width": 10.8, "height": 9.4},
+    {"name": "neck_2", "pos": [0.0, 33.3, 4.5], "width": 10.8, "height": 9.5},
+    {"name": "head", "pos": [0.0, 30.7, 15.5], "width": 10.3, "height": 26.5},
+    {"name": "left_wing", "pos": [-23, 8, -1], "width": 29, "height": 5, "ref": "WingL1Child"},
+    {"name": "right_wing", "pos": [23, 8, -1], "width": 29, "height": 5, "ref": "WingR1Child"}
   ]
 }

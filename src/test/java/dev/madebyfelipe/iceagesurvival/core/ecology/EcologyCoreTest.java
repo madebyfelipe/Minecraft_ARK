@@ -11,7 +11,7 @@ import org.junit.jupiter.api.Test;
 
 /** Estresse, fome e escolha de presa: a parte da ecologia que não precisa do jogo. */
 class EcologyCoreTest {
-    private static final Tuning MAMMOTH = new Tuning(32, 4, 0.6, 0.2, 0.02, 0.5, 32);
+    private static final Tuning GIANT = new Tuning(32, 4, 0.6, 0.2, 0.02, 0.5, 32);
 
     // ---- Estresse ----
 
@@ -48,26 +48,26 @@ class EcologyCoreTest {
     void stressedAnimalNoticesFromFarther() {
         Situation calm = new Situation(40, false, false, false, false, 0.5, false, 1, 0);
         Situation tense = new Situation(40, false, false, false, false, 0.5, false, 1, 60);
-        assertEquals(Reaction.IGNORE, ThreatResponse.react(calm, MAMMOTH, () -> 0.99));
-        assertEquals(Reaction.ALERT, ThreatResponse.react(tense, MAMMOTH, () -> 0.99));
+        assertEquals(Reaction.IGNORE, ThreatResponse.react(calm, GIANT, () -> 0.99));
+        assertEquals(Reaction.ALERT, ThreatResponse.react(tense, GIANT, () -> 0.99));
     }
 
     @Test
     void huntedByAPackTheHerdRuns() {
         // Alossauros (menores que o tricerátopo) em bando: a manada dispara em vez de encarar.
         Situation pack = new Situation(20, true, false, false, false, 0.4, true, 3, 30);
-        assertEquals(Reaction.FLEE, ThreatResponse.react(pack, MAMMOTH, () -> 0.99));
+        assertEquals(Reaction.FLEE, ThreatResponse.react(pack, GIANT, () -> 0.99));
         // Um raptor sozinho, bem menor: o tricerátopo encara.
         Situation raptor = new Situation(20, false, false, false, false, 0.1, true, 1, 0);
-        assertEquals(Reaction.ALERT, ThreatResponse.react(raptor, MAMMOTH, () -> 0.99));
+        assertEquals(Reaction.ALERT, ThreatResponse.react(raptor, GIANT, () -> 0.99));
     }
 
     @Test
     void panicMeansFlightUnlessTheCalfIsThere() {
         Situation panic = new Situation(10, false, false, false, false, 0.5, false, 1, 90);
-        assertEquals(Reaction.FLEE, ThreatResponse.react(panic, MAMMOTH, () -> 0.99));
+        assertEquals(Reaction.FLEE, ThreatResponse.react(panic, GIANT, () -> 0.99));
         Situation mother = new Situation(10, false, false, false, true, 0.5, false, 1, 90);
-        assertEquals(Reaction.CHARGE, ThreatResponse.react(mother, MAMMOTH, () -> 0.99));
+        assertEquals(Reaction.CHARGE, ThreatResponse.react(mother, GIANT, () -> 0.99));
     }
 
     // ---- Fome ----

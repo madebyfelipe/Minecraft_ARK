@@ -67,6 +67,7 @@ public class IceAgeSurvivalClient {
                 dev.madebyfelipe.iceagesurvival.client.item.AnalyzerRenderer::isScanning);
         DefensesClient.init(modEventBus);
         WeaponsClient.init(modEventBus);
+        dev.madebyfelipe.iceagesurvival.client.mesh.MeshModelFactory.register();
         dev.madebyfelipe.iceagesurvival.client.firearm.FirearmsClient.init(modEventBus);
         dev.madebyfelipe.iceagesurvival.client.containment.ContainmentClient.init(modEventBus);
         dev.madebyfelipe.iceagesurvival.client.dev.SceneCapture.init();

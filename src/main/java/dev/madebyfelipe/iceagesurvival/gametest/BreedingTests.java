@@ -48,6 +48,7 @@ public class BreedingTests {
 
     @GameTest(template = ARENA, batch = "breeding_2", timeoutTicks = MATING_TICKS + 40)
     public static void dinosaurPairLaysAnEgg(GameTestHelper helper) {
+        HuntTests.clearStrays(helper);
         Player owner = helper.makeMockSurvivalPlayer();
         LandCreature mother = parent(helper, ModEntities.VELOCIRAPTOR.get(), owner, true, 4);
         parent(helper, ModEntities.VELOCIRAPTOR.get(), owner, false, 6);
@@ -64,6 +65,7 @@ public class BreedingTests {
 
     @GameTest(template = ARENA, batch = "breeding_3", timeoutTicks = MATING_TICKS + 40)
     public static void sameSexOrStrangersDoNotMate(GameTestHelper helper) {
+        HuntTests.clearStrays(helper);
         Player owner = helper.makeMockSurvivalPlayer();
         Player stranger = helper.makeMockSurvivalPlayer();
         LandCreature female = parent(helper, ModEntities.INOSTRANCEVIA.get(), owner, true, 4);
@@ -77,6 +79,7 @@ public class BreedingTests {
 
     @GameTest(template = ARENA, batch = "breeding_4")
     public static void offspringIsATamedBabyWithTheGivenGenome(GameTestHelper helper) {
+        HuntTests.clearStrays(helper);
         Player owner = helper.makeMockSurvivalPlayer();
         Genome genome = new Genome(StatPoints.NONE.with(Stat.ATTACK, 6), new int[]{0, 3, 2, 0, 0, 0}, true);
         PrehistoricCreature baby = PrehistoricCreature.spawnOffspring(helper.getLevel(), ModEntities.INOSTRANCEVIA.get(),
@@ -93,6 +96,7 @@ public class BreedingTests {
     /** MC-13: o filhote cresce sem degraus de 40% a 100%, com a pele de filhote só na primeira metade. */
     @GameTest(template = ARENA, batch = "breeding_growth")
     public static void babyGrowsGraduallyWithSyncedGrowth(GameTestHelper helper) {
+        HuntTests.clearStrays(helper);
         Player owner = helper.makeMockSurvivalPlayer();
         PrehistoricCreature baby = PrehistoricCreature.spawnOffspring(helper.getLevel(), ModEntities.INOSTRANCEVIA.get(),
                 Genome.wild(StatPoints.NONE, false), owner.getUUID(),
@@ -117,6 +121,7 @@ public class BreedingTests {
 
     @GameTest(template = ARENA, batch = "breeding_5")
     public static void speedMutationsSpeedTheCreatureUp(GameTestHelper helper) {
+        HuntTests.clearStrays(helper);
         LandCreature plain = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 2, 1, 2);
         LandCreature mutant = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 6, 1, 2);
         plain.setGenome(Genome.wild(StatPoints.NONE, false));
@@ -129,6 +134,7 @@ public class BreedingTests {
 
     @GameTest(template = ARENA, batch = "breeding_6")
     public static void genomeAndSexSurviveSaveAndLoad(GameTestHelper helper) {
+        HuntTests.clearStrays(helper);
         LandCreature original = helper.spawnWithNoFreeWill(ModEntities.TRICERATOPS.get(), 4, 1, 4);
         Genome genome = new Genome(StatPoints.NONE.with(Stat.HEALTH, 4), new int[]{2, 1, 0, 0, 0, 0}, true);
         original.setGenome(genome);
@@ -145,6 +151,7 @@ public class BreedingTests {
 
     @GameTest(template = ARENA, batch = "breeding_7")
     public static void incubatorHatchesAnEggWithFuel(GameTestHelper helper) {
+        HuntTests.clearStrays(helper);
         BlockPos pos = new BlockPos(4, 1, 4);
         helper.setBlock(pos, ModBlocks.INCUBATOR.get());
         IncubatorBlockEntity incubator = (IncubatorBlockEntity) helper.getBlockEntity(pos);
@@ -173,6 +180,7 @@ public class BreedingTests {
 
     @GameTest(template = ARENA, batch = "breeding_8")
     public static void coldIncubatorDoesNotHatch(GameTestHelper helper) {
+        HuntTests.clearStrays(helper);
         BlockPos pos = new BlockPos(4, 1, 4);
         helper.setBlock(pos, ModBlocks.INCUBATOR.get());
         IncubatorBlockEntity incubator = (IncubatorBlockEntity) helper.getBlockEntity(pos);
@@ -187,6 +195,7 @@ public class BreedingTests {
 
     @GameTest(template = ARENA, batch = "breeding_9")
     public static void chemistryBenchDoublesTheNarcotic(GameTestHelper helper) {
+        HuntTests.clearStrays(helper);
         BlockPos pos = new BlockPos(4, 1, 4);
         helper.setBlock(pos, ModBlocks.CHEMISTRY_BENCH.get());
         ChemistryBenchBlockEntity bench = (ChemistryBenchBlockEntity) helper.getBlockEntity(pos);
@@ -204,6 +213,7 @@ public class BreedingTests {
 
     @GameTest(template = ARENA, batch = "breeding_10")
     public static void stimulantLowersTorpor(GameTestHelper helper) {
+        HuntTests.clearStrays(helper);
         LandCreature inostrancevia = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 4, 1, 4);
         inostrancevia.setTorpor(inostrancevia.maxTorpor() * 0.5);
         double before = inostrancevia.torpor();
@@ -217,6 +227,7 @@ public class BreedingTests {
 
     @GameTest(template = ARENA, batch = "breeding_11")
     public static void incubatorBabyGetsTenPointsOnceWhenGrown(GameTestHelper helper) {
+        HuntTests.clearStrays(helper);
         Player owner = helper.makeMockSurvivalPlayer();
         Genome genome = Genome.wild(StatPoints.NONE.with(Stat.ATTACK, 4), false);
         net.minecraft.world.phys.Vec3 pos = helper.absoluteVec(new net.minecraft.world.phys.Vec3(4.5, 1, 4.5));

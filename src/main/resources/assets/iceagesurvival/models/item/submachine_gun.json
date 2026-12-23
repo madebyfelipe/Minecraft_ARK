@@ -1,111 +1,127 @@
 {
-  "parent": "builtin/entity",
-  "gui_light": "side",
+  "parent": "forge:item/default",
+  "loader": "forge:separate_transforms",
+  "gui_light": "front",
   "textures": {
     "particle": "iceagesurvival:item/submachine_gun_3d"
   },
-  "display": {
-    "firstperson_righthand": {
-      "rotation": [
-        1,
-        8,
-        0
-      ],
-      "translation": [
-        -1.0,
-        -1.78,
-        -8.69
-      ],
-      "scale": [
-        1.0,
-        1.0,
-        1.0
-      ]
+  "base": {
+    "parent": "builtin/entity",
+    "gui_light": "side",
+    "textures": {
+      "particle": "iceagesurvival:item/submachine_gun_3d"
     },
-    "thirdperson_righthand": {
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "translation": [
-        0.0,
-        -1.88,
-        0.2
-      ],
-      "scale": [
-        0.5,
-        0.5,
-        0.5
-      ]
-    },
+    "display": {
+      "firstperson_righthand": {
+        "rotation": [
+          1,
+          6,
+          0
+        ],
+        "translation": [
+          -2.76,
+          -1.57,
+          -5.88
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "thirdperson_righthand": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "translation": [
+          0.0,
+          -1.28,
+          -0.1
+        ],
+        "scale": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "gui": {
+        "rotation": [
+          0,
+          -90,
+          0
+        ],
+        "translation": [
+          -1.38,
+          -1.61,
+          0.26
+        ],
+        "scale": [
+          0.68,
+          0.68,
+          0.68
+        ]
+      },
+      "ground": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "translation": [
+          0.19,
+          -3.52,
+          1.01
+        ],
+        "scale": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "fixed": {
+        "rotation": [
+          0,
+          -90,
+          0
+        ],
+        "translation": [
+          -1.51,
+          -1.78,
+          0.29
+        ],
+        "scale": [
+          0.748,
+          0.748,
+          0.748
+        ]
+      },
+      "head": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "translation": [
+          0.31,
+          12.1,
+          1.62
+        ],
+        "scale": [
+          0.8,
+          0.8,
+          0.8
+        ]
+      }
+    }
+  },
+  "perspectives": {
     "gui": {
-      "rotation": [
-        0,
-        -90,
-        0
-      ],
-      "translation": [
-        -0.98,
-        -2.0,
-        0.0
-      ],
-      "scale": [
-        0.72,
-        0.72,
-        0.72
-      ]
-    },
-    "ground": {
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "translation": [
-        0.0,
-        -3.38,
-        0.68
-      ],
-      "scale": [
-        0.5,
-        0.5,
-        0.5
-      ]
-    },
-    "fixed": {
-      "rotation": [
-        0,
-        -90,
-        0
-      ],
-      "translation": [
-        -1.07,
-        -2.2,
-        0.0
-      ],
-      "scale": [
-        0.792,
-        0.792,
-        0.792
-      ]
-    },
-    "head": {
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "translation": [
-        0.0,
-        11.78,
-        1.08
-      ],
-      "scale": [
-        0.8,
-        0.8,
-        0.8
-      ]
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "iceagesurvival:item/submachine_gun"
+      }
     }
   }
 }

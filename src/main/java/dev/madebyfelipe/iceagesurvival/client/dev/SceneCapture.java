@@ -164,7 +164,14 @@ public final class SceneCapture {
                 minecraft.options.guiScale().set(Integer.parseInt(words[1]));
                 minecraft.resizeDisplay();
             }
-            case "key" -> key(minecraft, words[1]).setDown(words[2].equals("on"));
+            case "key" -> {
+                // Como o mouse de verdade: segurar também conta um clique.
+                KeyMapping mapping = key(minecraft, words[1]);
+                mapping.setDown(words[2].equals("on"));
+                if (words[2].equals("on")) {
+                    KeyMapping.click(mapping.getKey());
+                }
+            }
             case "press" -> {
                 KeyMapping mapping = key(minecraft, words[1]);
                 KeyMapping.click(mapping.getKey());

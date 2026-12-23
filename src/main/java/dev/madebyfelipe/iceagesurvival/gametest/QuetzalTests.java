@@ -231,15 +231,15 @@ public class QuetzalTests {
         HuntTests.clearStrays(helper);
         LandCreature quetzal = helper.spawnWithNoFreeWill(quetzal(), 10, 0, 10);
         LandCreature galli = sturdy(helper.spawnWithNoFreeWill(ModEntities.GALLIMIMUS.get(), 10, 0, 14));
-        LandCreature tameDodo = sturdy(helper.spawnWithNoFreeWill(ModEntities.COMPSOGNATHUS.get(), 13, 0, 10));
-        LandCreature babyDodo = sturdy(helper.spawnWithNoFreeWill(ModEntities.COMPSOGNATHUS.get(), 7, 0, 10));
-        tameDodo.tame(helper.makeMockPlayer());
-        babyDodo.setBaby(true);
+        LandCreature tameCompy = sturdy(helper.spawnWithNoFreeWill(ModEntities.COMPSOGNATHUS.get(), 13, 0, 10));
+        LandCreature babyCompy = sturdy(helper.spawnWithNoFreeWill(ModEntities.COMPSOGNATHUS.get(), 7, 0, 10));
+        tameCompy.tame(helper.makeMockPlayer());
+        babyCompy.setBaby(true);
         quetzal.starve();
         helper.runAfterDelay(2, () -> {
             helper.assertFalse(Swallow.swallows(quetzal.sizeRatioOf(galli), false),
                     "o Galimimo não deveria caber no bico: " + quetzal.sizeRatioOf(galli));
-            for (LivingEntity prey : new LivingEntity[] {galli, tameDodo, babyDodo}) {
+            for (LivingEntity prey : new LivingEntity[] {galli, tameCompy, babyCompy}) {
                 float before = prey.getHealth();
                 prey.invulnerableTime = 0;
                 helper.assertTrue(quetzal.doHurtTarget(prey), "a bicada deveria acertar " + prey);

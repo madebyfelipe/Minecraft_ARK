@@ -44,7 +44,7 @@ public class WildlifeTests {
      * dele), não quem corre (pedido do Felipe, 2026-10-03). O Tricerátopo fica sem vontade própria, marcado como
      * agressivo atrás do jogador, para a cena não depender da investida dele.
      */
-    @GameTest(template = ARENA, batch = BATCH + "_flee_to_mammoth", timeoutTicks = 200)
+    @GameTest(template = ARENA, batch = BATCH + "_flee_to_giant", timeoutTicks = 200)
     public static void theTriceratopsFacesWhatChasesThePlayer(GameTestHelper helper) {
         HuntTests.clearStrays(helper);
         LandCreature trike = helper.spawn(ModEntities.TRICERATOPS.get(), 4, 0, 10);

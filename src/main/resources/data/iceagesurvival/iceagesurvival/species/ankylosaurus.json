@@ -137,6 +137,7 @@
   },
   "firearm": {
     "dc2_health": 5000,
-    "armored": true
+    "armored": true,
+    "skull": 0.35
   }
 }

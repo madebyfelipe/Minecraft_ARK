@@ -56,7 +56,7 @@ public class AnalyzerTests {
     private static final String ARENA = "arena";
     private static final ResourceLocation COMPSOGNATHUS = IceAgeSurvival.id("compsognathus");
     private static final ResourceLocation INOSTRANCEVIA = IceAgeSurvival.id("inostrancevia");
-    private static final ResourceLocation MAMMOTH = IceAgeSurvival.id("triceratops");
+    private static final ResourceLocation TRICERATOPS = IceAgeSurvival.id("triceratops");
 
     // ---- Item ----
 
@@ -92,8 +92,8 @@ public class AnalyzerTests {
                     "o registro de um jogador apareceu na DINO FILE de outro: " + DinoFileData.registered(second));
             helper.assertTrue(DinoFileData.register(second, INOSTRANCEVIA),
                     "o inostrancevia de outro jogador não contou como novo para este");
-            helper.assertTrue(DinoFileData.register(second, MAMMOTH), "o tricerátopo não contou como novo");
-            helper.assertTrue(DinoFileData.registered(second).equals(List.of(INOSTRANCEVIA, MAMMOTH)),
+            helper.assertTrue(DinoFileData.register(second, TRICERATOPS), "o tricerátopo não contou como novo");
+            helper.assertTrue(DinoFileData.registered(second).equals(List.of(INOSTRANCEVIA, TRICERATOPS)),
                     "DINO FILE do segundo jogador: " + DinoFileData.registered(second));
             helper.assertTrue(DinoFileData.registered(first).equals(List.of(COMPSOGNATHUS, INOSTRANCEVIA)),
                     "o registro do segundo jogador mexeu na DINO FILE do primeiro: " + DinoFileData.registered(first));
@@ -418,7 +418,7 @@ public class AnalyzerTests {
                     java.util.Map.of("postos", 3, "base", 1)));
             messages.add(new DinoFilePayload(List.of(), java.util.Map.of()));
             messages.add(ScanResultPayload.of(player, inostrancevia, true));
-            messages.add(new ScanResultPayload(1234, MAMMOTH, false, "Tricerátopo", 60, true, 87.5F, 120.0F, 0.25F,
+            messages.add(new ScanResultPayload(1234, TRICERATOPS, false, "Tricerátopo", 60, true, 87.5F, 120.0F, 0.25F,
                     14.5F, 6.0F, ScanResultPayload.State.OTHERS, "outro-dono", "uneasy", 0));
             messages.add(new ScanResultPayload(7, COMPSOGNATHUS, true, "Compsognathus", 10, false, 0.0F, 10.0F, 1.0F, 0.0F, 0.0F,
                     ScanResultPayload.State.UNCONSCIOUS, "", "panicked", 1));

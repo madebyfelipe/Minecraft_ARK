@@ -34,7 +34,7 @@ public class WeaknessTests {
 
     /** O Inostrancevia selvagem que cai na água sai dela; o domesticado não tem pavor. */
     @GameTest(template = ARENA, batch = "weak_water", timeoutTicks = 300, setupTicks = HuntTests.CHUNK_SETUP_TICKS)
-    public static void aWildSmilodonGetsOutOfTheWater(GameTestHelper helper) {
+    public static void aWildInostranceviaGetsOutOfTheWater(GameTestHelper helper) {
         HuntTests.clearStrays(helper);
         pool(helper);
         LandCreature inostrancevia = helper.spawn(ModEntities.INOSTRANCEVIA.get(), 6, 1, 6);

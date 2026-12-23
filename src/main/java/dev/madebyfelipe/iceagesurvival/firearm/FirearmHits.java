@@ -71,13 +71,25 @@ public final class FirearmHits {
      */
     public static boolean hit(ServerLevel level, @Nullable Entity shooter, LivingEntity target, Firearm gun,
                               double distance, Vec3 from) {
+        return hit(level, shooter, target, gun, distance, from, gun.pellets(), Ballistics.Zone.BODY);
+    }
+
+    /**
+     * Aplica um tiro numa parte do corpo.
+     *
+     * @param hits quantos grãos do chumbo pegaram; 1 nas armas de bala
+     * @param zone onde pegou
+     */
+    public static boolean hit(ServerLevel level, @Nullable Entity shooter, LivingEntity target, Firearm gun,
+                              double distance, Vec3 from, int hits, Ballistics.Zone zone) {
         Optional<FirearmProfile> profile = profile(target);
         Ballistics.Target ballistic = profile.map(p -> new Ballistics.Target(baseHealth(target), p.dc2Health(),
                 p.armored(), target.getMaxHealth())).orElseGet(Ballistics.Target::generic);
         long now = level.getGameTime();
         Rage rage = target instanceof PrehistoricCreature ? RAGES.computeIfAbsent(target, t -> new Rage()) : null;
         boolean enraged = rage != null && rage.enraged(now);
-        float damage = (float) Ballistics.damage(gun, distance, ballistic, enraged);
+        float damage = (float) Ballistics.damage(gun, distance, hits, zone, profile.map(FirearmProfile::skull).orElse(1.0),
+                ballistic, enraged);
 
         DamageSource source = new DamageSource(level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
                 .getHolderOrThrow(profile.isPresent() ? FIREARM_DC2 : FIREARM), shooter);
@@ -100,7 +112,7 @@ public final class FirearmHits {
             }
         }
         if (!enraged && target.isAlive()) {
-            kick(target, gun, distance, from);
+            kick(target, gun, (double) hits / gun.pellets(), from);
         }
         if (rage != null && rage.hit(now, gun.buildsRage()) && target.isAlive()) {
             enrage(level, target);
@@ -123,12 +135,12 @@ public final class FirearmHits {
     }
 
     /** O tranco do tiro, na direção dele; os grandes (resistência a empurrão 1) não se mexem. */
-    private static void kick(LivingEntity target, Firearm gun, double distance, Vec3 from) {
+    private static void kick(LivingEntity target, Firearm gun, double share, Vec3 from) {
         double strength = switch (gun) {
             case HANDGUN -> 0.12;
             case SUBMACHINE_GUN -> 0.05;
-            case HEAVY_MACHINE_GUN -> 0.12;
-            case SHOTGUN -> distance <= 5.0 ? 0.55 : 0.3;
+            case HEAVY_MACHINE_GUN -> 0.1;
+            case SHOTGUN -> 0.65 * share;
             case SOLID_CANNON -> 0.6;
             case ANTI_TANK_RIFLE -> 0.9;
         };

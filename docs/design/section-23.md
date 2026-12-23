@@ -22,6 +22,11 @@ Revisão editorial do Analisador (2026-10-03): manual e fichas de `tools/wiki_lo
 tiros para matar do DC2 por espécie e fúria; as leves na bancada, as pesadas no saque militar. Junto, herbívoros mais
 mansos com o jogador (D59) e carne proporcional ao porte (D60). Falta sentir em jogo.
 
+**Armas refeitas** (D72, 2026-12-23): modelos em malha, sons sintetizados, dano por distância e por lugar do acerto.
+As seis conferidas no cliente (quadril, mira, tiro, recarga, luneta e ícones). Falta ouvir os sons e sentir os números.
+
+**Ser caçado** (D73, 2026-12-23): vento, faro, ruído, busca, trégua e silêncio da mata. Falta sentir em jogo.
+
 MVP = Etapas 1–4 + versão mínima de 6, 7 e 9 (mundo frio, temperatura básica, montar o Smilodon).
 
 **Titanovenator** (estudo visual e boss, D54): o estudo local sobre o Rex do Revival (`art/titanovenator/README.md`)

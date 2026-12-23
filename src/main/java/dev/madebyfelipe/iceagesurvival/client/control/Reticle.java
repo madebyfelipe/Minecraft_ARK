@@ -1,6 +1,8 @@
 package dev.madebyfelipe.iceagesurvival.client.control;
 
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
+import dev.madebyfelipe.iceagesurvival.client.firearm.ScopeOverlay;
 import dev.madebyfelipe.iceagesurvival.firearm.FirearmItem;
 import dev.madebyfelipe.iceagesurvival.firearm.HandGun;
 import net.minecraft.client.Minecraft;
@@ -41,6 +43,16 @@ public final class Reticle {
         }
     }
 
+    /** Metade da altura do que se vê a um bloco do olho: a tangente de meio campo de visão. */
+    public static double halfHeight() {
+        return PROJECTION.m11() > 0.0F ? 1.0 / PROJECTION.m11() : Math.tan(Math.toRadians(35.0));
+    }
+
+    /** A que distância está o que o jogador tem na mira, até {@code range}. */
+    public static double aimedDistance(LocalPlayer player, double range, float partialTick) {
+        return target(Minecraft.getInstance(), player, range, partialTick).distanceTo(player.getEyePosition(partialTick));
+    }
+
     private static boolean shown(Minecraft minecraft) {
         LocalPlayer player = minecraft.player;
         if (player == null || player.isSpectator()) {
@@ -63,16 +75,25 @@ public final class Reticle {
             return;
         }
         LocalPlayer player = minecraft.player;
+        if (ScopeOverlay.active(player, partialTick)) {
+            return;
+        }
         InteractionHand hand = HandGun.held(player);
+        float visible = 1.0F;
         double spread = 0.0;
         double range = TOOL_REACH;
         if (hand != null) {
             range = 64.0;
             if (player.getItemInHand(hand).getItem() instanceof FirearmItem firearm) {
                 float aim = GunInput.aim(partialTick);
+                // No olho quem mostra o ponto é a mira da própria arma.
+                visible = minecraft.options.getCameraType().isFirstPerson() ? Math.max(0.0F, 1.0F - aim * 1.6F) : 1.0F;
                 spread = firearm.gun().spread(false) * (1.0 - aim) + firearm.gun().spread(true) * aim;
                 range = firearm.gun().range();
             }
+        }
+        if (visible <= 0.02F) {
+            return;
         }
         float x = width / 2.0F;
         float y = height / 2.0F;
@@ -91,6 +112,8 @@ public final class Reticle {
         pose.translate(x, y, 0.0F);
         // Meio ponto de interface por risco: fino em qualquer escala.
         pose.scale(0.5F, 0.5F, 1.0F);
+        graphics.setColor(1.0F, 1.0F, 1.0F, visible);
+        RenderSystem.enableBlend();
         box(graphics, -1, -1, 1, 1);
         if (spread > 0.6) {
             int from = Math.round(gap * 2.0F) + 2;
@@ -100,6 +123,7 @@ public final class Reticle {
             box(graphics, -1, -to, 1, -from);
             box(graphics, -1, from, 1, to);
         }
+        graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
         pose.popPose();
     }
 

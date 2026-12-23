@@ -1,0 +1,12 @@
+{
+  "elements": [
+    {"name": "body", "pos": [0.0, 0.0, 2.2], "width": 9.6, "height": 16.0},
+    {"name": "neck_1", "pos": [0.0, 9.7, 9.0], "width": 6.0, "height": 5.1},
+    {"name": "neck_2", "pos": [0.0, 15.3, 11.7], "width": 9.4, "height": 5.3},
+    {"name": "tail_1", "pos": [0.0, 9.8, -8.5], "width": 5.4, "height": 6.3},
+    {"name": "tail_2", "pos": [0.0, 11.0, -16.4], "width": 5.4, "height": 3.9},
+    {"name": "tail_3", "pos": [0.0, 10.7, -26.4], "width": 4.1, "height": 3.6},
+    {"name": "tail_4", "pos": [0.0, 8.8, -37.2], "width": 3.0, "height": 3.8},
+    {"name": "head", "pos": [0.0, 15.9, 16.8], "width": 8.1, "height": 6.5}
+  ]
+}

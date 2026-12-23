@@ -12,8 +12,9 @@ import net.minecraftforge.network.NetworkEvent;
  * atirador e para ele mesmo.
  *
  * @param ticks quanto a recarga dura; 0 = foi interrompida
+ * @param need  quantos tiros faltam no pente: na escopeta, quantos cartuchos a animação põe
  */
-public record FirearmReloadPayload(int shooterId, Firearm gun, boolean mainHand, int ticks) {
+public record FirearmReloadPayload(int shooterId, Firearm gun, boolean mainHand, int ticks, int need) {
     private static Consumer<FirearmReloadPayload> clientHandler = payload -> { };
 
     public static void encode(FirearmReloadPayload message, FriendlyByteBuf buf) {
@@ -21,11 +22,12 @@ public record FirearmReloadPayload(int shooterId, Firearm gun, boolean mainHand,
         buf.writeEnum(message.gun);
         buf.writeBoolean(message.mainHand);
         buf.writeVarInt(message.ticks);
+        buf.writeVarInt(message.need);
     }
 
     public static FirearmReloadPayload decode(FriendlyByteBuf buf) {
         return new FirearmReloadPayload(buf.readVarInt(), buf.readEnum(Firearm.class), buf.readBoolean(),
-                buf.readVarInt());
+                buf.readVarInt(), buf.readVarInt());
     }
 
     public static void setClientHandler(Consumer<FirearmReloadPayload> handler) {

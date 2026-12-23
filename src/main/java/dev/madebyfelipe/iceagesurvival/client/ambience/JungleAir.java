@@ -34,7 +34,7 @@ public final class JungleAir {
     private static final float RISE = 0.006F;
     /** No silêncio fica este fio de som. */
     private static final float LEFT = 0.04F;
-    private static final int REACH = 14;
+    private static final int REACH = 11;
 
     private static float target;
     private static float hush;
@@ -76,7 +76,7 @@ public final class JungleAir {
 
     private static void leaves(Minecraft minecraft, LocalPlayer player) {
         RandomSource random = minecraft.level.random;
-        if (random.nextInt(3) != 0 || !minecraft.level.getBiome(player.blockPosition()).is(CaveMonsters.CRETACEOUS)) {
+        if (!minecraft.level.getBiome(player.blockPosition()).is(CaveMonsters.CRETACEOUS)) {
             return;
         }
         BlockPos at = player.blockPosition().offset(random.nextInt(REACH * 2 + 1) - REACH, random.nextInt(7) - 1,

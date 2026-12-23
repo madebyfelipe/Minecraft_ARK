@@ -1,6 +1,7 @@
 package dev.madebyfelipe.iceagesurvival.client.item;
 
 import dev.madebyfelipe.iceagesurvival.IceAgeSurvival;
+import dev.madebyfelipe.iceagesurvival.client.GlowLayer;
 import dev.madebyfelipe.iceagesurvival.item.AnalyzerItem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
@@ -11,7 +12,6 @@ import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import software.bernie.geckolib.animatable.GeoItem;
 import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.renderer.GeoItemRenderer;
-import software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer;
 
 /**
  * O Analisador em 3D (mão, chão, moldura), com a tela, o LED e a ponta da antena acesos no escuro (camada
@@ -34,7 +34,7 @@ public class AnalyzerRenderer extends GeoItemRenderer<AnalyzerItem> {
 
     public AnalyzerRenderer() {
         super(new Model());
-        addRenderLayer(new AutoGlowingGeoLayer<>(this));
+        addRenderLayer(new GlowLayer<>(this));
     }
 
     /**

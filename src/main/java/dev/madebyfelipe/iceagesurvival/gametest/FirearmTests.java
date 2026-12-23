@@ -1,5 +1,6 @@
 package dev.madebyfelipe.iceagesurvival.gametest;
 
+import com.github.darkpred.morehitboxes.api.MultiPart;
 import dev.madebyfelipe.iceagesurvival.IceAgeSurvival;
 import dev.madebyfelipe.iceagesurvival.core.combat.StrikeMove;
 import dev.madebyfelipe.iceagesurvival.core.firearms.AmmoFamily;
@@ -17,6 +18,7 @@ import dev.madebyfelipe.iceagesurvival.registry.ModEntities;
 import dev.madebyfelipe.iceagesurvival.survivor.Dodge;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
@@ -27,6 +29,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.entity.PartEntity;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
@@ -104,19 +107,19 @@ public class FirearmTests {
         float handgun = shot(helper, player, allosaurus, Firearm.HANDGUN, 9.0);
         float antiTank = shot(helper, player, allosaurus, Firearm.ANTI_TANK_RIFLE, 9.0);
         helper.assertTrue(Math.abs(handgun - 400 * 0.2F * 170 / 5000) < EPSILON, "pistola no couro: " + handgun);
-        helper.assertTrue(Math.abs(antiTank - 1600F * 170 / 5000) < EPSILON, "antitanque no Alossauro: " + antiTank);
+        helper.assertTrue(Math.abs(antiTank - 2000F * 170 / 5000) < EPSILON, "antitanque no Alossauro: " + antiTank);
         allosaurus.discard();
         helper.succeed();
     }
 
-    /** A escopeta: 600 do DC2 até 5 blocos, 400 depois. */
+    /** A escopeta colada no bicho é outra arma: no fim do alcance passa pouco mais de um quarto. */
     @GameTest(template = EMPTY, batch = "firearms")
     public static void theShotgunHitsHarderUpClose(GameTestHelper helper) {
         LandCreature brontosaurus = helper.spawnWithNoFreeWill(ModEntities.BRONTOSAURUS.get(), 2, 2, 2);
         Player player = shooter(helper, new Vec3(0.5, 2, 0.5));
         float close = shot(helper, player, brontosaurus, Firearm.SHOTGUN, 3.0);
-        float far = shot(helper, player, brontosaurus, Firearm.SHOTGUN, 12.0);
-        helper.assertTrue(Math.abs(close / far - 1.5F) < 0.01F, "perto/longe deveria ser 600/400: " + close + "/" + far);
+        float far = shot(helper, player, brontosaurus, Firearm.SHOTGUN, Firearm.SHOTGUN.range());
+        helper.assertTrue(Math.abs(close / far - 1200F / 320F) < 0.01F, "perto/longe deveria ser 1200/320: " + close + "/" + far);
         brontosaurus.discard();
         helper.succeed();
     }
@@ -327,11 +330,49 @@ public class FirearmTests {
         ItemStack stack = armed(player, Firearm.ANTI_TANK_RIFLE, brontosaurus);
         float before = brontosaurus.getHealth();
         pull(player);
-        float expected = 1600F * 600 / 10000;
+        float expected = 2000F * 600 / 10000;
         helper.assertTrue(Math.abs(before - brontosaurus.getHealth() - expected) < 0.05F,
                 "o antitanque deveria tirar " + expected + " do Brontossauro: " + (before - brontosaurus.getHealth()));
         brontosaurus.discard();
         helper.succeed();
+    }
+
+    /** Mirar na cabeça vale a pena, e na cauda não: o raio sabe em que parte do corpo pegou. */
+    @GameTest(template = ARENA, batch = "firearms_zones", setupTicks = HuntTests.CHUNK_SETUP_TICKS, timeoutTicks = 60)
+    public static void aShotToTheHeadHurtsMoreThanOneToTheTail(GameTestHelper helper) {
+        HuntTests.clearStrays(helper);
+        LandCreature brontosaurus = helper.spawnWithNoFreeWill(ModEntities.BRONTOSAURUS.get(), 15, 1, 12);
+        brontosaurus.setCreatureLevel(1);
+        helper.runAfterDelay(10, () -> {
+            float head = shotAt(helper, brontosaurus, "head");
+            float tail = shotAt(helper, brontosaurus, "tail");
+            float body = 400F * 600 / 10000;
+            helper.assertTrue(Math.abs(head - body * 1.75F) < 0.05F, "na cabeça a pistola deveria tirar 1,75x: " + head);
+            helper.assertTrue(Math.abs(tail - body * 0.65F) < 0.05F, "na cauda, 0,65x: " + tail);
+            brontosaurus.discard();
+            helper.succeed();
+        });
+    }
+
+    /** Um tiro de pistola, de perto, na primeira parte do corpo que tem este nome. */
+    private static float shotAt(GameTestHelper helper, LandCreature creature, String name) {
+        for (PartEntity<?> part : creature.getParts()) {
+            if (part instanceof MultiPart<?> multi && multi.getPartName().contains(name)) {
+                Vec3 center = part.getBoundingBox().getCenter();
+                Player player = helper.makeMockSurvivalPlayer();
+                // De lado para o bicho, que olha para +Z: de frente ou de trás o tronco entraria no caminho.
+                Vec3 side = center.add(part.getBbWidth() / 2 + 1.5, -player.getEyeHeight(), 0.0);
+                player.moveTo(side);
+                ItemStack stack = new ItemStack(Firearms.gun(Firearm.HANDGUN));
+                FirearmItem.setRounds(stack, 15);
+                player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+                player.lookAt(EntityAnchorArgument.Anchor.EYES, center);
+                float before = creature.getHealth();
+                pull(player);
+                return before - creature.getHealth();
+            }
+        }
+        throw new GameTestAssertException("o bicho não tem a parte " + name);
     }
 
     /** O tiro passa pela criatura domesticada de quem atira e pega o bicho de trás. */

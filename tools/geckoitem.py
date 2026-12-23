@@ -693,3 +693,9 @@ def anchored(rotation, scale, point, target):
 def write_json(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+
+
+def write_compact(path, data):
+    """O mesmo sem recuo: as malhas têm milhares de números."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, separators=(",", ":")) + "\n", encoding="utf-8")
