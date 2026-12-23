@@ -1,0 +1,7 @@
+# O vento da mata: folhas passando, e o vulto de quem acompanha.
+world novo
+hud off
+biome dense_jungle
+wait 80
+shot caca-1-folhas
+quit

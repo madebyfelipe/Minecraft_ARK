@@ -47,6 +47,7 @@ public class IceAgeSurvival {
         dev.madebyfelipe.iceagesurvival.registry.ModSounds.SOUNDS.register(modEventBus);
         dev.madebyfelipe.iceagesurvival.world.gen.ModFeatures.FEATURES.register(modEventBus);
         ModEffects.EFFECTS.register(modEventBus);
+        dev.madebyfelipe.iceagesurvival.registry.ModParticles.PARTICLES.register(modEventBus);
         dev.madebyfelipe.iceagesurvival.defense.Defenses.register(modEventBus);
         dev.madebyfelipe.iceagesurvival.outpost.Outposts.register(modEventBus);
         dev.madebyfelipe.iceagesurvival.firearm.Firearms.register(modEventBus);
@@ -78,6 +79,7 @@ public class IceAgeSurvival {
         MinecraftForge.EVENT_BUS.addListener(dev.madebyfelipe.iceagesurvival.survivor.Dodge::onLoggedOut);
         MinecraftForge.EVENT_BUS.addListener(dev.madebyfelipe.iceagesurvival.survivor.Dodge::onServerStopped);
         MinecraftForge.EVENT_BUS.addListener(WildSpawner::onServerTick);
+        dev.madebyfelipe.iceagesurvival.hunted.Hunted.register(MinecraftForge.EVENT_BUS);
         MinecraftForge.EVENT_BUS.addListener(dev.madebyfelipe.iceagesurvival.world.CaveMonsters::onPosition);
         MinecraftForge.EVENT_BUS.addListener(dev.madebyfelipe.iceagesurvival.world.CaveMonsters::onFinalize);
         MinecraftForge.EVENT_BUS.addListener(StarterApexKeeper::onServerTick);

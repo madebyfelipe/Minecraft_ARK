@@ -116,14 +116,17 @@ public class StalkTests {
         LandCreature hunter = hungry(helper, ModEntities.ALLOSAURUS.get(), 3, 38);
         LandCreature mate = hungry(helper, ModEntities.ALLOSAURUS.get(), 7, 38);
         mate.setGroupId(hunter.groupId());
-        helper.runAtTickTime(100, () -> {
-            helper.assertTrue(hunter.isStalking() || mate.isStalking(), "o bando deveria estar espreitando antes de ser visto");
-            (hunter.isStalking() ? hunter : mate).blowStalk();
-        });
-        helper.runAtTickTime(110, () -> helper.succeedWhen(() -> {
+        // Notado assim que espreita, e não num instante marcado: o bando pode começar antes ou depois.
+        boolean[] spotted = {false};
+        helper.succeedWhen(() -> {
+            if (!spotted[0] && (hunter.isStalking() || mate.isStalking())) {
+                spotted[0] = true;
+                (hunter.isStalking() ? hunter : mate).blowStalk();
+            }
+            helper.assertTrue(spotted[0], "o bando não espreitou");
             helper.assertFalse(hunter.isStalking() || mate.isStalking(), "visto, o bando deveria ter disparado junto");
             helper.assertTrue(herd.stream().anyMatch(LandCreature::isHunted), "a manada não se sabe caçada");
-        }));
+        });
     }
 
     /**

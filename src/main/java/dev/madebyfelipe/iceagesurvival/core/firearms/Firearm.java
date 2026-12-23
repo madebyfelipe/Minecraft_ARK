@@ -103,6 +103,17 @@ public enum Firearm {
         return range;
     }
 
+    /** Até onde o tiro se ouve, em blocos: é o convite para o predador mais perto. */
+    public double loudness() {
+        return switch (this) {
+            case HANDGUN, SUBMACHINE_GUN -> 56.0;
+            case SHOTGUN -> 72.0;
+            case HEAVY_MACHINE_GUN -> 88.0;
+            case SOLID_CANNON -> 48.0;
+            case ANTI_TANK_RIFLE -> 112.0;
+        };
+    }
+
     public int interval() {
         return interval;
     }

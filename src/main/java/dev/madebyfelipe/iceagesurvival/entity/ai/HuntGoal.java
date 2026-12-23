@@ -4,6 +4,8 @@ import dev.madebyfelipe.iceagesurvival.species.BehaviorProfile;
 import dev.madebyfelipe.iceagesurvival.core.ecology.HuntChoice;
 import dev.madebyfelipe.iceagesurvival.core.ecology.Hunger;
 import dev.madebyfelipe.iceagesurvival.entity.PrehistoricCreature;
+import dev.madebyfelipe.iceagesurvival.hunted.Awareness;
+import dev.madebyfelipe.iceagesurvival.hunted.Quarry;
 import dev.madebyfelipe.iceagesurvival.species.EcologyProfile;
 import java.util.ArrayList;
 import java.util.EnumSet;
@@ -36,6 +38,7 @@ public class HuntGoal extends Goal {
     private static final double PLAYER_ALLY_RADIUS = 16.0;
     /** Intervalo da procura com fome; oportunista procura com metade da frequência. */
     private static final int SCAN_INTERVAL = 40;
+    private static final int SEARCH_INTERVAL = 10;
     /** Espreitando, além deste múltiplo do raio de caça a presa escapou. */
     private static final double ESCAPE_FACTOR = 1.5;
     /** Na perseguição (depois da disparada), a presa que abre esta distância do predador escapou. */
@@ -98,6 +101,12 @@ public class HuntGoal extends Goal {
                 probe.packSize(), drive) == 0;
     }
 
+    /** Se o predador percebe a pessoa agora e pode começar a caçá-la ({@link Quarry#mayBegin}). */
+    public static boolean finds(PrehistoricCreature hunter, Player player) {
+        return Quarry.of(player).mayBegin(hunter, player)
+                && Awareness.notices(hunter, player, hunter.awareness().searching());
+    }
+
     private HuntChoice.Prey prospect(LivingEntity candidate) {
         int defenders = defenders(candidate);
         boolean isolated = candidate instanceof PrehistoricCreature herdAnimal ? herdAnimal.isIsolated() : defenders <= 1;
@@ -140,7 +149,9 @@ public class HuntGoal extends Goal {
             return false;
         }
         Hunger.Drive drive = creature.hungerDrive();
-        scanCooldown = drive == Hunger.Drive.HUNTING ? SCAN_INTERVAL : SCAN_INTERVAL * 2;
+        // Procurando quem perdeu, olha o tempo todo.
+        scanCooldown = creature.awareness().searching() ? SEARCH_INTERVAL
+                : drive == Hunger.Drive.HUNTING ? SCAN_INTERVAL : SCAN_INTERVAL * 2;
         if (drive == Hunger.Drive.SATED) {
             return false;
         }
@@ -162,7 +173,9 @@ public class HuntGoal extends Goal {
         double radius = creature.huntRadius();
         List<LivingEntity> found = creature.level().getEntitiesOfClass(LivingEntity.class,
                 creature.getBoundingBox().inflate(radius, 12.0, radius),
-                other -> isPrey(creature, other, prey) && (!(other instanceof Player) || drive == Hunger.Drive.HUNTING)
+                other -> isPrey(creature, other, prey)
+                        // O jogador só com fome de verdade, e só se ela o vê, ouve ou fareja (Awareness).
+                        && (!(other instanceof Player player) || drive == Hunger.Drive.HUNTING && finds(creature, player))
                         // Escondida no sub-bosque, a presa só é achada mais perto; as outras, como sempre (a caixa toda).
                         && (!(other instanceof PrehistoricCreature hidden && hidden.isConcealed())
                         || creature.distanceTo(other) <= PrehistoricCreature.perceivedRadius(other, radius)));

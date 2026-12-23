@@ -114,11 +114,9 @@ public final class ModItems {
             ITEMS.register("stasis_projector", () -> new dev.madebyfelipe.iceagesurvival.item.StasisProjectorItem(
                     new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.EPIC)));
 
-    /** Antídoto contra a peçonha da Oviraptor (mesa química). */
-
-    /** Esterco do Anquilossauro ({@code species.dung}): aduba como farinha de osso. */
+    /** Esterco do Anquilossauro ({@code species.dung}): aduba como farinha de osso e, no corpo, esconde o cheiro. */
     public static final RegistryObject<Item> DUNG = ITEMS.register("dung",
-            () -> new net.minecraft.world.item.BoneMealItem(new Item.Properties()));
+            () -> new dev.madebyfelipe.iceagesurvival.item.DungItem(new Item.Properties()));
 
     public static final RegistryObject<TranqArrowItem> TRANQ_ARROW =
             ITEMS.register("tranq_arrow", () -> new TranqArrowItem(new Item.Properties()));

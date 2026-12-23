@@ -1659,6 +1659,14 @@ public abstract class PrehistoricCreature extends TamableAnimal {
         huntStartDistance = getTarget() != null ? distanceTo(getTarget()) : 0.0;
     }
 
+    private final dev.madebyfelipe.iceagesurvival.hunted.Awareness awareness =
+            new dev.madebyfelipe.iceagesurvival.hunted.Awareness(this);
+
+    /** O que ela sabe da pessoa que caça. */
+    public dev.madebyfelipe.iceagesurvival.hunted.Awareness awareness() {
+        return awareness;
+    }
+
     /** Distância até a presa quando a perseguição começou (o bote de quem espreitava, de longe). */
     private double huntStartDistance;
 
@@ -1689,6 +1697,11 @@ public abstract class PrehistoricCreature extends TamableAnimal {
 
     /** A presa escapou: frustração e um tempo antes de tentar de novo. */
     public void huntFailed() {
+        if (awareness.searching()) {
+            // Perdeu de vista, mas ainda procura: não é um fracasso.
+            endHunt();
+            return;
+        }
         huntStartTime = -1;
         huntFailedUntil = level().getGameTime() + 600;
         addStress(Stress.Event.HUNT_FAILED);
@@ -3260,6 +3273,9 @@ public abstract class PrehistoricCreature extends TamableAnimal {
     public void aiStep() {
         super.aiStep();
         Wounds.tick(this);
+        if (!level().isClientSide && isAlive() && !isCorpse()) {
+            awareness.tick();
+        }
         if (!level().isClientSide && tickCount % STRESS_INTERVAL == 0) {
             tickStress();
         }

@@ -9,6 +9,9 @@ import dev.madebyfelipe.iceagesurvival.species.WarinessProfile;
 import java.util.EnumSet;
 import java.util.List;
 import javax.annotation.Nullable;
+import dev.madebyfelipe.iceagesurvival.hunted.Quarry;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.player.Player;
@@ -33,8 +36,10 @@ import net.minecraft.world.phys.Vec3;
  * acompanha a manada que não encara ({@link HuntChoice#chooseToStalk}), mas só dá o bote se a presa, na hora,
  * for atacável (a desgarrada); senão desiste, como numa caçada frustrada.
  *
- * <p>Contra o jogador e contra bichos sem cautela (o gado do vanilla) não há raio a respeitar: chega
- * pelas costas e dá o bote perto, ou quando o jogador o vê. Um alvo que já o viu não é espreitado de novo.
+ * <p>Contra bichos sem cautela (o gado do vanilla) não há raio a respeitar: chega pelas costas e dá o bote perto.
+ * Contra uma pessoa, primeiro a acompanha de longe até o ritmo da caçada deixar ({@link Quarry#mayPounce}), sai da
+ * vista se é olhado, e só então chega pelas costas; visto de perto, avança. Um alvo que já o viu não é espreitado de
+ * novo.
  */
 public class StalkGoal extends Goal {
     /** A esta distância do alvo a espreita acaba e vem o bote. */
@@ -53,6 +58,14 @@ public class StalkGoal extends Goal {
     /** Além do raio da manada, até onde procura os outros membros para não passar perto deles. */
     private static final double HERD_SCAN = 24.0;
     private static final int REPATH_TICKS = 10;
+    /** Visto mais perto que isto, avança de uma vez, seja a hora ou não. */
+    private static final double SEEN_POUNCE = 12.0;
+    /** Enquanto espera a hora, acompanha a pessoa a esta distância. */
+    private static final double SHADOW_DISTANCE = 18.0;
+    private static final double SLIP_SIDEWAYS = 9.0;
+    private static final double SLIP_BACK = 5.0;
+    private static final int RUSTLE_LEAST = 90;
+    private static final int RUSTLE_SPREAD = 160;
 
     private final PrehistoricCreature creature;
     private final double speedModifier;
@@ -62,6 +75,7 @@ public class StalkGoal extends Goal {
     private int stalkTicks;
     private int stalkLimit;
     private double orbitSign;
+    private int ticksUntilRustle = RUSTLE_LEAST;
 
     public StalkGoal(PrehistoricCreature creature, double speedModifier) {
         this.creature = creature;
@@ -122,18 +136,25 @@ public class StalkGoal extends Goal {
         creature.getLookControl().setLookAt(target, 10.0F, 10.0F);
         if (--ticksUntilRepath <= 0) {
             ticksUntilRepath = REPATH_TICKS;
-            Vec3 goal = notice > 0.0 ? circle((PrehistoricCreature) target, notice) : approachFromBehind(target);
+            Vec3 goal = notice > 0.0 ? circle((PrehistoricCreature) target, notice)
+                    : target instanceof Player player && !Quarry.of(player).mayPounce() ? shadow(player)
+                    : approachFromBehind(target);
             creature.getNavigation().moveTo(goal.x, goal.y, goal.z, speedModifier);
+        }
+        if (target instanceof Player) {
+            rustle();
         }
     }
 
     private boolean timeToPounce(LivingEntity target, double notice) {
-        if (creature.stalkBlown() || creature.hurtTime > 0 || stalkTicks >= stalkLimit
-                || creature.distanceTo(target) <= POUNCE_DISTANCE) {
+        if (creature.stalkBlown() || creature.hurtTime > 0 || creature.distanceTo(target) <= POUNCE_DISTANCE) {
+            return true;
+        }
+        if (stalkTicks >= stalkLimit && !(target instanceof Player person && !Quarry.of(person).mayPounce())) {
             return true;
         }
         if (target instanceof Player player) {
-            return sees(player, creature);
+            return sees(player, creature) && (creature.distanceTo(player) <= SEEN_POUNCE || Quarry.of(player).mayPounce());
         }
         if (target instanceof PrehistoricCreature prey) {
             boolean herdAnimal = prey.behavior().map(BehaviorProfile::herdRadius).orElse(0) > 0;
@@ -194,6 +215,36 @@ public class StalkGoal extends Goal {
             }
         }
         return false;
+    }
+
+    /**
+     * Ainda não é hora: acompanha a pessoa de longe, pelas costas. Visto, sai da frente dela em vez de avançar: é o
+     * vulto que some quando se olha para ele.
+     */
+    private Vec3 shadow(Player player) {
+        double distance = creature.distanceTo(player);
+        Vec3 from = creature.position().subtract(player.position()).multiply(1, 0, 1);
+        Vec3 out = from.lengthSqr() < 1.0E-4 ? new Vec3(1, 0, 0) : from.normalize();
+        if (sees(player, creature)) {
+            Vec3 side = new Vec3(-out.z, 0.0, out.x).scale(orbitSign * SLIP_SIDEWAYS);
+            return creature.position().add(side).add(out.scale(SLIP_BACK));
+        }
+        double ring = SHADOW_DISTANCE + creature.getBbWidth();
+        Vec3 behind = Vec3.directionFromRotation(0.0F, player.getYRot() + (float) (orbitSign * 55.0)).scale(-ring);
+        // Perto demais, recua; longe, vem pelas costas.
+        return distance < ring * 0.7 ? player.position().add(out.scale(ring)) : player.position().add(behind);
+    }
+
+    /** De vez em quando um galho estala ou as folhas mexem onde ele está: é tudo o que o entrega. */
+    private void rustle() {
+        if (--ticksUntilRustle > 0 || creature.getDeltaMovement().horizontalDistanceSqr() < 1.0E-4) {
+            return;
+        }
+        ticksUntilRustle = RUSTLE_LEAST + creature.getRandom().nextInt(RUSTLE_SPREAD);
+        boolean twig = creature.getRandom().nextInt(3) == 0;
+        creature.level().playSound(null, creature.getX(), creature.getY(), creature.getZ(),
+                twig ? SoundEvents.BAMBOO_BREAK : SoundEvents.AZALEA_LEAVES_STEP, SoundSource.HOSTILE,
+                twig ? 0.55F : 0.9F, twig ? 0.6F : 0.8F + creature.getRandom().nextFloat() * 0.2F);
     }
 
     private Vec3 approachFromBehind(LivingEntity target) {

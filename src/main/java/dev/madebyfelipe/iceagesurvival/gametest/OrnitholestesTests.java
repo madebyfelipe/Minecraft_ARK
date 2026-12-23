@@ -393,7 +393,9 @@ public class OrnitholestesTests {
                 helper.assertTrue(!meat.isAlive() || meat.getItem().getCount() < 3, "o de id " + hunters[i].getId()
                         + " não comeu a carne (" + meat.getItem().getCount() + ", a " + hunters[i].distanceTo(meat)
                         + " blocos)");
-                helper.assertTrue(hunters[i].ticksSinceMeal() < hungerBefore[i], "comeu e a fome não diminuiu");
+                helper.assertTrue(hunters[i].ticksSinceMeal() < hungerBefore[i], "o de id " + hunters[i].getId()
+                        + ": a carne sumiu e a fome não diminuiu (carne viva " + meat.isAlive() + ", bicho vivo "
+                        + hunters[i].isAlive() + ", a " + hunters[i].position() + ")");
             }
         });
     }

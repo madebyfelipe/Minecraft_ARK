@@ -156,6 +156,8 @@ public class LandCreature extends PrehistoricCreature implements GeoEntity, Geck
         if (behavior.prey().isPresent()) {
             // Com fome e sem presa por perto, ronda o mapa até achar uma.
             goalSelector.addGoal(6, new ProwlGoal(this, trot));
+            // Perdeu alguém, ou ouviu um tiro: antes da carcaça e do bando.
+            goalSelector.addGoal(3, new dev.madebyfelipe.iceagesurvival.entity.ai.SearchGoal(this, trot, RUN));
         }
         goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 8.0F));
         goalSelector.addGoal(9, new RandomLookAroundGoal(this));
@@ -216,7 +218,8 @@ public class LandCreature extends PrehistoricCreature implements GeoEntity, Geck
             }
             targetConditions.range(getFollowDistance());
             return creature().yieldingFrom() == null && !creature().isResting() && super.canUse()
-                    && !(target instanceof Player player && creature().respectsTribute(player));
+                    && target instanceof Player player && !creature().respectsTribute(player)
+                    && HuntGoal.finds(creature(), player);
         }
     }
 

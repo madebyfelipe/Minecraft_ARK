@@ -2,6 +2,7 @@ package dev.madebyfelipe.iceagesurvival.firearm;
 
 import dev.madebyfelipe.iceagesurvival.core.firearms.Firearm;
 import dev.madebyfelipe.iceagesurvival.item.TranqRifleItem;
+import dev.madebyfelipe.iceagesurvival.hunted.Noise;
 import dev.madebyfelipe.iceagesurvival.network.FirearmShotPayload;
 import dev.madebyfelipe.iceagesurvival.network.ModPayloads;
 import java.util.ArrayList;
@@ -64,6 +65,7 @@ public final class FirearmShots {
         Vec3 muzzle = TranqRifleItem.muzzle(player, hand);
         level.playSound(null, player.getX(), player.getY(), player.getZ(), Firearms.SHOT_SOUNDS.get(gun).get(),
                 SoundSource.PLAYERS, volume(gun), 0.95F + level.getRandom().nextFloat() * 0.1F);
+        Noise.make(level, muzzle, gun.loudness(), player);
 
         if (gun == Firearm.SOLID_CANNON) {
             SolidCannonShot shot = new SolidCannonShot(level, player, muzzle, look);

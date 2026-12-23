@@ -383,5 +383,6 @@
   "biome.iceagesurvival.fern_caverns": "Fern Caverns",
   "subtitles.iceagesurvival.ambient.distant_call": "Something huge calls far away",
   "subtitles.iceagesurvival.ambient.eruption": "Volcano rumbles",
-  "iceagesurvival.skin.description": "Minecraft screens dressed as field equipment"
+  "iceagesurvival.skin.description": "Minecraft screens dressed as field equipment",
+  "effect.iceagesurvival.scent_mask": "Masked Scent"
 }

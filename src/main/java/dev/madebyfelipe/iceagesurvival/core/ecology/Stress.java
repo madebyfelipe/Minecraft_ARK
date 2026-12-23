@@ -53,6 +53,8 @@ public final class Stress {
         HERD_HURT(12.0),
         /** Um da manada morreu por perto. */
         HERD_KILLED(35.0),
+        /** Um tiro ou uma quebradeira por perto. */
+        LOUD_NOISE(18.0),
         /** A presa escapou. */
         HUNT_FAILED(12.0),
         /** Perdeu uma disputa com um rival. */
