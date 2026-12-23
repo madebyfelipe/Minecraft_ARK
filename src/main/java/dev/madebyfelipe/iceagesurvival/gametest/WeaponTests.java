@@ -43,7 +43,7 @@ public class WeaponTests {
     /** Dispara uma arma de dardo (a besta) e devolve o dardo que saiu. */
     private static TranqArrow fireDart(GameTestHelper helper, TranqGunItem gun, ItemStack ammo, Player[] shooter) {
         Player player = armed(helper, new Vec3(2.5, 2, 2.5), gun, ammo);
-        gun.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
+        gun.shoot(helper.getLevel(), player, InteractionHand.MAIN_HAND, player.getMainHandItem());
         shooter[0] = player;
         List<TranqArrow> darts = helper.getLevel().getEntitiesOfClass(TranqArrow.class,
                 new AABB(player.blockPosition()).inflate(8), dart -> dart.getOwner() == player);
@@ -71,7 +71,7 @@ public class WeaponTests {
         player.lookAt(EntityAnchorArgument.Anchor.EYES, target.getBoundingBox().getCenter());
         float health = target.getHealth();
 
-        rifle.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
+        rifle.shoot(helper.getLevel(), player, InteractionHand.MAIN_HAND, player.getMainHandItem());
 
         helper.assertTrue(target.torpor() > 0, "o tiro não aplicou torpor na hora");
         helper.assertTrue(target.getHealth() < health, "o tiro não feriu: " + target.getHealth());
@@ -91,7 +91,7 @@ public class WeaponTests {
         player.lookAt(EntityAnchorArgument.Anchor.EYES, rex.getBoundingBox().getCenter());
         float health = rex.getHealth();
 
-        rifle.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
+        rifle.shoot(helper.getLevel(), player, InteractionHand.MAIN_HAND, player.getMainHandItem());
 
         helper.assertTrue(rex.getHealth() < health, "o tiro deveria ter acertado o T-Rex");
         double wound = (health - rex.getHealth()) / rex.getMaxHealth();
@@ -121,7 +121,7 @@ public class WeaponTests {
         double wall = helper.absoluteVec(new Vec3(8, 0, 0)).x;
         helper.assertTrue(Math.abs(shot.end().x - wall) < 0.01, "o raio parou fora da parede: " + shot.end());
 
-        rifle.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
+        rifle.shoot(helper.getLevel(), player, InteractionHand.MAIN_HAND, player.getMainHandItem());
         helper.assertTrue(target.torpor() == 0, "torpor atrás da parede: " + target.torpor());
         helper.assertTrue(target.getHealth() == health, "dano atrás da parede");
         helper.succeed();

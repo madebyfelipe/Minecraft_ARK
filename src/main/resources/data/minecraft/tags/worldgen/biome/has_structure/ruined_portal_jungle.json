@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "iceagesurvival:dense_jungle",
+    "iceagesurvival:titan_woods",
+    "iceagesurvival:fern_prairie",
+    "iceagesurvival:jungle_river"
+  ]
+}

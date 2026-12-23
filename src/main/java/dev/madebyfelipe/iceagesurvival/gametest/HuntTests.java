@@ -90,6 +90,9 @@ public class HuntTests {
         clearStrays(helper);
         List<LandCreature> pack = List.of(hungry(helper, ModEntities.ALLOSAURUS.get(), 4, 3),
                 hungry(helper, ModEntities.ALLOSAURUS.get(), 7, 3));
+        // Um bando de verdade: sem isto, dois machos sorteados disputariam o território em vez de caçar.
+        java.util.UUID group = java.util.UUID.randomUUID();
+        pack.forEach(allosaurus -> allosaurus.setGroupId(group));
         LandCreature galli = helper.spawn(ModEntities.GALLIMIMUS.get(), 12, 0, 18);
         Vec3 start = galli.position();
         helper.onEachTick(() -> {

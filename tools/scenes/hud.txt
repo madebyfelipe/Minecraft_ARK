@@ -1,46 +1,64 @@
-# HUD de campo: calmo com arma, caçado por um bando com pouca vida, e captura.
-world minecraft:flat 7
+# Tela, mira e câmera: arma baixa, mirando, no ombro, ferido, e as telas do Minecraft com a pele do mod.
+world iceagesurvival:cretaceous 11 6
 wait 30
-cmd time set 3000
+cmd time set 2500
+cmd weather clear
 cmd gamerule doMobSpawning false
 cmd gamerule doDaylightCycle false
 cmd gamerule sendCommandFeedback false
 cmd gamerule naturalRegeneration false
+biome iceagesurvival:fern_prairie 0
+terrain
 cmd kill @e[type=!player]
 cmd clear @s
 cmd gamemode survival @s
-cmd tp @s 0 -60 0 0 0
 cmd give @s iceagesurvival:handgun
-cmd give @s iceagesurvival:light_rounds 48
+cmd give @s iceagesurvival:shotgun
 cmd give @s iceagesurvival:capture_net 8
-wait 30
-cmd summon iceagesurvival:velociraptor 0.6 -60 7
-cmd execute as @e[type=iceagesurvival:velociraptor] run data merge entity @s {NoAI:1b,Rotation:[150f,0f]}
+cmd give @s iceagesurvival:light_rounds 48
+cmd give @s iceagesurvival:shotgun_shells 20
+cmd give @s minecraft:iron_pickaxe
+cmd give @s minecraft:oak_log 32
+cmd effect give @s minecraft:resistance 600 4 true
+wait 20
+scale 3
 slot 1
-look 0 5
-wait 25
-shot hud-calmo
-cmd kill @e[type=!player]
-cmd effect give @s minecraft:resistance 60 4 true
-cmd attribute @s minecraft:generic.max_health base set 20
-cmd damage @s 15 minecraft:out_of_world
+vista 1 4
+cmd fill ~-9 ~ ~-9 ~9 ~5 ~9 air
+shot hud-0-lugar
+cmd execute at @s anchored eyes positioned ^ ^ ^7 positioned over motion_blocking_no_leaves run summon iceagesurvival:velociraptor ~ ~ ~ {NoAI:1b,Rotation:[150f,0f]}
+wait 30
+shot hud-1-arma-baixa
+key use on
+wait 12
+shot hud-2-mirando
+press attack
+wait 2
+shot hud-3-tiro
 wait 10
-cmd summon iceagesurvival:velociraptor 3 -60 9
-cmd summon iceagesurvival:velociraptor -6 -60 5
-cmd summon iceagesurvival:velociraptor -2 -60 -9
-wait 22
-shot hud-cacado
+key use off
+press shoulder_camera
+wait 12
+shot hud-4-ombro
+key use on
+wait 10
+shot hud-5-ombro-mirando
+key use off
+press shoulder_camera
+slot 2
+cmd damage @s 9 minecraft:out_of_world
 wait 14
-shot hud-bote
-cmd kill @e[type=!player]
+shot hud-6-ferido
+cmd damage @s 7 minecraft:out_of_world
+wait 40
+shot hud-7-perigo
+slot 7
 wait 5
-cmd summon iceagesurvival:velociraptor 0 -60 3
-wait 3
-cmd ias knockout @e[type=iceagesurvival:velociraptor]
-cmd ias net @e[type=iceagesurvival:velociraptor]
-cmd ias net @e[type=iceagesurvival:velociraptor]
-slot 3
-look 0 25
-wait 60
-shot hud-captura
+screen inventory
+wait 5
+shot hud-8-inventario
+screen pause
+wait 5
+shot hud-9-pausa
+screen close
 quit

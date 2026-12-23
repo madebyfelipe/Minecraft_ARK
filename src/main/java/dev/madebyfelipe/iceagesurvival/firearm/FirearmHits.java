@@ -50,6 +50,8 @@ public final class FirearmHits {
     public static final ResourceKey<DamageType> FIREARM_DC2 =
             ResourceKey.create(Registries.DAMAGE_TYPE, IceAgeSurvival.id("firearm_dc2"));
 
+    /** Quanto mais um tiro desequilibra a criatura no ar, no meio do bote. */
+    private static final double POUNCE_FACTOR = 2.5;
     /** De quanto em quanto tempo o bicho enfurecido solta a fumaça vermelha. */
     private static final int RAGE_PARTICLE_TICKS = 4;
     private static final DustParticleOptions RAGE_DUST = new DustParticleOptions(new Vector3f(0.85F, 0.08F, 0.04F), 1.8F);
@@ -88,7 +90,14 @@ public final class FirearmHits {
         if (target instanceof PrehistoricCreature creature && creature.isAlive()
                 && shooter instanceof net.minecraft.world.entity.player.Player player) {
             double lost = (healthBefore - target.getHealth()) / target.getMaxHealth();
-            creature.losePosture(Reaction.postureLoss(lost, gun.postureFactor()), player);
+            // O tiro na hora do bote derruba no ar: o sangue-frio vale mais que a arma.
+            boolean midair = creature.pouncing();
+            creature.losePosture(Reaction.postureLoss(lost, gun.postureFactor() * (midair ? POUNCE_FACTOR : 1.0)),
+                    player);
+            if (midair) {
+                creature.setDeltaMovement(creature.getDeltaMovement().multiply(0.35, 1.0, 0.35));
+                creature.hurtMarked = true;
+            }
         }
         if (!enraged && target.isAlive()) {
             kick(target, gun, distance, from);

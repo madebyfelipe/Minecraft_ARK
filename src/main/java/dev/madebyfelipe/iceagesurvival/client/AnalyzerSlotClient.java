@@ -1,6 +1,8 @@
 package dev.madebyfelipe.iceagesurvival.client;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import dev.madebyfelipe.iceagesurvival.client.dex.AnalyzerScreen;
+import dev.madebyfelipe.iceagesurvival.firearm.HandGun;
 import dev.madebyfelipe.iceagesurvival.network.AnalyzerHoldPayload;
 import dev.madebyfelipe.iceagesurvival.network.ModPayloads;
 import dev.madebyfelipe.iceagesurvival.registry.ModItems;
@@ -14,6 +16,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.client.event.ScreenEvent;
+import net.minecraftforge.client.settings.KeyConflictContext;
 import net.minecraftforge.event.TickEvent;
 import org.lwjgl.glfw.GLFW;
 
@@ -24,7 +27,10 @@ import org.lwjgl.glfw.GLFW;
  */
 public final class AnalyzerSlotClient {
     private static final KeyMapping HOLD =
-            new KeyMapping("key.iceagesurvival.analyzer", GLFW.GLFW_KEY_R, "key.categories.iceagesurvival");
+            new KeyMapping("key.iceagesurvival.analyzer", KeyConflictContext.IN_GAME,
+                    InputConstants.Type.KEYSYM.getOrCreate(GLFW.GLFW_KEY_R), "key.categories.iceagesurvival");
+    /** Com uma arma na mão a mesma tecla recarrega; só segurando mais que isto ela traz o aparelho. */
+    private static final int HOLD_WITH_GUN = 8;
     /** Canto do slot no inventário, relativo à janela (o da mão secundária fica 18 abaixo). */
     private static final int SLOT_X = 76;
     private static final int SLOT_Y = 43;
@@ -33,6 +39,7 @@ public final class AnalyzerSlotClient {
 
     private static boolean sentHeld;
     private static int retry;
+    private static int holding;
 
     private AnalyzerSlotClient() {
     }
@@ -51,7 +58,8 @@ public final class AnalyzerSlotClient {
             return;
         }
         // Abrir uma tela solta as teclas; com tela aberta, o aparelho volta ao slot.
-        boolean held = HOLD.isDown() && minecraft.screen == null;
+        holding = HOLD.isDown() && minecraft.screen == null ? holding + 1 : 0;
+        boolean held = holding > (sentHeld || HandGun.held(minecraft.player) == null ? 0 : HOLD_WITH_GUN);
         if (held != sentHeld) {
             sentHeld = held;
             retry = RETRY_TICKS;
@@ -69,12 +77,7 @@ public final class AnalyzerSlotClient {
         GuiGraphics graphics = event.getGuiGraphics();
         int x = screen.getGuiLeft() + SLOT_X;
         int y = screen.getGuiTop() + SLOT_Y;
-        // A moldura de um slot do vanilla: sombra em cima e à esquerda, luz embaixo e à direita.
-        graphics.fill(x, y, x + 18, y + 18, 0xFF8B8B8B);
-        graphics.fill(x, y, x + 17, y + 1, 0xFF373737);
-        graphics.fill(x, y, x + 1, y + 17, 0xFF373737);
-        graphics.fill(x + 1, y + 17, x + 18, y + 18, 0xFFFFFFFF);
-        graphics.fill(x + 17, y + 1, x + 18, y + 18, 0xFFFFFFFF);
+        TechStyle.slot(graphics, x + 1, y + 1);
         graphics.renderItem(new ItemStack(ModItems.ANALYZER.get()), x + 1, y + 1);
         if (inside(screen, event.getMouseX(), event.getMouseY())) {
             graphics.fill(x + 1, y + 1, x + 17, y + 17, 0x80FFFFFF);

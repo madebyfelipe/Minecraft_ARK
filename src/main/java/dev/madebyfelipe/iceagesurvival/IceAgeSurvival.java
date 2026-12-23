@@ -74,7 +74,12 @@ public class IceAgeSurvival {
         MinecraftForge.EVENT_BUS.addListener(dev.madebyfelipe.iceagesurvival.item.AnalyzerSlot::onLoggedOut);
         MinecraftForge.EVENT_BUS.addListener(dev.madebyfelipe.iceagesurvival.item.SignalReceiverItem::onPlayerTick);
         MinecraftForge.EVENT_BUS.addListener(dev.madebyfelipe.iceagesurvival.item.SignalReceiverItem::onLoggedOut);
+        MinecraftForge.EVENT_BUS.addListener(dev.madebyfelipe.iceagesurvival.survivor.Dodge::onAttack);
+        MinecraftForge.EVENT_BUS.addListener(dev.madebyfelipe.iceagesurvival.survivor.Dodge::onLoggedOut);
+        MinecraftForge.EVENT_BUS.addListener(dev.madebyfelipe.iceagesurvival.survivor.Dodge::onServerStopped);
         MinecraftForge.EVENT_BUS.addListener(WildSpawner::onServerTick);
+        MinecraftForge.EVENT_BUS.addListener(dev.madebyfelipe.iceagesurvival.world.CaveMonsters::onPosition);
+        MinecraftForge.EVENT_BUS.addListener(dev.madebyfelipe.iceagesurvival.world.CaveMonsters::onFinalize);
         MinecraftForge.EVENT_BUS.addListener(StarterApexKeeper::onServerTick);
         MinecraftForge.EVENT_BUS.addListener(GroupSpacing::onServerTick);
         MinecraftForge.EVENT_BUS.addListener(VillageInteractions::onEntityJoin);

@@ -157,7 +157,7 @@ PLACED = {
 # ---- Biomas ----
 
 COMMON = [
-    [], ['lake_lava_underground'], ['amethyst_geode'], [], [], [],
+    [], ['lake_lava_underground'], ['amethyst_geode'], ['monster_room', 'monster_room_deep'], [], [],
     ['ore_dirt', 'ore_gravel', 'ore_granite_upper', 'ore_granite_lower', 'ore_diorite_upper', 'ore_diorite_lower',
      'ore_andesite_upper', 'ore_andesite_lower', 'ore_tuff', 'ore_coal_upper', 'ore_coal_lower', 'ore_iron_upper',
      'ore_iron_middle', 'ore_iron_small', 'ore_gold', 'ore_gold_lower', 'ore_redstone', 'ore_redstone_lower',
@@ -205,6 +205,11 @@ def biome(ground_=None, plants=(), rock=(), temperature=0.95, downfall=0.9, rain
         effects['additions_sound'] = {'sound': NS + additions[0], 'tick_chance': additions[1]}
     spawners = {c: [] for c in ('monster', 'creature', 'ambient', 'axolotls', 'underground_water_creature',
                                 'water_creature', 'water_ambient', 'misc')}
+    spawners['monster'] = [{'type': f'minecraft:{t}', 'weight': w, 'minCount': low, 'maxCount': high}
+                           for t, w, low, high in MONSTERS]
+    spawners['ambient'] = [{'type': 'minecraft:bat', 'weight': 10, 'minCount': 8, 'maxCount': 8}]
+    spawners['underground_water_creature'] = [{'type': 'minecraft:glow_squid', 'weight': 10, 'minCount': 4,
+                                               'maxCount': 6}]
     spawners['water_ambient'] = [{'type': f'minecraft:{t}', 'weight': w, 'minCount': 3, 'maxCount': 6}
                                  for t, w in water_ambient]
     return {'has_precipitation': rain, 'temperature': temperature, 'downfall': downfall, 'effects': effects,
@@ -214,6 +219,9 @@ def biome(ground_=None, plants=(), rock=(), temperature=0.95, downfall=0.9, rain
 
 
 CALL = ('ambient.distant_call', 0.0009)
+# Embaixo da terra é o Minecraft de sempre (os pesos do vanilla); a superfície é dos dinossauros (world/CaveMonsters).
+MONSTERS = (('spider', 100, 4, 4), ('zombie', 95, 4, 4), ('zombie_villager', 5, 1, 1), ('skeleton', 100, 4, 4),
+            ('creeper', 100, 4, 4), ('slime', 100, 4, 4), ('enderman', 10, 1, 4), ('witch', 5, 1, 1))
 RIVER_FISH = (('salmon', 5), ('cod', 5))
 BIOMES = {
     'dense_jungle': biome('jungle_ground', [NS + 'canopy', 'minecraft:bamboo_light', NS + 'jungle_log',
@@ -376,6 +384,10 @@ def main():
         **tag(NS + 'present_day'), 'remove': [{'id': 'prehistoricfauna:prehistoric', 'required': False}]})
     tags = DATA / 'minecraft/tags/worldgen/biome'
     write(tags / 'is_overworld.json', tag(*[NS + b for b in BIOMES]))
+    # As galerias dos furos de sondagem e os portais em ruína do Minecraft também existem aqui.
+    write(tags / 'has_structure' / 'mineshaft.json', tag(*[NS + b for b in BIOMES]))
+    write(tags / 'has_structure' / 'ruined_portal_jungle.json',
+          tag(*[NS + b for b in ('dense_jungle', 'titan_woods', 'fern_prairie', 'jungle_river')]))
     write(tags / 'is_river.json', tag(NS + 'jungle_river'))
     write(tags / 'is_ocean.json', tag(NS + 'tropic_sea', NS + 'deep_sea'))
     write(tags / 'is_beach.json', tag(NS + 'dark_shore'))

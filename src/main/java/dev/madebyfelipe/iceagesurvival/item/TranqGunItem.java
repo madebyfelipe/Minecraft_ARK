@@ -3,10 +3,12 @@ package dev.madebyfelipe.iceagesurvival.item;
 import dev.madebyfelipe.iceagesurvival.client.GunClientExtensions;
 import dev.madebyfelipe.iceagesurvival.config.ServerConfig;
 import dev.madebyfelipe.iceagesurvival.entity.TranqArrow;
+import dev.madebyfelipe.iceagesurvival.firearm.HandGun;
 import dev.madebyfelipe.iceagesurvival.registry.ModItems;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
@@ -17,20 +19,25 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 
 /**
  * Arma tranquilizante de disparo imediato: a besta de dardos (e, por {@link TranqRifleItem}, o rifle). Sem puxar como
- * o arco: clique e o dardo sai reto e rápido, com torpor fixo ({@code multiplier} × o da flecha tranquilizante bem
+ * o arco: o botão esquerdo atira e o direito mira, e o dardo sai reto e rápido, com torpor fixo ({@code multiplier} × o da flecha tranquilizante bem
  * puxada). Depois, uma espera de recarga. A munição vem da outra mão ou do inventário.
  *
  * <p>O clique não balança o braço ({@link InteractionResultHolder#consume}): no lugar, a pose de mira, o coice e a
  * arma abaixada durante a recarga ({@link GunClientExtensions}).
  */
-public class TranqGunItem extends Item {
+public class TranqGunItem extends Item implements HandGun {
     /** Avisado no cliente a cada disparo do jogador local (o coice começa sem esperar o servidor). */
     private static BiConsumer<Player, InteractionHand> clientShotHook = (player, hand) -> { };
+
+    /** Mirando enquanto o botão direito está apertado. */
+    private static final int AIM_DURATION = 72000;
 
     private final double torporMultiplier;
     private final float speed;
@@ -70,11 +77,54 @@ public class TranqGunItem extends Item {
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-        ItemStack gun = player.getItemInHand(hand);
+        player.startUsingItem(hand);
+        // consume, não success: o clique não balança o braço; a animação é a da arma.
+        return InteractionResultHolder.consume(player.getItemInHand(hand));
+    }
+
+    @Override
+    public int getUseDuration(ItemStack stack) {
+        return AIM_DURATION;
+    }
+
+    @Override
+    public UseAnim getUseAnimation(ItemStack stack) {
+        return UseAnim.NONE;
+    }
+
+    @Override
+    public boolean canAttackBlock(BlockState state, Level level, BlockPos pos, Player player) {
+        return false;
+    }
+
+    @Override
+    public boolean automatic() {
+        return false;
+    }
+
+    /** Quem segura o próximo tiro é a espera do item ({@link #reloadTicks()}). */
+    @Override
+    public int interval() {
+        return 1;
+    }
+
+    /** O rifle tem luneta; a besta só aproxima um pouco. */
+    @Override
+    public double aimZoom() {
+        return this instanceof TranqRifleItem ? 0.45 : 0.75;
+    }
+
+    @Override
+    public double aimPace() {
+        return this instanceof TranqRifleItem ? 0.45 : 0.65;
+    }
+
+    @Override
+    public boolean shoot(Level level, Player player, InteractionHand hand, ItemStack gun) {
         ItemStack round = findAmmo(player);
         boolean creative = player.getAbilities().instabuild;
         if (round.isEmpty() && !creative) {
-            return InteractionResultHolder.fail(gun);
+            return false;
         }
         if (level instanceof ServerLevel server) {
             ItemStack fired = round.isEmpty() ? new ItemStack(ModItems.TRANQ_DART.get()) : round.copyWithCount(1);
@@ -90,8 +140,7 @@ public class TranqGunItem extends Item {
         level.playSound(null, player.getX(), player.getY(), player.getZ(), sound, SoundSource.PLAYERS, 1.0F,
                 1.0F / (level.getRandom().nextFloat() * 0.3F + 0.9F));
         player.getCooldowns().addCooldown(this, reloadTicks);
-        // consume, não success: o clique não balança o braço; a animação é a da arma.
-        return InteractionResultHolder.consume(gun);
+        return true;
     }
 
     /**

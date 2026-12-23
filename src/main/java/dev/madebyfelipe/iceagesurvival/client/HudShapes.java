@@ -60,6 +60,14 @@ public final class HudShapes {
         graphics.flush();
     }
 
+    /** Quadrilátero qualquer, com uma cor em cada canto. */
+    public static void quad(GuiGraphics graphics, float x1, float y1, int c1, float x2, float y2, int c2, float x3,
+                            float y3, int c3, float x4, float y4, int c4) {
+        quad(graphics.bufferSource().getBuffer(RenderType.gui()), graphics.pose().last().pose(),
+                x1, y1, c1, x2, y2, c2, x3, y3, c3, x4, y4, c4);
+        graphics.flush();
+    }
+
     public static void triangle(GuiGraphics graphics, float x1, float y1, float x2, float y2, float x3, float y3, int color) {
         Matrix4f matrix = graphics.pose().last().pose();
         VertexConsumer buffer = graphics.bufferSource().getBuffer(RenderType.gui());

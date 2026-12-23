@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import dev.madebyfelipe.iceagesurvival.client.TracerRenderType;
 import dev.madebyfelipe.iceagesurvival.core.firearms.Firearm;
+import dev.madebyfelipe.iceagesurvival.entity.Blood;
 import dev.madebyfelipe.iceagesurvival.firearm.FirearmShots;
 import dev.madebyfelipe.iceagesurvival.item.GunKinematics;
 import dev.madebyfelipe.iceagesurvival.network.FirearmShotPayload;
@@ -84,6 +85,11 @@ public final class FirearmTracers {
     }
 
     /** Chegou um tiro: guarda os traçantes, solta a fumaça do cano e as faíscas no impacto. */
+    /** Quanto sangue um tiro tira: na medida do dano da arma. */
+    private static int drops(Firearm gun) {
+        return (int) Math.max(3, Math.round(gun.dc2Damage(0.0) / 70.0));
+    }
+
     static void receive(FirearmShotPayload payload, boolean self) {
         Minecraft minecraft = Minecraft.getInstance();
         ClientLevel level = minecraft.level;
@@ -109,11 +115,7 @@ public final class FirearmTracers {
                 level.addParticle(ParticleTypes.CRIT, back.x, back.y, back.z, -direction.x * 0.1, 0.1,
                         -direction.z * 0.1);
             } else if (segment.impact() == FirearmShotPayload.Impact.ENTITY) {
-                Vec3 at = segment.end();
-                for (int i = 0; i < 3; i++) {
-                    level.addParticle(ParticleTypes.CRIT, at.x, at.y, at.z, -direction.x * 0.2, 0.1,
-                            -direction.z * 0.2);
-                }
+                Blood.spray(level, segment.end(), direction, payload.gun().pellets() > 1 ? 3 : drops(payload.gun()));
             }
         }
         Vec3 look = payload.segments().isEmpty() ? Vec3.ZERO

@@ -32,6 +32,9 @@ public enum Firearm {
     ANTI_TANK_RIFLE("anti_tank_rifle", AmmoFamily.HEAVY_ROUNDS, 1600, 1600, 0.0, 96.0, 40, false, 5, 60, 1, 0.0, false,
             false, true);
 
+    /** Em que altura da recarga o pente novo encaixa; o resto é puxar o ferrolho. */
+    private static final double MAGAZINE_IN = 0.7;
+
     private final String id;
     private final AmmoFamily ammo;
     private final double damage;
@@ -120,8 +123,54 @@ public enum Firearm {
         return pellets;
     }
 
-    public double spread() {
-        return spread;
+    /** Desvio de cada raio, em graus: mirando, o da arma; do quadril, bem mais. */
+    public double spread(boolean aiming) {
+        return aiming ? spread : spread + switch (this) {
+            case SHOTGUN -> 1.5;
+            case SUBMACHINE_GUN -> 1.3;
+            case HANDGUN -> 1.8;
+            case HEAVY_MACHINE_GUN -> 2.2;
+            case SOLID_CANNON -> 0.0;
+            case ANTI_TANK_RIFLE -> 4.0;
+        };
+    }
+
+    /** Quanto a visão fecha ao mirar: a fração do campo de visão. O antitanque tem luneta. */
+    public double aimZoom() {
+        return switch (this) {
+            case SHOTGUN, SUBMACHINE_GUN -> 0.85;
+            case HANDGUN, HEAVY_MACHINE_GUN, SOLID_CANNON -> 0.78;
+            case ANTI_TANK_RIFLE -> 0.4;
+        };
+    }
+
+    /** Fração da velocidade de quem anda mirando. */
+    public double aimPace() {
+        return switch (this) {
+            case SUBMACHINE_GUN -> 0.85;
+            case HANDGUN -> 0.75;
+            case SHOTGUN -> 0.65;
+            case HEAVY_MACHINE_GUN, SOLID_CANNON -> 0.45;
+            case ANTI_TANK_RIFLE -> 0.3;
+        };
+    }
+
+    /** Carregada tiro a tiro: a recarga pode parar no meio e o que entrou, entrou. */
+    public boolean loadsSingly() {
+        return this == SHOTGUN || this == SOLID_CANNON;
+    }
+
+    /** Ticks de recarga para completar {@code need} tiros. */
+    public int reloadTicks(int need) {
+        return loadsSingly() ? (int) Math.ceil(reloadTicks * (double) need / magazine) : reloadTicks;
+    }
+
+    /** Quantos dos {@code need} tiros já entraram, {@code elapsed} ticks depois de a recarga começar. */
+    public int loaded(int elapsed, int need) {
+        if (loadsSingly()) {
+            return Math.max(0, Math.min(need, (int) Math.floor(elapsed * (double) magazine / reloadTicks + 1.0E-6)));
+        }
+        return elapsed >= reloadTicks * MAGAZINE_IN ? need : 0;
     }
 
     public boolean light() {

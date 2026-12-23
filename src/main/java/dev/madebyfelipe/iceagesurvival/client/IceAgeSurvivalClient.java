@@ -29,6 +29,7 @@ public class IceAgeSurvivalClient {
         modEventBus.addListener(IceAgeSurvivalClient::registerScreens);
         modEventBus.addListener(IceAgeSurvivalClient::registerReloadListeners);
         modEventBus.addListener(CommandInput::registerKeys);
+        dev.madebyfelipe.iceagesurvival.client.control.Controls.init(modEventBus);
         MinecraftForge.EVENT_BUS.addListener(CommandInput::onClientTick);
         MinecraftForge.EVENT_BUS.addListener(CommandInput::onAttackClick);
         MinecraftForge.EVENT_BUS.addListener(MountCamera::onClientTick);
@@ -42,6 +43,7 @@ public class IceAgeSurvivalClient {
         CreatureLocationsPayload.setClientHandler(CreatureTracker::receive);
         MinecraftForge.EVENT_BUS.addListener(CreatureTracker::onClientTick);
         dev.madebyfelipe.iceagesurvival.client.hud.FieldHud.init(modEventBus);
+        dev.madebyfelipe.iceagesurvival.client.skin.ScreenSkin.init(modEventBus);
         MinecraftForge.EVENT_BUS.addListener(JungleFog::onClientTick);
         MinecraftForge.EVENT_BUS.addListener(JungleFog::onRenderFog);
         dev.madebyfelipe.iceagesurvival.network.DinoFilePayload.setClientHandler(

@@ -70,6 +70,9 @@ public final class ModPayloads {
         registerServerbound(CallCreaturePayload.class, CallCreaturePayload::encode, CallCreaturePayload::decode,
                 CallCreaturePayload::handle);
         registerServerbound(DisownPayload.class, DisownPayload::encode, DisownPayload::decode, DisownPayload::handle);
+        registerServerbound(TriggerPayload.class, TriggerPayload::encode, TriggerPayload::decode,
+                TriggerPayload::handle);
+        registerServerbound(DodgePayload.class, DodgePayload::encode, DodgePayload::decode, DodgePayload::handle);
     }
 
     private ModPayloads() {

@@ -70,6 +70,11 @@ public final class StrikeController {
         return timeline.phase() != StrikeTimeline.Phase.IDLE;
     }
 
+    /** No ar, no meio do bote: quem leva um tiro agora perde o equilíbrio. */
+    public boolean pouncing() {
+        return timeline.phase() == StrikeTimeline.Phase.ACTIVE && timeline.current().shape() == StrikeMove.Shape.LUNGE;
+    }
+
     /** Escolhe e começa um golpe contra o alvo; falso se nenhum serve agora. */
     public boolean tryStart(LivingEntity foe) {
         if (busy() || !creature.getSensing().hasLineOfSight(foe)) {

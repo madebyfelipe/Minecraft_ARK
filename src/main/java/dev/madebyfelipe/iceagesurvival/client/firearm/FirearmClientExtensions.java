@@ -2,6 +2,7 @@ package dev.madebyfelipe.iceagesurvival.client.firearm;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import dev.madebyfelipe.iceagesurvival.client.control.GunInput;
 import dev.madebyfelipe.iceagesurvival.core.firearms.Firearm;
 import dev.madebyfelipe.iceagesurvival.firearm.FirearmItem;
 import dev.madebyfelipe.iceagesurvival.item.GunKinematics;
@@ -28,6 +29,8 @@ public final class FirearmClientExtensions implements IClientItemExtensions {
     private static final float RELOAD_ROLL = 28.0F;
     private static final float RELOAD_PITCH = 12.0F;
     private static final float RELOAD_LIFT = 0.04F;
+    /** Altura da arma quando a alça de mira está na linha do olho. */
+    private static final float SIGHT_HEIGHT = -0.36F;
 
     private final FirearmItem item;
     private FirearmRenderer renderer;
@@ -72,7 +75,10 @@ public final class FirearmClientExtensions implements IClientItemExtensions {
         float swingRoot = Mth.sqrt(swingProcess);
         pose.translate(side * -0.4F * Mth.sin(swingRoot * Mth.PI), 0.2F * Mth.sin(swingRoot * Mth.TWO_PI),
                 -0.2F * Mth.sin(swingProcess * Mth.PI));
-        pose.translate(side * 0.56F, -0.52F + equip * -0.6F, -0.72F);
+        // Mirando, a arma vai do quadril para a frente do olho.
+        float aim = hand == player.getUsedItemHand() ? GunInput.aim(partialTick) : 0.0F;
+        pose.translate(side * Mth.lerp(aim, 0.56F, 0.0F), Mth.lerp(aim, -0.52F, SIGHT_HEIGHT) + equip * -0.6F,
+                Mth.lerp(aim, -0.72F, -0.62F));
         float swingCurve = Mth.sin(swingProcess * swingProcess * Mth.PI);
         pose.mulPose(Axis.YP.rotationDegrees(side * (45.0F + swingCurve * -20.0F)));
         float swingArc = Mth.sin(swingRoot * Mth.PI);

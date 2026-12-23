@@ -8,6 +8,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayDeque;
 import java.util.Deque;
+import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.TitleScreen;
@@ -51,7 +52,9 @@ import org.slf4j.Logger;
  * fov 50                     campo de visão
  * scale 3                    escala da interface
  * key use on                 segura (on) ou solta (off) uma tecla: use, attack, sneak, forward, jump
- * screen inventory           abre o inventário; {@code screen close} fecha a tela aberta
+ * key shoulder_camera on     também as teclas do mod, pelo fim do nome
+ * press attack               um clique: aperta e solta
+ * screen inventory           abre o inventário ({@code pause}, o menu); {@code screen close} fecha a tela aberta
  * shot nome                  grava run/cenas/nome.png
  * quit                       fecha o jogo
  * </pre>
@@ -161,20 +164,33 @@ public final class SceneCapture {
                 minecraft.options.guiScale().set(Integer.parseInt(words[1]));
                 minecraft.resizeDisplay();
             }
-            case "key" -> (switch (words[1]) {
-                case "attack" -> minecraft.options.keyAttack;
-                case "sneak" -> minecraft.options.keyShift;
-                case "forward" -> minecraft.options.keyUp;
-                case "jump" -> minecraft.options.keyJump;
-                default -> minecraft.options.keyUse;
-            }).setDown(words[2].equals("on"));
+            case "key" -> key(minecraft, words[1]).setDown(words[2].equals("on"));
+            case "press" -> {
+                KeyMapping mapping = key(minecraft, words[1]);
+                KeyMapping.click(mapping.getKey());
+            }
             case "slot" -> minecraft.player.getInventory().selected = Integer.parseInt(words[1]) - 1;
-            case "screen" -> minecraft.setScreen(words[1].equals("inventory")
-                    ? new net.minecraft.client.gui.screens.inventory.InventoryScreen(minecraft.player) : null);
+            case "screen" -> minecraft.setScreen(switch (words[1]) {
+                case "inventory" -> new net.minecraft.client.gui.screens.inventory.InventoryScreen(minecraft.player);
+                case "pause" -> new net.minecraft.client.gui.screens.PauseScreen(true);
+                default -> null;
+            });
             case "shot" -> shoot(minecraft, words[1]);
             case "quit" -> script.clear();
             default -> LOGGER.warn("Instrução de cena desconhecida: {}", line);
         }
+    }
+
+    private static KeyMapping key(Minecraft minecraft, String name) {
+        return switch (name) {
+            case "attack" -> minecraft.options.keyAttack;
+            case "use" -> minecraft.options.keyUse;
+            case "sneak" -> minecraft.options.keyShift;
+            case "forward" -> minecraft.options.keyUp;
+            case "jump" -> minecraft.options.keyJump;
+            default -> java.util.Arrays.stream(minecraft.options.keyMappings)
+                    .filter(mapping -> mapping.getName().endsWith("." + name)).findFirst().orElseThrow();
+        };
     }
 
     private boolean terrainReady(Minecraft minecraft) {

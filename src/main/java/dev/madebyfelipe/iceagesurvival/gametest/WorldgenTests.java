@@ -1,11 +1,13 @@
 package dev.madebyfelipe.iceagesurvival.gametest;
 
 import dev.madebyfelipe.iceagesurvival.IceAgeSurvival;
+import dev.madebyfelipe.iceagesurvival.world.CaveMonsters;
 import dev.madebyfelipe.iceagesurvival.world.WildSpawner;
 import dev.madebyfelipe.iceagesurvival.world.gen.ModBiomes;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -13,13 +15,18 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.WorldPresetTags;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.dimension.LevelStem;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
 import net.minecraft.world.level.levelgen.presets.WorldPreset;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.entity.living.MobSpawnEvent;
+import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
@@ -63,8 +70,8 @@ public class WorldgenTests {
     }
 
     /**
-     * Quem anda pela selva é dinossauro: nenhum monstro nem bicho de terra do vanilla nos biomas do Cretáceo, e
-     * nenhum bioma de terra sem um carnívoro e um herbívoro nossos.
+     * Quem anda pela selva é dinossauro: nenhum bicho de terra do vanilla nos biomas do Cretáceo, e nenhum bioma de
+     * terra sem um carnívoro e um herbívoro nossos. Os monstros existem, para as cavernas.
      */
     @GameTest(template = EMPTY)
     public static void onlyDinosaursWalkTheCretaceous(GameTestHelper helper) {
@@ -82,13 +89,54 @@ public class WorldgenTests {
                         herbivore |= !WildSpawner.isCarnivore(level, spawner.type);
                         continue;
                     }
-                    helper.assertTrue(category == MobCategory.WATER_AMBIENT, id + " nasce em " + key.location());
+                    helper.assertTrue(category != MobCategory.CREATURE, id + " nasce em " + key.location());
                 }
             }
+            helper.assertTrue(spawns.getMobs(MobCategory.MONSTER).unwrap().stream()
+                    .anyMatch(spawner -> spawner.type == EntityType.CREEPER), key.location() + " sem Creeper: sem pólvora");
             helper.assertTrue(!ModBiomes.LAND.contains(key) || carnivore && herbivore,
                     key.location() + " sem dinossauros: carnívoro " + carnivore + ", herbívoro " + herbivore);
         }
         helper.succeed();
+    }
+
+    /** Monstro só embaixo da terra: no chão da selva, mesmo no escuro e debaixo da copa, ele não nasce. */
+    @GameTest(template = "arena", batch = "cave_monsters")
+    public static void monstersStayUnderground(GameTestHelper helper) {
+        var level = helper.getLevel();
+        BlockPos ground = helper.absolutePos(new BlockPos(12, 0, 12));
+        setBiome(helper, ground, "iceagesurvival:dense_jungle");
+        try {
+            helper.assertTrue(level.getBiome(ground).is(CaveMonsters.CRETACEOUS), "o bioma não mudou");
+            helper.setBlock(12, 5, 12, Blocks.JUNGLE_LEAVES);
+            helper.assertFalse(naturally(helper, ground), "nasceu debaixo da copa");
+            for (int up = 5; up <= 8; up++) {
+                helper.setBlock(12, up, 12, Blocks.STONE);
+            }
+            helper.assertTrue(naturally(helper, ground), "não nasceu com terra por cima");
+        } finally {
+            for (int up = 5; up <= 8; up++) {
+                helper.setBlock(12, up, 12, Blocks.AIR);
+            }
+            setBiome(helper, ground, "minecraft:plains");
+        }
+        helper.assertTrue(naturally(helper, ground), "o mundo de hoje não muda");
+        helper.succeed();
+    }
+
+    private static boolean naturally(GameTestHelper helper, BlockPos pos) {
+        var creeper = EntityType.CREEPER.create(helper.getLevel());
+        creeper.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
+        var event = new MobSpawnEvent.PositionCheck(creeper, helper.getLevel(), MobSpawnType.NATURAL, null);
+        MinecraftForge.EVENT_BUS.post(event);
+        return event.getResult() != Event.Result.DENY;
+    }
+
+    private static void setBiome(GameTestHelper helper, BlockPos at, String biome) {
+        var server = helper.getLevel().getServer();
+        server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withLevel(helper.getLevel())
+                .withSuppressedOutput(), String.format("fillbiome %d %d %d %d %d %d %s", at.getX() - 4, at.getY() - 4,
+                at.getZ() - 4, at.getX() + 4, at.getY() + 8, at.getZ() + 4, biome));
     }
 
     /** Do Revival só entram os assets: minérios, estátua moai e estruturas dele não são gerados. */

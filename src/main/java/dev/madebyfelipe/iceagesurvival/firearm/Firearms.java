@@ -78,6 +78,9 @@ public final class Firearms {
         modEventBus.addListener(Firearms::addToCreativeTabs);
         MinecraftForge.EVENT_BUS.addListener(FirearmHits::onLevelTick);
         MinecraftForge.EVENT_BUS.addListener(FirearmHits::onServerStopped);
+        MinecraftForge.EVENT_BUS.addListener(GunControls::onPlayerTick);
+        MinecraftForge.EVENT_BUS.addListener(GunControls::onLoggedOut);
+        MinecraftForge.EVENT_BUS.addListener(GunControls::onServerStopped);
     }
 
     public static FirearmItem gun(Firearm gun) {

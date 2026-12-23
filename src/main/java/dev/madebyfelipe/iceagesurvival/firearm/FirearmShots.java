@@ -2,7 +2,6 @@ package dev.madebyfelipe.iceagesurvival.firearm;
 
 import dev.madebyfelipe.iceagesurvival.core.firearms.Firearm;
 import dev.madebyfelipe.iceagesurvival.item.TranqRifleItem;
-import dev.madebyfelipe.iceagesurvival.network.FirearmReloadPayload;
 import dev.madebyfelipe.iceagesurvival.network.FirearmShotPayload;
 import dev.madebyfelipe.iceagesurvival.network.ModPayloads;
 import java.util.ArrayList;
@@ -35,7 +34,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.entity.PartEntity;
 
 /**
- * O tiro e a recarga no servidor (D58).
+ * O tiro no servidor (D58); o gatilho e a recarga ficam em {@link GunControls}.
  *
  * <p>As armas de bala são instantâneas (hitscan), como o rifle tranquilizante: um raio do olho na direção do olhar
  * (com o desvio da arma), parado no primeiro bloco sólido. A escopeta solta {@link Firearm#pellets()} raios, e quem é
@@ -47,8 +46,6 @@ import net.minecraftforge.entity.PartEntity;
 public final class FirearmShots {
     /** Recuo do antitanque: "tão forte que é preciso parar para atirar". */
     private static final double ANTI_TANK_RECOIL = 0.45;
-    /** Espera depois do clique seco, para o aviso não repetir a cada tick. */
-    private static final int EMPTY_COOLDOWN = 10;
 
     private FirearmShots() {
     }
@@ -79,8 +76,9 @@ public final class FirearmShots {
         Map<LivingEntity, Double> struck = new LinkedHashMap<>();
         List<Segment> segments = new ArrayList<>();
         RandomSource random = level.getRandom();
+        double spread = gun.spread(HandGun.aiming(player));
         for (int pellet = 0; pellet < gun.pellets(); pellet++) {
-            Vec3 direction = deviate(look, gun.spread(), random);
+            Vec3 direction = deviate(look, spread, random);
             Trace trace = trace(level, player, eye, direction, gun.range(), gun.piercing());
             for (Map.Entry<LivingEntity, Double> target : trace.targets()) {
                 struck.merge(target.getKey(), target.getValue(), Math::min);
@@ -172,66 +170,16 @@ public final class FirearmShots {
         return root instanceof LivingEntity living ? living : null;
     }
 
-    /**
-     * Completa o pente da arma nesta mão com a munição do inventário (no criativo, de graça). Sem munição, o clique
-     * seco e o aviso. Durante a recarga a arma espera ({@link Firearm#reloadTicks()}).
-     */
-    public static void reload(Player player, InteractionHand hand) {
-        ItemStack stack = player.getItemInHand(hand);
-        if (stack.getItem() instanceof FirearmItem item && !player.getCooldowns().isOnCooldown(item)) {
-            refill(player, hand, stack, item);
-        }
-    }
-
-    /**
-     * A recarga logo depois do último tiro do pente: não espera o intervalo do tiro, que a espera da recarga substitui.
-     */
-    public static void reloadAfterLastShot(Player player, InteractionHand hand) {
-        ItemStack stack = player.getItemInHand(hand);
-        if (stack.getItem() instanceof FirearmItem item) {
-            refill(player, hand, stack, item);
-        }
-    }
-
-    private static void refill(Player player, InteractionHand hand, ItemStack stack, FirearmItem item) {
-        Firearm gun = item.gun();
-        int rounds = FirearmItem.rounds(stack);
-        int need = gun.magazine() - rounds;
-        if (need <= 0) {
-            return;
-        }
-        boolean creative = player.getAbilities().instabuild;
-        Item ammo = Firearms.ammo(gun.ammo());
-        int load = creative ? need : take(player, ammo, need);
-        Level level = player.level();
-        if (load <= 0) {
-            player.getCooldowns().addCooldown(item, EMPTY_COOLDOWN);
-            level.playSound(null, player.getX(), player.getY(), player.getZ(), Firearms.EMPTY.get(),
-                    SoundSource.PLAYERS, 0.8F, 1.0F);
-            player.displayClientMessage(Component.translatable("item.iceagesurvival.firearm.no_ammo",
-                    ammo.getDescription()), true);
-            return;
-        }
-        FirearmItem.setRounds(stack, rounds + load);
-        if (player.isUsingItem()) {
-            player.stopUsingItem();
-        }
-        player.getCooldowns().addCooldown(item, gun.reloadTicks());
-        level.playSound(null, player.getX(), player.getY(), player.getZ(), Firearms.RELOAD_SOUNDS.get(gun).get(),
-                SoundSource.PLAYERS, 0.9F, 1.0F);
-        ModPayloads.sendToTrackingAndSelf(player, new FirearmReloadPayload(player.getId(), gun,
-                hand == InteractionHand.MAIN_HAND));
-    }
-
-    /** A tecla de recarga: a arma da mão principal, ou a da outra mão. */
-    public static void reloadHeld(Player player) {
-        InteractionHand hand = player.getMainHandItem().getItem() instanceof FirearmItem
-                ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND;
-        reload(player, hand);
+    /** Puxou o gatilho sem munição para recarregar: o clique seco e o aviso. */
+    static void dryClick(Player player, Firearm gun) {
+        player.level().playSound(null, player.getX(), player.getY(), player.getZ(), Firearms.EMPTY.get(),
+                SoundSource.PLAYERS, 0.8F, 1.0F);
+        player.displayClientMessage(Component.translatable("item.iceagesurvival.firearm.no_ammo",
+                Firearms.ammo(gun.ammo()).getDescription()), true);
     }
 
     /** Tira até {@code count} da munição do inventário; devolve quanto tirou. */
-    private static int take(Player player, Item ammo, int count) {
+    static int take(Player player, Item ammo, int count) {
         int taken = 0;
         for (int slot = 0; slot < player.getInventory().getContainerSize() && taken < count; slot++) {
             ItemStack stack = player.getInventory().getItem(slot);

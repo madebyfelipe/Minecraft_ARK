@@ -2,6 +2,8 @@ package dev.madebyfelipe.iceagesurvival.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import dev.madebyfelipe.iceagesurvival.client.control.GunInput;
+import dev.madebyfelipe.iceagesurvival.firearm.HandGun;
 import dev.madebyfelipe.iceagesurvival.item.GunKinematics;
 import dev.madebyfelipe.iceagesurvival.item.TranqGunItem;
 import it.unimi.dsi.fastutil.ints.Int2DoubleOpenHashMap;
@@ -46,6 +48,8 @@ public final class GunClientExtensions implements IClientItemExtensions {
     private static final float RELOAD_ROLL = 22.0F;
     /** Disparos mais antigos que isto são esquecidos: o coice já acabou. */
     private static final double SHOT_MEMORY_TICKS = 20.0;
+    /** Altura da arma quando a alça de mira está na linha do olho. */
+    private static final float SIGHT_HEIGHT = -0.36F;
 
     /** Tick (do mundo do cliente) do último disparo de cada entidade, para o coice. Lista curta, limpa sozinha. */
     private static final Int2DoubleOpenHashMap LAST_SHOT = new Int2DoubleOpenHashMap();
@@ -90,7 +94,7 @@ public final class GunClientExtensions implements IClientItemExtensions {
 
     @Override
     public HumanoidModel.ArmPose getArmPose(LivingEntity entity, InteractionHand hand, ItemStack stack) {
-        return entity.isUsingItem() ? null : AIM;
+        return entity.isUsingItem() && !(entity.getUseItem().getItem() instanceof HandGun) ? null : AIM;
     }
 
     /** A pose da besta carregada, mais o coice. {@code arm} é o braço que segura a arma. */
@@ -118,7 +122,11 @@ public final class GunClientExtensions implements IClientItemExtensions {
         float swingRoot = Mth.sqrt(swingProcess);
         pose.translate(side * -0.4F * Mth.sin(swingRoot * Mth.PI), 0.2F * Mth.sin(swingRoot * Mth.TWO_PI),
                 -0.2F * Mth.sin(swingProcess * Mth.PI));
-        pose.translate(side * 0.56F, -0.52F + equip * -0.6F, -0.72F);
+        InteractionHand hand = (arm == player.getMainArm()) ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND;
+        // Mirando, a arma vai do quadril para a frente do olho.
+        float aim = hand == player.getUsedItemHand() ? GunInput.aim(partialTick) : 0.0F;
+        pose.translate(side * Mth.lerp(aim, 0.56F, 0.0F), Mth.lerp(aim, -0.52F, SIGHT_HEIGHT) + equip * -0.6F,
+                Mth.lerp(aim, -0.72F, -0.62F));
         float swingCurve = Mth.sin(swingProcess * swingProcess * Mth.PI);
         pose.mulPose(Axis.YP.rotationDegrees(side * (45.0F + swingCurve * -20.0F)));
         float swingArc = Mth.sin(swingRoot * Mth.PI);
@@ -127,7 +135,6 @@ public final class GunClientExtensions implements IClientItemExtensions {
         pose.mulPose(Axis.YP.rotationDegrees(side * -45.0F));
 
         // Coice e recarga, girando em torno da mão.
-        InteractionHand hand = (arm == player.getMainArm()) ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND;
         float kick = (float) GunKinematics.kick(now(partialTick) - LOCAL_SHOT[hand.ordinal()]);
         float lowered = cooldown > 0.0F ? (float) GunKinematics.lowered((1.0F - cooldown) * reload, reload) : 0.0F;
         pose.translate(0.0F, kick * KICK_UP - lowered * RELOAD_DROP, kick * KICK_BACK);

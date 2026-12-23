@@ -1,9 +1,12 @@
 package dev.madebyfelipe.iceagesurvival.client.firearm;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import dev.madebyfelipe.iceagesurvival.client.control.GunInput;
+import dev.madebyfelipe.iceagesurvival.client.control.ViewKick;
 import dev.madebyfelipe.iceagesurvival.core.firearms.Firearm;
 import dev.madebyfelipe.iceagesurvival.firearm.FirearmItem;
 import dev.madebyfelipe.iceagesurvival.firearm.Firearms;
+import dev.madebyfelipe.iceagesurvival.firearm.HandGun;
 import dev.madebyfelipe.iceagesurvival.item.GunKinematics;
 import dev.madebyfelipe.iceagesurvival.network.FirearmReloadPayload;
 import dev.madebyfelipe.iceagesurvival.network.FirearmShotPayload;
@@ -21,8 +24,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.client.event.EntityRenderersEvent;
-import net.minecraftforge.client.event.MovementInputUpdateEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
+import net.minecraftforge.client.settings.IKeyConflictContext;
+import net.minecraftforge.client.settings.KeyConflictContext;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -35,9 +39,21 @@ import software.bernie.geckolib.animatable.GeoItem;
  * {@code IceAgeSurvivalClient#init}.
  */
 public final class FirearmsClient {
-    /** B: o R é do Analisador (D56). */
-    private static final KeyMapping RELOAD = new KeyMapping("key.iceagesurvival.reload", InputConstants.Type.KEYSYM,
-            GLFW.GLFW_KEY_B, "key.categories.iceagesurvival");
+    /** Só vale com uma arma na mão: a mesma tecla, sem arma ou segurada, traz o Analisador (D56). */
+    private static final IKeyConflictContext WITH_GUN = new IKeyConflictContext() {
+        @Override
+        public boolean isActive() {
+            Player player = Minecraft.getInstance().player;
+            return KeyConflictContext.IN_GAME.isActive() && player != null && holding(player) != null;
+        }
+
+        @Override
+        public boolean conflicts(IKeyConflictContext other) {
+            return other == this;
+        }
+    };
+    private static final KeyMapping RELOAD = new KeyMapping("key.iceagesurvival.reload", WITH_GUN,
+            InputConstants.Type.KEYSYM.getOrCreate(GLFW.GLFW_KEY_R), "key.categories.iceagesurvival");
 
     /** Coice na primeira pessoa, por arma: recuo e subida (blocos) e cano para cima (graus); e o chute da câmera. */
     public record Recoil(float back, float up, float pitch, float camera, float thirdPerson) {
@@ -65,7 +81,6 @@ public final class FirearmsClient {
         modEventBus.addListener(FirearmsClient::registerKeys);
         modEventBus.addListener(FirearmsClient::registerRenderers);
         MinecraftForge.EVENT_BUS.addListener(FirearmsClient::onClientTick);
-        MinecraftForge.EVENT_BUS.addListener(FirearmsClient::onMovementInput);
         MinecraftForge.EVENT_BUS.addListener(FirearmsClient::onLoggingOut);
         MinecraftForge.EVENT_BUS.addListener(FirearmTracers::onClientTick);
         MinecraftForge.EVENT_BUS.addListener(FirearmTracers::onRenderLevel);
@@ -98,8 +113,12 @@ public final class FirearmsClient {
         LOCAL_SHOT[hand.ordinal()] = now;
         remember(player.getId(), now);
         Recoil recoil = recoil(gun);
-        player.setXRot(player.getXRot() - recoil.camera());
-        player.setYRot(player.getYRot() + (player.getRandom().nextFloat() - 0.5F) * recoil.camera() * 0.5F);
+        // Mirando, o corpo segura parte do coice.
+        double kick = recoil.camera() * (HandGun.aiming(player) ? 0.7 : 1.0);
+        ViewKick.add(kick, (player.getRandom().nextFloat() - 0.5F) * kick * 0.5);
+        if (gun != Firearm.SUBMACHINE_GUN) {
+            player.setSprinting(false);
+        }
         trigger(player, stack, "fire");
     }
 
@@ -127,7 +146,14 @@ public final class FirearmsClient {
         if (minecraft.level == null) {
             return;
         }
-        RELOADS.put(payload.shooterId(), new Reload(now(0.0F), payload.gun().reloadTicks(), payload.mainHand()));
+        if (minecraft.player != null && minecraft.player.getId() == payload.shooterId()) {
+            GunInput.onReload(payload.ticks());
+        }
+        if (payload.ticks() <= 0) {
+            RELOADS.remove(payload.shooterId());
+            return;
+        }
+        RELOADS.put(payload.shooterId(), new Reload(now(0.0F), payload.ticks(), payload.mainHand()));
         Entity shooter = minecraft.level.getEntity(payload.shooterId());
         if (shooter instanceof LivingEntity living) {
             trigger(living, living.getItemInHand(payload.mainHand() ? InteractionHand.MAIN_HAND
@@ -196,25 +222,6 @@ public final class FirearmsClient {
                 ModPayloads.sendToServer(new ReloadRequestPayload());
             }
         }
-    }
-
-    /**
-     * Segurando o gatilho da automática o vanilla anda a 20% (como quem puxa o arco). A submetralhadora atira correndo
-     * e a metralhadora pesada andando (DC2): devolve a velocidade inteira e a metade, nessa ordem.
-     */
-    private static void onMovementInput(MovementInputUpdateEvent event) {
-        Player player = event.getEntity();
-        if (!player.isUsingItem() || player.isPassenger()
-                || !(player.getUseItem().getItem() instanceof FirearmItem item)) {
-            return;
-        }
-        float factor = switch (item.gun()) {
-            case SUBMACHINE_GUN -> 5.0F;
-            case HEAVY_MACHINE_GUN -> 2.5F;
-            default -> 1.0F;
-        };
-        event.getInput().forwardImpulse *= factor;
-        event.getInput().leftImpulse *= factor;
     }
 
     /** A arma de fogo na mão (a principal primeiro), ou {@code null}. */
