@@ -1,4 +1,9 @@
 {
+  "mass": 0.013,
+  "gait": {
+    "walk": 1.1,
+    "run": 9.5
+  },
   "stats": {
     "health": {
       "base": 12,
@@ -7,9 +12,6 @@
     "attack": {
       "base": 3,
       "per_point": 0.04
-    },
-    "speed": {
-      "base": 0.42
     },
     "torpor": {
       "base": 30,
@@ -71,9 +73,7 @@
       "bluff_chance": 0.2,
       "retreat_chance": 0.6,
       "charge_chance": 0.25,
-      "sneak_factor": 0.5,
-      "charge_speed": 1.6,
-      "flee_speed": 1.7
+      "sneak_factor": 0.5
     },
     "ecology": {
       "hunt_radius": 32,
@@ -155,6 +155,7 @@
         "recovery": 8,
         "cooldown": 4
       }
-    ]
+    ],
+    "disengage": 0.7
   }
 }

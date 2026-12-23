@@ -1,65 +1,84 @@
 # Os biomas de terra do Cretáceo, de manhã, dois ângulos cada.
-world minecraft:normal 65 8
+world minecraft:normal 65 7
 wait 40
 cmd gamerule doDaylightCycle false
 cmd gamerule doWeatherCycle false
 cmd gamerule sendCommandFeedback false
-cmd time set 2000
+cmd time set 2500
 hud off
 fov 75
 
-biome iceagesurvival:dense_jungle 3
-wait 120
-look 40 12
-wait 10
+
+biome iceagesurvival:dense_jungle 5
+wait 20
+terrain
+vista 1 6
+wait 6
+terrain
 shot mundo-dense_jungle
-look 200 8
-wait 10
+vista 2 6
+wait 6
+terrain
 shot mundo-dense_jungle-2
 
-biome iceagesurvival:fern_prairie 4
-wait 120
-look 40 12
-wait 10
+biome iceagesurvival:fern_prairie 6
+wait 20
+terrain
+vista 1 6
+wait 6
+terrain
 shot mundo-fern_prairie
-look 200 8
-wait 10
+vista 2 6
+wait 6
+terrain
 shot mundo-fern_prairie-2
 
-biome iceagesurvival:jungle_river 5
-wait 120
-look 40 12
-wait 10
+biome iceagesurvival:jungle_river 4
+wait 20
+terrain
+vista 1 6
+wait 6
+terrain
 shot mundo-jungle_river
-look 200 8
-wait 10
+vista 2 6
+wait 6
+terrain
 shot mundo-jungle_river-2
 
 biome iceagesurvival:mist_marsh 3
-wait 120
-look 40 12
-wait 10
+wait 20
+terrain
+vista 1 6
+wait 6
+terrain
 shot mundo-mist_marsh
-look 200 8
-wait 10
+vista 2 6
+wait 6
+terrain
 shot mundo-mist_marsh-2
 
-biome iceagesurvival:titan_woods 3
-wait 120
-look 40 12
-wait 10
+biome iceagesurvival:titan_woods 4
+wait 20
+terrain
+vista 1 6
+wait 6
+terrain
 shot mundo-titan_woods
-look 200 8
-wait 10
+vista 2 6
+wait 6
+terrain
 shot mundo-titan_woods-2
 
-biome iceagesurvival:ash_field 5
-wait 120
-look 40 12
-wait 10
+biome iceagesurvival:ash_field 6
+wait 20
+terrain
+vista 1 6
+wait 6
+terrain
 shot mundo-ash_field
-look 200 8
-wait 10
+vista 2 6
+wait 6
+terrain
 shot mundo-ash_field-2
 
 quit

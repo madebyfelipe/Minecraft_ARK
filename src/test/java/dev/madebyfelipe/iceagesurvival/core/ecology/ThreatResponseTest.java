@@ -186,8 +186,8 @@ class ThreatResponseTest {
     // ---- O jogador e os herbívoros do mod: o que os dados prometem ----
 
     private static final Path SPECIES = Path.of("src/main/resources/data/iceagesurvival/iceagesurvival/species");
-    /** As que investem com chifres ou cabeça; o Anquilossauro, que vira a cauda, fica à parte. */
-    private static final List<String> CHARGERS = List.of("stegosaurus", "brontosaurus", "triceratops");
+    /** As que investem com chifres ou cabeça; o Anquilossauro e o Estegossauro, que viram a cauda, ficam à parte. */
+    private static final List<String> CHARGERS = List.of("brontosaurus", "triceratops");
     private static final List<String> HERBIVORES = List.of("stegosaurus", "ankylosaurus", "brontosaurus",
             "triceratops");
     /** Passo do jogador entre duas decisões do animal (uma por segundo): andando 4,3 blocos, correndo 5,6. */
@@ -365,8 +365,8 @@ class ThreatResponseTest {
         assertEquals("tail_club", w.get("defense").getAsString());
         Tuning tuning = playerTuning("ankylosaurus");
         assertEquals(0.0, tuning.bluffChance(), "vira a cauda em vez de blefar: a postura é o aviso");
-        assertTrue(tuning.chargeRadius() >= TailClub.REACH,
-                "a cauda vira a " + tuning.chargeRadius() + ", e a clava alcança " + TailClub.REACH);
+        assertTrue(tuning.chargeRadius() >= TailClub.reach(2.6),
+                "a cauda vira a " + tuning.chargeRadius() + ", e a clava alcança " + TailClub.reach(2.6));
         assertTrue(tuning.alertRadius() <= 12, "alerta a " + tuning.alertRadius());
     }
 }

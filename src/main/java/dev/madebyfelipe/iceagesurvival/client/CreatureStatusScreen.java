@@ -3,6 +3,7 @@ package dev.madebyfelipe.iceagesurvival.client;
 import dev.madebyfelipe.iceagesurvival.core.command.Movement;
 import dev.madebyfelipe.iceagesurvival.core.command.Stance;
 import dev.madebyfelipe.iceagesurvival.core.command.Whistle;
+import dev.madebyfelipe.iceagesurvival.core.motion.Gait;
 import dev.madebyfelipe.iceagesurvival.core.stats.Stat;
 import dev.madebyfelipe.iceagesurvival.entity.PrehistoricCreature;
 import dev.madebyfelipe.iceagesurvival.network.CreatureStatusPayload;
@@ -294,9 +295,8 @@ public class CreatureStatusScreen extends Screen {
         y += ROW_HEIGHT + 2;
         statRow(graphics, x, right, y, Stat.ATTACK, String.format(Locale.ROOT, "%.1f", status.value(Stat.ATTACK)));
         y += ROW_HEIGHT;
-        double baseSpeed = status.baseValue(Stat.SPEED);
-        statRow(graphics, x, right, y, Stat.SPEED, String.format(Locale.ROOT, "%.0f%%",
-                baseSpeed > 0 ? status.value(Stat.SPEED) / baseSpeed * 100.0 : 100.0));
+        statRow(graphics, x, right, y, Stat.SPEED, String.format(Locale.ROOT, "%.0f km/h",
+                Gait.metersPerSecond(status.value(Stat.SPEED)) * 3.6));
         y += ROW_HEIGHT;
         statRow(graphics, x, right, y, Stat.TORPOR,
                 String.format(Locale.ROOT, "%.0f / %.0f", status.torpor(), status.value(Stat.TORPOR)));

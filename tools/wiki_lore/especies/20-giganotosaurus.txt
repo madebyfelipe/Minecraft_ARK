@@ -2,12 +2,10 @@ id: giganotosaurus
 nome: Giganotossauro
 selos: Carnívoro, Agressivo
 
-Viveu no meio do Cretáceo, na Patagônia. É quase tão grande quanto o tiranossauro, mas mais comprido e mais leve, com dentes finos e serrilhados como lâminas. Não esmagava ossos; cortava e deixava a presa sangrar. Caçava os maiores herbívoros que já existiram.
+Meio do Cretáceo, na Patagônia. Quase do tamanho do tiranossauro, mais comprido, mais leve, com dente fino e serrilhado. Não esmaga osso: corta. Cada mordida abre uma ferida que sangra, e as feridas somam.
 
-Caça sozinho em um território amplo e prefere os gigantes de pescoço comprido e o tricerátopo. Tem a presa na mira antes que ela o perceba, e espera a ferida fazer o trabalho. Gente, quando tem fome.
+Um parente próximo apareceu num jazigo com sete ou mais da mesma espécie, de idades diferentes, e nenhum outro bicho. Aqui já vi dois juntos, um deles jovem. O velho caçava. O novo olhava.
 
-As mordidas abrem feridas que sangram e se acumulam: cada novo golpe agrava o sangramento. Quem sobrevive ao primeiro precisa fugir, ou não chega longe.
+Prefere presa enorme e tem paciência.
 
-Derruba paredes de madeira só de passar.
-
-> Pode ser amansado como qualquer caçador: primeiro é preciso fazê-lo dormir, depois alimentá-lo com carne crua. Os dentes que deixa, quando cai, têm o fio de uma serra.
+> Se ele mordeu e se afastou, não terminou. Está esperando. Estanque o sangue antes de fazer qualquer outra coisa.

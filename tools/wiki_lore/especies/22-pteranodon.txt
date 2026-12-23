@@ -2,8 +2,8 @@ id: pteranodon
 nome: Pteranodonte
 selos: Piscívoro, Montável
 
-Um pterossauro de crista longa e bico sem dentes, do Cretáceo Superior, que sobrevoava um mar raso que cortava a América do Norte ao meio. Comia peixes, e continua comendo.
+Crista longa, bico sem dente, seis metros de asa. No Cretáceo Superior sobrevoava o mar raso que cortava a América do Norte ao meio. Acharam um com o peixe ainda na garganta.
 
-Voa em bandos de dois a quatro, por toda parte. Com fome, pesca em águas sem gelo. Não caça outros animais, e nenhuma manada se preocupa com ele.
+Vive em colônias barulhentas na costa. De dia sai para pescar; ao entardecer, volta. No chão é desajeitado e sabe disso.
 
-> Amansei um com peixe cru; charque, carne de animais pequenos e peixe cozido também servem. É uma montaria voadora ágil, mas cansa depressa: é bom para trajetos curtos, não para viagens longas. Parado perto da água, pesca sozinho e guarda o peixe.
+> Onde há pteranodontes há mar por perto, e quando a colônia inteira levanta de uma vez, há outra coisa também. Montado, é ágil, mas cansa logo.

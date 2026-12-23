@@ -23,7 +23,10 @@ import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.LevelSettings;
 import net.minecraft.world.level.WorldDataConfiguration;
+import net.minecraft.util.Mth;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.TickEvent;
@@ -41,7 +44,9 @@ import org.slf4j.Logger;
  * cmd time set noon          comando, como operador, a partir do jogador
  * biome iceagesurvival:mist_marsh 6   vai voando ao bioma mais perto, a essa altura do chão
  * wait 40                    espera ticks do cliente
+ * terrain                    espera o terreno à vista chegar e ser desenhado (no máximo 60 s)
  * look 180 10                vira o jogador (yaw pitch)
+ * vista 1 6                  vira para a direção mais aberta (2 = a segunda, longe da primeira), com esse pitch
  * hud off                    esconde a interface
  * fov 50                     campo de visão
  * scale 3                    escala da interface
@@ -56,7 +61,15 @@ public final class SceneCapture {
     private static final Logger LOGGER = LogUtils.getLogger();
 
     private final Deque<String> script = new ArrayDeque<>();
+    /** Quadros seguidos com o terreno parado e pronto para dar por carregado, e o teto da espera, em ticks. */
+    private static final int TERRAIN_SETTLED = 30;
+    private static final int TERRAIN_TIMEOUT = 1200;
+
     private int waiting;
+    /** Ticks esperando o terreno (−1 = não espera), quantos seguidos ele está parado e quantos chunks tinha. */
+    private int terrainTicks = -1;
+    private int settledTicks;
+    private int knownChunks;
     private boolean opened;
 
     private SceneCapture(Path file) throws IOException {
@@ -95,10 +108,13 @@ public final class SceneCapture {
         if (minecraft.player == null || minecraft.getSingleplayerServer() == null || --waiting > 0) {
             return;
         }
-        while (waiting <= 0 && !script.isEmpty()) {
+        if (terrainTicks >= 0 && !terrainReady(minecraft)) {
+            return;
+        }
+        while (waiting <= 0 && terrainTicks < 0 && !script.isEmpty()) {
             run(minecraft, script.poll());
         }
-        if (script.isEmpty() && waiting <= 0) {
+        if (script.isEmpty() && waiting <= 0 && terrainTicks < 0) {
             minecraft.stop();
         }
     }
@@ -131,15 +147,14 @@ public final class SceneCapture {
             case "biome" -> minecraft.getSingleplayerServer().execute(() -> goToBiome(
                     minecraft.getSingleplayerServer().getPlayerList().getPlayer(minecraft.player.getUUID()),
                     new ResourceLocation(words[1]), Integer.parseInt(words[2])));
-            case "wait" -> waiting = Integer.parseInt(words[1]);
-            case "look" -> {
-                minecraft.player.setYRot(Float.parseFloat(words[1]));
-                minecraft.player.setXRot(Float.parseFloat(words[2]));
-                minecraft.player.yRotO = minecraft.player.getYRot();
-                minecraft.player.xRotO = minecraft.player.getXRot();
-                minecraft.player.yHeadRot = minecraft.player.getYRot();
-                minecraft.player.yHeadRotO = minecraft.player.getYRot();
+            case "terrain" -> {
+                terrainTicks = 0;
+                settledTicks = 0;
             }
+            case "wait" -> waiting = Integer.parseInt(words[1]);
+            case "look" -> turn(minecraft, Float.parseFloat(words[1]), Float.parseFloat(words[2]));
+            case "vista" -> turn(minecraft, openYaw(minecraft, Integer.parseInt(words[1])),
+                    Float.parseFloat(words[2]));
             case "hud" -> minecraft.options.hideGui = words[1].equals("off");
             case "fov" -> minecraft.options.fov().set(Integer.parseInt(words[1]));
             case "scale" -> {
@@ -160,6 +175,68 @@ public final class SceneCapture {
             case "quit" -> script.clear();
             default -> LOGGER.warn("Instrução de cena desconhecida: {}", line);
         }
+    }
+
+    private boolean terrainReady(Minecraft minecraft) {
+        int chunks = minecraft.level.getChunkSource().getLoadedChunksCount();
+        settledTicks = surrounded(minecraft) && chunks == knownChunks && minecraft.levelRenderer.hasRenderedAllChunks() ? settledTicks + 1 : 0;
+        knownChunks = chunks;
+        if (settledTicks < TERRAIN_SETTLED && ++terrainTicks < TERRAIN_TIMEOUT) {
+            return false;
+        }
+        LOGGER.info("cena: terreno com {} chunks em {} ticks", chunks, terrainTicks);
+        terrainTicks = -1;
+        return true;
+    }
+
+    /** Se os chunks em volta de onde o jogador está agora já chegaram: depois de uma viagem, os de lá não contam. */
+    private static boolean surrounded(Minecraft minecraft) {
+        int radius = minecraft.options.renderDistance().get() - 2;
+        var center = minecraft.player.chunkPosition();
+        for (int x = -radius; x <= radius; x++) {
+            for (int z = -radius; z <= radius; z++) {
+                if (!minecraft.level.getChunkSource().hasChunk(center.x + x, center.z + z)) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    /** O rumo com mais espaço à frente: média de alguns raios em volta dele. */
+    private static float openYaw(Minecraft minecraft, int choice) {
+        var eye = minecraft.player.getEyePosition();
+        float best = 0.0F;
+        float taken = Float.NaN;
+        for (int pick = 0; pick < choice; pick++) {
+            double most = -1.0;
+            for (int yaw = 0; yaw < 360; yaw += 15) {
+                if (!Float.isNaN(taken) && Mth.degreesDifferenceAbs(yaw, taken) < 75.0F) {
+                    continue;
+                }
+                double free = 0.0;
+                for (int side = -30; side <= 30; side += 10) {
+                    var end = eye.add(Vec3.directionFromRotation(4.0F, yaw + side).scale(64.0));
+                    free += Math.min(40.0, minecraft.level.clip(new ClipContext(eye, end, ClipContext.Block.VISUAL,
+                            ClipContext.Fluid.NONE, minecraft.player)).getLocation().distanceTo(eye));
+                }
+                if (free > most) {
+                    most = free;
+                    best = yaw;
+                }
+            }
+            taken = best;
+        }
+        return best;
+    }
+
+    private static void turn(Minecraft minecraft, float yaw, float pitch) {
+        minecraft.player.setYRot(yaw);
+        minecraft.player.setXRot(pitch);
+        minecraft.player.yRotO = yaw;
+        minecraft.player.xRotO = pitch;
+        minecraft.player.yHeadRot = yaw;
+        minecraft.player.yHeadRotO = yaw;
     }
 
     private static void goToBiome(ServerPlayer player, ResourceLocation id, int height) {

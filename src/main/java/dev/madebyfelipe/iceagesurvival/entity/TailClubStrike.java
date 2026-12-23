@@ -1,6 +1,8 @@
 package dev.madebyfelipe.iceagesurvival.entity;
 
+import dev.madebyfelipe.iceagesurvival.core.ecology.HuntSpecials;
 import dev.madebyfelipe.iceagesurvival.core.ecology.TailClub;
+import dev.madebyfelipe.iceagesurvival.effect.BleedingEffect;
 import dev.madebyfelipe.iceagesurvival.registry.ModEffects;
 import dev.madebyfelipe.iceagesurvival.species.BehaviorProfile;
 import dev.madebyfelipe.iceagesurvival.species.WarinessProfile;
@@ -37,7 +39,7 @@ public final class TailClubStrike {
 
     /** A espécie se defende com a clava da cauda. */
     public static boolean has(PrehistoricCreature creature) {
-        return creature.wariness().map(WarinessProfile::tailClub).orElse(false);
+        return creature.wariness().map(WarinessProfile::fightsWithTail).orElse(false);
     }
 
     /** O reflexo, no {@code aiStep} do servidor. */
@@ -75,17 +77,22 @@ public final class TailClubStrike {
         creature.doHurtTarget(foe);
     }
 
-    /** Depois de um golpe que acertou ({@code doHurtTarget}): a perna quebrada. */
+    /** Depois de um golpe que acertou ({@code doHurtTarget}): a clava quebra a perna, os espinhos furam. */
     static void afterHit(PrehistoricCreature creature, LivingEntity target) {
         if (target.getType() == creature.getType()) {
             return;
         }
-        target.addEffect(new MobEffectInstance(ModEffects.BROKEN_LEG.get(), TailClub.LEG_BREAK_TICKS), creature);
+        if (creature.wariness().map(WarinessProfile::defense).orElse(null) == WarinessProfile.Defense.THAGOMIZER) {
+            BleedingEffect.cut(target, creature, HuntSpecials.SPIKE_BLEED_LEVELS, HuntSpecials.BLEED_LEVEL_CAP,
+                    HuntSpecials.BLEED_TICKS);
+        } else {
+            target.addEffect(new MobEffectInstance(ModEffects.BROKEN_LEG.get(), TailClub.LEG_BREAK_TICKS), creature);
+        }
     }
 
     @Nullable
     static LivingEntity nearestFoeInReach(PrehistoricCreature creature) {
-        double reach = TailClub.REACH + 1.0;
+        double reach = TailClub.TAIL_LENGTH + 1.0;
         LivingEntity nearest = null;
         double best = Double.MAX_VALUE;
         for (LivingEntity other : creature.level().getEntitiesOfClass(LivingEntity.class,
@@ -107,7 +114,8 @@ public final class TailClubStrike {
         double factor = other instanceof Player player && player.isShiftKeyDown()
                 ? creature.wariness().map(WarinessProfile::sneakFactor).orElse(1.0) : 1.0;
         return vertical && TailClub.strikes(creature.getYRot(), other.getX() - creature.getX(),
-                other.getZ() - creature.getZ(), edgeDistance(creature, other), factor);
+                other.getZ() - creature.getZ(), edgeDistance(creature, other),
+                TailClub.reach(creature.getBbWidth()), factor);
     }
 
     /** Do centro do animal até a borda do outro, no plano. */

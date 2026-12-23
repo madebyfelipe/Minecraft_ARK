@@ -1,11 +1,11 @@
 id: velociraptor
 nome: Velociraptor
-selos: Carnívoro
+selos: Carnívoro, Agressivo
 
-Muito menor do que os filmes fizeram crer: do tamanho de um peru, coberto de penas. Viveu no fim do Cretáceo, no deserto de Gobi. Um dos fósseis mais famosos do mundo mostra um velociraptor morto agarrado a um protocerátopo.
+O dos livros pesava uns vinte quilos, tinha penas e vivia nas dunas do deserto de Gobi. O daqui é maior e não tem pena nenhuma. Alguém mexeu nele, ou o portal não o buscou onde a gente pensa.
 
-Anda sozinho ou em par, e com o parceiro fica mais ousado. Caça coelhos, dodôs, galinhas, sapos e raposas. Não nos considera comida.
+O resto confere. Os olhos são de caçador noturno: de dia dormem juntos no mato fechado, e à noite saem. Com fome, saem a qualquer hora. Não formam matilha de lobo. É mais uma turba: cada um ataca por si, morde, pula para trás e deixa a vez para o próximo.
 
-Tem medo de nós: blefa, recua e foge se nos aproximamos. Vive em desertos, terras áridas e savanas, e é presa de muitos caçadores maiores.
+Correm quase o dobro de um homem. Não adianta correr; adianta ter uma parede nas costas.
 
-> Amansei um com carne crua de animais pequenos, como galinha, coelho ou dodô; charque e carne vermelha também servem. É pequeno demais para montar.
+> Dormindo, acordam com passo. Agachado, dá para passar ao lado de um bando inteiro. Já passei. Não recomendo.

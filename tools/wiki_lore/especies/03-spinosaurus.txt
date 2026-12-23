@@ -2,12 +2,10 @@ id: spinosaurus
 nome: Espinossauro
 selos: Carnívoro, Montável, Agressivo, Apex
 
-O maior carnívoro terrestre que já se encontrou: mais comprido que o tiranossauro, com uma vela enorme nas costas. Viveu no meio do Cretáceo, nos rios do norte da África. Vê-lo andando por um pântano congelado é a coisa mais absurda que o portal me mostrou.
+Mais comprido que o tiranossauro, com uma vela nas costas e osso denso feito lastro. Viveu nos rios do norte da África, no meio do Cretáceo. Discute-se até hoje se caçava mergulhado ou andando no raso. Aqui faz os dois.
 
-Vive sozinho à beira de rios, pântanos e mangues. Curiosamente, prefere presas pequenas, como dodôs e galimimos, além de gado. Os grandes herbívoros e as pessoas, ele só ataca quando não tem alternativa. Ainda assim, não teme ninguém.
+Vive de peixe grande, sozinho, num trecho de rio que considera dele. Não vai longe atrás de ninguém: as pernas são curtas, e em terra firme um homem correndo ganha distância. Dentro da água, não ganha.
 
-Abre caminho por paredes de madeira com facilidade e derruba troncos só de passar. Ferido, quase nunca foge.
+Nenhum sedativo o derruba. Ele respeita quem carrega a cabeça de outro espinossauro: só encara e urra. Entregar essa cabeça é desafiá-lo para um duelo.
 
-Nenhum sedativo o derruba. Mas ele respeita quem carrega a cabeça de outro espinossauro: não ataca, só encara e ruge. Entregar essa cabeça é desafiá-lo para um duelo.
-
-> Vencido o duelo, ele desaba e aceita ser amansado com peixe cru, charque ou carne vermelha.
+> Antes de atravessar um rio largo, olhe a superfície por um minuto inteiro. A vela aparece primeiro.

@@ -1,4 +1,9 @@
 {
+  "mass": 0.003,
+  "gait": {
+    "walk": 0.9,
+    "run": 11.0
+  },
   "stats": {
     "health": {
       "base": 8,
@@ -7,9 +12,6 @@
     "attack": {
       "base": 2,
       "per_point": 0.03
-    },
-    "speed": {
-      "base": 0.3
     },
     "torpor": {
       "base": 20,
@@ -59,11 +61,14 @@
       "players": false,
       "alert_radius": 8,
       "charge_radius": 0,
-      "sneak_factor": 0.4,
-      "flee_speed": 2.0
+      "sneak_factor": 0.4
     },
     "ecology": {
       "nervousness": 0.3
+    },
+    "habits": {
+      "activity": "diurnal",
+      "scavenges": true
     }
   },
   "spawn": {
@@ -73,8 +78,8 @@
       "biomes": "#iceagesurvival:ideal_compsognathus",
       "weight": 42
     },
-    "group_min": 3,
-    "group_max": 6,
+    "group_min": 1,
+    "group_max": 5,
     "max_nearby": 10,
     "min_distance": 0
   },

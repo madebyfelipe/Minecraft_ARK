@@ -1,4 +1,9 @@
 {
+  "mass": 2.0,
+  "gait": {
+    "walk": 1.5,
+    "run": 9.4
+  },
   "stats": {
     "health": {
       "base": 170,
@@ -7,9 +12,6 @@
     "attack": {
       "base": 22,
       "per_point": 0.04
-    },
-    "speed": {
-      "base": 0.4
     },
     "torpor": {
       "base": 320,
@@ -60,22 +62,27 @@
     "territory_radius": 56,
     "flee_health_fraction": 0.15,
     "prey": "#iceagesurvival:allosaurus_prey",
-    "herd_radius": 12,
-    "group_defense": true,
+    "herd_radius": 0,
+    "group_defense": false,
     "wariness": {
       "threats": "#iceagesurvival:predators",
-      "players": false,
+      "players": true,
       "alert_radius": 30,
       "charge_radius": 5,
       "retreat_chance": 0.1,
       "charge_chance": 0.1,
-      "charge_speed": 1.6,
-      "flee_speed": 1.5
+      "player": {
+        "alert_radius": 16,
+        "charge_radius": 6,
+        "bluff_chance": 0.5,
+        "retreat_chance": 0.0,
+        "charge_chance": 0.35
+      }
     },
     "ecology": {
       "hunt_radius": 64,
       "hunger_seconds": 360,
-      "chase_seconds": 30,
+      "chase_seconds": 20,
       "rival_radius": 40,
       "nervousness": 0.7,
       "carcass_portions": 12
@@ -117,18 +124,16 @@
         ],
         "preference": 0
       }
-    ]
-  },
-  "pack_bonus": {
-    "radius": 16,
-    "minimum_allies": 1,
-    "speed_multiplier": 0.25,
-    "attack_multiplier": 0.25
+    ],
+    "hunt_special": "bleed",
+    "habits": {
+      "scavenges": true
+    }
   },
   "mount": {
     "seat_height": 3.1,
     "min_affinity": 25,
-    "speed_multiplier": 0.95,
+    "speed_multiplier": 1.0,
     "break_hardness": 1.5
   },
   "spawn": {
@@ -138,10 +143,13 @@
       "biomes": "#iceagesurvival:ideal_allosaurus",
       "weight": 3
     },
-    "group_min": 2,
-    "group_max": 3,
-    "max_nearby": 3,
-    "min_distance": 400
+    "group_min": 1,
+    "group_max": 1,
+    "max_nearby": 2,
+    "min_distance": 400,
+    "family": {
+      "pair_chance": 0.25
+    }
   },
   "sounds": {
     "attack": "minecraft:entity.ravager.attack",
@@ -173,6 +181,7 @@
         "recovery": 11,
         "cooldown": 4,
         "impact": {
+          "damage": 1.1,
           "knockback": 0.4
         }
       },
@@ -210,6 +219,7 @@
         },
         "weight": 0.6
       }
-    ]
+    ],
+    "disengage": 0.8
   }
 }

@@ -11,6 +11,8 @@ import org.junit.jupiter.api.Test;
  * devagar para pôr a cauda na ameaça; o duelo da mesma espécie não mata. Ângulo = {@code yRot} (0 olha +z, 90 olha −x).
  */
 class TailClubTest {
+    /** O alcance do Anquilossauro, de 2,6 de largura. */
+    private static final double REACH = TailClub.reach(2.6);
     private static final double EPS = 1.0E-3;
 
     /** Direção (dx, dz) a {@code degrees} da linha de trás de quem olha +z (yaw 0), a {@code distance} blocos. */
@@ -65,20 +67,25 @@ class TailClubTest {
 
     @Test
     void strikesOnlyBehindAndWithinReach() {
-        assertTrue(TailClub.strikes(0.0F, 0.0, -4.0, 4.0, 1.0), "atrás, a 4 blocos");
-        assertTrue(TailClub.strikes(0.0F, 0.0, -4.5, TailClub.REACH, 1.0), "na borda do alcance");
-        assertFalse(TailClub.strikes(0.0F, 0.0, -5.0, 4.6, 1.0), "além do alcance");
-        assertFalse(TailClub.strikes(0.0F, 0.0, 1.5, 1.0, 1.0), "à frente, mesmo colado, não há golpe");
+        assertTrue(TailClub.strikes(0.0F, 0.0, -4.0, 4.0, REACH, 1.0), "atrás, a 4 blocos");
+        assertTrue(TailClub.strikes(0.0F, 0.0, -4.5, REACH, REACH, 1.0), "na borda do alcance");
+        assertFalse(TailClub.strikes(0.0F, 0.0, -5.0, 4.6, REACH, 1.0), "além do alcance");
+        assertFalse(TailClub.strikes(0.0F, 0.0, 1.5, 1.0, REACH, 1.0), "à frente, mesmo colado, não há golpe");
         double[] flank60 = fromRear(60, 2);
-        assertFalse(TailClub.strikes(0.0F, flank60[0], flank60[1], 1.5, 1.0), "flanco fora do arco");
+        assertFalse(TailClub.strikes(0.0F, flank60[0], flank60[1], 1.5, REACH, 1.0), "flanco fora do arco");
+    }
+
+    @Test
+    void aBiggerBodyReachesFarther() {
+        assertTrue(TailClub.reach(4.35) > REACH + 0.5);
     }
 
     @Test
     void reachFactorShrinksTheReach() {
         // Agachado (sneak_factor 0,5): só a metade do alcance.
-        assertTrue(TailClub.strikes(0.0F, 0.0, -2.0, 2.0, 0.5));
-        assertFalse(TailClub.strikes(0.0F, 0.0, -3.0, 3.0, 0.5), "a 3 blocos, agachado, a cauda não chega");
-        assertTrue(TailClub.strikes(0.0F, 0.0, -3.0, 3.0, 1.0), "em pé, chega");
+        assertTrue(TailClub.strikes(0.0F, 0.0, -2.0, 2.0, REACH, 0.5));
+        assertFalse(TailClub.strikes(0.0F, 0.0, -3.0, 3.0, REACH, 0.5), "a 3 blocos, agachado, a cauda não chega");
+        assertTrue(TailClub.strikes(0.0F, 0.0, -3.0, 3.0, REACH, 1.0), "em pé, chega");
     }
 
     @Test
@@ -155,17 +162,6 @@ class TailClubTest {
         assertEquals(0.0F, TailClub.duelDamage(50.0F, 152.0F, 380.0F), EPS, "no piso, nada");
         assertEquals(0.0F, TailClub.duelDamage(50.0F, 100.0F, 380.0F), EPS, "abaixo do piso, nada (não negativo)");
         assertEquals(0.0F, TailClub.duelDamage(0.0F, 380.0F, 380.0F), EPS);
-    }
-
-    @Test
-    void constantsMatchTheDesign() {
-        assertEquals(50.0, TailClub.REAR_HALF_ARC, EPS);
-        assertEquals(4.5, TailClub.REACH, EPS);
-        assertEquals(30, TailClub.SWING_COOLDOWN_TICKS);
-        assertEquals(4.5F, TailClub.TURN_PER_TICK, EPS);
-        assertEquals(100, TailClub.LEG_BREAK_TICKS);
-        assertEquals(0.6, TailClub.LEG_BREAK_SLOWDOWN, EPS);
-        assertEquals(0.4, TailClub.DUEL_FLOOR, EPS);
     }
 
     private static double wrap(double degrees) {

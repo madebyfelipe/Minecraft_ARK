@@ -2,12 +2,10 @@ id: baryonyx
 nome: Baryonyx
 selos: Carnívoro, Montável, Agressivo
 
-O baryonyx viveu no começo do Cretáceo, onde hoje fica a Inglaterra. O primeiro esqueleto achado tinha escamas de peixe no estômago, e a garra do polegar, do tamanho de um antebraço, deu nome ao bicho. Aqui ele vive exatamente como os fósseis sugeriam.
+Viveu no começo do Cretáceo, onde hoje fica a Inglaterra. O primeiro esqueleto tinha escamas de peixe na barriga, junto dos ossos de um herbívoro jovem. A garra do polegar, do tamanho de um antebraço, deu nome ao bicho.
 
-É um pescador solitário. Com fome, desce à água rasa e sem gelo, fica parado olhando e dá o bote. Quando não acha peixe, caça dodôs, galimimos, cabras e ovelhas, e come carne que encontra pelo chão. Gente, só em último caso.
+É um pescador solitário. Desce à água rasa, fica parado olhando e dá o bote. Quando falta peixe, pega o que for miúdo na margem e come o que encontrar morto.
 
-A garra é um gancho: o primeiro golpe depois do bote fisga a presa e a puxa para perto. Na água, prende qualquer coisa; em terra, só o que for do tamanho dele ou menor.
+A garra é um gancho: o primeiro golpe fisga e puxa. Na água, segura qualquer coisa. Em terra, só o que for do tamanho dele ou menor.
 
-Nada muito bem e não se afoga. Ferido, foge para a água. Vive em rios, praias e pântanos.
-
-> Amansei um com peixe cru, que ele prefere a tudo; charque e carne vermelha ou de dodô também funcionam. Montado, mergulha sem me derrubar. Deixado parado perto da água, pesca sozinho e guarda o peixe na bolsa.
+> Nada muito bem e, ferido, foge para a água. Capture longe da margem. Manso e parado na beira, pesca sozinho e guarda o peixe na bolsa.

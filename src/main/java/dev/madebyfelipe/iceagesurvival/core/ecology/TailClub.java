@@ -15,8 +15,8 @@ package dev.madebyfelipe.iceagesurvival.core.ecology;
 public final class TailClub {
     /** Meio arco de trás: a cauda acerta quem está a até 50° da linha de trás (100° no total). */
     public static final double REAR_HALF_ARC = 50.0;
-    /** Alcance da clava, do centro do corpo até a borda do alvo, em blocos (a ponta da cauda). */
-    public static final double REACH = 4.5;
+    /** Quanto a cauda passa da borda do corpo, em blocos. */
+    public static final double TAIL_LENGTH = 3.2;
     /** Entre um golpe e outro, em ticks (a animação da cauda dura 1 s). */
     public static final int SWING_COOLDOWN_TICKS = 30;
     /**
@@ -55,13 +55,20 @@ public final class TailClub {
     }
 
     /**
-     * O golpe alcança: alvo no arco de trás e a borda dele até {@link #REACH} do centro do animal.
+     * O golpe alcança: alvo no arco de trás e a borda dele até {@code reach} do centro do animal.
      *
      * @param edgeDistance distância do centro do animal até a borda do alvo
+     * @param reach        alcance da cauda ({@link #reach})
      * @param reachFactor  fração do alcance (o jogador agachado é percebido mais perto: o {@code sneak_factor})
      */
-    public static boolean strikes(float yaw, double dx, double dz, double edgeDistance, double reachFactor) {
-        return edgeDistance <= REACH * reachFactor && inRearArc(yaw, dx, dz);
+    public static boolean strikes(float yaw, double dx, double dz, double edgeDistance, double reach,
+                                  double reachFactor) {
+        return edgeDistance <= reach * reachFactor && inRearArc(yaw, dx, dz);
+    }
+
+    /** Alcance da cauda, do centro de um corpo desta largura até a borda do alvo, em blocos. */
+    public static double reach(double width) {
+        return width / 2.0 + TAIL_LENGTH;
     }
 
     /** O {@code yRot} que olha na direção (dx, dz). */

@@ -1,4 +1,9 @@
 {
+  "mass": 0.035,
+  "gait": {
+    "walk": 0.8,
+    "run": 3.0
+  },
   "stats": {
     "health": {
       "base": 55,
@@ -7,9 +12,6 @@
     "attack": {
       "base": 8,
       "per_point": 0.04
-    },
-    "speed": {
-      "base": 0.32
     },
     "torpor": {
       "base": 110,
@@ -67,7 +69,8 @@
         "chance": 0.4,
         "radius": 32,
         "tame_radius": 6
-      }
+      },
+      "activity": "diurnal"
     },
     "ecology": {
       "hunger_seconds": 300,
@@ -88,9 +91,9 @@
       "biomes": "#iceagesurvival:ideal_pteranodon",
       "weight": 30
     },
-    "group_min": 2,
-    "group_max": 4,
-    "max_nearby": 8,
+    "group_min": 3,
+    "group_max": 6,
+    "max_nearby": 12,
     "min_distance": 0
   },
   "sounds": {

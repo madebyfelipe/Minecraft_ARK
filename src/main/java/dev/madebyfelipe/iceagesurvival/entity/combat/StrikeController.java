@@ -3,6 +3,7 @@ package dev.madebyfelipe.iceagesurvival.entity.combat;
 import dev.madebyfelipe.iceagesurvival.core.combat.AttackTurns;
 import dev.madebyfelipe.iceagesurvival.core.combat.StrikeMove;
 import dev.madebyfelipe.iceagesurvival.core.combat.StrikeTimeline;
+import dev.madebyfelipe.iceagesurvival.core.ecology.HuntSpecials;
 import dev.madebyfelipe.iceagesurvival.entity.CreatureAction;
 import dev.madebyfelipe.iceagesurvival.entity.PrehistoricCreature;
 import dev.madebyfelipe.iceagesurvival.species.CombatProfile;
@@ -264,6 +265,9 @@ public final class StrikeController {
             hit.push(push.x * move.knockback() * resistance, Math.min(0.45, move.knockback() * 0.35) * resistance,
                     push.z * move.knockback() * resistance);
             hit.hurtMarked = true;
+        }
+        if (hit.isAlive() && !creature.isTame() && creature.getRandom().nextDouble() < profile.disengage()) {
+            creature.backOff(move.recovery() + HuntSpecials.BACK_OFF_TICKS);
         }
         if (move.knockdown() && hit.getBbWidth() <= creature.getBbWidth() * 1.3F) {
             knockDown(hit);

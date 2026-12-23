@@ -29,8 +29,7 @@ CHASE_GIVE_UP = 30
 ECOLOGY_DEFAULT = {'hunt_radius': 48, 'hunger_seconds': 360, 'chase_seconds': 25, 'rival_radius': 32,
                    'nervousness': 1.0}
 WARINESS_DEFAULT = {'players': True, 'alert_radius': 12, 'charge_radius': 0, 'bluff_chance': 0,
-                    'retreat_chance': 0, 'charge_chance': 0, 'sneak_factor': 0.5, 'calf_radius': 12,
-                    'charge_speed': 1.6, 'flee_speed': 1.4}
+                    'retreat_chance': 0, 'charge_chance': 0, 'sneak_factor': 0.5, 'calf_radius': 12}
 SATED_DEFAULT = 180
 
 VANILLA = {
@@ -40,53 +39,25 @@ VANILLA = {
     'minecraft:rabbit': 'coelho', 'minecraft:fox': 'raposa', 'minecraft:frog': 'sapo', 'minecraft:cod': 'bacalhau',
     'minecraft:salmon': 'salmão', 'minecraft:mule': 'mula', 'minecraft:camel': 'camelo',
 }
-BIOMES = {
-    'snowy_plains': 'planície nevada', 'ice_spikes': 'picos de gelo', 'snowy_taiga': 'taiga nevada',
-    'snowy_slopes': 'encostas nevadas', 'snowy_beach': 'praia nevada', 'frozen_river': 'rio congelado',
-    'frozen_ocean': 'oceano congelado', 'deep_frozen_ocean': 'oceano congelado profundo', 'grove': 'bosque nevado',
-    'frozen_peaks': 'picos congelados', 'jagged_peaks': 'picos irregulares', 'meadow': 'prado',
-    'windswept_hills': 'colinas ventosas', 'plains': 'planície', 'taiga': 'taiga', 'river': 'rio',
-    'swamp': 'pântano', 'mangrove_swamp': 'mangue', 'beach': 'praia', 'savanna': 'savana',
-    'savanna_plateau': 'planalto de savana', 'forest': 'floresta', 'birch_forest': 'floresta de bétulas',
-    'dark_forest': 'floresta escura', 'old_growth_pine_taiga': 'taiga antiga de pinheiros',
-    'old_growth_spruce_taiga': 'taiga antiga de abetos', 'desert': 'deserto', 'stony_peaks': 'picos rochosos',
-    'flower_forest': 'floresta de flores', 'sunflower_plains': 'planície de girassóis',
-    'windswept_forest': 'floresta ventosa', 'windswept_gravelly_hills': 'colinas de cascalho',
-    'stony_shore': 'costa rochosa', 'cherry_grove': 'bosque de cerejeiras', 'jungle': 'selva',
-    'badlands': 'terras áridas', 'ocean': 'oceano', 'cold_ocean': 'oceano frio',
-    'windswept_savanna': 'savana ventosa', 'wooded_badlands': 'terras áridas arborizadas', 'sparse_jungle': 'selva esparsa',
-}
-TFC_BIOMES = {
-    'plains': 'planícies', 'lowlands': 'terras baixas', 'hills': 'colinas', 'rolling_hills': 'colinas onduladas',
-    'highlands': 'terras altas', 'plateau': 'planalto', 'mountains': 'montanhas', 'old_mountains': 'montanhas antigas',
-    'volcanic_mountains': 'montanhas vulcânicas', 'oceanic_mountains': 'montanhas oceânicas',
-    'volcanic_oceanic_mountains': 'montanhas oceânicas vulcânicas', 'badlands': 'terras áridas',
-    'inverted_badlands': 'terras áridas invertidas', 'canyons': 'cânions', 'low_canyons': 'cânions baixos',
-    'river': 'rio', 'lake': 'lago', 'mountain_lake': 'lago de montanha', 'old_mountain_lake': 'lago de montanha antiga',
-    'volcanic_mountain_lake': 'lago vulcânico', 'oceanic_mountain_lake': 'lago de montanha oceânica',
-    'volcanic_oceanic_mountain_lake': 'lago vulcânico oceânico', 'plateau_lake': 'lago de planalto', 'shore': 'costa',
-    'tidal_flats': 'planícies de maré', 'salt_marsh': 'pântano salgado', 'ocean': 'oceano', 'ocean_reef': 'recife',
-    'deep_ocean': 'oceano profundo', 'deep_ocean_trench': 'fossa oceânica',
-}
 TAG_NAMES = {'#iceagesurvival:fish': 'peixes'}
-# Tag que põe a espécie em todo bioma (overworld + TFC); o ideal vem em spawn.favored.
+# Tag que põe a espécie em todo bioma da superfície; o ideal vem em spawn.favored.
 ANYWHERE = '#iceagesurvival:spawn_anywhere'
 PREFERENCE = {3: 'favorita', 2: 'boa', 1: 'aceitável', 0: 'último recurso'}
 SPECIAL = {
-    'ambush': 'emboscada: arrancada +50% por 4 s no bote, e o primeiro golpe agarra (presa lenta 2 s)',
+    'ambush': 'emboscada: arrancada +15% por 4 s no bote, e o primeiro golpe agarra (presa lenta 2 s)',
     'pack_leap': 'salto: no bote, pula sobre a presa a 3–10 blocos',
-    'beak_strike': 'bicada: 30% do dano a mais ignorando armadura, e recua 1,5 s depois de acertar',
     'grab': 'agarrão: sem arrancada; o primeiro golpe do bote prende a presa do porte dele para baixo (lenta 2 s)',
     'gaff': 'garra-gancho: o primeiro golpe depois do bote fisga a presa na água (qualquer porte) ou em terra (do '
             'porte dele para baixo), puxa-a para perto e a prende',
     'swallow': 'engole inteira: a presa da dieta que cabe no bico (porte até 0,1 do dele, nunca filhote) some de uma '
                'vez e vale meia refeição; a maior leva só a bicada',
-    'venom': 'mordida que solta: morde, recua e segue o rastro provando o ar com a língua; a peçonha (30 s) é choque '
-             '(torpor) nas criaturas do mod e sangramento sem regeneração no jogador e nos vanilla; cura com o antídoto',
     'bleed': 'mordida que corta: cada golpe que acerta abre sangramento, que empilha até 3 níveis (6 s cada vez)',
+    'crush': 'mordida que esmaga: metade do que a armadura seguraria passa, e o escudo erguido cai',
 }
-ACTIVITY = {'nocturnal': 'noturno: de dia dorme escondido e não caça; só acorda se atacado',
-            'diurnal': 'diurno: à noite dorme escondido e não caça; só acorda se atacado'}
+TAIL = {'tail_club': 'a clava quebra a perna (−60% de velocidade, sem pulo, 5 s)',
+        'thagomizer': 'os espinhos furam, e a ferida sangra em dois níveis de uma vez'}
+ACTIVITY = {'nocturnal': 'noturno: de dia dorme escondido; acorda ferido, com fome ou com passo de quem não se agacha',
+            'diurnal': 'diurno: à noite dorme escondido; acorda ferido, com fome ou com passo de quem não se agacha'}
 
 
 def esc(text):
@@ -132,13 +103,9 @@ def includes_tag(kind, ref, target, seen=None):
 
 
 def biome_names(ids):
-    """Nomes dos biomas, os do TerraFirmaCraft à parte."""
-    vanilla = [BIOMES.get(i.split(':')[1], i.split(':')[1]) for i in ids if not i.startswith('tfc:')]
-    tfc = [TFC_BIOMES.get(i.split(':')[1], i.split(':')[1]) for i in ids if i.startswith('tfc:')]
-    text = ', '.join(dict.fromkeys(vanilla))
-    if tfc:
-        text += ('; ' if text else '') + 'no TerraFirmaCraft: ' + ', '.join(dict.fromkeys(tfc))
-    return text
+    """Nomes dos biomas: os do mod em pt_br, os vanilla pelo id."""
+    return ', '.join(dict.fromkeys(lang.get('biome.' + i.replace(':', '.'), i.split(':')[1].replace('_', ' '))
+                                   for i in ids))
 
 
 lang = json.loads(LANG.read_text())
@@ -276,6 +243,12 @@ def card(key):
     herd = b.get('herd_radius', 0)
     spawn = data.get('spawn', {})
     group = group_text(spawn)
+    family = spawn.get('family', {})
+    kin = [f'{num(family[k] * 100)}% {label}' for k, label in (('pair_chance', 'de estar em casal'),
+           ('calf_chance', 'de ter filhote'), ('young_band', 'de ser um bando só de jovens'),
+           ('young_share', 'de cada companheiro ser jovem')) if family.get(k)]
+    if kin:
+        social.append(row('Família', '; '.join(kin)))
     social.append(row('Bando', f'{group} (limite {spawn.get("group_max", 1)}); '
                        + (f'manada de raio {herd}' if herd else 'solitário')
                        + ('; defende o grupo' if b.get('group_defense') else '')
@@ -304,13 +277,13 @@ def card(key):
     if habits.get('activity') in ACTIVITY:
         social.append(row('Horário', ACTIVITY[habits['activity']]))
     if habits.get('camouflage', 1) < 1:
-        social.append(row('Camuflagem', f'escondido em folhas, mato ou neve alta, é notado a '
+        social.append(row('Camuflagem', f'escondido em folhas ou mato, é notado a '
                            f'{num(habits["camouflage"] * 100)}% do raio'))
     if habits.get('scavenges'):
         social.append(row('Carniça', 'com fome, come carne crua do chão, longe de predador maior (16 blocos)'))
     fishing = habits.get('fishing')
     if fishing:
-        social.append(row('Pesca', f'selvagem, pesca na água sem gelo a {num(fishing["radius"])} blocos '
+        social.append(row('Pesca', f'selvagem, pesca na água a {num(fishing["radius"])} blocos '
                            f'({num(fishing["chance"] * 100)}% de chance quando procura comida); domesticado e parado, '
                            f'pesca a {num(fishing["tame_radius"])} blocos e guarda o peixe'))
     if habits.get('sentinel_radius'):
@@ -333,11 +306,10 @@ def card(key):
                          + (f' ({num(w["calf_radius"])} com filhote)' if w['calf_radius'] > w['alert_radius'] else '')))
         sense.append(row('Nota quem espreita a', f'{num(max(w["alert_radius"], 0) * STALKER_FACTOR)} blocos'))
         reaction = []
-        if w.get('defense') == 'tail_club':
+        if w.get('defense') in TAIL:
             reaction.append(f'não foge nem investe: a {num(w["charge_radius"])} blocos vira a cauda e golpeia quem entra '
-                            'no arco de trás (100°, 4,5 blocos do centro), mesmo sem tê-lo notado; o golpe quebra a perna '
-                            '(−60% de velocidade, sem pulo, 5 s); pela frente não tem golpe; entre dois da espécie, duelo '
-                            'no flanco que não passa de 40% da vida')
+                            'no arco de trás (100°, 4,5 blocos do centro), mesmo sem tê-lo notado; ' + TAIL[w['defense']]
+                            + '; pela frente não tem golpe; entre dois da espécie, duelo no flanco que não passa de 40% da vida')
         elif w['charge_radius'] > 0:
             reaction.append(f'investe a {num(w["charge_radius"])} blocos')
             if w['bluff_chance']:
@@ -373,9 +345,9 @@ def card(key):
         ]
         if b.get('hunt_special') in SPECIAL:
             rows.append(row('Marca', esc(SPECIAL[b['hunt_special']])))
-        pack = data.get('pack_bonus')
-        if pack:
-            rows.append(row('Bônus de bando', f'+{num(pack["attack_multiplier"] * 100)}% de dano e velocidade com aliado do bando a {pack["radius"]} blocos'))
+        combat = data.get('combat', {})
+        if combat.get('disengage'):
+            rows.append(row('Morde e recua', f'{num(combat["disengage"] * 100)}% das mordidas que acertam: abre distância por uns 3 s'))
         table = diet(key)
         by_pref = {}
         for prey, preference in table.items():
@@ -406,7 +378,7 @@ def card(key):
         favored = spawn.get('favored')
         base = spawn.get('weight', 10)
         if includes_tag('worldgen/biome', spawn['biomes'], ANYWHERE):
-            spawn_rows.append(row('Biomas', 'qualquer bioma da superfície (e do TerraFirmaCraft)'))
+            spawn_rows.append(row('Biomas', 'qualquer bioma da superfície'))
         else:
             spawn_rows.append(row('Biomas', esc(biome_names(tag_values('worldgen/biome', spawn['biomes'])))))
         weight = f'peso {base}'
@@ -420,11 +392,11 @@ def card(key):
     else:
         spawn_rows.append(row('Spawn', 'não nasce sozinho'))
 
-    speed = data.get('stats', {}).get('speed', {}).get('base')
+    gait = data.get('gait')
     return f'''
     <article class="species" id="{key}">
       <header><h3>{esc(name(entity))}</h3><code>{key}</code><div class="badges">{"".join(badges)}</div></header>
-      <p class="small">{num(width)} × {num(height)} blocos{f" · velocidade {num(speed)}" if speed else ""}</p>
+      <p class="small">{num(width)} × {num(height)} blocos{f" · anda a {num(gait['walk'])} m/s, corre a {num(gait['run'])} m/s ({num(round(gait['run'] * 3.6))} km/h)" if gait else ""}</p>
       <h4>Bando e território</h4><table>{"".join(social)}</table>
       <h4>Percepção</h4><table>{"".join(sense)}</table>
       {hunt}
@@ -481,14 +453,14 @@ page = f'''<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Ficha de comportamento de cada espécie do Ice Age Survival: bando, território, percepção, dieta, quem a caça e onde nasce.">
-  <title>Comportamento — Ice Age Survival</title>
+  <meta name="description" content="Ficha de comportamento de cada espécie do Extinction Protocol: bando, território, percepção, dieta, quem a caça e onde nasce.">
+  <title>Comportamento — Extinction Protocol</title>
   <style>{STYLE}{EXTRA}  </style>
 </head>
 <body>
   <!-- Gerado por tools/gen_comportamento.py a partir dos JSON de espécie. Não editar à mão. -->
   <header>
-    <div class="eyebrow">Ice Age Survival · documentação técnica</div>
+    <div class="eyebrow">Extinction Protocol · documentação técnica</div>
     <h1>Comportamento por espécie</h1>
     <p class="lead">Uma ficha por criatura, lida dos dados do mod: com quem anda, o que defende, de quão longe percebe,
       o que come, quem a caça e onde nasce. As regras gerais estão em <a href="ecologia.html">Ecologia</a>.</p>

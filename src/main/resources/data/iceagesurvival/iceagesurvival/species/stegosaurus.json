@@ -1,4 +1,9 @@
 {
+  "mass": 3.0,
+  "gait": {
+    "walk": 1.0,
+    "run": 4.5
+  },
   "stats": {
     "health": {
       "base": 220,
@@ -7,9 +12,6 @@
     "attack": {
       "base": 20,
       "per_point": 0.04
-    },
-    "speed": {
-      "base": 0.22
     },
     "torpor": {
       "base": 260,
@@ -58,21 +60,21 @@
     "wariness": {
       "threats": "#iceagesurvival:predators",
       "alert_radius": 24,
-      "charge_radius": 3,
-      "bluff_chance": 0.2,
-      "retreat_chance": 0.3,
+      "charge_radius": 6,
+      "bluff_chance": 0,
+      "retreat_chance": 0.1,
       "calf_radius": 24,
-      "charge_speed": 1.3,
       "knockback": 0.9,
       "lift": 0.1,
       "player": {
         "alert_radius": 10,
-        "charge_radius": 2,
-        "bluff_chance": 0.8,
+        "charge_radius": 4,
+        "bluff_chance": 0,
         "retreat_chance": 0.3,
         "charge_chance": 0,
         "calf_radius": 12
-      }
+      },
+      "defense": "thagomizer"
     },
     "ecology": {
       "nervousness": 0.9,
@@ -89,10 +91,13 @@
       "biomes": "#iceagesurvival:ideal_stegosaurus",
       "weight": 36
     },
-    "group_min": 2,
+    "group_min": 1,
     "group_max": 4,
     "max_nearby": 4,
-    "min_distance": 0
+    "min_distance": 0,
+    "family": {
+      "young_share": 0.35
+    }
   },
   "sounds": {
     "ambient": "fossil:stegosaurus_ambient",
@@ -109,26 +114,5 @@
   "firearm": {
     "dc2_health": 5000,
     "armored": true
-  },
-  "combat": {
-    "flinch": 0.3,
-    "attackers": 1,
-    "ring": 6.0,
-    "moves": [
-      {
-        "id": "tail",
-        "shape": "sweep",
-        "reach": 2.8,
-        "arc": 360,
-        "windup": 13,
-        "active": 3,
-        "recovery": 14,
-        "cooldown": 8,
-        "impact": {
-          "knockback": 1.3,
-          "knockdown": true
-        }
-      }
-    ]
   }
 }

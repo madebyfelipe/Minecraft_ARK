@@ -5,8 +5,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
 
 class TargetPriorityTest {
-    /** Porte de um jogador diante de um T-Rex (colisão 0,6 × 1,8 contra 2,7 × 5,4). */
-    private static final double PLAYER_VS_REX = ThreatResponse.sizeRatio(2.7, 5.4, 0.6, 1.8);
+    /** Porte de um jogador diante de um T-Rex (uns 80 kg contra 7 toneladas). */
+    private static final double PLAYER_VS_REX = Masses.ratio("tyrannosaurus", "player");
 
     @Test
     void aRivalRexOutranksTheProvokingPlayer() {

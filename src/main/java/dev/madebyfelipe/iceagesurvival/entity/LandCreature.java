@@ -1,6 +1,7 @@
 package dev.madebyfelipe.iceagesurvival.entity;
 
 import dev.madebyfelipe.iceagesurvival.core.mount.FlightModel;
+import dev.madebyfelipe.iceagesurvival.core.motion.Gait;
 import dev.madebyfelipe.iceagesurvival.core.stats.Stat;
 import dev.madebyfelipe.iceagesurvival.core.ecology.Hunger;
 import dev.madebyfelipe.iceagesurvival.entity.ai.ChaseGoal;
@@ -22,7 +23,6 @@ import dev.madebyfelipe.iceagesurvival.entity.ai.WaryGoal;
 import dev.madebyfelipe.iceagesurvival.entity.ai.WildFlightGoal;
 import dev.madebyfelipe.iceagesurvival.species.WarinessProfile;
 import dev.madebyfelipe.iceagesurvival.species.BehaviorProfile;
-import dev.madebyfelipe.iceagesurvival.species.PackBonusProfile;
 import com.github.darkpred.morehitboxes.api.EntityHitboxData;
 import com.github.darkpred.morehitboxes.api.EntityHitboxDataFactory;
 import com.github.darkpred.morehitboxes.api.GeckoLibMultiPartEntity;
@@ -75,19 +75,9 @@ public class LandCreature extends PrehistoricCreature implements GeoEntity, Geck
     /** Amplitude da passada acima da qual a criatura está correndo, não andando. */
     private static final float RUN_LIMB_SWING = 0.75F;
 
-    private static final double CHASE_SPEED = 1.35;
-    private static final double STALK_SPEED = 0.55;
     private static final int TARGET_MEMORY_TICKS = 200;
-    private static final double FLEE_SPEED = 1.4;
-    private static final double FOLLOW_SPEED = 1.2;
-    /**
-     * Produto velocidade × modificador que dá um passeio calmo (~1,8 bloco/s). A velocidade
-     * real cresce com o quadrado desse produto, então o modificador é calculado por espécie.
-     */
-    private static final double CALM_SPEED_PRODUCT = 0.2;
-    private static final UUID PACK_SPEED_MODIFIER = UUID.fromString("3c9ed6b5-a71d-45d4-8f41-e2be799c4be2");
-    private static final UUID PACK_ATTACK_MODIFIER = UUID.fromString("68cab421-5347-42e2-a707-7f22e330431c");
-    private static final int PACK_CHECK_INTERVAL_TICKS = 20;
+    /** O modificador da corrida: o atributo de velocidade já é a corrida da espécie ({@link Gait}). */
+    private static final double RUN = 1.0;
 
     private final AnimatableInstanceCache animationCache = GeckoLibUtil.createInstanceCache(this);
     private final EntityHitboxData<LandCreature> hitboxData = EntityHitboxDataFactory.create(this);
@@ -109,8 +99,9 @@ public class LandCreature extends PrehistoricCreature implements GeoEntity, Geck
     @Override
     protected void registerGoals() {
         BehaviorProfile behavior = behavior().orElse(BehaviorProfile.PASSIVE);
-        double baseSpeed = species().map(species -> species.stats().entry(Stat.SPEED).base()).orElse(0.25);
-        double calm = Math.max(0.4, Math.min(1.0, CALM_SPEED_PRODUCT / Math.max(baseSpeed, 0.01)));
+        Gait gait = species().map(species -> species.movement()).orElseGet(() -> Gait.ofAttribute(0.25));
+        double calm = gait.modifier(gait.walk());
+        double trot = gait.modifier(gait.trot());
 
         goalSelector.addGoal(0, new FloatGoal(this));
         if (isFlightMount()) {
@@ -119,42 +110,40 @@ public class LandCreature extends PrehistoricCreature implements GeoEntity, Geck
         }
         if (behavior.fearsWater()) {
             // Pavor de água: caiu, larga tudo e sai.
-            goalSelector.addGoal(0, new dev.madebyfelipe.iceagesurvival.entity.ai.EscapeWaterGoal(this, FLEE_SPEED));
+            goalSelector.addGoal(0, new dev.madebyfelipe.iceagesurvival.entity.ai.EscapeWaterGoal(this, RUN));
         }
-        goalSelector.addGoal(1, new FleeWhenWeakGoal(this, FLEE_SPEED));
-        goalSelector.addGoal(1, new YieldGoal(this, FLEE_SPEED));
+        goalSelector.addGoal(1, new FleeWhenWeakGoal(this, RUN));
+        goalSelector.addGoal(1, new YieldGoal(this, RUN));
         if (behavior.prey().isPresent() && behavior.huntStyle() == BehaviorProfile.HuntStyle.STALK) {
             // Abaixo do WaryGoal: quem espreita também cede a um herbívoro que o encara.
-            goalSelector.addGoal(3, new StalkGoal(this, STALK_SPEED));
+            goalSelector.addGoal(3, new StalkGoal(this, gait.modifier(gait.stalk())));
         }
-        // Espécie cautelosa persegue quem a feriu na velocidade da investida.
-        double chase = behavior.wariness().map(WarinessProfile::chargeSpeed).orElse(CHASE_SPEED);
-        goalSelector.addGoal(3, new ChaseGoal(this, chase));
+        goalSelector.addGoal(3, new ChaseGoal(this, RUN));
         goalSelector.addGoal(2, new BreakDefenseGoal(this));
         if (behavior.wariness().isPresent()) {
             goalSelector.addGoal(2, new WaryGoal(this, calm));
         }
-        goalSelector.addGoal(5, new FollowMotherGoal(this, calm * 1.6));
+        goalSelector.addGoal(5, new FollowMotherGoal(this, trot));
         if (behavior.habits().activity() != dev.madebyfelipe.iceagesurvival.core.ecology.Activity.Pattern.ALWAYS) {
             // Abaixo da cautela, da fuga e da caçada; deitada, só o golpe a acorda.
-            goalSelector.addGoal(4, new dev.madebyfelipe.iceagesurvival.entity.ai.RestGoal(this, calm * 1.3));
+            goalSelector.addGoal(4, new dev.madebyfelipe.iceagesurvival.entity.ai.RestGoal(this, trot));
         }
         if (behavior.prey().isPresent() || behavior.habits().scavenges()) {
             // Carcaça de presa grande: quem caça ou é carniceiro, com fome, vem comer (Carcass).
-            goalSelector.addGoal(4, new dev.madebyfelipe.iceagesurvival.entity.ai.CarcassGoal(this, calm * 1.5));
+            goalSelector.addGoal(4, new dev.madebyfelipe.iceagesurvival.entity.ai.CarcassGoal(this, trot));
         }
         if (behavior.habits().scavenges()) {
-            goalSelector.addGoal(4, new dev.madebyfelipe.iceagesurvival.entity.ai.ScavengeGoal(this, calm * 1.5));
+            goalSelector.addGoal(4, new dev.madebyfelipe.iceagesurvival.entity.ai.ScavengeGoal(this, trot));
         }
         if (behavior.habits().fishing().isPresent()) {
             // Selvagem com fome: abaixo da cautela, da fuga e da caçada, como a carniça.
-            goalSelector.addGoal(4, new FishingGoal(this, calm * 1.5, false));
+            goalSelector.addGoal(4, new FishingGoal(this, trot, false));
             // Domesticada com a ordem "Parar": acima do Stay (2), que a seguraria parada.
-            goalSelector.addGoal(1, new FishingGoal(this, calm * 1.5, true));
+            goalSelector.addGoal(1, new FishingGoal(this, trot, true));
         }
-        addOrderGoals(2, 4, FOLLOW_SPEED);
+        addOrderGoals(2, 4, gait.modifier(gait.keepUp()));
         if (behavior.herdRadius() > 0) {
-            goalSelector.addGoal(5, new FollowHerdGoal(this, calm * 1.5, behavior.herdRadius()));
+            goalSelector.addGoal(5, new FollowHerdGoal(this, trot, behavior.herdRadius()));
             if (behavior.migrates()) {
                 goalSelector.addGoal(6, new HerdTravelGoal(this, calm, behavior.herdRadius()));
             } else {
@@ -163,10 +152,10 @@ public class LandCreature extends PrehistoricCreature implements GeoEntity, Geck
         } else {
             goalSelector.addGoal(8, stroll(calm));
         }
-        goalSelector.addGoal(7, new MoveTowardsRestrictionGoal(this, calm * 1.2));
+        goalSelector.addGoal(7, new MoveTowardsRestrictionGoal(this, trot));
         if (behavior.prey().isPresent()) {
             // Com fome e sem presa por perto, ronda o mapa até achar uma.
-            goalSelector.addGoal(6, new ProwlGoal(this, calm * 1.3));
+            goalSelector.addGoal(6, new ProwlGoal(this, trot));
         }
         goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 8.0F));
         goalSelector.addGoal(9, new RandomLookAroundGoal(this));
@@ -228,41 +217,6 @@ public class LandCreature extends PrehistoricCreature implements GeoEntity, Geck
             targetConditions.range(getFollowDistance());
             return creature().yieldingFrom() == null && !creature().isResting() && super.canUse()
                     && !(target instanceof Player player && creature().respectsTribute(player));
-        }
-    }
-
-    @Override
-    public void tick() {
-        super.tick();
-        if (!level().isClientSide && tickCount % PACK_CHECK_INTERVAL_TICKS == 0) {
-            updatePackBonus();
-        }
-    }
-
-    private void updatePackBonus() {
-        PackBonusProfile bonus = species().flatMap(species -> species.packBonus()).orElse(null);
-        boolean inPack = bonus != null && level().getEntitiesOfClass(
-                        LandCreature.class, getBoundingBox().inflate(bonus.radius()),
-                        other -> (other == this || sameGroup(other)) && other.isAlive())
-                .size() >= bonus.minimumAllies() + 1;
-        updateModifier(Attributes.MOVEMENT_SPEED, PACK_SPEED_MODIFIER,
-                inPack ? bonus.speedMultiplier() : 0.0);
-        updateModifier(Attributes.ATTACK_DAMAGE, PACK_ATTACK_MODIFIER,
-                inPack ? bonus.attackMultiplier() : 0.0);
-    }
-
-    private void updateModifier(net.minecraft.world.entity.ai.attributes.Attribute attribute,
-                                UUID id, double amount) {
-        AttributeInstance instance = getAttribute(attribute);
-        if (instance == null) {
-            return;
-        }
-        if (amount <= 0.0) {
-            instance.removeModifier(id);
-        } else {
-            instance.removeModifier(id);
-            instance.addTransientModifier(new AttributeModifier(
-                    id, "pack_bonus", amount, AttributeModifier.Operation.MULTIPLY_TOTAL));
         }
     }
 

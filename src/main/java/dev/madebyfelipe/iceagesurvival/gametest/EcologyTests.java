@@ -83,25 +83,6 @@ public class EcologyTests {
         helper.succeed();
     }
 
-    @GameTest(template = EMPTY)
-    public static void everyPredatorChoosesFightOrFlightBySize(GameTestHelper helper) {
-        var registries = helper.getLevel().registryAccess();
-        // O Velociraptor fica de fora: pequeno, reage ao jogador como ameaça em vez de caçá-lo.
-        for (var predator : List.of(ModEntities.VELOCIRAPTOR.get(), ModEntities.INOSTRANCEVIA.get(), ModEntities.ALLOSAURUS.get(),
-                ModEntities.UTAHRAPTOR.get(), ModEntities.ALLOSAURUS.get(),
-                ModEntities.SPINOSAURUS.get(), ModEntities.TYRANNOSAURUS.get())) {
-            String name = EntityType.getKey(predator).toString();
-            var wariness = Species.of(registries, predator).orElseThrow().behavior().orElseThrow().wariness()
-                    .orElseThrow(() -> new AssertionError(name + " sem reação a outros carnívoros"));
-            helper.assertTrue(!wariness.players(), name + " não deveria substituir sua agressão normal ao jogador");
-            helper.assertTrue(wariness.chargeRadius() > 0 && wariness.fleeSpeed() > 0,
-                    name + " precisa poder lutar ou fugir");
-            helper.assertTrue(ModEntities.TYRANNOSAURUS.get().is(wariness.threats().orElseThrow()),
-                    name + " não reconhece predadores como ameaça");
-        }
-        helper.succeed();
-    }
-
     /**
      * O bloco {@code player} da cautela vale só contra o jogador: o herbívoro se incomoda com ele de bem mais perto,
      * e os números gerais (predadores e o resto) seguem os de sempre. Espécie sem o bloco trata o jogador como
@@ -133,25 +114,28 @@ public class EcologyTests {
     }
 
     /**
-     * O jogador que chega colado num Estegossauro que já o notou leva primeiro o blefe de aviso, sem dano; quem
-     * fica ali leva a investida de verdade depois (o blefe, o intervalo e então o golpe: nunca antes do tick 90).
+     * O jogador que chega colado num Triceratops que já o notou leva primeiro o blefe de aviso, sem dano; quem
+     * fica ali leva a investida de verdade depois.
      */
     @GameTest(template = "arena", batch = "ecology_warning", timeoutTicks = 260)
     public static void aPlayerGettingTooCloseIsWarnedBeforeTheCharge(GameTestHelper helper) {
         HuntTests.clearStrays(helper);
-        LandCreature stego = helper.spawn(ModEntities.STEGOSAURUS.get(), 4, 0, 4);
+        LandCreature trike = helper.spawn(ModEntities.TRICERATOPS.get(), 4, 0, 4);
         // Adulto e sem sorteio ao acaso: filhote por perto investiria sem aviso, e o sorteio raro também.
-        stego.setAge(0);
-        stego.getRandom().setSeed(7L);
+        trike.setAge(0);
+        trike.getRandom().setSeed(7L);
         ServerPlayer player = PredatorTests.survivalPlayer(helper);
         // A uns 7 blocos da borda: dentro do alerta (11), fora do raio de investida (2,5): só o encara.
         player.moveTo(helper.absoluteVec(new Vec3(4.5, 0, 12.5)));
         float start = player.getHealth();
         helper.runAtTickTime(30, () -> player.moveTo(helper.absoluteVec(new Vec3(4.5, 0, 7.5))));
+        boolean[] seen = new boolean[2];
         helper.onEachTick(() -> {
+            // Avisou: avançou agressivo e parou sozinho, sem tocar em ninguém.
+            seen[1] |= seen[0] && !trike.isAggressive() && player.getHealth() >= start;
+            seen[0] = trike.isAggressive();
             if (player.getHealth() < start) {
-                helper.assertTrue(helper.getTick() >= 90,
-                        "investiu de verdade, sem avisar, no tick " + helper.getTick());
+                helper.assertTrue(seen[1], "investiu de verdade, sem avisar, no tick " + helper.getTick());
                 helper.succeed();
             }
         });

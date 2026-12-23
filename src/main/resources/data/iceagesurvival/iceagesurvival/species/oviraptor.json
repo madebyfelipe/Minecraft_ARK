@@ -1,4 +1,9 @@
 {
+  "mass": 0.035,
+  "gait": {
+    "walk": 1.2,
+    "run": 8.5
+  },
   "stats": {
     "health": {
       "base": 46,
@@ -7,9 +12,6 @@
     "attack": {
       "base": 6,
       "per_point": 0.04
-    },
-    "speed": {
-      "base": 0.36
     },
     "torpor": {
       "base": 90,
@@ -53,61 +55,44 @@
     ]
   },
   "behavior": {
-    "aggressive": true,
+    "aggressive": false,
     "aggro_radius": 14,
-    "territory_radius": 32,
-    "flee_health_fraction": 0.2,
-    "herd_radius": 16,
+    "territory_radius": 20,
+    "flee_health_fraction": 0.4,
+    "herd_radius": 0,
     "prey": "#iceagesurvival:oviraptor_prey",
     "habits": {
       "activity": "diurnal"
     },
     "wariness": {
       "threats": "#iceagesurvival:predators",
-      "players": false,
-      "alert_radius": 24,
-      "charge_radius": 4,
-      "retreat_chance": 0.15,
+      "players": true,
+      "alert_radius": 16,
+      "charge_radius": 3,
+      "retreat_chance": 0.5,
       "charge_chance": 0.1,
-      "charge_speed": 1.5,
-      "flee_speed": 1.5
+      "bluff_chance": 0.7,
+      "calf_radius": 20
     },
     "ecology": {
-      "hunt_radius": 40,
+      "hunt_radius": 24,
       "hunger_seconds": 480,
-      "chase_seconds": 60,
+      "chase_seconds": 10,
       "rival_radius": 40,
-      "nervousness": 0.8
+      "nervousness": 1.2
     },
     "diet": [
       {
         "prey": [
-          "minecraft:sheep",
-          "minecraft:pig",
-          "minecraft:goat",
+          "minecraft:frog",
           "iceagesurvival:compsognathus"
-        ],
-        "preference": 3
-      },
-      {
-        "prey": [
-          "minecraft:cow",
-          "minecraft:horse",
-          "minecraft:donkey",
-          "minecraft:llama",
-          "minecraft:rabbit",
-          "minecraft:chicken",
-          "iceagesurvival:gallimimus"
         ],
         "preference": 2
       },
       {
         "prey": [
-          "minecraft:villager",
-          "minecraft:wandering_trader",
-          "minecraft:player",
-          "iceagesurvival:velociraptor",
-          "iceagesurvival:ornitholestes"
+          "minecraft:rabbit",
+          "minecraft:chicken"
         ],
         "preference": 1
       }
@@ -121,9 +106,13 @@
       "weight": 6
     },
     "group_min": 1,
-    "group_max": 2,
-    "max_nearby": 3,
-    "min_distance": 300
+    "group_max": 1,
+    "max_nearby": 2,
+    "min_distance": 300,
+    "family": {
+      "calf_chance": 0.2,
+      "pair_chance": 0.4
+    }
   },
   "sounds": {
     "ambient": "fossil:dilophosaurus_ambient",
@@ -142,7 +131,7 @@
   },
   "combat": {
     "flinch": 0.18,
-    "attackers": 2,
+    "attackers": 1,
     "ring": 6.0,
     "moves": [
       {
@@ -154,6 +143,7 @@
         "recovery": 9,
         "cooldown": 4
       }
-    ]
+    ],
+    "disengage": 0.6
   }
 }

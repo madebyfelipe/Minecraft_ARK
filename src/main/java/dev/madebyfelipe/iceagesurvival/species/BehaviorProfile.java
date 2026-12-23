@@ -77,7 +77,11 @@ public record BehaviorProfile(
          * Mordida que corta (Giganotosaurus, dentes serrilhados de faca): cada golpe que acerta abre sangramento, que
          * empilha até {@code HuntSpecials.BLEED_LEVEL_CAP} níveis ({@code effect/BleedingEffect}).
          */
-        BLEED("bleed");
+        BLEED("bleed"),
+        /**
+         * Mordida que esmaga osso (T-Rex): parte do que a armadura seguraria passa ({@code HuntSpecials.crushing}).
+         */
+        CRUSH("crush");
 
         public static final Codec<HuntSpecial> CODEC = StringRepresentable.fromEnum(HuntSpecial::values);
         private final String id;

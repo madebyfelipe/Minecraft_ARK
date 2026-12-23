@@ -83,10 +83,10 @@ public final class ThreatResponse {
     }
 
     /**
-     * Sendo caçado por algo deste tamanho relativo para cima (ou por um bando), corre: é assim que
-     * a manada de tricerátopos dispara quando os alossauros vêm.
+     * Sendo caçado por algo deste tamanho relativo para cima (ou por um bando), corre. Quem tem a
+     * mesma força do caçador e com o que se defender fica e encara: o Tricerátopo adulto diante do T-Rex.
      */
-    public static final double HUNTED_FLEE_SIZE_RATIO = 0.6;
+    public static final double HUNTED_FLEE_SIZE_RATIO = 1.2;
 
     private ThreatResponse() {
     }
@@ -179,16 +179,23 @@ public final class ThreatResponse {
     public static final double ALLY_RADIUS = 16.0;
 
     /**
-     * Porte relativo: razão dos volumes de colisão elevada a 2/3, a escala de uma área. O mesmo para
-     * a presa avaliando o caçador, o caçador avaliando a presa e o predador avaliando quem o encara.
+     * Porte relativo: a razão das massas elevada a 2/3, a escala da força (que cresce com a área do músculo). O mesmo
+     * para a presa avaliando o caçador, o caçador avaliando a presa e o predador avaliando quem o encara.
      *
+     * @param ownMass   a própria massa, em toneladas
+     * @param otherMass a do outro
      * @return porte do outro ÷ o próprio
      */
-    public static double sizeRatio(double ownWidth, double ownHeight, double otherWidth, double otherHeight) {
-        double own = ownWidth * ownWidth * ownHeight;
-        double other = otherWidth * otherWidth * otherHeight;
-        return own <= 0 ? 1.0 : Math.pow(other / own, 2.0 / 3.0);
+    public static double sizeRatio(double ownMass, double otherMass) {
+        return ownMass <= 0 ? 1.0 : Math.pow(otherMass / ownMass, 2.0 / 3.0);
     }
+
+    /** Massa, em toneladas, de quem não a declara: pela caixa de colisão (a do jogador dá uns 80 kg). */
+    public static double massOfBox(double width, double height) {
+        return width * width * height * BOX_DENSITY;
+    }
+
+    private static final double BOX_DENSITY = 0.125;
 
     /** {@code relativePower} de {@link #deters}. */
     public static double confrontationPower(double sizeRatio, int confronters, int defenders) {

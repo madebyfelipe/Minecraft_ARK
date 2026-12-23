@@ -23,16 +23,16 @@ public class HuntSpecialTests {
     private static final String EMPTY = "empty";
     private static final String ARENA = "arena";
 
-    /** O bote do Inostrancevia arranca (+50% de velocidade) e o primeiro golpe agarra; a arrancada é curta. */
+    /** O bote do Inostrancevia arranca um pouco acima da corrida e o primeiro golpe agarra; a arrancada é curta. */
     @GameTest(template = ARENA, batch = "special_ambush", timeoutTicks = 140)
-    public static void theSmilodonAmbushBurstsAndGrabs(GameTestHelper helper) {
+    public static void theInostranceviaAmbushBurstsAndGrabs(GameTestHelper helper) {
         HuntTests.clearStrays(helper);
         LandCreature inostrancevia = helper.spawnWithNoFreeWill(ModEntities.INOSTRANCEVIA.get(), 4, 0, 4);
         Pig pig = helper.spawnWithNoFreeWill(EntityType.PIG, 6, 0, 4);
         double before = inostrancevia.getAttributeValue(Attributes.MOVEMENT_SPEED);
         inostrancevia.onPounce(pig);
         double burst = inostrancevia.getAttributeValue(Attributes.MOVEMENT_SPEED);
-        helper.assertTrue(burst > before * 1.4, "sem arrancada: " + before + " → " + burst);
+        helper.assertTrue(burst > before * 1.1, "sem arrancada: " + before + " → " + burst);
         inostrancevia.doHurtTarget(pig);
         helper.assertTrue(pig.isDeadOrDying() || pig.hasEffect(MobEffects.MOVEMENT_SLOWDOWN), "o golpe não agarrou");
         helper.runAtTickTime(HuntSpecials.AMBUSH_TICKS + 10, () -> {

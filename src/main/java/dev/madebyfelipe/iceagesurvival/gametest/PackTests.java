@@ -53,8 +53,8 @@ public class PackTests {
     public static void groupAdoptionRespectsTheMaximum(GameTestHelper helper) {
         EntityType<LandCreature> type = ModEntities.GALLIMIMUS.get();
         List<LandCreature> all = new java.util.ArrayList<>();
-        for (int i = 0; i < 7; i++) {
-            all.add(helper.spawnWithNoFreeWill(type, 1 + i % 4, 2, 1 + i / 4 * 2));
+        for (int i = 0; i < 9; i++) {
+            all.add(helper.spawnWithNoFreeWill(type, 1 + i % 4, 2, 1 + i / 4));
         }
         int max = all.get(0).groupMax();
         helper.runAfterDelay(5, () -> {

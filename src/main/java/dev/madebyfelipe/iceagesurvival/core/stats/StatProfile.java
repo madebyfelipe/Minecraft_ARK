@@ -21,18 +21,27 @@ public final class StatProfile {
 
     /** Sem fôlego de voo: a espécie não voa. */
     public static final Entry NO_FLIGHT = new Entry(0.0, 0.0);
+    private static final Entry DEFAULT_SPEED = new Entry(0.25, 0.0);
 
     public StatProfile(Map<Stat, Entry> entries) {
         EnumMap<Stat, Entry> all = new EnumMap<>(Stat.class);
         all.putAll(entries);
-        // Só o fôlego de voo é opcional: a espécie que não o declara não voa.
+        // Sem fôlego de voo, a espécie não voa; a velocidade costuma vir da andadura (Species).
         all.putIfAbsent(Stat.FLIGHT_STAMINA, NO_FLIGHT);
+        all.putIfAbsent(Stat.SPEED, DEFAULT_SPEED);
         for (Stat stat : Stat.values()) {
             if (!all.containsKey(stat)) {
                 throw new IllegalArgumentException("Atributo ausente no perfil: " + stat.id());
             }
         }
         this.entries = all;
+    }
+
+    /** O mesmo perfil com outra velocidade base. */
+    public StatProfile withSpeed(double base) {
+        EnumMap<Stat, Entry> changed = new EnumMap<>(entries);
+        changed.put(Stat.SPEED, new Entry(base, 0.0));
+        return new StatProfile(changed);
     }
 
     /** Se a espécie tem fôlego de voo (voa). */

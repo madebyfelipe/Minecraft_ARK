@@ -1086,23 +1086,19 @@
    "blocks": [
     {
      "type": "paragraph",
-     "text": "O alossauro dominava o fim do Jurássico, uns cento e cinquenta milhões de anos atrás, na América do Norte. Já encontraram uma vértebra fossilizada de alossauro perfurada por um espinho da cauda de um estegossauro. Aqui, vi a mesma briga ao vivo."
+     "text": "O grande caçador do fim do Jurássico, uns cento e cinquenta milhões de anos atrás, na América do Norte. O crânio aguentava pancada muito maior que a força da mordida, e a boca abria quase em ângulo reto. Há quem diga que ele golpeava com a mandíbula de cima, como quem baixa uma machadinha."
     },
     {
      "type": "paragraph",
-     "text": "Caçam em grupos de dois ou três e, juntos, ficam mais rápidos e mais violentos. Preferem estegossauros e galimimos; com fome, encaram brontossauros, elasmotérios e todo tipo de gado. Gente também entra no cardápio quando a barriga aperta."
+     "text": "Aqui é o que vejo: bate, corta e recua. Fica olhando de longe a presa sangrar e volta quando ela fraqueja. Anda sozinho ou em casal. Ninguém provou que caçasse em bando, e eu também não vi."
     },
     {
      "type": "paragraph",
-     "text": "O bando acompanha a manada de longe, sem barulho, à espera de um animal que se afaste. Uma manada que se defende unida costuma fazê-los desistir, mas um mamute desgarrado já basta para três deles."
-    },
-    {
-     "type": "paragraph",
-     "text": "Não respeitam portas nem cercas de madeira quando querem o que está atrás delas. Vivem nas savanas, planícies e terras áridas, longe de onde chegamos."
+     "text": "O prato favorito é o estegossauro, e é briga feia: existe uma vértebra de alossauro furada por um espinho da cauda, com o osso cicatrizado em volta. Aquele voltou para casa."
     },
     {
      "type": "note",
-     "text": "Derrubei um com flechas tranquilizantes e o amansei com carne vermelha crua. Charque também serve; carne cozida ou podre, só por desespero. Aceita sela."
+     "text": "De barriga cheia ele avisa antes: encara, urra, dá dois passos. Aceite o aviso. O melhor momento para a rede é quando ele recua."
     }
    ]
   },
@@ -1116,23 +1112,19 @@
    "blocks": [
     {
      "type": "paragraph",
-     "text": "O baryonyx viveu no começo do Cretáceo, onde hoje fica a Inglaterra. O primeiro esqueleto achado tinha escamas de peixe no estômago, e a garra do polegar, do tamanho de um antebraço, deu nome ao bicho. Aqui ele vive exatamente como os fósseis sugeriam."
+     "text": "Viveu no começo do Cretáceo, onde hoje fica a Inglaterra. O primeiro esqueleto tinha escamas de peixe na barriga, junto dos ossos de um herbívoro jovem. A garra do polegar, do tamanho de um antebraço, deu nome ao bicho."
     },
     {
      "type": "paragraph",
-     "text": "É um pescador solitário. Com fome, desce à água rasa e sem gelo, fica parado olhando e dá o bote. Quando não acha peixe, caça dodôs, galimimos, cabras e ovelhas, e come carne que encontra pelo chão. Gente, só em último caso."
+     "text": "É um pescador solitário. Desce à água rasa, fica parado olhando e dá o bote. Quando falta peixe, pega o que for miúdo na margem e come o que encontrar morto."
     },
     {
      "type": "paragraph",
-     "text": "A garra é um gancho: o primeiro golpe depois do bote fisga a presa e a puxa para perto. Na água, prende qualquer coisa; em terra, só o que for do tamanho dele ou menor."
-    },
-    {
-     "type": "paragraph",
-     "text": "Nada muito bem e não se afoga. Ferido, foge para a água. Vive em rios, praias e pântanos."
+     "text": "A garra é um gancho: o primeiro golpe fisga e puxa. Na água, segura qualquer coisa. Em terra, só o que for do tamanho dele ou menor."
     },
     {
      "type": "note",
-     "text": "Amansei um com peixe cru, que ele prefere a tudo; charque e carne vermelha ou de dodô também funcionam. Montado, mergulha sem me derrubar. Deixado parado perto da água, pesca sozinho e guarda o peixe na bolsa."
+     "text": "Nada muito bem e, ferido, foge para a água. Capture longe da margem. Manso e parado na beira, pesca sozinho e guarda o peixe na bolsa."
     }
    ]
   },
@@ -1147,23 +1139,19 @@
    "blocks": [
     {
      "type": "paragraph",
-     "text": "O maior carnívoro terrestre que já se encontrou: mais comprido que o tiranossauro, com uma vela enorme nas costas. Viveu no meio do Cretáceo, nos rios do norte da África. Vê-lo andando por um pântano congelado é a coisa mais absurda que o portal me mostrou."
+     "text": "Mais comprido que o tiranossauro, com uma vela nas costas e osso denso feito lastro. Viveu nos rios do norte da África, no meio do Cretáceo. Discute-se até hoje se caçava mergulhado ou andando no raso. Aqui faz os dois."
     },
     {
      "type": "paragraph",
-     "text": "Vive sozinho à beira de rios, pântanos e mangues. Curiosamente, prefere presas pequenas, como dodôs e galimimos, além de gado. Os grandes herbívoros e as pessoas, ele só ataca quando não tem alternativa. Ainda assim, não teme ninguém."
+     "text": "Vive de peixe grande, sozinho, num trecho de rio que considera dele. Não vai longe atrás de ninguém: as pernas são curtas, e em terra firme um homem correndo ganha distância. Dentro da água, não ganha."
     },
     {
      "type": "paragraph",
-     "text": "Abre caminho por paredes de madeira com facilidade e derruba troncos só de passar. Ferido, quase nunca foge."
-    },
-    {
-     "type": "paragraph",
-     "text": "Nenhum sedativo o derruba. Mas ele respeita quem carrega a cabeça de outro espinossauro: não ataca, só encara e ruge. Entregar essa cabeça é desafiá-lo para um duelo."
+     "text": "Nenhum sedativo o derruba. Ele respeita quem carrega a cabeça de outro espinossauro: só encara e urra. Entregar essa cabeça é desafiá-lo para um duelo."
     },
     {
      "type": "note",
-     "text": "Vencido o duelo, ele desaba e aceita ser amansado com peixe cru, charque ou carne vermelha."
+     "text": "Antes de atravessar um rio largo, olhe a superfície por um minuto inteiro. A vela aparece primeiro."
     }
    ]
   },
@@ -1196,19 +1184,19 @@
    "blocks": [
     {
      "type": "paragraph",
-     "text": "É pequeno, do tamanho de um cachorro, com mãos longas e garras. Viveu no Jurássico Superior, na América do Norte, no meio do mato rasteiro, enquanto os gigantes passavam por cima. Os olhos enormes sugeriam um caçador noturno, e é o que ele é aqui."
+     "text": "Do tamanho de um cachorro, com mãos longas de garra fina. Viveu no Jurássico Superior, na América do Norte, no mato rasteiro, enquanto os gigantes passavam por cima. Os olhos são enormes, e aqui ele é bicho da noite."
     },
     {
      "type": "paragraph",
-     "text": "De dia dorme escondido; à noite caça coelhos, sapos, galinhas e dodôs. Também come restos de carne pelo chão, sempre longe de predadores maiores. Entre folhas, mato ou neve funda, é quase invisível."
+     "text": "De dia dorme escondido nas samambaias. À noite caça rãs e o que mais couber na mão, sempre longe dos maiores. Morde, solta e muda de lugar."
     },
     {
      "type": "paragraph",
-     "text": "Tem medo de nós: blefa, recua e foge. Muita coisa o caça, então ele vive alerta."
+     "text": "Tem medo de nós. Blefa, recua e foge."
     },
     {
      "type": "note",
-     "text": "Amansei um com carne crua de animais pequenos, como galinha, coelho ou dodô; charque e carne vermelha também servem. É pequeno demais para montar, mas é a melhor sentinela que tenho: avisa quando um predador selvagem se aproxima e de que lado ele vem."
+     "text": "É pequeno demais para montar, mas é a melhor sentinela que tenho: avisa quando um predador se aproxima e de que lado ele vem."
     }
    ]
   },
@@ -1221,23 +1209,19 @@
    "blocks": [
     {
      "type": "paragraph",
-     "text": "O maior animal voador que já existiu: asas de dez, onze metros de ponta a ponta. De pé, fica da altura de uma girafa. Viveu no fim do Cretáceo, no que hoje é o Texas, e os fósseis sugeriam que caçava andando pelo chão, como uma cegonha gigante. Aqui, confirmei."
+     "text": "Dez, onze metros de asa e a altura de uma girafa. Viveu no fim do Cretáceo, no que hoje é o Texas, a centenas de quilômetros do mar. Os ossos sugeriam que caçava a pé, como uma cegonha, e é isso mesmo."
     },
     {
      "type": "paragraph",
-     "text": "Parece se alimentar sobretudo de peixes. Pousa na margem de águas sem gelo e pesca. Em terra, caminha atrás de coelhos, sapos, galinhas e dodôs, e engole inteiro o que cabe no bico. O que não cabe leva só uma bicada. Raptores pequenos também entram na dieta."
+     "text": "Anda de quatro pelo campo aberto, sem pressa, e engole inteiro o que cabe no bico. Também pesca na margem. Aparece em grupos soltos, sempre de dia; à noite dorme pesado."
     },
     {
      "type": "paragraph",
-     "text": "Vive em grupos de dois a quatro, que se defendem juntos. É ativo de dia: ao entardecer pousa, e à noite dorme pesado. Não nos teme nem nos ataca sem motivo. Para decolar, salta do chão, e precisa de céu aberto acima; nos dias de sol, sobe nas correntes de ar quente sem bater as asas."
-    },
-    {
-     "type": "paragraph",
-     "text": "Prefere planícies, savanas e beiras de rio, longe de onde chegamos. Só o tiranossauro ousa caçá-lo."
+     "text": "Para decolar, empurra o chão com os quatro membros e precisa de céu aberto. Nos dias de sol sobe nas correntes quentes sem bater as asas."
     },
     {
      "type": "note",
-     "text": "Consegui acalmar um com dardos sedativos e, enquanto dormia, deixei peixe cru na bolsa dele. Charque e carne de galinha ou coelho também servem; peixe cozido ele mal aceita. Montado, aguenta voos longos e carrega muito peso. Parado perto da água, pesca sozinho e guarda o peixe."
+     "text": "Não nos ataca sem motivo. Montado, aguenta viagens longas com muito peso. Parado perto da água, pesca sozinho."
     }
    ]
   },
@@ -1278,23 +1262,23 @@
    "blocks": [
     {
      "type": "paragraph",
-     "text": "O rei do fim do Cretáceo, sessenta e seis milhões de anos atrás, na América do Norte. Tinha a mordida mais forte de qualquer animal terrestre conhecido. Há ossos de tricerátopo com as marcas dos dentes dele, e aqui o tricerátopo continua sendo a presa favorita."
+     "text": "Fim do Cretáceo, sessenta e seis milhões de anos atrás. Entre os dinossauros que já tiveram o olfato comparado, o dele é o melhor. Enxerga para a frente, como ave de rapina, e a mordida esmaga osso. Existe cauda de herbívoro com a marca dos dentes dele e o osso cicatrizado: caçava bicho vivo. E comia carniça, quando era de graça."
     },
     {
      "type": "paragraph",
-     "text": "Caça sozinho e percorre distâncias enormes. Ignora a manada que se defende unida e pega quem fica para trás. Além do tricerátopo, caça brontossauros, estegossauros, mamutes, elasmotérios e até o quetzalcoatlus. Gente, quando tem fome."
+     "text": "Não é uma máquina de correr, mas corre mais que nós. O que o segura é o peso: não gira no lugar e cansa em menos de meio minuto. Passar por trás dele salva; correr em linha reta, não."
     },
     {
      "type": "paragraph",
-     "text": "Derruba paredes de madeira e troncos de árvore só de passar. Um deles tomou para si as terras a pouca distância de onde chegamos; quando ele cai, outro acaba ocupando o lugar."
+     "text": "Colete ajuda menos do que devia: a mordida atravessa. Escudo, uma vez só."
     },
     {
      "type": "paragraph",
-     "text": "Nenhum sedativo o derruba. Mas quem carrega a cabeça de outro tiranossauro é respeitado: ele não ataca, só encara e ruge. Entregar essa cabeça é desafiá-lo."
+     "text": "Nenhum sedativo o derruba. Quem carrega a cabeça de outro tiranossauro é respeitado. Entregar essa cabeça é desafiá-lo para um duelo."
     },
     {
      "type": "note",
-     "text": "Vencido o duelo, ele desaba e aceita ser amansado com carne vermelha crua ou charque. Montado, abre caminho até pela pedra."
+     "text": "Alimentado, ele avisa. Se está encarando em silêncio e com a cabeça baixa, não está avisando."
     }
    ]
   },
@@ -1308,43 +1292,44 @@
    "blocks": [
     {
      "type": "paragraph",
-     "text": "O maior dos raptores, com seis ou sete metros de comprimento. Viveu no começo do Cretáceo, no que hoje é Utah. Encontraram vários deles presos juntos na mesma armadilha de areia, o que já sugeria caça em grupo. Aqui, é certeza."
+     "text": "O maior dos raptores, do começo do Cretáceo, no que hoje é Utah. Um bloco de areia movediça guardou um adulto e vários jovens juntos. Que caçassem em conjunto é outra história, mas andavam perto uns dos outros."
     },
     {
      "type": "paragraph",
-     "text": "Caça em bandos de dois ou três. Juntos, esses raptores ficam muito mais rápidos e fortes do que separados. No bote, salta sobre a presa de longe. Prefere galimimos e, infelizmente para nós, escolhe gente antes de gado."
+     "text": "É pesado e troncudo, bicho de emboscada: corre menos que o velociraptor, e compensa com o salto. Prende a presa embaixo do corpo com a garra e deixa o peso fazer o resto."
     },
     {
      "type": "paragraph",
-     "text": "Vive em taigas, florestas e terras áridas."
+     "text": "Aqui aparecem de dois a quatro, muitas vezes com jovens no meio. Dois investem, os outros rodeiam."
     },
     {
      "type": "note",
-     "text": "Copas fechadas o atrapalham: ele não atravessa folhagem, e uma mata densa pode despistá-lo. Amansei um com carne vermelha crua ou charque. Montado, salta muito bem."
+     "text": "Ouça as folhas atrás de você, não as da frente. Montado, salta muito bem."
     }
    ]
   },
   "iceagesurvival:velociraptor": {
    "name": "Velociraptor",
    "badges": [
-    "Carnívoro"
+    "Carnívoro",
+    "Agressivo"
    ],
    "blocks": [
     {
      "type": "paragraph",
-     "text": "Muito menor do que os filmes fizeram crer: do tamanho de um peru, coberto de penas. Viveu no fim do Cretáceo, no deserto de Gobi. Um dos fósseis mais famosos do mundo mostra um velociraptor morto agarrado a um protocerátopo."
+     "text": "O dos livros pesava uns vinte quilos, tinha penas e vivia nas dunas do deserto de Gobi. O daqui é maior e não tem pena nenhuma. Alguém mexeu nele, ou o portal não o buscou onde a gente pensa."
     },
     {
      "type": "paragraph",
-     "text": "Anda sozinho ou em par, e com o parceiro fica mais ousado. Caça coelhos, dodôs, galinhas, sapos e raposas. Não nos considera comida."
+     "text": "O resto confere. Os olhos são de caçador noturno: de dia dormem juntos no mato fechado, e à noite saem. Com fome, saem a qualquer hora. Não formam matilha de lobo. É mais uma turba: cada um ataca por si, morde, pula para trás e deixa a vez para o próximo."
     },
     {
      "type": "paragraph",
-     "text": "Tem medo de nós: blefa, recua e foge se nos aproximamos. Vive em desertos, terras áridas e savanas, e é presa de muitos caçadores maiores."
+     "text": "Correm quase o dobro de um homem. Não adianta correr; adianta ter uma parede nas costas."
     },
     {
      "type": "note",
-     "text": "Amansei um com carne crua de animais pequenos, como galinha, coelho ou dodô; charque e carne vermelha também servem. É pequeno demais para montar."
+     "text": "Dormindo, acordam com passo. Agachado, dá para passar ao lado de um bando inteiro. Já passei. Não recomendo."
     }
    ]
   },
@@ -1357,23 +1342,19 @@
    "blocks": [
     {
      "type": "paragraph",
-     "text": "Um tanque vivo do fim do Cretáceo, na América do Norte: placas de osso no corpo inteiro, até nas pálpebras, e uma clava maciça na ponta da cauda. Há fósseis de parentes dele com os flancos quebrados e cicatrizados, marcas de duelos em que os machos trocavam clavadas."
+     "text": "Um tanque vivo do fim do Cretáceo: placas de osso no corpo inteiro e uma clava maciça na ponta da cauda. As contas dizem que as clavas grandes quebravam osso. Parentes dele têm os flancos quebrados e cicatrizados, sinal de que também usavam a clava entre si."
     },
     {
      "type": "paragraph",
-     "text": "Vive sozinho nas planícies e taigas, pastando rente ao chão. Não foge e não investe. Diante de qualquer ameaça, até de um tiranossauro, ele para e vira a cauda para o adversário."
+     "text": "Vive sozinho e anda devagar, rente ao chão. Não foge e não investe. Diante de qualquer ameaça, até de um tiranossauro, para e vira a cauda."
     },
     {
      "type": "paragraph",
-     "text": "Quem entra no arco atrás dele leva a clavada, mesmo que ele não o tenha visto chegar. O golpe quebra a perna: a vítima fica lenta e sem conseguir pular por um tempo. Pela frente, porém, ele não consegue golpear. Desconfia de nós; andar agachado ajuda."
-    },
-    {
-     "type": "paragraph",
-     "text": "Deixa esterco por onde passa. Esse esterco aduba a terra como farinha de osso."
+     "text": "Quem entra no arco atrás dele leva a clavada, mesmo sem ter sido visto. O golpe quebra a perna. Pela frente, não tem com que bater."
     },
     {
      "type": "note",
-     "text": "Amansei um com fardo de feno, que ele prefere; frutas silvestres, trigo e samambaia também servem. Com sela, a mordida dele quebra pedra e arranca carvão, ferro, cobre e lápis como uma picareta. Carrega uma bolsa razoável."
+     "text": "Passe pela frente, devagar. Com sela, a mordida dele quebra pedra e arranca minério como uma picareta. O esterco aduba a terra."
     }
    ]
   },
@@ -1386,19 +1367,19 @@
    "blocks": [
     {
      "type": "paragraph",
-     "text": "Um dos maiores animais que já andaram sobre a terra: mais de vinte metros de pescoço e cauda, do Jurássico Superior da América do Norte. O chão treme quando a manada passa."
+     "text": "Mais de vinte metros de pescoço e cauda, do Jurássico Superior da América do Norte. O chão treme quando a manada passa."
     },
     {
      "type": "paragraph",
-     "text": "Anda em manadas de dois a quatro, que migram e se defendem juntas. É pacífico, mas desconfia de nós, e as investidas dele são quase sempre blefe. Quase sempre. Alossauros e tiranossauros o caçam, sempre escolhendo o que se afasta do grupo."
+     "text": "As pegadas mostram manadas andando no passo de um homem. Outros jazigos têm só jovens, e é assim que os vejo aqui: adultos de um lado, bandos de novos do outro, cada um por si desde cedo. Um adulto quase não tem inimigo. Os novos têm todos."
     },
     {
      "type": "paragraph",
-     "text": "Derruba paredes de madeira e troncos de árvore sem perceber. Vive em planícies, savanas e prados. Quando morre na natureza, a carcaça alimenta predadores por muito tempo."
+     "text": "É pacífico e avisa antes de perder a paciência. A cauda varre tudo em volta."
     },
     {
      "type": "note",
-     "text": "Amansá-lo exige muita comida: de preferência fardos de feno, mas trigo ou folhas também servem. Montado, é lento, mas carrega um peso absurdo, e a mordida dele colhe troncos e folhagem."
+     "text": "Não acampe na rota deles. Montado, é lento, mas carrega um peso absurdo e colhe troncos com a mordida."
     }
    ]
   },
@@ -1430,19 +1411,19 @@
    "blocks": [
     {
      "type": "paragraph",
-     "text": "Tem placas nas costas e quatro espinhos na cauda. Viveu no Jurássico Superior, na América do Norte. Um fóssil de alossauro tem uma vértebra perfurada por um desses espinhos; aqui os dois continuam se enfrentando, e o estegossauro continua sendo o prato favorito do alossauro."
+     "text": "Placas nas costas e quatro espinhos na cauda, cada um do comprimento de um braço. Viveu no Jurássico Superior, na América do Norte, no mesmo lugar que o alossauro. Uma vértebra de alossauro guarda o buraco de um desses espinhos."
     },
     {
      "type": "paragraph",
-     "text": "Vive em manadas de dois a quatro, que migram e se defendem juntas. Desconfia de nós e investe quando nos aproximamos demais. Derruba paredes de madeira e troncos de árvore só de passar."
+     "text": "As pernas da frente são curtas, e ele não corre de ninguém. Nem tenta. Vira a traseira para o caçador e balança a cauda até ele desistir. O espinho entra fundo, e a ferida sangra por muito tempo."
     },
     {
      "type": "paragraph",
-     "text": "Vive em savanas, planícies e florestas."
+     "text": "Anda sozinho ou em grupo pequeno, com os novos no meio."
     },
     {
      "type": "note",
-     "text": "Amansei um com fardo de feno; trigo e folhas também servem. As placas nas costas impedem que alguém o monte, mas ele carrega uma bolsa grande e me segue como animal de carga."
+     "text": "O lado seguro é o da cabeça, por estranho que pareça. As placas não deixam ninguém montar, mas ele leva uma bolsa grande."
     }
    ]
   },
@@ -1455,19 +1436,15 @@
    "blocks": [
     {
      "type": "paragraph",
-     "text": "Parece um avestruz com cauda, e corre como um. Viveu no fim do Cretáceo, na Mongólia. Come de tudo um pouco: plantas, sementes e pequenos animais."
+     "text": "Parece um avestruz com cauda, e corre como um: as contas passam de quarenta quilômetros por hora, e algumas chegam a cinquenta e tantos. Viveu no fim do Cretáceo, na Mongólia. Bico sem dente, dieta incerta; aqui, come planta, semente e o que mexer pouco."
     },
     {
      "type": "paragraph",
-     "text": "Anda em manadas de três a cinco e está sempre nervoso. Nunca investe; ao menor sinal de perigo, ou ao primeiro arranhão, dispara. Desconfia de nós. É a presa preferida do alossauro e do utahraptor, e quase todo caçador o persegue."
-    },
-    {
-     "type": "paragraph",
-     "text": "Vive em planícies, savanas e até em desertos."
+     "text": "Vive no campo aberto, em bandos com adultos e jovens. A defesa é ver primeiro: um levanta a cabeça, todos levantam, e no segundo seguinte não há mais ninguém. Nunca investe."
     },
     {
      "type": "note",
-     "text": "Amansei um com frutas silvestres; trigo, raízes, sementes e até carne de animais pequenos também servem. É uma das montarias mais rápidas que encontrei e salta bem."
+     "text": "Se o bando dispara na sua direção, você não é o problema dele. É o que vem atrás. Manso, é a montaria mais rápida que existe por aqui."
     }
    ]
   },
@@ -1480,23 +1457,19 @@
    "blocks": [
     {
      "type": "paragraph",
-     "text": "Viveu no meio do Cretáceo, na Patagônia. É quase tão grande quanto o tiranossauro, mas mais comprido e mais leve, com dentes finos e serrilhados como lâminas. Não esmagava ossos; cortava e deixava a presa sangrar. Caçava os maiores herbívoros que já existiram."
+     "text": "Meio do Cretáceo, na Patagônia. Quase do tamanho do tiranossauro, mais comprido, mais leve, com dente fino e serrilhado. Não esmaga osso: corta. Cada mordida abre uma ferida que sangra, e as feridas somam."
     },
     {
      "type": "paragraph",
-     "text": "Caça sozinho em um território amplo e prefere os gigantes de pescoço comprido e o tricerátopo. Tem a presa na mira antes que ela o perceba, e espera a ferida fazer o trabalho. Gente, quando tem fome."
+     "text": "Um parente próximo apareceu num jazigo com sete ou mais da mesma espécie, de idades diferentes, e nenhum outro bicho. Aqui já vi dois juntos, um deles jovem. O velho caçava. O novo olhava."
     },
     {
      "type": "paragraph",
-     "text": "As mordidas abrem feridas que sangram e se acumulam: cada novo golpe agrava o sangramento. Quem sobrevive ao primeiro precisa fugir, ou não chega longe."
-    },
-    {
-     "type": "paragraph",
-     "text": "Derruba paredes de madeira só de passar."
+     "text": "Prefere presa enorme e tem paciência."
     },
     {
      "type": "note",
-     "text": "Pode ser amansado como qualquer caçador: primeiro é preciso fazê-lo dormir, depois alimentá-lo com carne crua. Os dentes que deixa, quando cai, têm o fio de uma serra."
+     "text": "Se ele mordeu e se afastou, não terminou. Está esperando. Estanque o sangue antes de fazer qualquer outra coisa."
     }
    ]
   },
@@ -1509,15 +1482,15 @@
    "blocks": [
     {
      "type": "paragraph",
-     "text": "Um pterossauro de crista longa e bico sem dentes, do Cretáceo Superior, que sobrevoava um mar raso que cortava a América do Norte ao meio. Comia peixes, e continua comendo."
+     "text": "Crista longa, bico sem dente, seis metros de asa. No Cretáceo Superior sobrevoava o mar raso que cortava a América do Norte ao meio. Acharam um com o peixe ainda na garganta."
     },
     {
      "type": "paragraph",
-     "text": "Voa em bandos de dois a quatro, por toda parte. Com fome, pesca em águas sem gelo. Não caça outros animais, e nenhuma manada se preocupa com ele."
+     "text": "Vive em colônias barulhentas na costa. De dia sai para pescar; ao entardecer, volta. No chão é desajeitado e sabe disso."
     },
     {
      "type": "note",
-     "text": "Amansei um com peixe cru; charque, carne de animais pequenos e peixe cozido também servem. É uma montaria voadora ágil, mas cansa depressa: é bom para trajetos curtos, não para viagens longas. Parado perto da água, pesca sozinho e guarda o peixe."
+     "text": "Onde há pteranodontes há mar por perto, e quando a colônia inteira levanta de uma vez, há outra coisa também. Montado, é ágil, mas cansa logo."
     }
    ]
   },
@@ -1530,19 +1503,15 @@
    "blocks": [
     {
      "type": "paragraph",
-     "text": "Tem três chifres e um escudo de osso. Viveu no fim do Cretáceo, na América do Norte. Há ossos dele com marcas de dentes de tiranossauro, e alguns com marcas cicatrizadas: ele sobrevivia aos ataques."
+     "text": "Três chifres e um escudo de osso, fim do Cretáceo, América do Norte. Muitos escudos têm furos cicatrizados, e a medida bate com o chifre de outro tricerátopo: brigavam entre si, de frente, como carneiros de seis toneladas."
     },
     {
      "type": "paragraph",
-     "text": "Anda em manadas de dois a quatro, que migram e se defendem juntas. É o herbívoro mais corajoso daqui: investe de longe e raramente recua. Desconfia de nós. O tiranossauro o caça mais do que qualquer outra presa."
-    },
-    {
-     "type": "paragraph",
-     "text": "Derruba paredes de madeira e troncos de árvore só de passar. Vive em planícies, florestas e prados."
+     "text": "Os adultos andam sozinhos ou em casal. Os jovens, sem força para encarar um tiranossauro, andam em turma. Não fugir é o costume dele: gira para manter os chifres na sua direção e, se você insiste, investe."
     },
     {
      "type": "note",
-     "text": "Amansei um com fardo de feno; frutas silvestres, trigo e folhas também servem. Com um tricerátopo manso ao lado, poucos predadores se arriscam. Quando vou montado, ele colhe troncos e folhagem com a mordida."
+     "text": "Ele abaixa a cabeça antes de vir. Saia para o lado, nunca para trás. Manso, segura uma linha inteira sozinho."
     }
    ]
   },

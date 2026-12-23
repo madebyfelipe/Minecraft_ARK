@@ -1,17 +1,20 @@
 package dev.madebyfelipe.iceagesurvival.entity.ai;
 
 import dev.madebyfelipe.iceagesurvival.core.ecology.Camouflage;
+import dev.madebyfelipe.iceagesurvival.core.ecology.Hearing;
 import dev.madebyfelipe.iceagesurvival.entity.PrehistoricCreature;
 import java.util.EnumSet;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * Fora do horário de atividade ({@code behavior.habits.activity}), a criatura selvagem procura um esconderijo por
- * perto (folhas, mato, neve alta — {@link Camouflage}) e dorme ali até a hora dela. Deitada, só acorda ferida: a
- * cautela, o território e a caça não notam nada enquanto ela dorme (pedido do Felipe, 2026-10-03).
+ * perto (folhas, mato — {@link Camouflage}) e dorme ali até a hora dela. Dormindo não caça nem encara ninguém, mas
+ * acorda com um golpe, com a fome ou com o barulho de quem anda por perto sem se agachar.
  */
 public class RestGoal extends Goal {
     /** Raio em que procura o esconderijo. */
@@ -22,11 +25,18 @@ public class RestGoal extends Goal {
     /** Ferida há menos que isto, não dorme. */
     private static final int HURT_GRACE_TICKS = 200;
 
+    /** Dormindo, de quanto em quanto tempo escuta. */
+    private static final int LISTEN_TICKS = 10;
+
     private final PrehistoricCreature creature;
     private final double speed;
     @Nullable
     private BlockPos hideout;
     private int walkTicks;
+    @Nullable
+    private Player heard;
+    @Nullable
+    private Vec3 heardAt;
     /**
      * Espera até a próxima conferência. Contador, não {@code tickCount % n}: o vanilla só avalia objetivos novos em
      * ticks alternados (pela paridade de tick + id), e um módulo par nunca bateria para metade dos indivíduos.
@@ -71,9 +81,31 @@ public class RestGoal extends Goal {
         }
     }
 
+    /** O passo de alguém por perto a acorda; agachado, dá para passar ao lado ({@link Hearing}). */
+    private boolean hearsSomeone() {
+        Player player = creature.level().getNearestPlayer(creature.getX(), creature.getY(), creature.getZ(),
+                Hearing.RUNNING + creature.getBbWidth(), true);
+        // O servidor não guarda a velocidade do jogador: mede quanto ele andou desde a última escuta.
+        Vec3 before = player == heard ? heardAt : null;
+        heard = player;
+        heardAt = player == null ? null : player.position();
+        if (player == null || before == null) {
+            return false;
+        }
+        double speed = heardAt.subtract(before).horizontalDistance() * 20.0 / LISTEN_TICKS;
+        return player.distanceTo(creature) - creature.getBbWidth() / 2.0
+                < Hearing.radius(speed, player.isShiftKeyDown());
+    }
+
     @Override
     public void tick() {
         if (creature.isResting()) {
+            if (--checkCooldown <= 0) {
+                checkCooldown = LISTEN_TICKS;
+                if (hearsSomeone()) {
+                    creature.wake();
+                }
+            }
             return;
         }
         walkTicks++;
@@ -81,6 +113,11 @@ public class RestGoal extends Goal {
                 || creature.blockPosition().closerThan(hideout, 1.5)) {
             lieDown();
         }
+    }
+
+    @Override
+    public boolean requiresUpdateEveryTick() {
+        return true;
     }
 
     private void lieDown() {

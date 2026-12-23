@@ -83,6 +83,7 @@ public class IceAgeSurvival {
         MinecraftForge.EVENT_BUS.addListener(StarterApexKeeper::onDeath);
         MinecraftForge.EVENT_BUS.addListener(dev.madebyfelipe.iceagesurvival.entity.SwallowStrike::onAttack);
         MinecraftForge.EVENT_BUS.addListener(dev.madebyfelipe.iceagesurvival.entity.TailClubStrike::onHurt);
+        MinecraftForge.EVENT_BUS.addListener(dev.madebyfelipe.iceagesurvival.entity.HuntHits::onHurt);
         MinecraftForge.EVENT_BUS.addListener(dev.madebyfelipe.iceagesurvival.effect.BrokenLegEffect::onJump);
         MinecraftForge.EVENT_BUS.addListener(DebugCommands::register);
 

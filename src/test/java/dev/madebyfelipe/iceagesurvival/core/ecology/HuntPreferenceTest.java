@@ -11,45 +11,54 @@ import org.junit.jupiter.api.Test;
 class HuntPreferenceTest {
     private static final double RADIUS = 64.0;
 
-    /** Porte de uma criatura diante de um Alossauro (1,8 × 3,4). */
-    private static double vsAllosaurus(double width, double height) {
-        return ThreatResponse.sizeRatio(1.8, 3.4, width, height);
+    /** Porte de uma criatura diante de um Alossauro. */
+    private static double vsAllosaurus(String other) {
+        return Masses.ratio("allosaurus", other);
     }
 
     @Test
     void theFavouriteBeatsTheEasiest() {
         // O Compsognathus está mais perto e é mais fácil, mas o Galimimo é a presa preferida do Alossauro.
-        Prey compy = new Prey(8, vsAllosaurus(0.7, 0.9), false, 1.0, true, 0, 1);
-        Prey gallimimus = new Prey(30, vsAllosaurus(1.2, 2.3), false, 1.0, true, 3, 1);
+        Prey compy = new Prey(8, vsAllosaurus("compsognathus"), false, 1.0, true, 0, 1);
+        Prey gallimimus = new Prey(30, vsAllosaurus("gallimimus"), false, 1.0, true, 3, 1);
         assertEquals(1, HuntChoice.choose(List.of(compy, gallimimus), RADIUS, 2, Hunger.Drive.HUNTING));
     }
 
     @Test
     void theLastResortIsTakenWhenNothingElseIsNear() {
-        Prey compy = new Prey(8, vsAllosaurus(0.7, 0.9), false, 1.0, true, 0, 1);
+        Prey compy = new Prey(8, vsAllosaurus("compsognathus"), false, 1.0, true, 0, 1);
         assertEquals(0, HuntChoice.choose(List.of(compy), RADIUS, 2, Hunger.Drive.HUNTING));
     }
 
     @Test
     void aDefendedHerdIsTooMuchForThePack() {
-        double bronto = vsAllosaurus(4.0, 8.0);
+        double bronto = vsAllosaurus("brontosaurus");
         Prey inHerd = new Prey(20, bronto, false, 1.0, false, 2, 3);
         assertTrue(HuntChoice.score(inHerd, RADIUS, 3) < 0, "a manada de brontos não é presa do bando");
-        Prey triceratopsPair = new Prey(20, vsAllosaurus(3.0, 4.65), false, 1.0, false, 1, 2);
+        Prey triceratopsPair = new Prey(20, vsAllosaurus("triceratops"), false, 1.0, false, 1, 2);
         assertTrue(HuntChoice.score(triceratopsPair, RADIUS, 3) < 0, "nem dois tricerátopos juntos");
     }
 
     @Test
-    void theStragglerStaysOnTheMenu() {
-        // Um tricerátopo desgarrado ainda cabe no bando de três; a manada inteira, não.
-        Prey straggler = new Prey(20, vsAllosaurus(3.0, 4.65), false, 1.0, true, 1, 1);
-        assertTrue(HuntChoice.score(straggler, RADIUS, 3) > 0);
+    void aLoneStegosaurusIsOnTheMenuButTwoAreNot() {
+        // A vértebra furada: um Alossauro enfrenta um Estegossauro sozinho; dois juntos, não.
+        Prey alone = new Prey(20, vsAllosaurus("stegosaurus"), false, 1.0, true, 3, 1);
+        assertTrue(HuntChoice.score(alone, RADIUS, 1) > 0);
+        Prey together = new Prey(20, vsAllosaurus("stegosaurus"), false, 1.0, false, 3, 2);
+        assertTrue(HuntChoice.score(together, RADIUS, 1) < 0);
+    }
+
+    @Test
+    void theTyrannosaurusTakesALoneTriceratops() {
+        double triceratops = Masses.ratio("tyrannosaurus", "triceratops");
+        assertTrue(HuntChoice.score(new Prey(20, triceratops, false, 1.0, true, 3, 1), RADIUS, 1) > 0);
+        assertTrue(HuntChoice.score(new Prey(20, triceratops, false, 1.0, false, 3, 2), RADIUS, 1) < 0);
     }
 
     @Test
     void aLoneHunterShadowsAHerdItWouldNotAttack() {
         // Sozinho, o Alossauro não ataca o Galimimo no meio da manada, mas o acompanha esperando que se desgarre.
-        Prey inHerd = new Prey(30, vsAllosaurus(1.2, 2.3), false, 1.0, false, 3, 3);
+        Prey inHerd = new Prey(30, vsAllosaurus("gallimimus"), false, 1.0, false, 3, 3);
         assertEquals(-1, HuntChoice.choose(List.of(inHerd), RADIUS, 1, Hunger.Drive.HUNTING));
         assertEquals(0, HuntChoice.chooseToStalk(List.of(inHerd), RADIUS, 1));
     }
@@ -57,19 +66,19 @@ class HuntPreferenceTest {
     @Test
     void nothingIsShadowedThatWouldBeTooMuchEvenAlone() {
         // Um Brontossauro, nem desgarrado, é presa do Alossauro sozinho: não vale acompanhar a manada.
-        Prey bronto = new Prey(30, vsAllosaurus(4.0, 8.0), false, 1.0, false, 2, 3);
+        Prey bronto = new Prey(30, vsAllosaurus("brontosaurus"), false, 1.0, false, 2, 3);
         assertEquals(-1, HuntChoice.chooseToStalk(List.of(bronto), RADIUS, 1));
     }
 
     @Test
     void aStragglerIsHuntedNotShadowed() {
-        Prey straggler = new Prey(30, vsAllosaurus(1.2, 2.3), false, 1.0, true, 3, 1);
+        Prey straggler = new Prey(30, vsAllosaurus("gallimimus"), false, 1.0, true, 3, 1);
         assertEquals(-1, HuntChoice.chooseToStalk(List.of(straggler), RADIUS, 1));
     }
 
     @Test
     void aPlayerWithAlliesIsDefendedLikeAHerd() {
-        double player = vsAllosaurus(0.6, 1.8);
+        double player = vsAllosaurus("player");
         Prey alone = new Prey(10, player, false, 1.0, true, 1, 1);
         Prey withFriends = new Prey(10, player, false, 1.0, false, 1, 6);
         assertTrue(HuntChoice.score(alone, RADIUS, 1) > 0, "sozinho, é presa");

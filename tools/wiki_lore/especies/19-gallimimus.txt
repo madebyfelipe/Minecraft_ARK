@@ -2,10 +2,8 @@ id: gallimimus
 nome: Galimimo
 selos: Herbívoro, Montável
 
-Parece um avestruz com cauda, e corre como um. Viveu no fim do Cretáceo, na Mongólia. Come de tudo um pouco: plantas, sementes e pequenos animais.
+Parece um avestruz com cauda, e corre como um: as contas passam de quarenta quilômetros por hora, e algumas chegam a cinquenta e tantos. Viveu no fim do Cretáceo, na Mongólia. Bico sem dente, dieta incerta; aqui, come planta, semente e o que mexer pouco.
 
-Anda em manadas de três a cinco e está sempre nervoso. Nunca investe; ao menor sinal de perigo, ou ao primeiro arranhão, dispara. Desconfia de nós. É a presa preferida do alossauro e do utahraptor, e quase todo caçador o persegue.
+Vive no campo aberto, em bandos com adultos e jovens. A defesa é ver primeiro: um levanta a cabeça, todos levantam, e no segundo seguinte não há mais ninguém. Nunca investe.
 
-Vive em planícies, savanas e até em desertos.
-
-> Amansei um com frutas silvestres; trigo, raízes, sementes e até carne de animais pequenos também servem. É uma das montarias mais rápidas que encontrei e salta bem.
+> Se o bando dispara na sua direção, você não é o problema dele. É o que vem atrás. Manso, é a montaria mais rápida que existe por aqui.

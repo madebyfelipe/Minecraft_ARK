@@ -1,7 +1,10 @@
 {
   "replace": false,
   "values": [
-    "#iceagesurvival:large_prey",
-    "iceagesurvival:baryonyx"
+    "#iceagesurvival:fish",
+    "iceagesurvival:baryonyx",
+    "iceagesurvival:ornitholestes",
+    "iceagesurvival:compsognathus",
+    "iceagesurvival:gallimimus"
   ]
 }

@@ -71,16 +71,15 @@ public class HuntTests {
      * juntos (a manada de brontos, tricerátopos, é grande demais para ele).
      */
     @GameTest(template = ARENA, batch = "hunt_allosaurus_herd", timeoutTicks = 60)
-    public static void allosaurusPackLeavesADefendedHerdAlone(GameTestHelper helper) {
+    public static void allosaurusLeavesADefendedHerdAlone(GameTestHelper helper) {
         clearStrays(helper);
-        List<LandCreature> pack = List.of(hungry(helper, ModEntities.ALLOSAURUS.get(), 4, 3),
-                hungry(helper, ModEntities.ALLOSAURUS.get(), 7, 3), hungry(helper, ModEntities.ALLOSAURUS.get(), 10, 3));
+        LandCreature hunter = hungry(helper, ModEntities.ALLOSAURUS.get(), 7, 3);
         LandCreature first = helper.spawnWithNoFreeWill(ModEntities.TRICERATOPS.get(), 9, 0, 17);
         helper.spawnWithNoFreeWill(ModEntities.TRICERATOPS.get(), 12, 0, 17);
         helper.runAfterDelay(2, () -> {
             helper.assertTrue(!first.isIsolated() && first.fightingGroup() >= 2, "a manada deveria estar junta");
-            helper.assertTrue(!HuntGoal.wouldHunt(pack.get(0), first, pack.get(0).behavior().orElseThrow().prey().orElseThrow()),
-                    "o bando de Alossauros não deveria encarar a manada de tricerátopos");
+            helper.assertTrue(!HuntGoal.wouldHunt(hunter, first, hunter.behavior().orElseThrow().prey().orElseThrow()),
+                    "o Alossauro não deveria encarar a manada de tricerátopos");
             helper.succeed();
         });
     }

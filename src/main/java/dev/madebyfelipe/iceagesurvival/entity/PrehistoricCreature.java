@@ -13,12 +13,14 @@ import dev.madebyfelipe.iceagesurvival.genetics.GenomeNbt;
 import dev.madebyfelipe.iceagesurvival.item.CreatureEggItem;
 import dev.madebyfelipe.iceagesurvival.species.BreedingProfile;
 import dev.madebyfelipe.iceagesurvival.core.ecology.TargetPriority;
+import dev.madebyfelipe.iceagesurvival.entity.ai.BodyMoveControl;
 import dev.madebyfelipe.iceagesurvival.entity.ai.HuntGoal;
 import dev.madebyfelipe.iceagesurvival.core.spawn.DangerZones;
 import dev.madebyfelipe.iceagesurvival.core.spawn.SpeciesSpacing;
 import dev.madebyfelipe.iceagesurvival.world.CreatureLocator;
 import dev.madebyfelipe.iceagesurvival.world.GroupSpacing;
 import dev.madebyfelipe.iceagesurvival.core.stats.BonusPoints;
+import dev.madebyfelipe.iceagesurvival.core.motion.Gait;
 import dev.madebyfelipe.iceagesurvival.core.stats.Stat;
 import dev.madebyfelipe.iceagesurvival.core.stats.StatPoints;
 import dev.madebyfelipe.iceagesurvival.core.stats.StatProfile;
@@ -46,12 +48,14 @@ import dev.madebyfelipe.iceagesurvival.core.ecology.Activity;
 import dev.madebyfelipe.iceagesurvival.core.ecology.Camouflage;
 import dev.madebyfelipe.iceagesurvival.core.ecology.Carcass;
 import dev.madebyfelipe.iceagesurvival.core.ecology.Carrion;
+import dev.madebyfelipe.iceagesurvival.core.ecology.Hearing;
 import dev.madebyfelipe.iceagesurvival.core.ecology.Hunger;
 import dev.madebyfelipe.iceagesurvival.core.ecology.Sentinel;
 import dev.madebyfelipe.iceagesurvival.core.ecology.Perception;
 import dev.madebyfelipe.iceagesurvival.core.ecology.HuntSpecials;
 import dev.madebyfelipe.iceagesurvival.core.ecology.Stress;
 import dev.madebyfelipe.iceagesurvival.core.ecology.ThreatResponse;
+import dev.madebyfelipe.iceagesurvival.core.ecology.VanillaMass;
 import dev.madebyfelipe.iceagesurvival.species.EcologyProfile;
 import dev.madebyfelipe.iceagesurvival.core.mount.MountedReach;
 import dev.madebyfelipe.iceagesurvival.defense.DefenseBlock;
@@ -348,6 +352,9 @@ public abstract class PrehistoricCreature extends TamableAnimal {
     @Nullable
     private UUID tamerUUID;
     private boolean breaksLeaves;
+    /** Acordada pelo barulho, até quando fica acordada; e até quando recua depois do golpe (game time). */
+    private long awakeUntil;
+    private long backOffUntil;
     /** Espreitando o alvo em vez de persegui-lo (só no servidor). */
     private boolean stalking;
     /** Até quando a presa sabe que esta criatura a espreita (viu, ou o bando deu o bote). */
@@ -483,6 +490,7 @@ public abstract class PrehistoricCreature extends TamableAnimal {
                         && player.distanceToSqr(PrehistoricCreature.this) <= INVENTORY_REACH * INVENTORY_REACH;
             }
         };
+        moveControl = new BodyMoveControl(this);
     }
 
     /**
@@ -608,18 +616,36 @@ public abstract class PrehistoricCreature extends TamableAnimal {
         }
         super.finalizeSpawn(level, difficulty, reason, pack, dataTag);
         if (natural && !isBaby()) {
+            boolean first = !(spawnData instanceof Pack);
             species().flatMap(Species::spawn).flatMap(SpawnProfile::family)
-                    .ifPresent(family -> spawnFamily(level, difficulty, family));
+                    .ifPresent(family -> spawnFamily(level, difficulty, family, first));
         }
         return pack != null ? pack : spawnData;
     }
 
     /**
      * Espécie solitária às vezes nasce em família: com {@code calf_chance}, um filhote junto; com
-     * filhote, {@code mate_chance} de o outro adulto também estar. Os parentes são selvagens.
+     * filhote, {@code mate_chance} de o outro adulto também estar. Os parentes são selvagens. Os jovens de algumas
+     * espécies andam entre si, sem adulto ({@code young_band}).
      */
-    private void spawnFamily(ServerLevelAccessor level, DifficultyInstance difficulty, FamilyProfile family) {
+    private void spawnFamily(ServerLevelAccessor level, DifficultyInstance difficulty, FamilyProfile family,
+                             boolean first) {
         RandomSource random = level.getRandom();
+        if (first && random.nextDouble() < family.youngBand()) {
+            makeYoung(random);
+            for (int i = random.nextIntBetweenInclusive(FamilyProfile.YOUNG_BAND_MIN, FamilyProfile.YOUNG_BAND_MAX);
+                    i > 1; i--) {
+                PrehistoricCreature other = spawnRelative(level, difficulty);
+                if (other != null) {
+                    other.makeYoung(random);
+                }
+            }
+            return;
+        }
+        if (!first && random.nextDouble() < family.youngShare()) {
+            makeYoung(random);
+            return;
+        }
         if (random.nextDouble() >= family.calfChance()) {
             if (random.nextDouble() < family.pairChance()) {
                 spawnMate(level, difficulty);
@@ -628,14 +654,18 @@ public abstract class PrehistoricCreature extends TamableAnimal {
         }
         PrehistoricCreature calf = spawnRelative(level, difficulty);
         if (calf != null) {
-            int maturation = calf.breedingProfile().map(BreedingProfile::maturationSeconds).orElse(1200);
-            // Filhote já crescido em parte: entre um quarto e três quartos do caminho.
-            calf.setAge(-(int) (maturation * 20 * (0.25 + 0.5 * random.nextDouble())));
-            calf.refreshDimensions();
+            calf.makeYoung(random);
         }
         if (random.nextDouble() < family.mateChance()) {
             spawnRelative(level, difficulty);
         }
+    }
+
+    /** Filhote já crescido em parte: entre um quarto e três quartos do caminho. */
+    private void makeYoung(RandomSource random) {
+        int maturation = breedingProfile().map(BreedingProfile::maturationSeconds).orElse(1200);
+        setAge(-(int) (maturation * 20 * (0.25 + 0.5 * random.nextDouble())));
+        refreshDimensions();
     }
 
     /**
@@ -767,7 +797,23 @@ public abstract class PrehistoricCreature extends TamableAnimal {
 
     /** Selvagem, fora do seu horário de atividade: é hora de dormir, não de caçar. Domesticada segue o dono. */
     public boolean restsNow() {
-        return !isTame() && Activity.rests(habits().activity(), level().getDayTime());
+        return !isTame() && Activity.rests(habits().activity(), level().getDayTime())
+                && hungerDrive() != Hunger.Drive.HUNTING && level().getGameTime() >= awakeUntil;
+    }
+
+    /** O barulho a acordou: por um tempo não tenta dormir de novo ({@link Hearing}). */
+    public void wake() {
+        awakeUntil = level().getGameTime() + Hearing.AWAKE_TICKS;
+        setResting(false);
+    }
+
+    /** Golpeou e abre distância, de olho no alvo, em vez de emendar outro golpe ({@code ChaseGoal}). */
+    public void backOff(int ticks) {
+        backOffUntil = level().getGameTime() + ticks;
+    }
+
+    public boolean backingOff() {
+        return level().getGameTime() < backOffUntil;
     }
 
     /** Dormindo (o {@code RestGoal}): no cliente toca a animação de sono. */
@@ -988,7 +1034,7 @@ public abstract class PrehistoricCreature extends TamableAnimal {
         }
     }
 
-    private BehaviorProfile.HuntSpecial huntSpecial() {
+    public BehaviorProfile.HuntSpecial huntSpecial() {
         return behavior().map(BehaviorProfile::huntSpecial).orElse(BehaviorProfile.HuntSpecial.NONE);
     }
 
@@ -1057,6 +1103,11 @@ public abstract class PrehistoricCreature extends TamableAnimal {
                 }
             }
             case SWALLOW -> SwallowStrike.onStrike(this, target);
+            case CRUSH -> {
+                if (target instanceof Player player && player.isUsingItem()) {
+                    player.disableShield(true);
+                }
+            }
             case BLEED -> dev.madebyfelipe.iceagesurvival.effect.BleedingEffect.cut(target, this,
                     HuntSpecials.BLEED_LEVELS_PER_BITE, HuntSpecials.BLEED_LEVEL_CAP, HuntSpecials.BLEED_TICKS);
             default -> {
@@ -1229,9 +1280,11 @@ public abstract class PrehistoricCreature extends TamableAnimal {
         return groupId != null && groupId.equals(creature.groupId);
     }
 
-    /** Tamanho máximo do bando: o {@code group_max} da espécie. */
+    /** Tamanho máximo do bando: o {@code group_max} da espécie, ou o do bando de jovens dela. */
     public int groupMax() {
-        return species().flatMap(Species::spawn).map(SpawnProfile::groupMax).orElse(DEFAULT_GROUP_MAX);
+        return species().flatMap(Species::spawn).map(spawn -> Math.max(spawn.groupMax(), spawn.family()
+                .filter(family -> family.youngBand() > 0.0).map(family -> FamilyProfile.YOUNG_BAND_MAX).orElse(1)))
+                .orElse(DEFAULT_GROUP_MAX);
     }
 
     /** Membros do bando carregados no raio, sem contar esta. */
@@ -1898,6 +1951,12 @@ public abstract class PrehistoricCreature extends TamableAnimal {
         resetFallDistance();
     }
 
+    private void applySwimSpeed(BodyProfile body) {
+        double speed = species().map(species -> species.movement().attribute()).orElse(0.25);
+        setBase(net.minecraftforge.common.ForgeMod.SWIM_SPEED.get(),
+                body.swimSpeed() > 0.0 ? Gait.swimAttribute(body.swimSpeed(), speed) : 1.0);
+    }
+
     /**
      * No cliente, o degrau e a velocidade de nado da espécie: o movimento montado é simulado no cliente de quem monta,
      * e sem isto a montaria subia só 0,6 bloco e nadava como bicho de terra.
@@ -1905,7 +1964,7 @@ public abstract class PrehistoricCreature extends TamableAnimal {
     private void applyBodyOnClient() {
         species().flatMap(Species::body).ifPresent(body -> {
             setMaxUpStep((float) body.stepHeight());
-            setBase(net.minecraftforge.common.ForgeMod.SWIM_SPEED.get(), body.swimSpeed());
+            applySwimSpeed(body);
         });
     }
 
@@ -2189,7 +2248,7 @@ public abstract class PrehistoricCreature extends TamableAnimal {
         BodyProfile body = species.body().orElse(BodyProfile.DEFAULT);
         setBase(Attributes.KNOCKBACK_RESISTANCE, body.knockbackResistance());
         setMaxUpStep((float) body.stepHeight());
-        setBase(net.minecraftforge.common.ForgeMod.SWIM_SPEED.get(), body.swimSpeed());
+        applySwimSpeed(body);
         breaksLeaves = body.breaksPlants();
         plowHardness = body.plowHardness();
         if (BlockBreaking.walksThroughLeaves(this, plowHardness, breaksLeaves)) {
@@ -3350,7 +3409,24 @@ public abstract class PrehistoricCreature extends TamableAnimal {
 
     /** Porte de {@code other} em relação a esta criatura ({@link ThreatResponse#sizeRatio}). */
     public double sizeRatioOf(LivingEntity other) {
-        return ThreatResponse.sizeRatio(getBbWidth(), getBbHeight(), other.getBbWidth(), other.getBbHeight());
+        return ThreatResponse.sizeRatio(bodyMass(), massOf(other));
+    }
+
+    /** Massa do corpo, em toneladas: a da ficha da espécie, menor no filhote. */
+    public double bodyMass() {
+        double scale = getBbWidth() / getType().getWidth();
+        return species().flatMap(Species::mass).map(mass -> mass * scale * scale * scale)
+                .orElseGet(() -> ThreatResponse.massOfBox(getBbWidth(), getBbHeight()));
+    }
+
+    private static double massOf(LivingEntity other) {
+        if (other instanceof PrehistoricCreature creature) {
+            return creature.bodyMass();
+        }
+        double scale = other.getScale();
+        return scale * scale * scale * VanillaMass.of(
+                EntityType.getKey(other.getType()).toString(),
+                other.getType().getWidth(), other.getType().getHeight());
     }
 
     public boolean isIsolated() {
@@ -3779,13 +3855,16 @@ public abstract class PrehistoricCreature extends TamableAnimal {
         if (forward <= 0.0F) {
             forward *= RIDDEN_BACKWARD_FACTOR;
         }
-        return new Vec3(strafe, 0.0, forward);
+        Vec3 input = new Vec3(strafe, 0.0, forward);
+        // No chão o travel multiplica pela velocidade; na água, não: ela entra aqui.
+        return isInWater() ? input.scale(getAttributeValue(Attributes.MOVEMENT_SPEED)) : input;
     }
 
     @Override
     protected float getRiddenSpeed(Player player) {
         double multiplier = mountProfile().map(MountProfile::speedMultiplier).orElse(1.0);
-        return (float) (getAttributeValue(Attributes.MOVEMENT_SPEED) * multiplier);
+        return (float) (Gait.ridden(
+                getAttributeValue(Attributes.MOVEMENT_SPEED)) * multiplier);
     }
 
     @Override

@@ -15,25 +15,26 @@ import net.minecraft.world.entity.EntityType;
  *
  * @param threats       tag de tipos de entidade que ela teme, além dos jogadores (os predadores)
  * @param players       se jogadores são ameaça
- * @param chargeSpeed   modificador de velocidade da investida (e da perseguição de quem a feriu)
- * @param fleeSpeed     modificador de velocidade da fuga
  * @param knockback     empurrão horizontal do golpe de chifre/cabeça, em blocos/tick; 0 = golpe comum
  * @param lift          impulso para cima do mesmo golpe — o "jogar para o alto" do rinoceronte
  * @param defense       como enfrenta a ameaça de perto: {@code charge} (padrão) investe de frente; {@code tail_club}
- *                      (Anquilossauro) vira a cauda para ela e golpeia atrás ({@code core/ecology/TailClub})
+ *                      (Anquilossauro) e {@code thagomizer} (Estegossauro) viram a cauda para ela e golpeiam atrás
+ *                      ({@code core/ecology/TailClub}): a clava quebra a perna, os espinhos furam e sangram
  * @param player        o que muda quando a ameaça é um jogador ({@link PlayerResponse}); os números do bloco valem
  *                      contra predadores e qualquer outro bicho
  */
 public record WarinessProfile(Optional<TagKey<EntityType<?>>> threats, boolean players, double alertRadius,
                               double chargeRadius, double bluffChance, double retreatChance, double chargeChance,
-                              double sneakFactor, double calfRadius, double chargeSpeed, double fleeSpeed,
+                              double sneakFactor, double calfRadius,
                               double knockback, double lift, Defense defense, PlayerResponse player) {
     /** Como a espécie enfrenta a ameaça de perto. */
     public enum Defense implements StringRepresentable {
         /** Investe de frente (chifres, cabeça). */
         CHARGE("charge"),
         /** Vira a cauda para a ameaça e golpeia quem está no arco de trás (Anquilossauro). */
-        TAIL_CLUB("tail_club");
+        TAIL_CLUB("tail_club"),
+        /** O mesmo giro, com os espinhos do Estegossauro: o golpe fura e sangra. */
+        THAGOMIZER("thagomizer");
 
         public static final Codec<Defense> CODEC = StringRepresentable.fromEnum(Defense::values);
         private final String id;
@@ -81,8 +82,8 @@ public record WarinessProfile(Optional<TagKey<EntityType<?>>> threats, boolean p
     }
 
     /** Defesa pela cauda: vira as costas para a ameaça em vez de investir. */
-    public boolean tailClub() {
-        return defense == Defense.TAIL_CLUB;
+    public boolean fightsWithTail() {
+        return defense != Defense.CHARGE;
     }
 
     public static final Codec<WarinessProfile> CODEC = RecordCodecBuilder.create(instance -> instance.group(
@@ -95,8 +96,6 @@ public record WarinessProfile(Optional<TagKey<EntityType<?>>> threats, boolean p
             Codec.doubleRange(0, 1).optionalFieldOf("charge_chance", 0.0).forGetter(WarinessProfile::chargeChance),
             Codec.doubleRange(0, 1).optionalFieldOf("sneak_factor", 0.5).forGetter(WarinessProfile::sneakFactor),
             Codec.doubleRange(0, 64).optionalFieldOf("calf_radius", 12.0).forGetter(WarinessProfile::calfRadius),
-            Codec.doubleRange(0.1, 5).optionalFieldOf("charge_speed", 1.6).forGetter(WarinessProfile::chargeSpeed),
-            Codec.doubleRange(0.1, 5).optionalFieldOf("flee_speed", 1.4).forGetter(WarinessProfile::fleeSpeed),
             Codec.doubleRange(0, 5).optionalFieldOf("knockback", 0.0).forGetter(WarinessProfile::knockback),
             Codec.doubleRange(0, 3).optionalFieldOf("lift", 0.0).forGetter(WarinessProfile::lift),
             Defense.CODEC.optionalFieldOf("defense", Defense.CHARGE).forGetter(WarinessProfile::defense),

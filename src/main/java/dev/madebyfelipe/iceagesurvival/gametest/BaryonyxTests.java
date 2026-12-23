@@ -80,7 +80,7 @@ public class BaryonyxTests {
     }
 
     /** Um tanque fundo: paredes de pedra em volta de x0..x1 × z0..z1, água de y 1 a {@code depth}, chão em y 0. */
-    private static void tank(GameTestHelper helper, int x0, int x1, int z0, int z1, int depth) {
+    static void tank(GameTestHelper helper, int x0, int x1, int z0, int z1, int depth) {
         for (int x = x0 - 1; x <= x1 + 1; x++) {
             for (int z = z0 - 1; z <= z1 + 1; z++) {
                 helper.setBlock(x, 0, z, Blocks.STONE);

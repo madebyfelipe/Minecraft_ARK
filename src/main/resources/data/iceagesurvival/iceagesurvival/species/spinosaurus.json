@@ -1,4 +1,9 @@
 {
+  "mass": 7.4,
+  "gait": {
+    "walk": 1.1,
+    "run": 5.0
+  },
   "stats": {
     "health": {
       "base": 260,
@@ -7,9 +12,6 @@
     "attack": {
       "base": 26,
       "per_point": 0.04
-    },
-    "speed": {
-      "base": 0.3
     },
     "torpor": {
       "base": 520,
@@ -25,7 +27,9 @@
     "step_height": 2.1,
     "plow_hardness": 2.5,
     "breaks": "wood",
-    "giant": true
+    "giant": true,
+    "amphibious": true,
+    "swim_speed": 6.5
   },
   "taming": {
     "capture": {
@@ -52,64 +56,73 @@
   },
   "behavior": {
     "aggressive": true,
-    "aggro_radius": 24,
+    "aggro_radius": 18,
     "territory_radius": 40,
     "flee_health_fraction": 0.1,
-    "prey": "#iceagesurvival:large_prey",
+    "prey": "#iceagesurvival:spinosaurus_prey",
     "wariness": {
       "threats": "#iceagesurvival:predators",
-      "players": false,
+      "players": true,
       "alert_radius": 32,
       "charge_radius": 5,
       "retreat_chance": 0.1,
       "charge_chance": 0.12,
-      "charge_speed": 1.5,
-      "flee_speed": 1.4
+      "player": {
+        "alert_radius": 16,
+        "charge_radius": 7,
+        "bluff_chance": 0.6,
+        "retreat_chance": 0.0,
+        "charge_chance": 0.25
+      }
     },
     "ecology": {
-      "hunt_radius": 56,
+      "hunt_radius": 48,
       "hunger_seconds": 420,
-      "chase_seconds": 18,
+      "chase_seconds": 12,
       "rival_radius": 48,
       "nervousness": 0.5,
       "carcass_portions": 26
     },
     "diet": [
       {
-        "prey": [
-          "iceagesurvival:gallimimus",
-          "iceagesurvival:compsognathus"
-        ],
-        "preference": 2
+        "prey": "#iceagesurvival:fish",
+        "preference": 3
       },
       {
         "prey": [
-          "minecraft:sheep",
-          "minecraft:pig",
-          "minecraft:goat",
-          "minecraft:cow",
-          "minecraft:villager",
-          "minecraft:wandering_trader"
+          "iceagesurvival:baryonyx",
+          "iceagesurvival:ornitholestes",
+          "iceagesurvival:compsognathus"
         ],
         "preference": 1
       },
       {
         "prey": [
-          "iceagesurvival:stegosaurus",
-          "iceagesurvival:triceratops",
-          "iceagesurvival:brontosaurus",
-          "minecraft:player",
-          "iceagesurvival:ankylosaurus"
+          "minecraft:player"
+        ],
+        "preference": 1
+      },
+      {
+        "prey": [
+          "iceagesurvival:gallimimus"
         ],
         "preference": 0
       }
-    ]
+    ],
+    "habits": {
+      "fishing": {
+        "chance": 0.35,
+        "radius": 32,
+        "tame_radius": 6
+      }
+    },
+    "sated_seconds": 240
   },
   "mount": {
     "seat_height": 3.4,
     "seat_forward": 2.4,
     "min_affinity": 25,
-    "speed_multiplier": 0.8,
+    "speed_multiplier": 1.0,
     "break_hardness": 2.0
   },
   "spawn": {

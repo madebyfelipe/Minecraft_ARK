@@ -1,6 +1,7 @@
 package dev.madebyfelipe.iceagesurvival.entity.ai;
 
 import dev.madebyfelipe.iceagesurvival.core.combat.Encirclement;
+import dev.madebyfelipe.iceagesurvival.core.ecology.HuntSpecials;
 import dev.madebyfelipe.iceagesurvival.core.ecology.TailClub;
 import dev.madebyfelipe.iceagesurvival.entity.PrehistoricCreature;
 import dev.madebyfelipe.iceagesurvival.entity.TailClubStrike;
@@ -11,9 +12,11 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.ai.util.DefaultRandomPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.pathfinder.Node;
 import net.minecraft.world.level.pathfinder.Path;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * Persegue e morde o alvo. Difere do {@code MeleeAttackGoal} do vanilla em um ponto: sem
@@ -33,6 +36,7 @@ public class ChaseGoal extends Goal {
     private static final double TAIL_MARGIN = 0.75;
     /** Até onde um membro conta como parte do cerco. */
     private static final double PACK_RADIUS = 28.0;
+    private static final int BACK_OFF_DISTANCE = 10;
     /** Cercando, anda mais devagar que na investida. */
     private static final double CIRCLE_SPEED = 0.8;
 
@@ -125,11 +129,15 @@ public class ChaseGoal extends Goal {
             ticksUntilRepath = 0; // no golpe quem manda no corpo é ele
             return;
         }
+        if (creature.backingOff()) {
+            backOff(target);
+            return;
+        }
         if (strikes != null && waitsTurn(strikes, target)) {
             return;
         }
         boolean tailClub = TailClubStrike.has(creature);
-        if (tailClub && TailClubStrike.edgeDistance(creature, target) <= TailClub.REACH - TAIL_MARGIN) {
+        if (tailClub && TailClubStrike.edgeDistance(creature, target) <= TailClub.reach(creature.getBbWidth()) - TAIL_MARGIN) {
             // A clava: perto, não morde de frente — vira a cauda, e o reflexo golpeia (TailClubStrike).
             TailClubStrike.turnTail(creature, target);
             ticksUntilRepath = 0;
@@ -159,6 +167,18 @@ public class ChaseGoal extends Goal {
             ticksUntilAttack = adjustedTickDelay(ATTACK_INTERVAL);
             creature.swing(InteractionHand.MAIN_HAND);
             creature.doHurtTarget(target);
+        }
+    }
+
+    /** Mordeu e abre distância, de olho no alvo: espera o corte fazer efeito em vez de trocar golpes. */
+    private void backOff(LivingEntity target) {
+        creature.getLookControl().setLookAt(target, 30.0F, 30.0F);
+        if (--ticksUntilRepath <= 0) {
+            ticksUntilRepath = HuntSpecials.BACK_OFF_TICKS;
+            Vec3 away = DefaultRandomPos.getPosAway(creature, BACK_OFF_DISTANCE, 5, target.position());
+            if (away != null) {
+                creature.getNavigation().moveTo(away.x, away.y, away.z, speedModifier);
+            }
         }
     }
 

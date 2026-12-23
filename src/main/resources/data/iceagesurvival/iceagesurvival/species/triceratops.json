@@ -1,4 +1,9 @@
 {
+  "mass": 7.0,
+  "gait": {
+    "walk": 1.2,
+    "run": 7.0
+  },
   "stats": {
     "health": {
       "base": 240,
@@ -7,9 +12,6 @@
     "attack": {
       "base": 22,
       "per_point": 0.04
-    },
-    "speed": {
-      "base": 0.24
     },
     "torpor": {
       "base": 480,
@@ -69,7 +71,6 @@
       "retreat_chance": 0.1,
       "charge_chance": 0.35,
       "calf_radius": 28,
-      "charge_speed": 1.6,
       "knockback": 1.4,
       "lift": 0.5,
       "player": {
@@ -89,7 +90,7 @@
   "mount": {
     "seat_height": 4.8,
     "min_affinity": 25,
-    "speed_multiplier": 0.75,
+    "speed_multiplier": 1.0,
     "break_hardness": 1.0,
     "break_blocks": "#iceagesurvival:log_harvestable"
   },
@@ -100,10 +101,15 @@
       "biomes": "#iceagesurvival:ideal_triceratops",
       "weight": 24
     },
-    "group_min": 2,
-    "group_max": 4,
-    "max_nearby": 4,
-    "min_distance": 0
+    "group_min": 1,
+    "group_max": 1,
+    "max_nearby": 5,
+    "min_distance": 0,
+    "family": {
+      "pair_chance": 0.3,
+      "young_band": 0.3,
+      "calf_chance": 0.15
+    }
   },
   "sounds": {
     "ambient": "fossil:triceratops_ambient",

@@ -73,7 +73,6 @@ public class WaryGoal extends Goal {
     private static final double KEEP_FIGHTING_VS_PLAYER_CHANCE = 0.1;
     /** Depois de blefar ou investir contra o jogador, por quanto tempo ele conta como avisado (15 s). */
     static final int WARNING_TICKS = 300;
-    private static final double RETREAT_SPEED = 1.0;
     /** Até onde corre de cada vez, fugindo. */
     private static final int FLEE_DISTANCE = 28;
 
@@ -141,7 +140,9 @@ public class WaryGoal extends Goal {
     @Override
     public boolean canContinueToUse() {
         return able() && threat != null && threat.isAlive() && isThreat(threat, profile())
-                && outOfRangeTicks < CALM_DOWN_TICKS;
+                && outOfRangeTicks < CALM_DOWN_TICKS
+                // O jogador virou presa ou inimigo declarado: acabou o aviso, quem age é a perseguição.
+                && !(threat instanceof Player && creature.getTarget() == threat);
     }
 
     @Override
@@ -275,7 +276,7 @@ public class WaryGoal extends Goal {
                 if (creature.isHunting()) {
                     creature.setTarget(null);
                 }
-                moveAway(reaction == Reaction.FLEE ? profile().fleeSpeed() : RETREAT_SPEED * calmSpeed);
+                moveAway(reaction == Reaction.FLEE ? 1.0 : calmSpeed);
             }
             default -> {
                 creature.setAggressive(false);
@@ -311,7 +312,7 @@ public class WaryGoal extends Goal {
     private void tickAway(WarinessProfile profile) {
         // Fugindo, refaz a rota a cada segundo: a ameaça se move, e a manada corre junto para longe dela.
         if (creature.getNavigation().isDone() || state == Reaction.FLEE && stateTicks % 20 == 0) {
-            moveAway(state == Reaction.FLEE ? profile.fleeSpeed() : RETREAT_SPEED * calmSpeed);
+            moveAway(state == Reaction.FLEE ? 1.0 : calmSpeed);
         }
     }
 
@@ -340,7 +341,7 @@ public class WaryGoal extends Goal {
 
     private void tickBluff(WarinessProfile profile, double distance) {
         creature.getLookControl().setLookAt(threat, 30.0F, 30.0F);
-        creature.getMoveControl().setWantedPosition(chargeTarget.x, chargeTarget.y, chargeTarget.z, profile.chargeSpeed());
+        creature.getMoveControl().setWantedPosition(chargeTarget.x, chargeTarget.y, chargeTarget.z, 1.0);
         if (distance <= BLUFF_STOP_DISTANCE || stateTicks >= BLUFF_TICKS) {
             creature.getNavigation().stop();
             creature.threatDisplay();
@@ -359,7 +360,7 @@ public class WaryGoal extends Goal {
         if (stateTicks % CHARGE_REAIM_TICKS == 0) {
             aimCharge();
         }
-        creature.getMoveControl().setWantedPosition(chargeTarget.x, chargeTarget.y, chargeTarget.z, profile.chargeSpeed());
+        creature.getMoveControl().setWantedPosition(chargeTarget.x, chargeTarget.y, chargeTarget.z, 1.0);
         if (creature.getBoundingBox().inflate(0.6).intersects(threat.getBoundingBox())) {
             creature.doHurtTarget(threat);
             creature.alertHerd(threat);
@@ -389,7 +390,7 @@ public class WaryGoal extends Goal {
 
     private boolean tailClub() {
         WarinessProfile profile = profile();
-        return profile != null && profile.tailClub();
+        return profile != null && profile.fightsWithTail();
     }
 
     private void endCharge() {

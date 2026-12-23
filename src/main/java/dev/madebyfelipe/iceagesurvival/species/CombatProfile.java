@@ -14,9 +14,11 @@ import java.util.Locale;
  * @param flinch         dano ÷ vida máxima que a faz cambalear e perder o golpe; 0 = nada a interrompe
  * @param attackers      quantos do bando investem ao mesmo tempo contra um jogador ou uma criatura dele
  * @param ring           a que distância do alvo os outros esperam, em blocos
+ * @param disengage      selvagem, chance de abrir distância depois de um golpe que acertou: morde e recua
  * @param moves          os golpes
  */
-public record CombatProfile(boolean attacksOnSight, double flinch, int attackers, double ring, List<StrikeMove> moves) {
+public record CombatProfile(boolean attacksOnSight, double flinch, int attackers, double ring, double disengage,
+                            List<StrikeMove> moves) {
     private static final Codec<StrikeMove.Shape> SHAPE_CODEC = Codec.STRING.comapFlatMap(id -> {
         for (StrikeMove.Shape shape : StrikeMove.Shape.values()) {
             if (shape.name().equalsIgnoreCase(id)) {
@@ -60,6 +62,7 @@ public record CombatProfile(boolean attacksOnSight, double flinch, int attackers
             Codec.doubleRange(0, 1).optionalFieldOf("flinch", 0.15).forGetter(CombatProfile::flinch),
             Codec.intRange(1, 8).optionalFieldOf("attackers", 1).forGetter(CombatProfile::attackers),
             Codec.doubleRange(1, 24).optionalFieldOf("ring", 6.0).forGetter(CombatProfile::ring),
+            Codec.doubleRange(0, 1).optionalFieldOf("disengage", 0.0).forGetter(CombatProfile::disengage),
             MOVE_CODEC.listOf().fieldOf("moves").forGetter(CombatProfile::moves)
     ).apply(instance, CombatProfile::new));
 }

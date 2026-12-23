@@ -3,11 +3,11 @@ package dev.madebyfelipe.iceagesurvival.core.ecology;
 /**
  * O golpe próprio de cada caçador, pela biologia real:
  * <ul>
- *   <li><b>Emboscada</b> (Inostrancevia, 160–280 kg, patas dianteiras mais fortes que as de qualquer felino vivo): a
- *   arrancada mais rápida dos três, curta; o primeiro golpe agarra e prende a presa.</li>
+ *   <li><b>Emboscada</b> (Inostrancevia, uns 300 kg, caninos de mais de 10 cm): arrancada curta; o primeiro golpe
+ *   crava os caninos e prende a presa.</li>
  *   <li><b>Salto</b> (Utahraptor, caçador de bando): pula sobre a presa a média distância.</li>
- *   <li><b>Bicada</b> (Kelenken, a maior ave-terrível): o bico fundido ao crânio golpeia como uma marreta (parte do
- *   dano ignora armadura) e a ave recua em seguida — golpe e recua. Num escudo erguido, o bico trava: a fraqueza.</li>
+ *   <li><b>Mordida que esmaga</b> (Tyrannosaurus, 35 a 57 kN): metade do que a armadura seguraria passa.</li>
+ *   <li><b>Mordida que corta</b> (Giganotosaurus, Allosaurus): a presa sangra.</li>
  *   <li><b>Agarrão</b> (Ornitholestes, 15 kg, mãos longas de garras afiadas): sem arrancada; o primeiro golpe do bote
  *   prende a presa pequena, que não escapa correndo.</li>
  *   <li><b>Garra-gancho</b> (Baryonyx, garra do polegar de ~31 cm, provável gancho de peixe): o primeiro golpe depois
@@ -16,8 +16,8 @@ package dev.madebyfelipe.iceagesurvival.core.ecology;
  * Sem classes do Minecraft (D10).
  */
 public final class HuntSpecials {
-    /** Emboscada: +50% de velocidade por 4 s a partir do bote. */
-    public static final double AMBUSH_SPEED_BONUS = 0.5;
+    /** Emboscada: a arrancada de 4 s passa um pouco da corrida da espécie. */
+    public static final double AMBUSH_SPEED_BONUS = 0.15;
     public static final int AMBUSH_TICKS = 80;
     /** O agarrão: lentidão forte (nível 5) por 2 s. */
     public static final int GRAB_TICKS = 40;
@@ -26,6 +26,12 @@ public final class HuntSpecials {
     public static final int BLEED_LEVELS_PER_BITE = 1;
     public static final int BLEED_LEVEL_CAP = 3;
     public static final int BLEED_TICKS = 120;
+    /** Os espinhos da cauda do Estegossauro abrem uma ferida funda: dois níveis de uma vez. */
+    public static final int SPIKE_BLEED_LEVELS = 2;
+    /** Fração do que a armadura seguraria que a mordida de esmagar osso faz passar. */
+    public static final double CRUSH_SHARE = 0.5;
+    /** Depois de um golpe que acertou, por quanto tempo abre distância (3 s). */
+    public static final int BACK_OFF_TICKS = 60;
     /** Salto: só a esta distância da presa (perto demais, morde; longe demais, corre). */
     public static final double LEAP_MIN = 3.0;
     public static final double LEAP_MAX = 10.0;
@@ -83,6 +89,16 @@ public final class HuntSpecials {
         double weight = Math.max(1.0, sizeRatio);
         double strength = Math.min(GAFF_PULL_MAX, reach * GAFF_PULL_PER_BLOCK) / weight;
         return new double[] {dx / length * strength, GAFF_LIFT / weight, dz / length * strength};
+    }
+
+    /**
+     * O dano que, entrando na conta da armadura, sai como a mordida que esmaga.
+     *
+     * @param damage   o dano antes da armadura
+     * @param absorbed o que sobraria dele depois dela
+     */
+    public static double crushing(double damage, double absorbed) {
+        return absorbed <= 0.0 ? damage : damage * (absorbed + CRUSH_SHARE * (damage - absorbed)) / absorbed;
     }
 
     public static boolean inLeapRange(double distance) {
