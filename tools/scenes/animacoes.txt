@@ -1,0 +1,843 @@
+# Gerado por tools/gen_film_scene.py: as animações dos dinossauros, um vídeo por clipe em run/cenas/filme.
+world minecraft:flat 7 8
+wait 30
+hud off
+fov 50
+cmd time set 3200
+cmd weather clear
+cmd gamerule doMobSpawning false
+cmd gamerule doMobLoot false
+cmd gamerule doDaylightCycle false
+cmd gamerule doWeatherCycle false
+cmd gamerule sendCommandFeedback false
+cmd gamerule mobGriefing false
+cmd gamemode spectator @s
+cmd tp @s 0 -57 -8 0 10
+wait 20
+cmd fill -30 -61 -3 90 -61 4 minecraft:podzol
+cmd place feature minecraft:mega_jungle_tree -34 -60 17
+cmd place feature minecraft:jungle_tree -25 -60 24
+cmd place feature minecraft:mega_jungle_tree -16 -60 22
+cmd place feature minecraft:mega_jungle_tree -7 -60 20
+cmd place feature minecraft:jungle_tree 2 -60 18
+cmd place feature minecraft:mega_jungle_tree 11 -60 25
+cmd place feature minecraft:mega_jungle_tree 20 -60 23
+cmd place feature minecraft:jungle_tree 29 -60 21
+cmd place feature minecraft:mega_jungle_tree 38 -60 19
+cmd place feature minecraft:mega_jungle_tree 47 -60 17
+cmd place feature minecraft:jungle_tree 56 -60 24
+cmd place feature minecraft:mega_jungle_tree 65 -60 22
+cmd place feature minecraft:mega_jungle_tree 74 -60 20
+cmd place feature minecraft:jungle_tree 83 -60 18
+cmd place feature minecraft:mega_jungle_tree 92 -60 25
+cmd setblock -30 -60 6 minecraft:fern
+cmd setblock -25 -60 11 minecraft:large_fern
+cmd setblock -20 -60 9 minecraft:jungle_leaves[persistent=true]
+cmd setblock -18 -60 7 minecraft:fern
+cmd setblock -13 -60 12 minecraft:large_fern
+cmd setblock -8 -60 10 minecraft:jungle_leaves[persistent=true]
+cmd setblock -6 -60 8 minecraft:fern
+cmd setblock -1 -60 6 minecraft:large_fern
+cmd setblock 4 -60 11 minecraft:jungle_leaves[persistent=true]
+cmd setblock 6 -60 9 minecraft:fern
+cmd setblock 11 -60 7 minecraft:large_fern
+cmd setblock 16 -60 12 minecraft:jungle_leaves[persistent=true]
+cmd setblock 18 -60 10 minecraft:fern
+cmd setblock 23 -60 8 minecraft:large_fern
+cmd setblock 28 -60 6 minecraft:jungle_leaves[persistent=true]
+cmd setblock 30 -60 11 minecraft:fern
+cmd setblock 35 -60 9 minecraft:large_fern
+cmd setblock 40 -60 7 minecraft:jungle_leaves[persistent=true]
+cmd setblock 42 -60 12 minecraft:fern
+cmd setblock 47 -60 10 minecraft:large_fern
+cmd setblock 52 -60 8 minecraft:jungle_leaves[persistent=true]
+cmd setblock 54 -60 6 minecraft:fern
+cmd setblock 59 -60 11 minecraft:large_fern
+cmd setblock 64 -60 9 minecraft:jungle_leaves[persistent=true]
+cmd setblock 66 -60 7 minecraft:fern
+cmd setblock 71 -60 12 minecraft:large_fern
+cmd setblock 76 -60 10 minecraft:jungle_leaves[persistent=true]
+cmd setblock 78 -60 8 minecraft:fern
+cmd setblock 83 -60 6 minecraft:large_fern
+cmd setblock 88 -60 11 minecraft:jungle_leaves[persistent=true]
+cmd setblock 90 -60 9 minecraft:fern
+wait 40
+terrain
+
+# Velociraptor · parado, respirando
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:velociraptor -8 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+wait 3
+still ator
+camera ator 240 3.9 0.4 -18
+wait 14
+film filme/01-raptor-parado
+caption Velociraptor · parado, respirando
+wait 84
+film off
+
+# Velociraptor · andando · 1,4 m/s
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:velociraptor -8 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+wait 3
+still ator
+camera ator 195 3.6 0.3
+wait 14
+film filme/02-raptor-andando
+caption Velociraptor · andando · 1,4 m/s
+walk ator 60 -60 0 1.4
+wait 84
+film off
+
+# Velociraptor · correndo · 10,8 m/s
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:velociraptor -8 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+wait 3
+still ator
+camera ator 200 4.6 0.5 6
+wait 14
+film filme/03-raptor-correndo
+caption Velociraptor · correndo · 10,8 m/s
+walk ator 60 -60 0 10.8
+wait 66
+film off
+
+# Velociraptor · mordida
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:velociraptor 0 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+cmd summon iceagesurvival:gallimimus 2.16 -60 0 {Rotation:[150f,0f],CustomName:'"presa"',PersistenceRequired:1b,NoAI:1b,Health:900f}
+wait 3
+still ator
+camera ator 158 4.4 0.6
+wait 14
+film filme/04-raptor-mordida
+caption Velociraptor · mordida
+target ator presa
+wait 6
+cmd ias strike bite @e[name=ator]
+wait 34
+film off
+
+# Velociraptor · bote
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:velociraptor 0 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+cmd summon iceagesurvival:gallimimus 5.85 -60 0 {Rotation:[150f,0f],CustomName:'"presa"',PersistenceRequired:1b,NoAI:1b,Health:900f}
+wait 3
+still ator
+camera ator 168 6.4 0.8
+wait 14
+film filme/05-raptor-bote
+caption Velociraptor · bote
+target ator presa
+wait 6
+cmd ias strike lunge @e[name=ator]
+wait 52
+film off
+
+# Velociraptor · rugido
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:velociraptor -8 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+wait 3
+still ator
+camera ator 228 4 0.2
+wait 14
+film filme/06-raptor-rugido
+caption Velociraptor · rugido
+wait 5
+anim ator roar
+wait 48
+film off
+
+# Velociraptor · comendo
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:velociraptor -8 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+wait 3
+still ator
+camera ator 215 3.6 0.4
+wait 14
+film filme/07-raptor-comendo
+caption Velociraptor · comendo
+wait 5
+anim ator eat
+wait 54
+film off
+
+# Velociraptor · cambaleia com o golpe
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:velociraptor -8 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+wait 3
+still ator
+camera ator 210 3.4 0.4
+wait 14
+film filme/08-raptor-cambaleando
+caption Velociraptor · cambaleia com o golpe
+wait 5
+anim ator stagger
+wait 24
+film off
+
+# Velociraptor · preso na rede de captura
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:velociraptor -8 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+wait 3
+still ator
+camera ator 218 3.4 0.8
+wait 14
+film filme/09-raptor-rede
+caption Velociraptor · preso na rede de captura
+wait 4
+cmd ias net @e[name=ator]
+wait 60
+film off
+
+# Velociraptor · desacordado
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:velociraptor -8 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+wait 3
+still ator
+camera ator 215 3.4 0.9
+wait 14
+film filme/10-raptor-dormindo
+caption Velociraptor · desacordado
+cmd ias knockout @e[name=ator]
+wait 60
+film off
+
+# Tyrannosaurus · andando · 1,3 m/s
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:tyrannosaurus -8 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+wait 3
+still ator
+camera ator 200 15.5 1.24
+wait 20
+film filme/11-tyrannosaurus-andando
+caption Tyrannosaurus · andando · 1,3 m/s
+walk ator 60 -60 0 1.3
+wait 56
+film off
+
+# Tyrannosaurus · correndo · 8 m/s
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:tyrannosaurus -8 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+wait 3
+still ator
+camera ator 204 17.1 1.55 5
+wait 20
+film filme/12-tyrannosaurus-correndo
+caption Tyrannosaurus · correndo · 8 m/s
+walk ator 90 -60 0 8.0
+wait 50
+film off
+
+# Tyrannosaurus · mordida
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:tyrannosaurus 0 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+cmd summon iceagesurvival:gallimimus 4.16 -60 0 {Rotation:[150f,0f],CustomName:'"presa"',PersistenceRequired:1b,NoAI:1b,Health:900f}
+wait 3
+still ator
+camera ator 164 17.1 1.55
+wait 20
+film filme/13-tyrannosaurus-bite
+caption Tyrannosaurus · mordida
+target ator presa
+wait 5
+cmd ias strike bite @e[name=ator]
+wait 40
+film off
+
+# Tyrannosaurus · golpe de cauda
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:tyrannosaurus 0 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+cmd summon iceagesurvival:gallimimus 4.5 -60 0 {Rotation:[150f,0f],CustomName:'"presa"',PersistenceRequired:1b,NoAI:1b,Health:900f}
+wait 3
+still ator
+camera ator 164 17.1 1.55
+wait 20
+film filme/14-tyrannosaurus-tail
+caption Tyrannosaurus · golpe de cauda
+target ator presa
+wait 5
+cmd ias strike tail @e[name=ator]
+wait 50
+film off
+
+# Giganotosaurus · andando · 1,5 m/s
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:giganotosaurus -8 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+wait 3
+still ator
+camera ator 200 15 1.20
+wait 20
+film filme/15-giganotosaurus-andando
+caption Giganotosaurus · andando · 1,5 m/s
+walk ator 60 -60 0 1.5
+wait 56
+film off
+
+# Giganotosaurus · mordida
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:giganotosaurus 0 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+cmd summon iceagesurvival:gallimimus 4.31 -60 0 {Rotation:[150f,0f],CustomName:'"presa"',PersistenceRequired:1b,NoAI:1b,Health:900f}
+wait 3
+still ator
+camera ator 164 16.5 1.50
+wait 20
+film filme/16-giganotosaurus-bite
+caption Giganotosaurus · mordida
+target ator presa
+wait 5
+cmd ias strike bite @e[name=ator]
+wait 40
+film off
+
+# Spinosaurus · andando · 1,1 m/s
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:spinosaurus -8 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+wait 3
+still ator
+camera ator 200 15.5 1.24
+wait 20
+film filme/17-spinosaurus-andando
+caption Spinosaurus · andando · 1,1 m/s
+walk ator 60 -60 0 1.1
+wait 56
+film off
+
+# Spinosaurus · mordida
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:spinosaurus 0 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+cmd summon iceagesurvival:gallimimus 4.33 -60 0 {Rotation:[150f,0f],CustomName:'"presa"',PersistenceRequired:1b,NoAI:1b,Health:900f}
+wait 3
+still ator
+camera ator 164 17.1 1.55
+wait 20
+film filme/18-spinosaurus-bite
+caption Spinosaurus · mordida
+target ator presa
+wait 5
+cmd ias strike bite @e[name=ator]
+wait 40
+film off
+
+# Spinosaurus · garra
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:spinosaurus 0 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+cmd summon iceagesurvival:gallimimus 3.82 -60 0 {Rotation:[150f,0f],CustomName:'"presa"',PersistenceRequired:1b,NoAI:1b,Health:900f}
+wait 3
+still ator
+camera ator 164 17.1 1.55
+wait 20
+film filme/19-spinosaurus-claw
+caption Spinosaurus · garra
+target ator presa
+wait 5
+cmd ias strike claw @e[name=ator]
+wait 40
+film off
+
+# Allosaurus · andando · 1,5 m/s
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:allosaurus -8 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+wait 3
+still ator
+camera ator 200 10.5 0.84
+wait 20
+film filme/20-allosaurus-andando
+caption Allosaurus · andando · 1,5 m/s
+walk ator 60 -60 0 1.5
+wait 56
+film off
+
+# Allosaurus · correndo · 9,4 m/s
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:allosaurus -8 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+wait 3
+still ator
+camera ator 204 11.6 1.05 5
+wait 20
+film filme/21-allosaurus-correndo
+caption Allosaurus · correndo · 9,4 m/s
+walk ator 90 -60 0 9.4
+wait 50
+film off
+
+# Allosaurus · mordida
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:allosaurus 0 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+cmd summon iceagesurvival:gallimimus 3.2 -60 0 {Rotation:[150f,0f],CustomName:'"presa"',PersistenceRequired:1b,NoAI:1b,Health:900f}
+wait 3
+still ator
+camera ator 164 11.6 1.05
+wait 20
+film filme/22-allosaurus-bite
+caption Allosaurus · mordida
+target ator presa
+wait 5
+cmd ias strike bite @e[name=ator]
+wait 40
+film off
+
+# Allosaurus · bote
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:allosaurus 0 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+cmd summon iceagesurvival:gallimimus 7.5 -60 0 {Rotation:[150f,0f],CustomName:'"presa"',PersistenceRequired:1b,NoAI:1b,Health:900f}
+wait 3
+still ator
+camera ator 164 11.6 1.05
+wait 20
+film filme/23-allosaurus-lunge
+caption Allosaurus · bote
+target ator presa
+wait 5
+cmd ias strike lunge @e[name=ator]
+wait 50
+film off
+
+# Baryonyx · andando · 1,3 m/s
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:baryonyx -8 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+wait 3
+still ator
+camera ator 200 10 0.80
+wait 20
+film filme/24-baryonyx-andando
+caption Baryonyx · andando · 1,3 m/s
+walk ator 60 -60 0 1.3
+wait 56
+film off
+
+# Baryonyx · garra
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:baryonyx 0 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+cmd summon iceagesurvival:gallimimus 2.86 -60 0 {Rotation:[150f,0f],CustomName:'"presa"',PersistenceRequired:1b,NoAI:1b,Health:900f}
+wait 3
+still ator
+camera ator 164 11.0 1.00
+wait 20
+film filme/25-baryonyx-claw
+caption Baryonyx · garra
+target ator presa
+wait 5
+cmd ias strike claw @e[name=ator]
+wait 40
+film off
+
+# Utahraptor · andando · 1,3 m/s
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:utahraptor -8 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+wait 3
+still ator
+camera ator 200 6.5 0.52
+wait 20
+film filme/26-utahraptor-andando
+caption Utahraptor · andando · 1,3 m/s
+walk ator 60 -60 0 1.3
+wait 56
+film off
+
+# Utahraptor · mordida
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:utahraptor 0 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+cmd summon iceagesurvival:gallimimus 2.56 -60 0 {Rotation:[150f,0f],CustomName:'"presa"',PersistenceRequired:1b,NoAI:1b,Health:900f}
+wait 3
+still ator
+camera ator 164 7.2 0.65
+wait 20
+film filme/27-utahraptor-bite
+caption Utahraptor · mordida
+target ator presa
+wait 5
+cmd ias strike bite @e[name=ator]
+wait 40
+film off
+
+# Utahraptor · bote
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:utahraptor 0 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+cmd summon iceagesurvival:gallimimus 6.6 -60 0 {Rotation:[150f,0f],CustomName:'"presa"',PersistenceRequired:1b,NoAI:1b,Health:900f}
+wait 3
+still ator
+camera ator 164 7.2 0.65
+wait 20
+film filme/28-utahraptor-lunge
+caption Utahraptor · bote
+target ator presa
+wait 5
+cmd ias strike lunge @e[name=ator]
+wait 50
+film off
+
+# Inostrancevia · andando · 1,2 m/s
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:inostrancevia -8 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+wait 3
+still ator
+camera ator 200 5.5 0.44
+wait 20
+film filme/29-inostrancevia-andando
+caption Inostrancevia · andando · 1,2 m/s
+walk ator 60 -60 0 1.2
+wait 56
+film off
+
+# Inostrancevia · mordida
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:inostrancevia 0 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+cmd summon iceagesurvival:gallimimus 2.54 -60 0 {Rotation:[150f,0f],CustomName:'"presa"',PersistenceRequired:1b,NoAI:1b,Health:900f}
+wait 3
+still ator
+camera ator 164 6.1 0.55
+wait 20
+film filme/30-inostrancevia-bite
+caption Inostrancevia · mordida
+target ator presa
+wait 5
+cmd ias strike bite @e[name=ator]
+wait 40
+film off
+
+# Inostrancevia · bote
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:inostrancevia 0 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+cmd summon iceagesurvival:gallimimus 6.15 -60 0 {Rotation:[150f,0f],CustomName:'"presa"',PersistenceRequired:1b,NoAI:1b,Health:900f}
+wait 3
+still ator
+camera ator 164 6.1 0.55
+wait 20
+film filme/31-inostrancevia-lunge
+caption Inostrancevia · bote
+target ator presa
+wait 5
+cmd ias strike lunge @e[name=ator]
+wait 50
+film off
+
+# Ornitholestes · andando · 1,1 m/s
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:ornitholestes -8 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+wait 3
+still ator
+camera ator 200 4.2 0.34
+wait 20
+film filme/32-ornitholestes-andando
+caption Ornitholestes · andando · 1,1 m/s
+walk ator 60 -60 0 1.1
+wait 56
+film off
+
+# Ornitholestes · mordida
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:ornitholestes 0 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+cmd summon iceagesurvival:compsognathus 1.54 -60 0 {Rotation:[150f,0f],CustomName:'"presa"',PersistenceRequired:1b,NoAI:1b,Health:900f}
+wait 3
+still ator
+camera ator 164 4.6 0.42
+wait 20
+film filme/33-ornitholestes-bite
+caption Ornitholestes · mordida
+target ator presa
+wait 5
+cmd ias strike bite @e[name=ator]
+wait 40
+film off
+
+# Oviraptor · andando · 1,2 m/s
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:oviraptor -8 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+wait 3
+still ator
+camera ator 200 5 0.40
+wait 20
+film filme/34-oviraptor-andando
+caption Oviraptor · andando · 1,2 m/s
+walk ator 60 -60 0 1.2
+wait 56
+film off
+
+# Oviraptor · mordida
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:oviraptor 0 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+cmd summon iceagesurvival:compsognathus 1.8 -60 0 {Rotation:[150f,0f],CustomName:'"presa"',PersistenceRequired:1b,NoAI:1b,Health:900f}
+wait 3
+still ator
+camera ator 164 5.5 0.50
+wait 20
+film filme/35-oviraptor-bite
+caption Oviraptor · mordida
+target ator presa
+wait 5
+cmd ias strike bite @e[name=ator]
+wait 40
+film off
+
+# Compsognathus · andando · 0,9 m/s
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:compsognathus -8 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+wait 3
+still ator
+camera ator 200 3 0.24
+wait 20
+film filme/36-compsognathus-andando
+caption Compsognathus · andando · 0,9 m/s
+walk ator 60 -60 0 0.9
+wait 56
+film off
+
+# Compsognathus · correndo · 11 m/s
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:compsognathus -8 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+wait 3
+still ator
+camera ator 204 3.3 0.30 5
+wait 20
+film filme/37-compsognathus-correndo
+caption Compsognathus · correndo · 11 m/s
+walk ator 90 -60 0 11.0
+wait 50
+film off
+
+# Gallimimus · andando · 1,7 m/s
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:gallimimus -8 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+wait 3
+still ator
+camera ator 200 6.5 0.52
+wait 20
+film filme/38-gallimimus-andando
+caption Gallimimus · andando · 1,7 m/s
+walk ator 60 -60 0 1.7
+wait 56
+film off
+
+# Gallimimus · correndo · 14 m/s
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:gallimimus -8 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+wait 3
+still ator
+camera ator 204 7.2 0.65 5
+wait 20
+film filme/39-gallimimus-correndo
+caption Gallimimus · correndo · 14 m/s
+walk ator 90 -60 0 14.0
+wait 50
+film off
+
+# Triceratops · andando · 1,2 m/s
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:triceratops -8 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+wait 3
+still ator
+camera ator 200 13.5 1.08
+wait 20
+film filme/40-triceratops-andando
+caption Triceratops · andando · 1,2 m/s
+walk ator 60 -60 0 1.2
+wait 56
+film off
+
+# Triceratops · correndo · 7 m/s
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:triceratops -8 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+wait 3
+still ator
+camera ator 204 14.9 1.35 5
+wait 20
+film filme/41-triceratops-correndo
+caption Triceratops · correndo · 7 m/s
+walk ator 90 -60 0 7.0
+wait 50
+film off
+
+# Triceratops · chifrada
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:triceratops 0 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+cmd summon iceagesurvival:gallimimus 5.07 -60 0 {Rotation:[150f,0f],CustomName:'"presa"',PersistenceRequired:1b,NoAI:1b,Health:900f}
+wait 3
+still ator
+camera ator 164 14.9 1.35
+wait 20
+film filme/42-triceratops-gore
+caption Triceratops · chifrada
+target ator presa
+wait 5
+cmd ias strike gore @e[name=ator]
+wait 40
+film off
+
+# Stegosaurus · andando · 1 m/s
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:stegosaurus -8 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+wait 3
+still ator
+camera ator 200 13 1.04
+wait 20
+film filme/43-stegosaurus-andando
+caption Stegosaurus · andando · 1 m/s
+walk ator 60 -60 0 1.0
+wait 56
+film off
+
+# Ankylosaurus · andando · 0,9 m/s
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:ankylosaurus -8 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+wait 3
+still ator
+camera ator 200 9.5 0.76
+wait 20
+film filme/44-ankylosaurus-andando
+caption Ankylosaurus · andando · 0,9 m/s
+walk ator 60 -60 0 0.9
+wait 56
+film off
+
+# Brontosaurus · andando · 1,6 m/s
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:brontosaurus -8 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+wait 3
+still ator
+camera ator 200 25 2.00
+wait 20
+film filme/45-brontosaurus-andando
+caption Brontosaurus · andando · 1,6 m/s
+walk ator 60 -60 0 1.6
+wait 56
+film off
+
+# Brontosaurus · golpe de cauda
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:brontosaurus 0 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+cmd summon iceagesurvival:gallimimus 5.49 -60 0 {Rotation:[150f,0f],CustomName:'"presa"',PersistenceRequired:1b,NoAI:1b,Health:900f}
+wait 3
+still ator
+camera ator 164 27.5 2.50
+wait 20
+film filme/46-brontosaurus-tail
+caption Brontosaurus · golpe de cauda
+target ator presa
+wait 5
+cmd ias strike tail @e[name=ator]
+wait 50
+film off
+
+# Pteranodon · andando · 0,8 m/s
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:pteranodon -8 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+wait 3
+still ator
+camera ator 200 6.5 0.52
+wait 20
+film filme/47-pteranodon-andando
+caption Pteranodon · andando · 0,8 m/s
+walk ator 60 -60 0 0.8
+wait 56
+film off
+
+# Quetzalcoatlus · andando · 1,5 m/s
+camera off
+cmd kill @e[type=!player]
+wait 22
+cmd summon iceagesurvival:quetzalcoatlus -8 -60 0 {Rotation:[-90f,0f],CustomName:'"ator"',PersistenceRequired:1b}
+wait 3
+still ator
+camera ator 200 11 0.88
+wait 20
+film filme/48-quetzalcoatlus-andando
+caption Quetzalcoatlus · andando · 1,5 m/s
+walk ator 60 -60 0 1.5
+wait 56
+film off
+quit

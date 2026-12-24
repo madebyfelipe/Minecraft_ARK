@@ -56,6 +56,13 @@ import org.slf4j.Logger;
  * press attack               um clique: aperta e solta
  * screen inventory           abre o inventário ({@code pause}, o menu); {@code screen close} fecha a tela aberta
  * shot nome                  grava run/cenas/nome.png
+ * film nome                  grava um vídeo em run/cenas/nome.mp4 ({@link SceneFilm}), até {@code film off}
+ * caption Texto              legenda do vídeo dali em diante ({@code tools/film.py} a escreve)
+ * camera rex 90 6 1 20       acompanha o bicho com esse nome: lado, distância, altura e giro por segundo; {@code camera off}
+ * still rex                  tira a vontade própria dele
+ * walk rex 10 -60 0 1.4      anda até ali a essa velocidade em m/s (0 = para)
+ * target rex presa           escolhe o alvo dos golpes dele
+ * anim rex roar              toca uma animação de gesto ou golpe
  * quit                       fecha o jogo
  * </pre>
  */
@@ -74,6 +81,7 @@ public final class SceneCapture {
     private int settledTicks;
     private int knownChunks;
     private boolean opened;
+    private final SceneFilm film = new SceneFilm();
 
     private SceneCapture(Path file) throws IOException {
         for (String line : Files.readAllLines(file)) {
@@ -118,6 +126,7 @@ public final class SceneCapture {
             run(minecraft, script.poll());
         }
         if (script.isEmpty() && waiting <= 0 && terrainTicks < 0) {
+            film.stop();
             minecraft.stop();
         }
     }
@@ -183,9 +192,32 @@ public final class SceneCapture {
                 default -> null;
             });
             case "shot" -> shoot(minecraft, words[1]);
+            case "film" -> {
+                film.stop();
+                if (!words[1].equals("off")) {
+                    film.start(minecraft, new File(minecraft.gameDirectory, "../" + words[1] + ".mp4"));
+                }
+            }
+            case "caption" -> film.caption(rest);
+            case "camera" -> film.follow(words[1].equals("off") ? null : words[1], number(words, 2), number(words, 3),
+                    number(words, 4), number(words, 5));
+            case "still" -> onServer(minecraft, server -> film.still(server, words[1]));
+            case "walk" -> onServer(minecraft, server -> film.walk(server, words[1],
+                    new Vec3(number(words, 2), number(words, 3), number(words, 4)), number(words, 5)));
+            case "target" -> onServer(minecraft, server -> film.target(server, words[1], words[2]));
+            case "anim" -> onServer(minecraft, server -> film.animate(server, words[1], words[2]));
             case "quit" -> script.clear();
             default -> LOGGER.warn("Instrução de cena desconhecida: {}", line);
         }
+    }
+
+    private static double number(String[] words, int index) {
+        return words.length > index ? Double.parseDouble(words[index]) : 0.0;
+    }
+
+    private static void onServer(Minecraft minecraft, java.util.function.Consumer<net.minecraft.server.MinecraftServer> action) {
+        var server = minecraft.getSingleplayerServer();
+        server.execute(() -> action.accept(server));
     }
 
     private static KeyMapping key(Minecraft minecraft, String name) {

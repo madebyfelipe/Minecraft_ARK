@@ -100,7 +100,8 @@ minecraft {
             // ./gradlew runClient -Pcena=tools/scenes/raptor.txt abre um mundo, roda o roteiro e grava capturas (client/dev/SceneCapture).
             property 'iceagesurvival.scene', project.findProperty('cena') ? file(project.findProperty('cena')).absolutePath : ''
             if (project.findProperty('cena')) {
-                args '--width', '1600', '--height', '900'
+                def tamanho = (project.findProperty('tamanho') ?: '1600x900').split('x')
+                args '--width', tamanho[0], '--height', tamanho[1]
                 jvmArg '-Xmx3G'
             }
         }
