@@ -1,0 +1,106 @@
+# A árvore de biotecnologia: a aba PROJETOS do Analisador, o cadeado da bancada, os trajes vestidos, os aparelhos e a isca.
+world minecraft:flat 7 8
+wait 40
+cmd weather clear
+cmd gamerule doMobSpawning false
+cmd gamerule doDaylightCycle false
+cmd gamerule sendCommandFeedback false
+cmd time set 2500
+cmd kill @e[type=!player]
+cmd gamemode survival @s
+cmd clear @s
+scale 3
+cmd give @s iceagesurvival:analyzer
+look 0 -30
+wait 20
+cmd ias study velociraptor 2
+cmd ias study triceratops 1
+cmd ias study utahraptor 2
+cmd ias study gallimimus 2
+wait 20
+shot arvore-0-aviso
+wait 160
+press use
+wait 40
+shot arvore-1-aberto
+type left
+type left
+type left
+type left
+wait 20
+shot arvore-2-andamento
+type down
+type right
+type right
+type right
+type right
+type right
+wait 20
+shot arvore-3-desconhecido
+type down
+type down
+type down
+type down
+wait 20
+shot arvore-4-terminal
+screen close
+scale 2
+press use
+wait 20
+shot arvore-5-escala-2
+screen close
+scale 3
+cmd setblock ~ ~ ~2 iceagesurvival:armory_bench
+cmd give @s iceagesurvival:curved_claw 2
+cmd give @s iceagesurvival:plant_fiber 4
+cmd give @s minecraft:iron_ingot 8
+look 0 40
+wait 10
+press use
+wait 20
+shot arvore-6-bancada
+screen close
+cmd setblock ~ ~ ~2 minecraft:air
+cmd clear @s
+cmd summon armor_stand ~-3 ~ ~4 {ShowArms:1b,NoBasePlate:1b,Rotation:[180f,0f],ArmorItems:[{},{},{id:"iceagesurvival:foliage_suit",Count:1b},{}]}
+cmd summon armor_stand ~-1.5 ~ ~4 {ShowArms:1b,NoBasePlate:1b,Rotation:[180f,0f],ArmorItems:[{},{id:"iceagesurvival:plate_legs",Count:1b},{id:"iceagesurvival:plate_chest",Count:1b},{id:"iceagesurvival:plate_helmet",Count:1b}],HandItems:[{},{id:"iceagesurvival:bone_shield",Count:1b}]}
+cmd summon armor_stand ~0 ~ ~4 {ShowArms:1b,NoBasePlate:1b,Rotation:[0f,0f],ArmorItems:[{},{},{id:"iceagesurvival:glider",Count:1b},{}]}
+cmd summon armor_stand ~1.5 ~ ~4 {ShowArms:1b,NoBasePlate:1b,Rotation:[180f,0f],ArmorItems:[{id:"iceagesurvival:runner_boots",Count:1b},{},{},{id:"iceagesurvival:night_goggles",Count:1b}],HandItems:[{id:"iceagesurvival:motion_tracker",Count:1b},{}]}
+cmd summon armor_stand ~3 ~ ~4 {ShowArms:1b,NoBasePlate:1b,Rotation:[180f,0f],HandItems:[{id:"iceagesurvival:claw_knife",Count:1b},{}]}
+cmd setblock ~-1 ~ ~2 iceagesurvival:bait
+cmd setblock ~0 ~ ~2 iceagesurvival:bait[bitten=1]
+cmd setblock ~1 ~ ~2 iceagesurvival:bait[bitten=2,drugged=true]
+hud off
+look 0 22
+wait 30
+shot arvore-7-trajes
+cmd kill @e[type=armor_stand]
+cmd fill ~-1 ~ ~2 ~1 ~ ~2 minecraft:air
+hud on
+cmd give @s iceagesurvival:motion_tracker
+cmd summon iceagesurvival:gallimimus ~2 ~ ~14
+cmd summon iceagesurvival:velociraptor ~-9 ~ ~20
+look 0 4
+wait 50
+shot arvore-8-rastreador
+cmd clear @s
+cmd kill @e[type=!player]
+cmd item replace entity @s weapon.offhand with iceagesurvival:bone_shield
+cmd item replace entity @s weapon.mainhand with iceagesurvival:claw_knife
+wait 20
+shot arvore-9-escudo
+key use on
+wait 15
+shot arvore-10-escudo-erguido
+key use off
+cmd clear @s
+cmd item replace entity @s armor.head with iceagesurvival:night_goggles
+cmd time set 18000
+wait 40
+shot arvore-11-oculos
+cmd item replace entity @s armor.head with minecraft:air
+cmd item replace entity @s weapon.mainhand with iceagesurvival:handgun{Silencer:1b,Rounds:12}
+cmd time set 2500
+wait 40
+shot arvore-12-silenciador
+quit

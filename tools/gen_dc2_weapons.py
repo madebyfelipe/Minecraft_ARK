@@ -42,7 +42,7 @@ def bounds(model):
     """A caixa do modelo em repouso (px), sem o clarão e o cartucho da recarga, que ficam escondidos."""
     if not model.tex_w:
         model.pack()
-    pts = np.vstack([q[0] for q in model.posed(hidden=("flash", "shell"))]) * 16 - np.array([0, 0.16, 0])
+    pts = np.vstack([q[0] for q in model.posed(hidden=("flash", "shell", "silencer"))]) * 16 - np.array([0, 0.16, 0])
     return pts.min(axis=0), pts.max(axis=0)
 
 
@@ -97,7 +97,7 @@ def item_model(name, display_entries):
 def gun_icon(model, idle, tex, glow, rotation, size=32, big=6):
     """O ícone 32x32 do inventário: a própria arma, clareada, com um fio claro em volta."""
     n = (size - 2) * big
-    quads = model.posed(idle, 0, hidden=("flash", "shell"))
+    quads = model.posed(idle, 0, hidden=("flash", "shell", "silencer"))
     R = gi.rx(math.radians(rotation[0])) @ gi.ry(math.radians(rotation[1])) @ gi.rz(math.radians(rotation[2]))
     cam = np.array([gi.apply4(R, p) for q in quads for p in q[0]])
     lo, hi = cam.min(axis=0), cam.max(axis=0)

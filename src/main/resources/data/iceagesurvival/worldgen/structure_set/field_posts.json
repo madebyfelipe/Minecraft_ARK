@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "iceagesurvival:field_post",
+      "weight": 3
+    },
+    {
+      "structure": "iceagesurvival:field_post_ruined",
+      "weight": 2
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 51051705,
+    "spacing": 18,
+    "separation": 8
+  }
+}

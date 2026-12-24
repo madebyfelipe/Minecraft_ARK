@@ -1,0 +1,10 @@
+{
+  "shelf": "weapon",
+  "item": "iceagesurvival:shotgun",
+  "count": 1,
+  "price": 40,
+  "order": 1,
+  "tag": {
+    "Rounds": 8
+  }
+}

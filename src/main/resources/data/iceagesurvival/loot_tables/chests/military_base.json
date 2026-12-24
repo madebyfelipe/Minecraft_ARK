@@ -3,48 +3,17 @@
   "pools": [
     {
       "rolls": 1,
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.4
-        }
-      ],
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "iceagesurvival:tranq_rifle",
+          "name": "iceagesurvival:biological_sample",
           "functions": [
             {
-              "function": "minecraft:set_damage",
-              "damage": {
+              "function": "minecraft:set_count",
+              "count": {
                 "type": "minecraft:uniform",
-                "min": 0.3,
-                "max": 0.9
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "rolls": 1,
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.15
-        }
-      ],
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "iceagesurvival:tranq_crossbow",
-          "functions": [
-            {
-              "function": "minecraft:set_damage",
-              "damage": {
-                "type": "minecraft:uniform",
-                "min": 0.3,
-                "max": 0.9
+                "min": 15,
+                "max": 30
               }
             }
           ]
@@ -77,11 +46,7 @@
       ]
     },
     {
-      "rolls": {
-        "type": "minecraft:uniform",
-        "min": 2,
-        "max": 4
-      },
+      "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
@@ -100,8 +65,32 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:iron_ingot",
+          "name": "minecraft:string",
           "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 5
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 4
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_ingot",
+          "weight": 4,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -115,8 +104,8 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:redstone",
-          "weight": 1,
+          "name": "minecraft:copper_ingot",
+          "weight": 3,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -127,92 +116,49 @@
               }
             }
           ]
-        }
-      ]
-    },
-    {
-      "rolls": 1,
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.45
-        }
-      ],
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "iceagesurvival:heavy_machine_gun",
-          "weight": 4,
-          "functions": [
-            {
-              "function": "minecraft:set_nbt",
-              "tag": "{Rounds:50}"
-            }
-          ]
         },
         {
           "type": "minecraft:item",
-          "name": "iceagesurvival:solid_cannon",
+          "name": "minecraft:redstone",
           "weight": 3,
           "functions": [
             {
-              "function": "minecraft:set_nbt",
-              "tag": "{Rounds:3}"
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 6
+              }
             }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "iceagesurvival:anti_tank_rifle",
+          "name": "minecraft:gunpowder",
           "weight": 2,
           "functions": [
             {
-              "function": "minecraft:set_nbt",
-              "tag": "{Rounds:2}"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "rolls": 1,
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.4
-        }
-      ],
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "iceagesurvival:handgun",
-          "weight": 5,
-          "functions": [
-            {
-              "function": "minecraft:set_nbt",
-              "tag": "{Rounds:7}"
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 4
+              }
             }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "iceagesurvival:shotgun",
-          "weight": 3,
+          "name": "iceagesurvival:circuit",
+          "weight": 2,
           "functions": [
             {
-              "function": "minecraft:set_nbt",
-              "tag": "{Rounds:4}"
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "iceagesurvival:submachine_gun",
-          "weight": 3,
-          "functions": [
-            {
-              "function": "minecraft:set_nbt",
-              "tag": "{Rounds:25}"
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
             }
           ]
         }
@@ -221,8 +167,8 @@
     {
       "rolls": {
         "type": "minecraft:uniform",
-        "min": 2,
-        "max": 4
+        "min": 3,
+        "max": 5
       },
       "entries": [
         {
@@ -286,7 +232,50 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "iceagesurvival:med_kit",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.5
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "iceagesurvival:containment_net",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        }
+      ]
     }
-  ],
-  "random_sequence": "iceagesurvival:chests/military_base"
+  ]
 }

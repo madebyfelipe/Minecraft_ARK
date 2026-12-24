@@ -31,13 +31,14 @@ public class ApexTests {
         return helper.spawnWithNoFreeWill(ModEntities.TYRANNOSAURUS.get(), 4, 0, 4);
     }
 
-    /** Morto por um jogador, o T-Rex deixa a cabeça. */
+    /** Do corpo do T-Rex que o jogador matou e carneou sai a cabeça. */
     @GameTest(template = ARENA, batch = "apex_head")
     public static void aRexKilledByAPlayerDropsItsHead(GameTestHelper helper) {
         HuntTests.clearStrays(helper);
         LandCreature rex = rex(helper);
         ServerPlayer player = PredatorTests.survivalPlayer(helper);
         rex.hurt(helper.getLevel().damageSources().playerAttack(player), 100_000.0F);
+        helper.runAtTickTime(3, () -> rex.butcher(player, net.minecraft.world.InteractionHand.MAIN_HAND));
         helper.succeedWhen(() -> helper.assertFalse(helper.getLevel().getEntitiesOfClass(ItemEntity.class,
                 rex.getBoundingBox().inflate(6), item -> item.getItem().is(ModItems.TYRANNOSAURUS_HEAD.get())).isEmpty(),
                 "sem cabeça de T-Rex no chão"));

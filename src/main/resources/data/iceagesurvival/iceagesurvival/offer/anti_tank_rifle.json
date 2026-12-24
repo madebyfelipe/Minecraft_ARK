@@ -1,0 +1,10 @@
+{
+  "shelf": "weapon",
+  "item": "iceagesurvival:anti_tank_rifle",
+  "count": 1,
+  "price": 340,
+  "order": 6,
+  "tag": {
+    "Rounds": 5
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "type": "iceagesurvival:bench",
+  "bench": "construction",
+  "project": "iceagesurvival:field_terminal",
+  "ingredients": [
+    {
+      "item": "iceagesurvival:circuit",
+      "count": 4
+    },
+    {
+      "item": "iceagesurvival:polymer",
+      "count": 4
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 2
+    },
+    {
+      "item": "minecraft:iron_block",
+      "count": 2
+    },
+    {
+      "tag": "forge:glass_panes",
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "iceagesurvival:field_terminal",
+    "count": 1
+  }
+}

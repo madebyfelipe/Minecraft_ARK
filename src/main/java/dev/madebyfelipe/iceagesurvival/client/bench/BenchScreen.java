@@ -1,15 +1,19 @@
 package dev.madebyfelipe.iceagesurvival.client.bench;
 
 import dev.madebyfelipe.iceagesurvival.defense.bench.BenchMenu;
+import dev.madebyfelipe.iceagesurvival.biotech.Project;
 import dev.madebyfelipe.iceagesurvival.client.TechStyle;
+import dev.madebyfelipe.iceagesurvival.client.dex.DinoFileClient;
 import dev.madebyfelipe.iceagesurvival.defense.bench.BenchRecipe;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
@@ -79,7 +83,8 @@ public class BenchScreen extends AbstractContainerScreen<BenchMenu> {
                     break;
                 }
                 BenchRecipe recipe = recipes.get(index);
-                boolean craftable = menu.canCraft(recipe);
+                boolean locked = locked(recipe);
+                boolean craftable = !locked && menu.canCraft(recipe);
                 int x = leftPos + GRID_X + column * CELL;
                 int y = topPos + GRID_Y + row * CELL;
                 graphics.fill(x, y, x + CELL, y + CELL, index == hovered ? TechStyle.AMBER
@@ -92,6 +97,9 @@ public class BenchScreen extends AbstractContainerScreen<BenchMenu> {
                     graphics.pose().pushPose();
                     graphics.pose().translate(0, 0, 300);
                     graphics.fill(x + 1, y + 1, x + CELL - 1, y + CELL - 1, DIM);
+                    if (locked) {
+                        padlock(graphics, x + CELL - 8, y + CELL - 9);
+                    }
                     graphics.pose().popPose();
                 }
             }
@@ -106,6 +114,26 @@ public class BenchScreen extends AbstractContainerScreen<BenchMenu> {
             graphics.fill(leftPos + SCROLL_X + 1, topPos + GRID_Y + offset, leftPos + SCROLL_X + 5,
                     topPos + GRID_Y + offset + thumb, TechStyle.BRIGHT);
         }
+    }
+
+    /** A receita depende de um projeto que este jogador ainda não estudou. No criativo tudo está aberto, como no servidor. */
+    private boolean locked(BenchRecipe recipe) {
+        return minecraft != null && minecraft.player != null && !minecraft.player.getAbilities().instabuild
+                && recipe.project().isPresent() && project(recipe).filter(DinoFileClient::isOpen).isEmpty();
+    }
+
+    private Optional<Project> project(BenchRecipe recipe) {
+        return minecraft == null || minecraft.level == null ? Optional.empty()
+                : recipe.project().flatMap(id -> Project.of(minecraft.level.registryAccess(), id));
+    }
+
+    /** Um cadeado de 6x8. */
+    private static void padlock(GuiGraphics graphics, int x, int y) {
+        graphics.fill(x + 1, y, x + 5, y + 1, TechStyle.AMBER);
+        graphics.fill(x + 1, y, x + 2, y + 4, TechStyle.AMBER);
+        graphics.fill(x + 4, y, x + 5, y + 4, TechStyle.AMBER);
+        graphics.fill(x, y + 3, x + 6, y + 8, TechStyle.AMBER);
+        graphics.fill(x + 2, y + 5, x + 4, y + 7, TechStyle.METAL_SHADOW);
     }
 
     @Override
@@ -132,6 +160,18 @@ public class BenchScreen extends AbstractContainerScreen<BenchMenu> {
         ItemStack result = recipe.result();
         Component name = result.getHoverName();
         lines.add(result.getCount() > 1 ? Component.literal(result.getCount() + "× ").append(name) : name);
+        if (locked(recipe)) {
+            Optional<Project> project = project(recipe);
+            Optional<String> teacher = project.flatMap(Project::species).map(ResourceLocation::toString)
+                    .filter(DinoFileClient::isRegistered);
+            boolean posts = project.isPresent() && project.get().species().isEmpty();
+            lines.add((posts ? Component.translatable("gui.iceagesurvival.bench.locked.posts",
+                    DinoFileClient.progress(project.get()), project.get().study())
+                    : teacher.isPresent() ? Component.translatable("gui.iceagesurvival.bench.locked",
+                    Component.translatable(project.get().species().get().toLanguageKey("entity")),
+                    DinoFileClient.progress(project.get()), project.get().study())
+                    : Component.translatable("gui.iceagesurvival.bench.locked.unknown")).withStyle(ChatFormatting.GOLD));
+        }
         List<ItemStack> items = menu.playerItems();
         for (BenchRecipe.Cost cost : recipe.costs()) {
             int have = BenchRecipe.available(items, cost);
@@ -155,7 +195,7 @@ public class BenchScreen extends AbstractContainerScreen<BenchMenu> {
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
         int index = recipeAt(mouseX, mouseY);
         if (button == 0 && index >= 0 && minecraft != null && minecraft.gameMode != null) {
-            if (menu.canCraft(menu.recipes().get(index))) {
+            if (!locked(menu.recipes().get(index)) && menu.canCraft(menu.recipes().get(index))) {
                 minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
                 minecraft.gameMode.handleInventoryButtonClick(menu.containerId, BenchMenu.buttonId(index, hasShiftDown()));
             }

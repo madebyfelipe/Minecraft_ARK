@@ -199,6 +199,33 @@ def shot_solid_cannon(k):
     return finish(out, fade=0.2)
 
 
+def shot_silenced(k):
+    """Com silenciador: o gás sai devagar pelas câmaras, sem estalo; o que mais se ouve é o ferrolho batendo."""
+    s = Synth(700 + k)
+    length = 0.34
+    out = s.burst(length, [(1400, 5200, 0.34, 0.016), (500, 1800, 0.55, 0.026), (130, 520, 0.60, 0.034)])
+    out[:int(0.0015 * RATE)] *= np.linspace(0, 1, int(0.0015 * RATE))
+    out = add(out, blast(0.06, 0.004), 0.0, 0.75)
+    out = add(np.tanh(lowpass(out, 5200) * 1.5), slide_cycle(s), 0.030, 0.42)
+    return finish(out[:int(length * RATE)], 0.85, fade=0.08)
+
+
+def tracker_beep(k):
+    """O bipe do rastreador: seco, com o eco curto da caixa de plástico."""
+    t = np.arange(int(0.16 * RATE)) / RATE
+    gate = np.minimum(1, t / 0.002) * np.where(t < 0.055, 1.0, np.exp(-(t - 0.055) / 0.012))
+    tone = np.sin(2 * np.pi * 1480 * t) + 0.30 * np.sin(2 * np.pi * 2960 * t) + 0.12 * np.sin(2 * np.pi * 4440 * t)
+    return finish(add(tone * gate, tone * gate, 0.031, 0.18)[:len(t)], 0.6, fade=0.02)
+
+
+def tracker_sweep(k):
+    """A varredura vazia: a membrana solta um sopro grave."""
+    s = Synth(720 + k)
+    t = np.arange(int(0.22 * RATE)) / RATE
+    body = np.sin(2 * np.pi * np.cumsum(210 - 260 * t) / RATE) * np.exp(-t / 0.05) * np.minimum(1, t / 0.006)
+    return finish(body + s.noise(0.22, 500, 2200) * np.exp(-t / 0.03) * 0.12, 0.45)
+
+
 def solid_impact(k):
     s = Synth(650 + k)
     length = 0.9
@@ -365,6 +392,7 @@ SOUNDS = {
     **{f"shot_{gun}": (globals()[f"shot_{gun}"], 4 if "machine" in gun else 3) for gun in GUNS},
     **{f"reload_{gun}": (globals()[f"reload_{gun}"], 1) for gun in GUNS},
     "empty": (empty, 1), "solid_impact": (solid_impact, 2), "shell_in": (shell_in, 3), "pump": (pump, 2),
+    "shot_silenced": (shot_silenced, 3), "tracker_beep": (tracker_beep, 1), "tracker_sweep": (tracker_sweep, 1),
     "casing": (casing, 4), "hull": (hull, 3), "tail_open": (tail_open, 3), "tail_closed": (tail_closed, 2),
 }
 
@@ -377,6 +405,8 @@ EVENTS = {
     "firearm.solid_impact": ("solid_impact", "subtitles.iceagesurvival.firearm.solid_impact"),
     "firearm.shell_in": ("shell_in", "subtitles.iceagesurvival.firearm.reload"),
     "firearm.pump": ("pump", "subtitles.iceagesurvival.firearm.reload"),
+    "firearm.shot.silenced": ("shot_silenced", "subtitles.iceagesurvival.firearm.shot.silenced"),
+    "tracker.beep": ("tracker_beep", "subtitles.iceagesurvival.tracker"), "tracker.sweep": ("tracker_sweep", None),
     "firearm.casing": ("casing", None), "firearm.hull": ("hull", None),
     "firearm.tail.open": ("tail_open", None), "firearm.tail.closed": ("tail_closed", None),
 }

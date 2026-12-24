@@ -28,6 +28,7 @@ Uso: python3 tools/gen_military_outpost.py
 import gzip
 import io
 import json
+import random
 import re
 import struct
 from pathlib import Path
@@ -342,7 +343,15 @@ SIDES = {'north': (0, -1), 'south': (0, 1), 'west': (-1, 0), 'east': (1, 0)}
 OPPOSITE = {'north': 'south', 'south': 'north', 'west': 'east', 'east': 'west'}
 
 
-def terminal_spot(blocks, near, offsets, taken=()):
+def field_terminal(blocks, pos, facing):
+    """O terminal de campo (dois blocos de altura) com a base em {pos}; o lugar tem de estar livre."""
+    x, y, z = pos
+    for dy, half in ((0, 'lower'), (1, 'upper')):
+        assert blocks.get((x, y + dy, z), ('minecraft:air',))[0] == 'minecraft:air', f'{pos} ocupado'
+        blocks[(x, y + dy, z)] = ('iceagesurvival:field_terminal', {'facing': facing, 'half': half, 'built': 'false'}, None)
+
+
+def terminal_spot(blocks, near, offsets, taken=(), headroom=False):
     """Um lugar livre perto de {near}: chão embaixo, ar em cima, uma parede ao lado; o terminal fica de costas para
     ela. Devolve ((x, y, z), facing) ou None."""
     solid = lambda p: blocks.get(p, ('minecraft:air',))[0] != 'minecraft:air'
@@ -351,6 +360,11 @@ def terminal_spot(blocks, near, offsets, taken=()):
         if p in taken or solid(p) or solid((p[0], p[1] + 1, p[2])) or not solid((p[0], p[1] - 1, p[2])):
             continue
         walls = [side for side, (sx, sz) in SIDES.items() if solid((p[0] + sx, p[1], p[2] + sz))]
+        if headroom:
+            # Uma parede de verdade atrás e a frente livre para quem usa.
+            walls = [side for side in walls if solid((p[0] + SIDES[side][0], p[1] + 1, p[2] + SIDES[side][1]))
+                     and not solid((p[0] - SIDES[side][0], p[1], p[2] - SIDES[side][1]))
+                     and not solid((p[0] - SIDES[side][0], p[1] + 1, p[2] - SIDES[side][1]))]
         if walls:
             return p, OPPOSITE[walls[0]]
     return None
@@ -407,6 +421,15 @@ def tower():
             # facing=north: as colunas crescem para a direita de quem olha para o norte (leste, +x)
             put(gate_from + column, 1 + row, 0, 'iceagesurvival:large_stone_gate',
                 {'facing': 'north', 'open': 'false', 'column': str(column), 'row': str(row)})
+    # O terminal de campo, no pátio: de costas para o muro, ao lado do portão.
+    field_terminal(blocks, (gate_from - 3, 1, 1), 'south')
+    # O pátio é o chão da mata: debaixo do terminal e na frente dele, piso e espaço livre, por mais torto que seja o lugar.
+    for x in range(gate_from - 4, gate_from - 1):
+        for z in (1, 2, 3):
+            put(x, 0, z, 'minecraft:cobblestone')
+            for y in (1, 2, 3):
+                if (x, y, z) not in blocks:
+                    put(x, y, z, 'minecraft:air')
     save('military_outpost', (size, max(height, 1 + gate), size), blocks)
 
 
@@ -433,6 +456,11 @@ def complex_outpost():
     spot, facing = found
     blocks[spot] = ('iceagesurvival:military_terminal', {'facing': facing}, None)
     print(f'complexo: terminal em {spot} virado para {facing}')
+    found = terminal_spot(blocks, chest, [(dx, dz) for dx in range(-7, 8) for dz in range(-7, 8) if abs(dx) + abs(dz) > 3],
+                          taken={spot, (spot[0], 1, spot[2])}, headroom=True)
+    assert found, 'sem lugar para o terminal de campo'
+    field_terminal(blocks, *found)
+    print(f'complexo: terminal de campo em {found[0]} virado para {found[1]}')
     save('military_outpost_complex', (build.sx, height, build.sz), blocks)
 
 
@@ -495,10 +523,86 @@ def base():
                         {'id': 'iceagesurvival:military_terminal', 'Series': 'base'})
     assert len(terminals) == 8, f'só {len(terminals)} terminais couberam'
     print(f'base: núcleo em {core}, emissores em {generators}, console em {console}, terminais em {terminals}')
+    # O terminal de campo, o mais perto da entrada que der, longe dos da série "base".
+    pos, facing = min((c for c in candidates if blocks[(c[0][0], 2, c[0][2])][0] == 'minecraft:air'
+                       and min(abs(c[0][0] - t[0]) + abs(c[0][2] - t[2]) for t in terminals) > 2), key=lambda c: c[0][2])
+    field_terminal(blocks, pos, facing)
+    print(f'base: terminal de campo em {pos} virado para {facing}')
     save('military_base', (build.sx, height, build.sz), blocks)
 
 
+def field_post(ruined):
+    """O posto de beira de estrada: um terminal de campo num abrigo de concreto, com um barril de saque. O arruinado perdeu
+    metade do teto e alguém ali."""
+    rng = random.Random(20 if ruined else 7)
+    size, height = 9, 8
+    blocks = {}
+
+    def put(x, y, z, name, props=None, nbt=None):
+        blocks[(x, y, z)] = (name if ':' in name else 'minecraft:' + name, props or {}, nbt)
+
+    for x in range(size):
+        for z in range(size):
+            for y in range(1, height):
+                put(x, y, z, 'air')
+    # O piso: concreto rachado que a terra vai tomando pelas beiradas.
+    for x in range(size):
+        for z in range(size):
+            edge = min(x, z, size - 1 - x, size - 1 - z)
+            if edge == 0 and rng.random() < 0.55 or edge == 0 and x in (0, 8) and z in (0, 8):
+                continue
+            put(x, 0, z, rng.choice(('gravel', 'coarse_dirt', 'andesite') if edge == 0 else
+                                    ('light_gray_concrete', 'light_gray_concrete', 'gray_concrete', 'andesite', 'cracked_stone_bricks')))
+    # A parede do fundo, com pilares, e o teto em balanço.
+    for x in range(1, 8):
+        for y in range(1, 4):
+            if ruined and x > 5 and y > 7 - x + rng.randrange(2):
+                continue
+            put(x, y, 6, 'polished_andesite' if x in (1, 7) else 'light_gray_concrete')
+    for x in range(1, 8):
+        for z in range(3, 8):
+            if ruined and x > 4 and rng.random() < 0.75:
+                continue
+            put(x, 4, z, 'polished_andesite_slab' if x in (1, 7) or z in (3, 7) else 'smooth_stone',
+                {'type': 'bottom', 'waterlogged': 'false'} if x in (1, 7) or z in (3, 7) else {})
+    for x in (1, 7):
+        for y in range(1, 4):
+            if not (ruined and x == 7 and y > 1):
+                put(x, y, 3, 'andesite_wall', {'up': 'true', 'north': 'none', 'south': 'none', 'east': 'none', 'west': 'none',
+                                               'waterlogged': 'false'})
+    put(4, 4, 4, 'sea_lantern')
+    # O mastro do rádio.
+    if not ruined:
+        for y in range(1, 7):
+            put(2, y, 7, 'andesite_wall', {'up': 'true', 'north': 'none', 'south': 'none', 'east': 'none', 'west': 'none',
+                                           'waterlogged': 'false'})
+        put(2, 7, 7, 'lightning_rod', {'facing': 'up', 'powered': 'false', 'waterlogged': 'false'})
+    field_terminal(blocks, (4, 1, 5), 'north')
+    crate = {'id': 'minecraft:barrel', 'LootTable': 'iceagesurvival:chests/field_post'}
+    put(6 if not ruined else 2, 1, 5, 'barrel', {'facing': 'up' if not ruined else 'north', 'open': 'false'}, crate)
+    # A barricada de sacos de terra, de um lado da entrada.
+    for x, z, tall in ((0, 1, False), (0, 2, True), (0, 3, True), (1, 1, False)) if not ruined else ((8, 2, False), (8, 3, True)):
+        put(x, 1, z, 'packed_mud' if tall else 'mud_brick_slab', {} if tall else {'type': 'bottom', 'waterlogged': 'false'})
+    if ruined:
+        put(5, 1, 3, 'skeleton_skull', {'rotation': '6'})
+        for x, y, z in ((6, 1, 4), (7, 1, 5), (6, 1, 7)):
+            put(x, y, z, rng.choice(('cobblestone', 'smooth_stone', 'cracked_stone_bricks')))
+    # A mata volta: cipó na parede, musgo no teto e no chão.
+    for x in range(1, 8):
+        if rng.random() < 0.6 and blocks[(x, 2, 6)][0] != 'minecraft:air' and blocks[(x, 2, 7)][0] == 'minecraft:air':
+            for y in range(rng.choice((1, 2)), 4):
+                put(x, y, 7, 'vine', {'north': 'true', 'south': 'false', 'east': 'false', 'west': 'false', 'up': 'false'})
+    for (x, y, z), (name, props, _) in list(blocks.items()):
+        above = (x, y + 1, z)
+        if name in ('minecraft:smooth_stone', 'minecraft:light_gray_concrete', 'minecraft:cracked_stone_bricks', 'minecraft:gravel') \
+                and blocks.get(above, ('',))[0] == 'minecraft:air' and rng.random() < (0.32 if ruined or y == 4 else 0.12):
+            put(*above, 'moss_carpet')
+    save('field_post_ruined' if ruined else 'field_post', (size, height, size), blocks)
+
+
 if __name__ == '__main__':
+    field_post(False)
+    field_post(True)
     tower()
     complex_outpost()
     base()

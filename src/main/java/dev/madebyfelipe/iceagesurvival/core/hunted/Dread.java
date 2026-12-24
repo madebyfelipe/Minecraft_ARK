@@ -37,6 +37,13 @@ public final class Dread {
         enter(seconds > 0 ? Phase.RESPITE : Phase.CALM);
     }
 
+    /** Perto de um terminal aceso: quem não caça ninguém não começa, e quem só espreitava desiste. O ataque segue. */
+    public void shelter(int least) {
+        if (phase == Phase.CALM || phase == Phase.RISING || phase == Phase.RESPITE && respite - seconds < least) {
+            rest(least);
+        }
+    }
+
     /**
      * Passa um segundo.
      *

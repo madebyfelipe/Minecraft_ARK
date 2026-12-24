@@ -1,5 +1,6 @@
 package dev.madebyfelipe.iceagesurvival.block;
 
+import dev.madebyfelipe.iceagesurvival.biotech.Biotech;
 import dev.madebyfelipe.iceagesurvival.registry.ModItems;
 import java.util.List;
 import java.util.Optional;
@@ -20,7 +21,10 @@ public record ChemistryRecipe(Supplier<Item> first, int firstCount, Supplier<Ite
             new ChemistryRecipe(ModItems.BLACK_FRUIT::get, 1, () -> Items.ROTTEN_FLESH, 1, ModItems.NARCOTIC::get, 2, 100),
             new ChemistryRecipe(() -> Items.SUGAR, 2, () -> Items.SWEET_BERRIES, 1, ModItems.STIMULANT::get, 2, 100),
             // Mesa de trabalho: 1 flecha + 1 narcótico → 1 flecha tranquilizante.
-            new ChemistryRecipe(() -> Items.ARROW, 4, ModItems.NARCOTIC::get, 1, ModItems.TRANQ_ARROW::get, 4, 120));
+            new ChemistryRecipe(() -> Items.ARROW, 4, ModItems.NARCOTIC::get, 1, ModItems.TRANQ_ARROW::get, 4, 120),
+            // Só aqui: a resina da mata cozida com carvão vira o plástico dos aparelhos.
+            new ChemistryRecipe(Biotech.RESIN::get, 2, () -> Items.COAL, 1, Biotech.POLYMER::get, 2, 120),
+            new ChemistryRecipe(Biotech.RESIN::get, 2, () -> Items.CHARCOAL, 1, Biotech.POLYMER::get, 2, 120));
 
     /** Receita que as entradas atendem, em qualquer ordem. */
     public static Optional<ChemistryRecipe> find(ItemStack a, ItemStack b) {

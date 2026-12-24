@@ -1,0 +1,1 @@
+{"type":"minecraft:block","pools":[{"rolls":1,"conditions":[{"condition":"minecraft:survives_explosion"},{"condition":"minecraft:block_state_property","block":"iceagesurvival:bait","properties":{"bitten":"0","drugged":"false"}}],"entries":[{"type":"minecraft:item","name":"iceagesurvival:bait"}]}]}

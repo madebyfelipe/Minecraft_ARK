@@ -1,0 +1,10 @@
+{
+  "shelf": "weapon",
+  "item": "iceagesurvival:heavy_machine_gun",
+  "count": 1,
+  "price": 220,
+  "order": 4,
+  "tag": {
+    "Rounds": 100
+  }
+}

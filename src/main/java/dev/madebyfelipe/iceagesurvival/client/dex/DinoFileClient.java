@@ -67,6 +67,7 @@ public final class DinoFileClient {
         for (ResourceLocation project : payload.opened()) {
             AreaName.notice(Component.translatable("iceagesurvival.study.opened"),
                     Component.translatable(Project.key(project)));
+            AnalyzerScreen.rememberProject(project);
         }
     }
 

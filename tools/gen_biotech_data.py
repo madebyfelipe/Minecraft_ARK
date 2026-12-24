@@ -107,6 +107,9 @@ BENCH = [
     ("armory", "plate_helmet", 1, "plate_armor", {"bone_alloy": 3, "thick_hide": 1}),
     ("armory", "plate_chest", 1, "plate_armor", {"bone_alloy": 6, "thick_hide": 2}),
     ("armory", "plate_legs", 1, "plate_armor", {"bone_alloy": 5, "thick_hide": 2}),
+    # Nível III: diamante.
+    ("construction", "field_terminal", 1, "field_terminal",
+     {"circuit": 4, "polymer": 4, "minecraft:diamond": 2, "minecraft:iron_block": 2, "glass_pane": 2}),
 ]
 
 
@@ -222,14 +225,23 @@ PROJECTS = {
         "com ferro, segura mordida como placa de aço e pesa menos. Ainda assim pesa: você anda um pouco mais devagar.",
         "The bone grows inside the skin, its fibres crossed in layers: the same idea as a bulletproof vest. Fused with "
         "iron it holds a bite like steel plate and weighs less. It still weighs: you walk a little slower.")),
+    # Nenhum bicho ensina isto: quem ensina são os papéis dos postos.
+    "field_terminal": (None, 6, 3, BASE, "field_terminal", False, ("Terminal próprio", "Own Terminal"), (
+        "Os registros dos postos trazem, aos pedaços, a frequência do terminal e o arco que segura quem volta. Com um "
+        "desses na base você ressurge em casa, e compra e se trata sem atravessar a mata. O pulso ainda espanta os bichos "
+        "de perto dele, e só dele.",
+        "The outposts' records hold, in pieces, the terminal's frequency and the arc that catches whoever comes back. With "
+        "one of these at base you return at home, and shop and heal without crossing the jungle. Its pulse still drives "
+        "animals off, right around it and no further.")),
 }
 
 
 def projects():
     folder = DATA / "iceagesurvival" / "project"
     for name, (species, study, level, line, icon, known, _, _) in PROJECTS.items():
-        write(folder / f"{name}.json", {"species": item_id(species), "study": study, "level": level, "line": line,
-                                        "icon": item_id(icon), "known": known})
+        teacher = {"species": item_id(species)} if species else {}
+        write(folder / f"{name}.json", {**teacher, "study": study, "level": level, "line": line, "icon": item_id(icon),
+                                        "known": known})
     for old in folder.glob("*.json"):
         if old.stem not in PROJECTS:
             old.unlink()
@@ -314,10 +326,14 @@ TEXTS = {
     "iceagesurvival.study.heading": ("Estudo: %s", "Study: %s"),
     "iceagesurvival.study.sample": ("%s amostra", "%s sample"),
     "iceagesurvival.study.samples": ("%s amostras", "%s samples"),
-    "iceagesurvival.study.opened": ("Projeto aberto: %s", "Project opened: %s"),
+    "iceagesurvival.study.opened": ("Projeto aberto", "Project opened"),
     # a tela dos projetos
     "iceagesurvival.analyzer.tab.projects": ("Projetos", "Projects"),
     "iceagesurvival.project.count": ("ABERTOS %s/%s", "OPEN %s/%s"),
+    "iceagesurvival.project.level": ("Nível %s", "Tier %s"),
+    "iceagesurvival.project.level.1": ("Nível I: ferro e cobre", "Tier I: iron and copper"),
+    "iceagesurvival.project.level.2": ("Nível II: ouro e redstone", "Tier II: gold and redstone"),
+    "iceagesurvival.project.level.3": ("Nível III: diamante", "Tier III: diamond"),
     "iceagesurvival.project.line.hunt": ("Caçar", "Hunt"),
     "iceagesurvival.project.line.hide": ("Sumir", "Hide"),
     "iceagesurvival.project.line.tame": ("Domar", "Tame"),
@@ -337,6 +353,7 @@ TEXTS = {
     "iceagesurvival.project.invented": ("Invenção de campo", "Field invention"),
     "iceagesurvival.project.at": ("Fabrica: %s", "Made at: %s"),
     "gui.iceagesurvival.bench.locked": ("Falta estudar: %s (%s/%s)", "Still to study: %s (%s/%s)"),
+    "gui.iceagesurvival.bench.locked.posts": ("Faltam registros dos postos (%s/%s)", "Outpost records missing (%s/%s)"),
     "gui.iceagesurvival.bench.locked.unknown": (
         "Projeto fechado. Veja em Projetos, no Analisador.", "Project locked. See Projects in the Analyzer."),
     "subtitles.iceagesurvival.firearm.shot.silenced": ("Tiro abafado", "Muffled shot"),

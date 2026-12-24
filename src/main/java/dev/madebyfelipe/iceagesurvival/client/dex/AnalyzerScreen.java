@@ -7,6 +7,7 @@ import dev.madebyfelipe.iceagesurvival.client.TechStyle;
 import dev.madebyfelipe.iceagesurvival.core.wiki.Manual;
 import dev.madebyfelipe.iceagesurvival.network.ScanResultPayload;
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
@@ -29,11 +30,12 @@ import org.joml.Quaternionf;
 import org.lwjgl.glfw.GLFW;
 
 /**
- * O terminal do Analisador, no visual de Dino Crisis 2 do {@link TechStyle}. Três abas:
+ * O terminal do Analisador, no visual de Dino Crisis 2 do {@link TechStyle}. Quatro abas:
  * <ul>
  *   <li><b>DINO FILE</b>: a lista numerada das espécies (as não registradas como "???"), o modelo da escolhida girando
  *   numa plataforma (silhueta enquanto não registrada), a ficha dela do manual e a ANÁLISE DO INDIVÍDUO do último
  *   exemplar escaneado;</li>
+ *   <li><b>PROJETOS</b>: a árvore de biotecnologia ({@link ProjectBoard});</li>
  *   <li><b>MANUAL</b>: os capítulos e páginas do manual gerado de {@code tools/wiki_lore/};</li>
  *   <li><b>REGISTROS</b>: os registros militares recuperados nos terminais dos postos, na ordem de leitura (os ainda
  *   não recuperados como "???").</li>
@@ -41,14 +43,20 @@ import org.lwjgl.glfw.GLFW;
  * Aba, espécie, página e registro ficam lembrados entre uma abertura e outra.
  */
 public class AnalyzerScreen extends Screen {
-    private enum Tab { DEX, MANUAL, RECORDS }
+    private enum Tab {
+        DEX, PROJECTS, MANUAL, RECORDS;
+
+        Component title() {
+            return Component.translatable("iceagesurvival.analyzer.tab." + name().toLowerCase(Locale.ROOT));
+        }
+    }
 
     private static final int MAX_WIDTH = 404;
     private static final int MAX_HEIGHT = 232;
     private static final int LIST_WIDTH = 112;
     private static final int ROW = 11;
     private static final int VIEW_WIDTH = 100;
-    private static final int TAB_WIDTH = 64;
+    private static final int TAB_WIDTH = 62;
     private static final int SCROLL_STEP = 20;
     /** Por quanto tempo o aviso de registro novo pisca, em ms. */
     private static final long NEW_ENTRY_MILLIS = 5000;
@@ -86,9 +94,9 @@ public class AnalyzerScreen extends Screen {
     @Nullable
     private WikiLayout layout;
     private String layoutKey = "";
-    private TechButton dexButton;
-    private TechButton manualButton;
-    private TechButton recordsButton;
+    private final Map<Tab, TechButton> tabs = new EnumMap<>(Tab.class);
+    @Nullable
+    private ProjectBoard projects;
 
     private AnalyzerScreen(Tab tab, boolean newEntry) {
         super(Component.translatable("iceagesurvival.analyzer.title"));
@@ -114,6 +122,12 @@ public class AnalyzerScreen extends Screen {
         lastSeries = series;
         lastRecord = index;
         Minecraft.getInstance().setScreen(new AnalyzerScreen(Tab.RECORDS, true));
+    }
+
+    /** Abriu um projeto: é nele que o Analisador abre da próxima vez. */
+    static void rememberProject(ResourceLocation project) {
+        lastTab = Tab.PROJECTS;
+        ProjectBoard.remember(project);
     }
 
     // ---- Dados ----
@@ -201,15 +215,13 @@ public class AnalyzerScreen extends Screen {
         bottom = top + panelHeight;
         contentTop = top + 26;
         contentBottom = bottom - 16;
-        dexButton = addRenderableWidget(new TechButton(right - 8 - TAB_WIDTH * 3 - 8, top + 5, TAB_WIDTH, 14,
-                Component.translatable("iceagesurvival.analyzer.tab.dex"), TechStyle.ACCENT, true,
-                button -> switchTab(Tab.DEX)));
-        manualButton = addRenderableWidget(new TechButton(right - 8 - TAB_WIDTH * 2 - 4, top + 5, TAB_WIDTH, 14,
-                Component.translatable("iceagesurvival.analyzer.tab.manual"), TechStyle.ACCENT, true,
-                button -> switchTab(Tab.MANUAL)));
-        recordsButton = addRenderableWidget(new TechButton(right - 8 - TAB_WIDTH, top + 5, TAB_WIDTH, 14,
-                Component.translatable("iceagesurvival.analyzer.tab.records"), TechStyle.ACCENT, true,
-                button -> switchTab(Tab.RECORDS)));
+        int tabLeft = right - 8 - Tab.values().length * (TAB_WIDTH + 3) + 3;
+        for (Tab each : Tab.values()) {
+            tabs.put(each, addRenderableWidget(new TechButton(tabLeft + each.ordinal() * (TAB_WIDTH + 3), top + 5, TAB_WIDTH, 14,
+                    each.title(), TechStyle.ACCENT, true, button -> switchTab(each))));
+        }
+        projects = minecraft == null || minecraft.level == null ? null
+                : new ProjectBoard(font, minecraft.level.registryAccess(), left + 7, contentTop, right - 10, contentBottom);
         ensureSelection();
         updateTabs();
         layoutKey = "";
@@ -227,9 +239,7 @@ public class AnalyzerScreen extends Screen {
     }
 
     private void updateTabs() {
-        dexButton.active = tab != Tab.DEX;
-        manualButton.active = tab != Tab.MANUAL;
-        recordsButton.active = tab != Tab.RECORDS;
+        tabs.forEach((each, button) -> button.active = tab != each);
     }
 
     private int listTop() {
@@ -243,6 +253,7 @@ public class AnalyzerScreen extends Screen {
     private int listSize() {
         return switch (tab) {
             case DEX -> entries().size();
+            case PROJECTS -> 0;
             case MANUAL -> index().size();
             case RECORDS -> recordRows().size();
         };
@@ -319,6 +330,9 @@ public class AnalyzerScreen extends Screen {
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        if (tab == Tab.PROJECTS) {
+            return button == 0 && projects != null && projects.click(mouseX, mouseY) || super.mouseClicked(mouseX, mouseY, button);
+        }
         if (button == 0 && mouseX >= left + 6 && mouseX < left + 6 + LIST_WIDTH && mouseY >= listTop()
                 && mouseY < listTop() + visibleRows() * ROW) {
             int row = listScroll + (int) ((mouseY - listTop()) / ROW);
@@ -334,7 +348,11 @@ public class AnalyzerScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double delta) {
-        if (mouseX < left + 6 + LIST_WIDTH) {
+        if (tab == Tab.PROJECTS) {
+            if (projects != null) {
+                projects.scroll(delta);
+            }
+        } else if (mouseX < left + 6 + LIST_WIDTH) {
             int max = Math.max(0, listSize() - visibleRows());
             listScroll = Math.max(0, Math.min(max, listScroll - (int) Math.signum(delta)));
         } else {
@@ -346,7 +364,10 @@ public class AnalyzerScreen extends Screen {
 
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
-        if (keyCode == GLFW.GLFW_KEY_UP || keyCode == GLFW.GLFW_KEY_DOWN) {
+        if (tab == Tab.PROJECTS && projects != null && projects.key(keyCode)) {
+            return true;
+        }
+        if (tab != Tab.PROJECTS && (keyCode == GLFW.GLFW_KEY_UP || keyCode == GLFW.GLFW_KEY_DOWN)) {
             int step = keyCode == GLFW.GLFW_KEY_UP ? -1 : 1;
             int row = selectedRow() + step;
             if (tab == Tab.MANUAL) {
@@ -382,7 +403,9 @@ public class AnalyzerScreen extends Screen {
         renderBackground(graphics);
         TechStyle.frame(graphics, left, top, right, bottom);
         TechStyle.marker(graphics, left + 8, top + 8);
-        graphics.drawString(font, TechStyle.titleText(title), left + 18, top + 8, TechStyle.TEXT);
+        if (left + 18 + font.width(TechStyle.titleText(title)) < tabs.get(Tab.DEX).getX() - 2) {
+            graphics.drawString(font, TechStyle.titleText(title), left + 18, top + 8, TechStyle.TEXT);
+        }
         TechStyle.rule(graphics, left + 8, right - 8, top + 22);
         if (WikiManual.get().sheets().isEmpty() && WikiManual.get().chapters().isEmpty()) {
             graphics.drawCenteredString(font, Component.translatable("iceagesurvival.analyzer.no_manual"),
@@ -390,6 +413,10 @@ public class AnalyzerScreen extends Screen {
         } else if (tab == Tab.DEX) {
             renderDexList(graphics, mouseX, mouseY);
             renderDex(graphics);
+        } else if (tab == Tab.PROJECTS) {
+            if (projects != null) {
+                projects.draw(graphics, mouseX, mouseY);
+            }
         } else if (tab == Tab.RECORDS) {
             renderRecordList(graphics, mouseX, mouseY);
             renderRecord(graphics);
@@ -406,7 +433,7 @@ public class AnalyzerScreen extends Screen {
         graphics.fill(left + 6, y - 3, right - 6, y - 2, HudShapes.fade(TechStyle.METAL, 0.8F));
         graphics.drawString(font, (TechStyle.blink() ? "▶ " : "  ") + Component.translatable(
                 "iceagesurvival.analyzer.footer").getString(), left + 8, y, TechStyle.ACCENT, false);
-        Component count = tab == Tab.RECORDS
+        Component count = tab == Tab.PROJECTS && projects != null ? projects.count() : tab == Tab.RECORDS
                 ? Component.translatable("iceagesurvival.analyzer.recovered", unlockedRecords(), totalRecords())
                 : Component.translatable("iceagesurvival.analyzer.registered", registeredCount(), entries().size());
         graphics.drawString(font, count, right - 8 - font.width(count), y, TechStyle.AMBER, false);
@@ -591,7 +618,7 @@ public class AnalyzerScreen extends Screen {
     }
 
     /** A plataforma de holograma com o modelo girando; silhueta escura enquanto a espécie não está registrada. */
-    private void renderViewport(GuiGraphics graphics, Manual.Sheet sheet, boolean known, int x1, int y1, int x2, int y2) {
+    static void hologram(GuiGraphics graphics, String species, boolean known, int x1, int y1, int x2, int y2) {
         graphics.fill(x1, y1, x2, y2, VIEW_BACK);
         for (int gx = x1 + 8; gx < x2; gx += 8) {
             graphics.fill(gx, y1 + 1, gx + 1, y2 - 1, VIEW_GRID);
@@ -605,15 +632,16 @@ public class AnalyzerScreen extends Screen {
         int centerX = (x1 + x2) / 2;
         int feetY = y2 - 16;
         // Plataforma: anéis achatados em perspectiva.
+        float radius = Math.min((x2 - x1) / 2.0F, 50.0F);
         graphics.pose().pushPose();
         graphics.pose().translate(centerX, feetY, 0.0F);
         graphics.pose().scale(1.0F, 0.3F, 1.0F);
-        HudShapes.disc(graphics, 0.0F, 0.0F, (x2 - x1) / 2.0F - 6.0F, HudShapes.fade(TechStyle.ACCENT, 0.12F));
-        HudShapes.ring(graphics, 0.0F, 0.0F, (x2 - x1) / 2.0F - 7.0F, (x2 - x1) / 2.0F - 6.0F, TechStyle.ACCENT);
-        HudShapes.ring(graphics, 0.0F, 0.0F, (x2 - x1) / 4.0F - 1.0F, (x2 - x1) / 4.0F, HudShapes.fade(TechStyle.ACCENT, 0.6F));
+        HudShapes.disc(graphics, 0.0F, 0.0F, radius - 6.0F, HudShapes.fade(TechStyle.ACCENT, 0.12F));
+        HudShapes.ring(graphics, 0.0F, 0.0F, radius - 7.0F, radius - 6.0F, TechStyle.ACCENT);
+        HudShapes.ring(graphics, 0.0F, 0.0F, radius / 2.0F - 1.0F, radius / 2.0F, HudShapes.fade(TechStyle.ACCENT, 0.6F));
         graphics.pose().popPose();
 
-        LivingEntity model = model(sheet.species());
+        LivingEntity model = model(species);
         if (model != null) {
             float visualHeight = model.getBbHeight() * 1.25F;
             float visualLength = Math.max(model.getBbWidth(), model.getBbHeight() * 0.5F) * 2.2F;
@@ -641,6 +669,11 @@ public class AnalyzerScreen extends Screen {
                 graphics.disableScissor();
             }
         }
+    }
+
+    private void renderViewport(GuiGraphics graphics, Manual.Sheet sheet, boolean known, int x1, int y1, int x2, int y2) {
+        hologram(graphics, sheet.species(), known, x1, y1, x2, y2);
+        int centerX = (x1 + x2) / 2;
         if (!known) {
             graphics.drawCenteredString(font, "???", centerX, y1 + 22, TechStyle.blink() ? LOCKED : TechStyle.SUBTLE);
         }

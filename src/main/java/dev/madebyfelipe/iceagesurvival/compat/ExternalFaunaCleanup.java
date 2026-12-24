@@ -3,7 +3,13 @@ package dev.madebyfelipe.iceagesurvival.compat;
 import com.mojang.serialization.Codec;
 import dev.madebyfelipe.iceagesurvival.IceAgeSurvival;
 import java.util.Set;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.entity.player.Player;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.loot.IGlobalLootModifier;
+import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -37,10 +43,26 @@ public final class ExternalFaunaCleanup {
     public static final RegistryObject<Codec<DisabledLootModifier>> NONE_LOOT_MODIFIER =
             LOOT_MODIFIER_SERIALIZERS.register("none", () -> DisabledLootModifier.CODEC);
 
+    private static final String KIT_CLEANED = "iceagesurvival:kit_cleaned";
+
     private ExternalFaunaCleanup() {
     }
 
     public static void register(IEventBus modEventBus) {
         LOOT_MODIFIER_SERIALIZERS.register(modEventBus);
+        MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, ExternalFaunaCleanup::onLoggedIn);
+    }
+
+    /** O livro que o Prehistoric Fauna põe na mão de quem entra pela primeira vez sai: o nosso manual é o Analisador. */
+    private static void onLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
+        Player player = event.getEntity();
+        CompoundTag kept = player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
+        if (kept.getBoolean(KIT_CLEANED)) {
+            return;
+        }
+        kept.putBoolean(KIT_CLEANED, true);
+        player.getPersistentData().put(Player.PERSISTED_NBT_TAG, kept);
+        player.getInventory().clearOrCountMatchingItems(stack -> HIDDEN_NAMESPACES.contains(
+                BuiltInRegistries.ITEM.getKey(stack.getItem()).getNamespace()), -1, player.inventoryMenu.getCraftSlots());
     }
 }

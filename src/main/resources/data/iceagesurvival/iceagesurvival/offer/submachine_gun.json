@@ -1,0 +1,10 @@
+{
+  "shelf": "weapon",
+  "item": "iceagesurvival:submachine_gun",
+  "count": 1,
+  "price": 90,
+  "order": 3,
+  "tag": {
+    "Rounds": 36
+  }
+}

@@ -94,6 +94,18 @@ def idle_hiding(*names, extra=None):
     return idle
 
 
+def silencer(m, parent, y, z, length, radius):
+    """O silenciador rosqueado na boca do cano: o jogo só o mostra na arma que tem um (FirearmRenderer)."""
+    m.bone("silencer", parent, pivot=(0, y, z))
+    rings = [(z + 0.35, radius * 0.72), (z, radius * 0.72), (z - 0.05, radius), (z - length + 0.18, radius), (z - length, radius * 0.88)]
+    grooves = [gk.ridges(z - length + 0.6, z - length * 0.7, y - radius, y + radius, 0.34, side=BOTH, along=0, dark=0.8)]
+    m.lathe("silencer", (0, y), rings, BLACK, sides=10, decals=grooves,
+            cap_decals=[gk.dots([(0, y)], 0.34, FRONT, (6, 6, 7))])
+    for ring in (0.30, 0.62):
+        at = z - length * ring
+        m.lathe("silencer", (0, y), [(at - 0.12, radius * 1.035), (at + 0.12, radius * 1.035)], STEEL_DARK, sides=10, caps=(False, False))
+
+
 def flash_on(anim, duration=0.07):
     anim.bone("flash").size(0.0, gi.SHOWN).size(duration, gi.SHOWN).size(duration + 0.01, gi.HIDDEN)
 
@@ -227,6 +239,7 @@ def build_handgun():
         m.prism(slide, [(2.3, 6.0), (2.42, 6.42), (2.9, 6.42), (2.95, 6.0)], x0, x1, BLACK, bevel=0.03,
                 decals=[gk.dots([((x0 + x1) / 2, 6.22)], 0.11, BACK, (120, 255, 150), 0, glow=True)])
     muzzle_flash(m, b, 0, 4.78, -9.0, 2.2)
+    silencer(m, b, 4.78, -8.6, 5.6, 0.92)
     m.bone("sight", b, pivot=(0, 6.38, 6.6))
     hands(m, ((0.15, -0.4, 2.9), (16, -14, 0)), ((-0.25, -0.9, 2.0), (22, 24, 0)))
     return m
@@ -431,6 +444,7 @@ def build_submachine_gun():
     m.prism(b, [(8.2, 3.3), (8.2, 6.5), (8.75, 6.65), (9.15, 5.6), (9.15, 4.1), (8.8, 3.2)], -0.98, 0.98, RUBBER, bevel=0.2,
             decals=[gk.ridges(-1, 1, 3.3, 6.5, 0.45, side=BACK, along=1)])
     muzzle_flash(m, b, 0, 5.2, -13.2, 2.4)
+    silencer(m, b, 5.2, -12.6, 6.4, 1.05)
     m.bone("sight", b, pivot=(0, 8.0, 1.0))
     hands(m, ((0.1, 0.9, 3.7), (18, -12, 0)), ((-0.1, 2.0, -5.4), (24, 18, 0)))
     return m

@@ -1,0 +1,7 @@
+# tools/gen_field_terminal.py
+newmtl case
+Ka 0 0 0
+map_Kd #skin
+newmtl lit
+Ka 1 1 1
+map_Kd #skin

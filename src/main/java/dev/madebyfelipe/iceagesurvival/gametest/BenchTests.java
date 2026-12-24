@@ -27,7 +27,7 @@ public class BenchTests {
 
     private static final List<String> DEFENSES = List.of("wood_wall", "stone_wall", "wood_gate", "stone_gate",
             "large_wood_gate", "large_stone_gate", "spike_trap", "thorn_palisade", "bear_trap", "foliage_cover");
-    private static final List<String> WEAPONS = List.of("tranq_rifle", "tranq_crossbow", "tranq_dart");
+    private static final List<String> WEAPONS = List.of("tranq_crossbow", "tranq_dart");
 
     private static Item item(String path) {
         return BuiltInRegistries.ITEM.get(IceAgeSurvival.id(path));

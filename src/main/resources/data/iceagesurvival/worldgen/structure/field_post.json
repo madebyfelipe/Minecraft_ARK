@@ -1,0 +1,9 @@
+{
+  "type": "iceagesurvival:military_outpost",
+  "biomes": "#iceagesurvival:has_military_outpost",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "template": "iceagesurvival:field_post",
+  "search_radius": 1
+}

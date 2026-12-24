@@ -1,5 +1,6 @@
 package dev.madebyfelipe.iceagesurvival.client.dev;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.logging.LogUtils;
 import java.io.File;
@@ -55,6 +56,8 @@ import org.slf4j.Logger;
  * key shoulder_camera on     também as teclas do mod, pelo fim do nome
  * press attack               um clique: aperta e solta
  * screen inventory           abre o inventário ({@code pause}, o menu); {@code screen close} fecha a tela aberta
+ * type enter                 aperta uma tecla na tela aberta (nome do Minecraft: up, enter, tab, left.shift)
+ * respawn                    renasce
  * shot nome                  grava run/cenas/nome.png
  * film nome                  grava um vídeo em run/cenas/nome.mp4 ({@link SceneFilm}), até {@code film off}
  * caption Texto              legenda do vídeo dali em diante ({@code tools/film.py} a escreve)
@@ -172,6 +175,8 @@ public final class SceneCapture {
             case "scale" -> {
                 minecraft.options.guiScale().set(Integer.parseInt(words[1]));
                 minecraft.resizeDisplay();
+                // A janela refeita começa preta: a próxima foto espera um quadro desenhado.
+                waiting = 3;
             }
             case "key" -> {
                 // Como o mouse de verdade: segurar também conta um clique.
@@ -186,11 +191,17 @@ public final class SceneCapture {
                 KeyMapping.click(mapping.getKey());
             }
             case "slot" -> minecraft.player.getInventory().selected = Integer.parseInt(words[1]) - 1;
+            case "respawn" -> minecraft.player.respawn();
             case "screen" -> minecraft.setScreen(switch (words[1]) {
                 case "inventory" -> new net.minecraft.client.gui.screens.inventory.InventoryScreen(minecraft.player);
                 case "pause" -> new net.minecraft.client.gui.screens.PauseScreen(true);
                 default -> null;
             });
+            case "type" -> {
+                if (minecraft.screen != null) {
+                    minecraft.screen.keyPressed(InputConstants.getKey("key.keyboard." + words[1]).getValue(), 0, 0);
+                }
+            }
             case "shot" -> shoot(minecraft, words[1]);
             case "film" -> {
                 film.stop();

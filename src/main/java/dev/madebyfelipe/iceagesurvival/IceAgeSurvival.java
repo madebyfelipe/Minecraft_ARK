@@ -49,9 +49,10 @@ public class IceAgeSurvival {
         dev.madebyfelipe.iceagesurvival.world.gen.StrataRule.RULES.register(modEventBus);
         ModEffects.EFFECTS.register(modEventBus);
         dev.madebyfelipe.iceagesurvival.registry.ModParticles.PARTICLES.register(modEventBus);
-        dev.madebyfelipe.iceagesurvival.nature.NatureBlocks.register(modEventBus);
+        // Os blocos do mundo cretáceo (nature/) ficam fora do jogo até a etapa do mapa voltar: ainda não têm textura.
         dev.madebyfelipe.iceagesurvival.defense.Defenses.register(modEventBus);
         dev.madebyfelipe.iceagesurvival.outpost.Outposts.register(modEventBus);
+        dev.madebyfelipe.iceagesurvival.terminal.FieldTerminals.register(modEventBus, MinecraftForge.EVENT_BUS);
         dev.madebyfelipe.iceagesurvival.firearm.Firearms.register(modEventBus);
         dev.madebyfelipe.iceagesurvival.compat.ExternalFaunaCleanup.register(modEventBus);
 

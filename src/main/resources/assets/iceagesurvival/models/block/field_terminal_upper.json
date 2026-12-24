@@ -1,0 +1,12 @@
+{
+  "loader": "forge:obj",
+  "model": "iceagesurvival:models/block/field_terminal_upper.obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "ambientocclusion": false,
+  "render_type": "minecraft:solid",
+  "textures": {
+    "skin": "iceagesurvival:block/field_terminal",
+    "particle": "iceagesurvival:block/field_terminal"
+  }
+}

@@ -32,7 +32,7 @@ Conferido no código e nas capturas, não é impressão.
 | **O gatilho engole cliques.** Clicar um instante antes da cadência liberar não faz nada | `FirearmItem.use` devolve `fail` no intervalo |
 | **Botões fora do padrão.** Atira no botão direito, não existe mira e a recarga é no B | `FirearmItem.use`, `FirearmsClient.RELOAD` |
 | **Não há defesa ativa.** Contra o bote só resta andar de lado | não existe esquiva |
-| **Morrer é voltar ao ponto inicial do mundo** e atravessar a selva pelado | regra do vanilla |
+| **Morrer é voltar ao ponto inicial do mundo** e atravessar a selva pelado (resolvido em D75) | regra do vanilla |
 | **A interface é a do jogo errado.** O eletrocardiograma é do primeiro Dino Crisis; no segundo a tela é quase limpa | `client/hud` ao lado das imagens do DC2 |
 | **Texto e aviso do Minecraft por cima** ("New Recipes Unlocked!", tutorial de WASD) quebram o clima | capturas `hud-*.png` |
 
@@ -185,7 +185,18 @@ calibrar jogando:
 | Captura | o dobro do abate | | Metralhadora pesada / canhão sólido | 220 / 260 |
 | Ninho destruído | 40 | | Placas / torre | 120 / 300 |
 
-O saque dos postos deixa de dar arma pesada certa e passa a dar munição, amostras e peças.
+O saque dos postos deixou de dar arma e passou a dar munição, amostras e peças **[feito, D75]**.
+
+**O que também custa amostra** **[feito, D75]**: tratar-se no terminal (1 a cada 5 de vida, mais 1 por ferida aberta) e
+refazer um animal seu que morreu, a partir do implante (uma vez e meia o que ele rende, ou o que o corpo dele pesa; no
+mínimo 4). Assim a amostra tem três destinos que disputam entre si: arma, cura e bicho. A pistola custa 12, e o primeiro
+terminal credita 15.
+
+### O poder faz barulho **[decidido]**
+O jogo pede medo e pede poder, e um mata o outro se o poder for de graça. A regra que junta os dois: **tudo que é forte
+chama atenção.** Dinossauro grande domado tem cheiro, som e fome; arma pesada se ouve de longe. Eles resolvem o que está
+na frente e atraem o que é maior. Por isso amostra, ninho e interior de ruína continuam sendo coisa de quem anda a pé e
+quieto. A loja mostra o **Barulho** de cada arma ao lado do dano.
 
 ## 5. Combate e resposta dos comandos **[proposta]**
 
@@ -280,7 +291,8 @@ O que as telas do jogo mostram, e o que a nossa vira.
 
 Do mais comum ao único. Todos tomados por raiz, cerca torta com corrente enferrujada e luz piscando:
 
-- **Terminal de estrada:** poste, caixa cinza e tela azul acesa. É o farol do jogador à noite. **[decidido]**
+- **Posto de estrada:** laje, luz verde, caixa cinza e tela azul acesa. É o farol do jogador à noite, e o mundo começa
+  num deles. **[feito, D75]**
 - **Acampamento caído:** barracas, sangue, um registro, munição pouca.
 - **Comboio parado:** caminhões e contêineres para subir e atirar de cima.
 - **Ponte e torre de rádio:** vista alta; ligar a torre mostra terminais e zonas no mapa.

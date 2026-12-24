@@ -55,4 +55,21 @@ class DreadTest {
         }
         assertEquals(Phase.CALM, dread.phase());
     }
+
+    @Test
+    void aTerminalCallsOffTheStalkButNotTheAttack() {
+        Dread stalked = new Dread();
+        stalked.second(1, 0, 0.0, 0.5);
+        stalked.shelter(30);
+        assertEquals(Phase.RESPITE, stalked.phase());
+        assertFalse(stalked.mayBegin(), "ao lado do terminal, ninguém começa");
+
+        Dread attacked = new Dread();
+        for (int i = 0; i < 20; i++) {
+            attacked.second(0, 2, 0.05, 0.5);
+        }
+        Phase before = attacked.phase();
+        attacked.shelter(30);
+        assertEquals(before, attacked.phase(), "o terminal não segura quem já atacou");
+    }
 }

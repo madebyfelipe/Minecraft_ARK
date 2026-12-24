@@ -1,0 +1,10 @@
+{
+  "shelf": "weapon",
+  "item": "iceagesurvival:solid_cannon",
+  "count": 1,
+  "price": 260,
+  "order": 5,
+  "tag": {
+    "Rounds": 6
+  }
+}

@@ -3,11 +3,11 @@ package dev.madebyfelipe.iceagesurvival.client.hud;
 import dev.madebyfelipe.iceagesurvival.client.HudShapes;
 import net.minecraft.client.gui.GuiGraphics;
 
-/** Algarismos de mostrador, de sete segmentos: o contador de munição das armas. */
-final class Segments {
+/** Algarismos de mostrador, de sete segmentos: a munição das armas e as contas do terminal. */
+public final class Segments {
     /** Largura e altura do algarismo e largura do traço, em pontos de interface na escala 1. */
-    static final int WIDTH = 7;
-    static final int HEIGHT = 12;
+    public static final int WIDTH = 7;
+    public static final int HEIGHT = 12;
     private static final int GAP = 2;
     /** Bits: a (cima), b, c (direita), d (baixo), e, f (esquerda), g (meio). */
     private static final int[] SHAPES = {0x3F, 0x06, 0x5B, 0x4F, 0x66, 0x6D, 0x7D, 0x07, 0x7F, 0x6F};
@@ -15,12 +15,12 @@ final class Segments {
     private Segments() {
     }
 
-    static float width(String digits, float scale) {
+    public static float width(String digits, float scale) {
         return digits.isEmpty() ? 0.0F : (digits.length() * (WIDTH + GAP) - GAP) * scale;
     }
 
     /** Desenha a partir de (x, y), canto de cima à esquerda; os segmentos apagados ficam como um fantasma. */
-    static void draw(GuiGraphics graphics, String digits, float x, float y, float scale, int color) {
+    public static void draw(GuiGraphics graphics, String digits, float x, float y, float scale, int color) {
         graphics.pose().pushPose();
         graphics.pose().translate(x, y, 0.0F);
         // Metade do ponto de interface por unidade: o traço de 3 fica fino e os vãos aparecem.

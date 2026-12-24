@@ -3,14 +3,17 @@ package dev.madebyfelipe.iceagesurvival.hunted;
 import dev.madebyfelipe.iceagesurvival.biotech.GearEffects;
 import dev.madebyfelipe.iceagesurvival.core.hunted.Dread;
 import dev.madebyfelipe.iceagesurvival.core.hunted.Senses;
+import dev.madebyfelipe.iceagesurvival.core.terminal.TerminalRules;
 import dev.madebyfelipe.iceagesurvival.entity.PrehistoricCreature;
 import dev.madebyfelipe.iceagesurvival.registry.ModEffects;
 import dev.madebyfelipe.iceagesurvival.registry.ModTags;
+import dev.madebyfelipe.iceagesurvival.terminal.FieldTerminals;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import javax.annotation.Nullable;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -22,6 +25,8 @@ public final class Quarry {
     private static final double HUNTERS_RANGE = 56.0;
     /** Encostado assim, ninguém espera respiro nenhum. */
     private static final double TOO_CLOSE = 10.0;
+    /** Quanto dura a trégua de quem acabou de sair de perto de um terminal. */
+    private static final int SHELTER_SECONDS = 12;
     private static final int WET_TICKS = 20 * 30;
     private static final int STILL_TICKS = 30;
     private static final Map<UUID, Quarry> ALL = new HashMap<>();
@@ -148,6 +153,10 @@ public final class Quarry {
         double lost = lastHealth < 0.0F ? 0.0 : Math.max(0.0F, lastHealth - player.getHealth()) / player.getMaxHealth();
         lastHealth = player.getHealth();
         dread.second(stalkers, hunters.size() - stalkers, lost, player.getRandom().nextDouble());
+        if (player.level() instanceof ServerLevel level
+                && FieldTerminals.near(level, player.blockPosition(), TerminalRules.REPEL_RADIUS)) {
+            dread.shelter(SHELTER_SECONDS);
+        }
         return dread.hush();
     }
 

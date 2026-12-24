@@ -622,7 +622,7 @@ class Mesh:
         cell = 0.4
         points = []
         for name, islands in self.islands.items():
-            if name in ("flash", "shell"):
+            if name in ("flash", "shell", "silencer"):
                 continue
             for island in islands:
                 for poly in island.polys:
@@ -754,7 +754,7 @@ class Mesh:
             world[bone.name] = (m, hidden)
         return world
 
-    def posed(self, animation=None, t=0.0, hidden=()):
+    def posed(self, animation=None, t=0.0, hidden=("silencer",)):
         out = []
         for name, (m, off) in self.matrices(animation, t).items():
             if off or name in hidden:

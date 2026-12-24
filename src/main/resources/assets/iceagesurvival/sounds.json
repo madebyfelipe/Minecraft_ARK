@@ -315,5 +315,95 @@
         "name": "iceagesurvival:firearm/tail_closed_1"
       }
     ]
+  },
+  "terminal.hum": {
+    "subtitle": "subtitles.iceagesurvival.terminal.hum",
+    "sounds": [
+      {
+        "name": "iceagesurvival:terminal/hum_0"
+      },
+      {
+        "name": "iceagesurvival:terminal/hum_1"
+      }
+    ]
+  },
+  "terminal.open": {
+    "subtitle": "subtitles.iceagesurvival.terminal.use",
+    "sounds": [
+      {
+        "name": "iceagesurvival:terminal/open"
+      }
+    ]
+  },
+  "terminal.select": {
+    "sounds": [
+      {
+        "name": "iceagesurvival:terminal/select_0"
+      },
+      {
+        "name": "iceagesurvival:terminal/select_1"
+      }
+    ]
+  },
+  "terminal.deny": {
+    "subtitle": "subtitles.iceagesurvival.terminal.use",
+    "sounds": [
+      {
+        "name": "iceagesurvival:terminal/deny"
+      }
+    ]
+  },
+  "terminal.buy": {
+    "subtitle": "subtitles.iceagesurvival.terminal.use",
+    "sounds": [
+      {
+        "name": "iceagesurvival:terminal/buy"
+      }
+    ]
+  },
+  "terminal.treat": {
+    "subtitle": "subtitles.iceagesurvival.terminal.use",
+    "sounds": [
+      {
+        "name": "iceagesurvival:terminal/treat"
+      }
+    ]
+  },
+  "terminal.revive": {
+    "subtitle": "subtitles.iceagesurvival.terminal.revive",
+    "sounds": [
+      {
+        "name": "iceagesurvival:terminal/revive"
+      }
+    ]
+  },
+  "firearm.shot.silenced": {
+    "subtitle": "subtitles.iceagesurvival.firearm.shot.silenced",
+    "sounds": [
+      {
+        "name": "iceagesurvival:firearm/shot_silenced_0"
+      },
+      {
+        "name": "iceagesurvival:firearm/shot_silenced_1"
+      },
+      {
+        "name": "iceagesurvival:firearm/shot_silenced_2"
+      }
+    ]
+  },
+  "tracker.beep": {
+    "subtitle": "subtitles.iceagesurvival.tracker",
+    "sounds": [
+      {
+        "name": "iceagesurvival:firearm/tracker_beep"
+      }
+    ]
+  },
+  "tracker.sweep": {
+    "sounds": [
+      {
+        "name": "iceagesurvival:firearm/tracker_sweep"
+      }
+    ]
   }
 }

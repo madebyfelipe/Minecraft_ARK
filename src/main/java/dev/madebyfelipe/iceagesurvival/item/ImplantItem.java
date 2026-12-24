@@ -19,7 +19,7 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * Implante: fica no corpo da criatura domesticada que morreu e guarda quem ela era — espécie, nível, pontos,
- * genes, nome e dono. Na mesa de reviver, com um diamante, ela volta ({@link #revive}).
+ * genes, nome e dono. Num terminal de campo, com amostras biológicas, ela volta ({@link #revive}).
  */
 public class ImplantItem extends Item {
     private static final String TAG_CREATURE = "Creature";
@@ -48,6 +48,19 @@ public class ImplantItem extends Item {
     public static boolean holdsCreature(ItemStack stack) {
         return stack.getItem() instanceof ImplantItem && stack.hasTag() && stack.getTag().contains(TAG_CREATURE)
                 && stack.getTag().contains(TAG_TYPE);
+    }
+
+    /** A espécie de quem está guardado; vazio num implante sem ninguém. */
+    public static Optional<EntityType<?>> type(ItemStack stack) {
+        return holdsCreature(stack) ? EntityType.byString(stack.getTag().getString(TAG_TYPE)) : Optional.empty();
+    }
+
+    public static String name(ItemStack stack) {
+        return stack.hasTag() ? stack.getTag().getString(TAG_NAME) : "";
+    }
+
+    public static int level(ItemStack stack) {
+        return stack.hasTag() ? stack.getTag().getInt(TAG_LEVEL) : 0;
     }
 
     /** Traz a criatura de volta nesta posição, com {@link #REVIVE_HEALTH} da vida. */

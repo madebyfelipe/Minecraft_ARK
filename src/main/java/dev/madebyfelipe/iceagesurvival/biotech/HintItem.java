@@ -10,12 +10,12 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 
 /** Um item que só precisa dizer para que serve. */
-class HintItem extends Item {
+public class HintItem extends Item {
     HintItem(Properties properties) {
         super(properties);
     }
 
-    static void hint(Item item, List<Component> tooltip) {
+    public static void hint(Item item, List<Component> tooltip) {
         tooltip.add(Component.translatable(item.getDescriptionId() + ".tooltip").withStyle(ChatFormatting.DARK_GRAY));
     }
 

@@ -9,6 +9,8 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
+import dev.madebyfelipe.iceagesurvival.IceAgeSurvival;
+import dev.madebyfelipe.iceagesurvival.biotech.Studies;
 import dev.madebyfelipe.iceagesurvival.entity.PrehistoricCreature;
 import dev.madebyfelipe.iceagesurvival.registry.ModEntities;
 import dev.madebyfelipe.iceagesurvival.registry.ModItems;
@@ -99,7 +101,41 @@ public final class DebugCommands {
                         .executes(context -> starve(context, STARVE_DEFAULT_RADIUS))
                         .then(Commands.argument("raio", IntegerArgumentType.integer(1, 1024))
                                 .executes(context -> starve(context, IntegerArgumentType.getInteger(context, "raio")))))
+                .then(studyCommand())
                 .then(spawnCommand()));
+    }
+
+    /** {@code /ias study <espécie|all> [pontos]}: o estudo que abre os projetos da árvore, sem caçar ninguém. */
+    private static LiteralArgumentBuilder<CommandSourceStack> studyCommand() {
+        return Commands.literal("study")
+                .then(Commands.argument("especie", StringArgumentType.word())
+                        .suggests((context, builder) -> {
+                            List<String> names = new ArrayList<>(speciesNames());
+                            names.add("all");
+                            return SharedSuggestionProvider.suggest(names, builder);
+                        })
+                        .executes(context -> study(context, 1))
+                        .then(Commands.argument("pontos", IntegerArgumentType.integer(1, 99))
+                                .executes(context -> study(context, IntegerArgumentType.getInteger(context, "pontos")))));
+    }
+
+    private static int study(CommandContext<CommandSourceStack> context, int points) throws CommandSyntaxException {
+        ServerPlayer player = context.getSource().getPlayerOrException();
+        String species = StringArgumentType.getString(context, "especie");
+        Collection<String> names = speciesNames();
+        if (!species.equals("all") && !names.contains(species)) {
+            throw UNKNOWN_SPECIES.create();
+        }
+        int studied = 0;
+        for (String name : names) {
+            if (species.equals("all") || species.equals(name)) {
+                Studies.add(player, IceAgeSurvival.id(name), points, 0);
+                studied++;
+            }
+        }
+        int count = studied;
+        context.getSource().sendSuccess(() -> Component.translatable("iceagesurvival.debug.applied", count), true);
+        return count;
     }
 
     // ---- Estrutura dos subcomandos ----
