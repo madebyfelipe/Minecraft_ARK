@@ -1,4 +1,4 @@
-# A árvore de biotecnologia: a aba PROJETOS do Analisador, o cadeado da bancada, os trajes vestidos, os aparelhos e a isca.
+# A árvore de biotecnologia: a aba PROJETOS do Analisador e o cadeado da bancada.
 world minecraft:flat 7 8
 wait 40
 cmd weather clear
@@ -64,47 +64,4 @@ press use
 wait 20
 shot arvore-6-bancada
 screen close
-cmd setblock ~ ~ ~2 minecraft:air
-cmd clear @s
-cmd summon armor_stand ~-3 ~ ~4 {ShowArms:1b,NoBasePlate:1b,Rotation:[180f,0f],ArmorItems:[{},{},{id:"iceagesurvival:foliage_suit",Count:1b},{}]}
-cmd summon armor_stand ~-1.5 ~ ~4 {ShowArms:1b,NoBasePlate:1b,Rotation:[180f,0f],ArmorItems:[{},{id:"iceagesurvival:plate_legs",Count:1b},{id:"iceagesurvival:plate_chest",Count:1b},{id:"iceagesurvival:plate_helmet",Count:1b}],HandItems:[{},{id:"iceagesurvival:bone_shield",Count:1b}]}
-cmd summon armor_stand ~0 ~ ~4 {ShowArms:1b,NoBasePlate:1b,Rotation:[0f,0f],ArmorItems:[{},{},{id:"iceagesurvival:glider",Count:1b},{}]}
-cmd summon armor_stand ~1.5 ~ ~4 {ShowArms:1b,NoBasePlate:1b,Rotation:[180f,0f],ArmorItems:[{id:"iceagesurvival:runner_boots",Count:1b},{},{},{id:"iceagesurvival:night_goggles",Count:1b}],HandItems:[{id:"iceagesurvival:motion_tracker",Count:1b},{}]}
-cmd summon armor_stand ~3 ~ ~4 {ShowArms:1b,NoBasePlate:1b,Rotation:[180f,0f],HandItems:[{id:"iceagesurvival:claw_knife",Count:1b},{}]}
-cmd setblock ~-1 ~ ~2 iceagesurvival:bait
-cmd setblock ~0 ~ ~2 iceagesurvival:bait[bitten=1]
-cmd setblock ~1 ~ ~2 iceagesurvival:bait[bitten=2,drugged=true]
-hud off
-look 0 22
-wait 30
-shot arvore-7-trajes
-cmd kill @e[type=armor_stand]
-cmd fill ~-1 ~ ~2 ~1 ~ ~2 minecraft:air
-hud on
-cmd give @s iceagesurvival:motion_tracker
-cmd summon iceagesurvival:gallimimus ~2 ~ ~14
-cmd summon iceagesurvival:velociraptor ~-9 ~ ~20
-look 0 4
-wait 50
-shot arvore-8-rastreador
-cmd clear @s
-cmd kill @e[type=!player]
-cmd item replace entity @s weapon.offhand with iceagesurvival:bone_shield
-cmd item replace entity @s weapon.mainhand with iceagesurvival:claw_knife
-wait 20
-shot arvore-9-escudo
-key use on
-wait 15
-shot arvore-10-escudo-erguido
-key use off
-cmd clear @s
-cmd item replace entity @s armor.head with iceagesurvival:night_goggles
-cmd time set 18000
-wait 40
-shot arvore-11-oculos
-cmd item replace entity @s armor.head with minecraft:air
-cmd item replace entity @s weapon.mainhand with iceagesurvival:handgun{Silencer:1b,Rounds:12}
-cmd time set 2500
-wait 40
-shot arvore-12-silenciador
 quit

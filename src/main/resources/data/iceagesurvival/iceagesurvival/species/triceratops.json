@@ -136,7 +136,7 @@
       {
         "id": "gore",
         "shape": "bite",
-        "reach": 2.2,
+        "reach": 3.0,
         "windup": 12,
         "active": 2,
         "recovery": 13,

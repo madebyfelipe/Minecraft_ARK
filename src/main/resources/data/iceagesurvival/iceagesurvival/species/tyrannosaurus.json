@@ -176,7 +176,7 @@
       {
         "id": "bite",
         "shape": "bite",
-        "reach": 2.6,
+        "reach": 5.8,
         "windup": 14,
         "active": 2,
         "recovery": 14,
@@ -189,8 +189,8 @@
       {
         "id": "charge",
         "shape": "lunge",
-        "min_range": 5.0,
-        "reach": 11.0,
+        "min_range": 7.0,
+        "reach": 13.0,
         "windup": 20,
         "active": 20,
         "recovery": 24,

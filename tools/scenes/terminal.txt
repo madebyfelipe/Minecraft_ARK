@@ -56,7 +56,7 @@ shot terminal-9-recriacao-vazia
 screen close
 cmd give @s iceagesurvival:biological_sample 64
 cmd give @s iceagesurvival:biological_sample 20
-cmd give @s iceagesurvival:implant{Type:"iceagesurvival:utahraptor",Level:34,Name:"Navalha",Creature:{Age:0}}
+cmd give @s iceagesurvival:implant{Type:"iceagesurvival:utahraptor",Level:34,Name:"Navalha",Creature:{Age:0,CustomName:'"Navalha"'}}
 cmd give @s iceagesurvival:implant{Type:"iceagesurvival:triceratops",Level:12,Name:"Trator",Creature:{Age:0}}
 wait 10
 press use
@@ -75,7 +75,7 @@ wait 10
 shot terminal-12-raptor
 camera off
 cmd effect clear @s
-cmd tp @s ~3 ~ ~-1 0 8
+cmd tp @s 60.5 67 47.2 0 8
 wait 5
 cmd kill @s
 wait 60
@@ -83,10 +83,10 @@ shot terminal-13-morte
 respawn
 wait 40
 shot terminal-14-volta
-cmd tp @s ~1.9 ~ ~-4.1 -147 32
+cmd tp @s 58.5 67 49.5 -139 23
 wait 20
 shot terminal-15-corpo
-press use
-wait 25
+cmd tp @s 59.5 67 48.3 -139 40
+wait 12
 shot terminal-16-recuperado
 quit

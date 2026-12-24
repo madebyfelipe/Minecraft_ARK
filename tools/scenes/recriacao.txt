@@ -1,0 +1,29 @@
+# O animal refeito pelo terminal, do lado de fora, de perto.
+world minecraft:flat 7 6
+wait 40
+cmd gamerule doMobSpawning false
+cmd gamerule doDaylightCycle false
+cmd time set 2500
+cmd kill @e[type=!player]
+cmd gamemode survival @s
+cmd give @s iceagesurvival:biological_sample 64
+cmd give @s iceagesurvival:implant{Type:"iceagesurvival:utahraptor",Level:34,Name:"Navalha",Creature:{Age:0,CustomName:'"Navalha"'}}
+look 0 12
+wait 20
+press use
+wait 30
+type left
+wait 15
+type enter
+wait 12
+cmd execute as @e[type=iceagesurvival:utahraptor] run data get entity @s Pos
+cmd execute as @e[type=iceagesurvival:utahraptor] run data get entity @s CustomName
+cmd execute as @e[type=iceagesurvival:utahraptor] run data get entity @s Health
+screen close
+wait 5
+camera Navalha 55 5 1.2 0
+wait 15
+shot recriacao-1
+wait 40
+shot recriacao-2
+quit

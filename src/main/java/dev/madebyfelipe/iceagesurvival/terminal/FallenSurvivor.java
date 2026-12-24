@@ -27,7 +27,7 @@ import net.minecraftforge.network.NetworkHooks;
 
 /**
  * O corpo de quem morreu, caído onde caiu, com metade das amostras (D67). Fica enquanto guardar alguma; revistado ou
- * vazio, some em alguns minutos. Quem achar leva.
+ * vazio, some em alguns minutos. Quem achar leva: o dono, só de encostar; os outros, revistando.
  */
 public class FallenSurvivor extends Entity {
     private static final EntityDataAccessor<Optional<UUID>> OWNER =
@@ -98,6 +98,19 @@ public class FallenSurvivor extends Entity {
         if (samples() == 0) {
             return InteractionResult.PASS;
         }
+        search(player);
+        return InteractionResult.sidedSuccess(level().isClientSide);
+    }
+
+    /** Na mata o corpo cai no meio das folhas, onde a mira não chega. */
+    @Override
+    public void playerTouch(Player player) {
+        if (samples() > 0 && player.isAlive() && player.getUUID().equals(owner())) {
+            search(player);
+        }
+    }
+
+    private void search(Player player) {
         if (level() instanceof ServerLevel level) {
             int found = samples();
             entityData.set(SAMPLES, 0);
@@ -107,7 +120,6 @@ public class FallenSurvivor extends Entity {
                 TerminalRecords.get(level.getServer()).emptied(owner(), getUUID());
             }
         }
-        return InteractionResult.sidedSuccess(level().isClientSide);
     }
 
     @Override

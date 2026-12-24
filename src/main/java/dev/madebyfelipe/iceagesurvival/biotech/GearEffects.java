@@ -48,7 +48,12 @@ public final class GearEffects {
         return wears(entity, EquipmentSlot.CHEST, Biotech.FOLIAGE_SUIT.get());
     }
 
-    /** Se os óculos estão no rosto e a claridade pede que liguem. Vale no cliente e no servidor. */
+    /** Se os óculos estão acesos, no cliente: lá a claridade do céu não acompanha a noite, então vale o que o servidor ligou. */
+    public static boolean gogglesLit(LivingEntity entity) {
+        return wears(entity, EquipmentSlot.HEAD, Biotech.NIGHT_GOGGLES.get()) && entity.hasEffect(MobEffects.NIGHT_VISION);
+    }
+
+    /** Se os óculos estão no rosto e a claridade pede que liguem. Só no servidor (ver {@link #gogglesLit}). */
     public static boolean seesInTheDark(LivingEntity entity) {
         return wears(entity, EquipmentSlot.HEAD, Biotech.NIGHT_GOGGLES.get())
                 && entity.level().getMaxLocalRawBrightness(BlockPos.containing(entity.getEyePosition())) < DARK;

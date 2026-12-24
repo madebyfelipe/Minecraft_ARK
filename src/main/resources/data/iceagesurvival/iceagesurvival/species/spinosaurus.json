@@ -161,7 +161,7 @@
       {
         "id": "bite",
         "shape": "bite",
-        "reach": 2.8,
+        "reach": 5.2,
         "windup": 13,
         "active": 2,
         "recovery": 13,
@@ -173,7 +173,7 @@
       {
         "id": "claw",
         "shape": "bite",
-        "reach": 2.2,
+        "reach": 3.0,
         "arc": 150,
         "windup": 10,
         "active": 2,

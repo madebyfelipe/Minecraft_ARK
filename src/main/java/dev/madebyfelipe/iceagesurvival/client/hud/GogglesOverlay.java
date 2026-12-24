@@ -2,14 +2,21 @@ package dev.madebyfelipe.iceagesurvival.client.hud;
 
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.BufferBuilder;
+import com.mojang.blaze3d.vertex.BufferUploader;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.mojang.blaze3d.vertex.Tesselator;
+import com.mojang.blaze3d.vertex.VertexFormat;
 import dev.madebyfelipe.iceagesurvival.biotech.GearEffects;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraftforge.client.gui.overlay.ForgeGui;
+import org.joml.Matrix4f;
 
 /** Pelos óculos noturnos: tudo em verde, com chiado e a borda da lente escura. Liga e desliga em meio segundo. */
 final class GogglesOverlay {
@@ -24,7 +31,7 @@ final class GogglesOverlay {
 
     static void tick(LocalPlayer player) {
         powerBefore = power;
-        boolean on = player != null && GearEffects.seesInTheDark(player)
+        boolean on = player != null && GearEffects.gogglesLit(player)
                 && Minecraft.getInstance().options.getCameraType().isFirstPerson();
         power = Mth.clamp(power + (on ? 0.12F : -0.2F), 0.0F, 1.0F);
     }
@@ -34,13 +41,12 @@ final class GogglesOverlay {
         if (on <= 0.01F) {
             return;
         }
+        graphics.flush();
         RenderSystem.enableBlend();
         RenderSystem.disableDepthTest();
-        // Multiplica a imagem: sobra o verde.
+        // Multiplica a imagem: sobra o verde. O fill do GuiGraphics traz a própria mistura e pintaria a tela inteira.
         RenderSystem.blendFunc(GlStateManager.SourceFactor.DST_COLOR, GlStateManager.DestFactor.ZERO);
-        int keep = 255 - (int) (165 * on);
-        graphics.fill(0, 0, width, height, 0xFF000000 | keep << 16 | 0xFF00 | keep + (int) (25 * on));
-        graphics.flush();
+        tint(graphics, width, height, 255 - (int) (195 * on), 255 - (int) (180 * on));
         RenderSystem.defaultBlendFunc();
         for (int y = 0; y < height; y += 3) {
             graphics.fill(0, y, width, y + 1, (int) (26 * on) << 24);
@@ -58,5 +64,18 @@ final class GogglesOverlay {
         graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
         RenderSystem.defaultBlendFunc();
         RenderSystem.enableDepthTest();
+    }
+
+    /** Um retângulo com a mistura que estiver ligada; o verde passa inteiro. */
+    private static void tint(GuiGraphics graphics, int width, int height, int red, int blue) {
+        Matrix4f pose = graphics.pose().last().pose();
+        RenderSystem.setShader(GameRenderer::getPositionColorShader);
+        BufferBuilder quad = Tesselator.getInstance().getBuilder();
+        quad.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
+        quad.vertex(pose, 0, height, 0).color(red, 255, blue, 255).endVertex();
+        quad.vertex(pose, width, height, 0).color(red, 255, blue, 255).endVertex();
+        quad.vertex(pose, width, 0, 0).color(red, 255, blue, 255).endVertex();
+        quad.vertex(pose, 0, 0, 0).color(red, 255, blue, 255).endVertex();
+        BufferUploader.drawWithShader(quad.end());
     }
 }

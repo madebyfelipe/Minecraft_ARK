@@ -165,7 +165,7 @@
       {
         "id": "bite",
         "shape": "bite",
-        "reach": 1.6,
+        "reach": 2.2,
         "windup": 9,
         "active": 2,
         "recovery": 9,

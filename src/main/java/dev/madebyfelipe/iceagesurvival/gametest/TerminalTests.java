@@ -154,7 +154,11 @@ public class TerminalTests {
             helper.assertTrue(records.of(player.getUUID()).filter(known -> known.samples() == 10
                     && known.entity().equals(body.getUUID())).isPresent(), "o terminal não sabe do corpo");
 
-            body.interact(player, InteractionHand.MAIN_HAND);
+            body.playerTouch(player);
+            body.playerTouch(helper.makeMockSurvivalPlayer());
+            helper.assertTrue(body.samples() == 10, "um morto ou um estranho levou as amostras só de encostar");
+            player.setHealth(player.getMaxHealth());
+            body.playerTouch(player);
             helper.assertTrue(FieldTerminals.samples(player) == 21, "recuperou " + FieldTerminals.samples(player));
             helper.assertTrue(records.of(player.getUUID()).isEmpty(), "o terminal ainda procura o corpo revistado");
             body.interact(player, InteractionHand.MAIN_HAND);

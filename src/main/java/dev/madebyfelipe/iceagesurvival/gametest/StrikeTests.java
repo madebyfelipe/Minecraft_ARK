@@ -63,6 +63,21 @@ public class StrikeTests {
         });
     }
 
+    /** Pescoço e cabeça passam muito da caixa de colisão: quem está debaixo do focinho está ao alcance. */
+    @GameTest(template = ARENA, batch = "strike_reach")
+    public static void theRexBitesWithItsSnoutNotItsChest(GameTestHelper helper) {
+        LandCreature rex = helper.spawnWithNoFreeWill(ModEntities.TYRANNOSAURUS.get(), 8, 1, 4);
+        rex.moveTo(helper.absoluteVec(new Vec3(8.5, 1, 4.5)));
+        face(rex, helper.absoluteVec(new Vec3(8.5, 1, 9.5)));
+        Cow cow = victim(helper, 11.5F);
+        StrikeMove bite = move(rex, "bite");
+        rex.strikes().start(bite, cow);
+        helper.runAfterDelay(bite.totalTicks() + 2, () -> {
+            helper.assertTrue(cow.getHealth() < 200, "não alcançou quem estava a sete blocos, debaixo do focinho");
+            helper.succeed();
+        });
+    }
+
     @GameTest(template = ARENA, batch = "strike_dodge")
     public static void steppingAsideDodgesTheBite(GameTestHelper helper) {
         LandCreature raptor = raptor(helper, 4.5F);
