@@ -3,6 +3,7 @@ package dev.madebyfelipe.iceagesurvival.terminal;
 import dev.madebyfelipe.iceagesurvival.IceAgeSurvival;
 import dev.madebyfelipe.iceagesurvival.biotech.Biotech;
 import dev.madebyfelipe.iceagesurvival.core.terminal.TerminalRules;
+import dev.madebyfelipe.iceagesurvival.entity.PrehistoricCreature;
 import dev.madebyfelipe.iceagesurvival.item.ImplantItem;
 import dev.madebyfelipe.iceagesurvival.network.FieldTerminalPayload;
 import dev.madebyfelipe.iceagesurvival.network.ModPayloads;
@@ -296,29 +297,43 @@ public final class FieldTerminals {
         if (!pay(player, revivalPrice(player.server.registryAccess(), implant).orElse(0))) {
             return Reply.TOO_EXPENSIVE;
         }
-        if (ImplantItem.revive(player.serverLevel(), implant, place).isEmpty()) {
+        PrehistoricCreature creature = ImplantItem.revive(player.serverLevel(), implant, place).orElse(null);
+        if (creature == null) {
             return Reply.FAILED;
+        }
+        // Implante sem dono: o animal voltaria selvagem, e um selvagem fora da zona dele some no primeiro tick.
+        if (creature.getOwnerUUID() == null) {
+            creature.tame(player);
         }
         implant.shrink(1);
         return Reply.REVIVED;
     }
 
-    /** Um chão livre para o corpo, do mais perto ao mais longe; nulo se não cabe. */
+    /**
+     * Um chão livre para o corpo, do mais perto ao mais longe; nulo se não cabe. Primeiro procura onde também cabem a
+     * cabeça e a cauda, que passam da caixa de colisão: um raptor refeito no abrigo saía com a cabeça na parede.
+     */
     @Nullable
     private static Vec3 room(ServerLevel level, BlockPos base, EntityType<?> type) {
         List<BlockPos> spots = BlockPos.betweenClosedStream(base.offset(-REVIVE_RADIUS, -2, -REVIVE_RADIUS),
                         base.offset(REVIVE_RADIUS, 3, REVIVE_RADIUS)).map(BlockPos::immutable)
                 .filter(pos -> pos.distManhattan(base) > 1)
                 .sorted(Comparator.comparingDouble(pos -> pos.distSqr(base))).toList();
+        Vec3 tight = null;
         for (BlockPos spot : spots) {
             Vec3 feet = Vec3.atBottomCenterOf(spot);
             AABB body = type.getDimensions().makeBoundingBox(feet);
             if (level.getBlockState(spot.below()).isFaceSturdy(level, spot.below(), Direction.UP)
                     && level.noCollision(body.deflate(1.0E-3)) && !level.containsAnyLiquid(body)) {
-                return feet;
+                double reach = body.getXsize();
+                // O degrau do chão não conta: a cabeça e a cauda passam por cima dele.
+                if (level.noCollision(body.inflate(reach, 0.0, reach).setMinY(Math.min(feet.y + 1.0, body.maxY - 0.1)))) {
+                    return feet;
+                }
+                tight = tight == null ? feet : tight;
             }
         }
-        return null;
+        return tight;
     }
 
     /** Se há um terminal aceso a menos de {@code radius} blocos. */

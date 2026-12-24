@@ -28,6 +28,8 @@ PY
 mkdir -p build/gametests
 pids=()
 for i in "${!parts[@]}"; do
+  # Mundo novo a cada rodada: regra do jogo e bicho deixados por uma rodada não passam para a outra.
+  rm -rf "run/partes/$i/world"
   ./gradlew runGameTestServer -Ppasta="run/partes/$i" -Ptests="${parts[$i]}" >"build/gametests/$i.log" 2>&1 &
   pids+=($!)
 done

@@ -46,7 +46,10 @@ final class GogglesOverlay {
         RenderSystem.disableDepthTest();
         // Multiplica a imagem: sobra o verde. O fill do GuiGraphics traz a própria mistura e pintaria a tela inteira.
         RenderSystem.blendFunc(GlStateManager.SourceFactor.DST_COLOR, GlStateManager.DestFactor.ZERO);
-        tint(graphics, width, height, 255 - (int) (195 * on), 255 - (int) (180 * on));
+        tint(graphics, width, height, 255 - (int) (195 * on), 255, 255 - (int) (180 * on));
+        // Amplifica o que sobrou (imagem + imagem × ganho): pelo escuro de bicho é o que mais some no verde.
+        RenderSystem.blendFunc(GlStateManager.SourceFactor.DST_COLOR, GlStateManager.DestFactor.ONE);
+        tint(graphics, width, height, 0, (int) (130 * on), (int) (60 * on));
         RenderSystem.defaultBlendFunc();
         for (int y = 0; y < height; y += 3) {
             graphics.fill(0, y, width, y + 1, (int) (26 * on) << 24);
@@ -57,25 +60,30 @@ final class GogglesOverlay {
             graphics.fill(x, y, x + 1, y + 1, RANDOM.nextInt(46) << 24 | 0xC8FFD0);
         }
         graphics.flush();
+        // O flush desliga a mistura e devolve a profundidade: sem isto a borda cobriria a tela, preta no meio.
+        RenderSystem.enableBlend();
+        RenderSystem.disableDepthTest();
+        RenderSystem.depthMask(false);
         RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.ZERO, GlStateManager.DestFactor.ONE_MINUS_SRC_COLOR,
                 GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO);
         graphics.setColor(on, on, on, 1.0F);
         graphics.blit(VIGNETTE, 0, 0, -90, 0.0F, 0.0F, width, height, width, height);
         graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
+        RenderSystem.depthMask(true);
         RenderSystem.defaultBlendFunc();
         RenderSystem.enableDepthTest();
     }
 
-    /** Um retângulo com a mistura que estiver ligada; o verde passa inteiro. */
-    private static void tint(GuiGraphics graphics, int width, int height, int red, int blue) {
+    /** Um retângulo de tela cheia com a mistura que estiver ligada. */
+    private static void tint(GuiGraphics graphics, int width, int height, int red, int green, int blue) {
         Matrix4f pose = graphics.pose().last().pose();
         RenderSystem.setShader(GameRenderer::getPositionColorShader);
         BufferBuilder quad = Tesselator.getInstance().getBuilder();
         quad.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
-        quad.vertex(pose, 0, height, 0).color(red, 255, blue, 255).endVertex();
-        quad.vertex(pose, width, height, 0).color(red, 255, blue, 255).endVertex();
-        quad.vertex(pose, width, 0, 0).color(red, 255, blue, 255).endVertex();
-        quad.vertex(pose, 0, 0, 0).color(red, 255, blue, 255).endVertex();
+        quad.vertex(pose, 0, height, 0).color(red, green, blue, 255).endVertex();
+        quad.vertex(pose, width, height, 0).color(red, green, blue, 255).endVertex();
+        quad.vertex(pose, width, 0, 0).color(red, green, blue, 255).endVertex();
+        quad.vertex(pose, 0, 0, 0).color(red, green, blue, 255).endVertex();
         BufferUploader.drawWithShader(quad.end());
     }
 }

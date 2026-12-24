@@ -1,13 +1,14 @@
 # O animal refeito pelo terminal, do lado de fora, de perto.
 world minecraft:flat 7 6
 wait 40
+cmd gamerule sendCommandFeedback false
 cmd gamerule doMobSpawning false
 cmd gamerule doDaylightCycle false
 cmd time set 2500
 cmd kill @e[type=!player]
 cmd gamemode survival @s
 cmd give @s iceagesurvival:biological_sample 64
-cmd give @s iceagesurvival:implant{Type:"iceagesurvival:utahraptor",Level:34,Name:"Navalha",Creature:{Age:0,CustomName:'"Navalha"'}}
+cmd give @s iceagesurvival:implant{Type:"iceagesurvival:utahraptor",Level:34,Name:"Navalha",Creature:{Age:0,Owner:[I;940439953,-167562164,-1601161573,-1389718966],CustomName:'"Navalha"'}}
 look 0 12
 wait 20
 press use
@@ -16,14 +17,23 @@ type left
 wait 15
 type enter
 wait 12
-cmd execute as @e[type=iceagesurvival:utahraptor] run data get entity @s Pos
-cmd execute as @e[type=iceagesurvival:utahraptor] run data get entity @s CustomName
-cmd execute as @e[type=iceagesurvival:utahraptor] run data get entity @s Health
 screen close
 wait 5
-camera Navalha 55 5 1.2 0
+camera Navalha 35 6 1.4 0
 wait 15
 shot recriacao-1
-wait 40
+camera Navalha 325 6 1.4 0
+wait 10
 shot recriacao-2
+camera off
+cmd kill @e[type=!player]
+cmd tp @s ~40 ~ ~ 0 0
+wait 40
+cmd clear @s
+cmd item replace entity @s armor.head with iceagesurvival:night_goggles
+cmd time set 18000
+cmd summon iceagesurvival:velociraptor ~4 ~ ~11 {NoAI:1b}
+cmd summon iceagesurvival:gallimimus ~-5 ~ ~15 {NoAI:1b}
+wait 60
+shot recriacao-3-oculos
 quit

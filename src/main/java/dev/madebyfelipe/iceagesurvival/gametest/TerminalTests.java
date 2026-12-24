@@ -137,6 +137,30 @@ public class TerminalTests {
         });
     }
 
+    /** Implante sem dono: quem pagou fica com o animal, que não pode sumir como um selvagem fora da zona. */
+    @GameTest(template = ARENA, batch = "terminal_revive_stray")
+    public static void whoPaysForAnOwnerlessImplantKeepsTheAnimal(GameTestHelper helper) {
+        BlockPos spot = new BlockPos(12, 2, 12);
+        atTerminal(helper, spot, player -> {
+            LandCreature wild = helper.spawnWithNoFreeWill(ModEntities.UTAHRAPTOR.get(), 6, 2, 6);
+            wild.setCustomName(net.minecraft.network.chat.Component.literal("Sem Dono"));
+            ItemStack implant = ImplantItem.of(wild, ModItems.IMPLANT.get());
+            implant.getTag().getCompound("Creature").remove("ZoneChecked");
+            wild.discard();
+            player.getInventory().setItem(5, implant);
+            samples(player, FieldTerminals.revivalPrice(helper.getLevel().registryAccess(), implant).orElseThrow());
+            expect(helper, Reply.REVIVED, FieldTerminals.order(player, helper.absolutePos(spot), Order.REVIVE, null, 5), "recriação paga");
+            PrehistoricCreature creature = helper.getLevel().getEntitiesOfClass(PrehistoricCreature.class,
+                    player.getBoundingBox().inflate(14.0), c -> c.getName().getString().equals("Sem Dono")).get(0);
+            helper.assertTrue(creature.isOwner(player), "quem pagou não ficou com o animal");
+            for (int i = 0; i < 5; i++) {
+                creature.tick();
+            }
+            helper.assertFalse(creature.isRemoved(), "o animal pago sumiu");
+            creature.discard();
+        });
+    }
+
     @GameTest(template = ARENA, batch = "terminal_death")
     public static void halfTheSamplesStayWithTheBody(GameTestHelper helper) {
         BlockPos spot = new BlockPos(12, 2, 12);

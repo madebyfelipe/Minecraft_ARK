@@ -209,7 +209,9 @@ public class AnalyzerTests {
     @GameTest(template = EMPTY)
     public static void dyingWithTheAnalyzerInHandDropsTheItemButNotTheAnalyzer(GameTestHelper helper) {
         ServerPlayer player = serverPlayer(helper, "azarado");
-        helper.getLevel().getGameRules().getRule(GameRules.RULE_KEEPINVENTORY).set(false, helper.getLevel().getServer());
+        GameRules.BooleanValue keep = helper.getLevel().getGameRules().getRule(GameRules.RULE_KEEPINVENTORY);
+        boolean before = keep.get();
+        keep.set(false, helper.getLevel().getServer());
         try {
             player.getInventory().selected = 0;
             player.getInventory().items.set(0, new ItemStack(Items.EMERALD, 4));
@@ -222,6 +224,8 @@ public class AnalyzerTests {
             helper.assertTrue(count == 4, "as 4 esmeraldas guardadas deviam cair na morte, caíram " + count);
             emeralds.forEach(Entity::discard);
         } finally {
+            // Os outros testes de morte contam com a regra do terminal.
+            keep.set(before, helper.getLevel().getServer());
             droppedAnalyzers(player).forEach(Entity::discard);
             logOut(helper, player);
         }

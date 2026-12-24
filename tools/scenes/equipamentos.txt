@@ -46,8 +46,8 @@ key use off
 cmd clear @s
 cmd item replace entity @s armor.head with iceagesurvival:night_goggles
 cmd time set 18000
-cmd summon iceagesurvival:velociraptor ~2 ~ ~8
-cmd summon iceagesurvival:gallimimus ~-3 ~ ~14
+cmd summon iceagesurvival:velociraptor ~4 ~ ~11 {NoAI:1b}
+cmd summon iceagesurvival:gallimimus ~-5 ~ ~15 {NoAI:1b}
 wait 60
 shot equipamento-5-oculos
 cmd kill @e[type=!player]

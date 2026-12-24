@@ -75,8 +75,10 @@ public class ImplantItem extends Item {
         }
         creature.load(tag.getCompound(TAG_CREATURE).copy());
         creature.moveTo(position.x, position.y, position.z, level.random.nextFloat() * 360.0F, 0.0F);
-        creature.setHealth(creature.getMaxHealth() * REVIVE_HEALTH);
+        creature.markZoneChecked();
         level.addFreshEntity(creature);
+        // Depois de entrar no mundo: um implante sem pontos sorteia os seus ali, e o sorteio enche a vida.
+        creature.setHealth(creature.getMaxHealth() * REVIVE_HEALTH);
         return Optional.of(creature);
     }
 
