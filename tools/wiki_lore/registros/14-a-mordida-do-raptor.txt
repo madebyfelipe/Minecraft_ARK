@@ -1,0 +1,15 @@
+id: a-mordida-do-raptor
+titulo: Ficha de atendimento, mordida de utahraptor
+origem: Enfermaria do posto sul, caderno do enfermeiro
+
+Paciente: soldado da patrulha do sul, mordido na panturrilha esquerda por um utahraptor, em mata aberta, perto do meio-dia.
+
+Relato do paciente: eram três. Um ficou parado na frente dele, à vista, sem fazer nada. Ele mirou nesse. Os outros dois vieram pelos lados. O que mordeu largou na hora e pulou para trás, e aí foi a vez do seguinte.
+
+Evolução: a ferida sangrou o caminho inteiro. Chegou pálido, com as pernas pesadas. Os três o seguiram até o portão, sem pressa, na distância em que ele ainda podia vê-los.
+
+Tratamento: atadura apertada, e o sangramento parou. Se tivesse uma na bolsa, teria parado na mata, e talvez tivessem desistido dele por ali.
+
+Observação da sentinela: os três ficaram do lado de fora até escurecer. Quando o vento virou e passou a soprar do posto para o rio, foram embora para o lado do rio, com o focinho baixo.
+
+> Do enfermeiro: quem sai para o sul leva atadura. E se um raptor se mostra, o problema são os que não se mostraram.

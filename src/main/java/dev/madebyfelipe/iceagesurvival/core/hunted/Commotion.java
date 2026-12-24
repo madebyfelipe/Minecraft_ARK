@@ -33,9 +33,9 @@ public final class Commotion {
         loudest = Math.max(loudest, reach);
     }
 
-    /** Quanto um segundo com este barulho soma: 56 blocos (pistola) dá 2,8; 88 (metralhadora) 11; 112 (antitanque) 22,5. */
+    /** Quanto um segundo com este barulho soma: 56 blocos (pistola) dá 1,9; 88 (metralhadora) 7,5; 112 (antitanque) 15,5. */
     public static double weight(double reach) {
-        return reach <= QUIET ? 0.0 : 16.0 * Math.pow(reach / 100.0, 3.0);
+        return reach <= QUIET ? 0.0 : 11.0 * Math.pow(reach / 100.0, 3.0);
     }
 
     /** Até onde o alvoroço sobe só de andar com tantas toneladas: 0,4 dá 4; um T-Rex 54; dois 79. */

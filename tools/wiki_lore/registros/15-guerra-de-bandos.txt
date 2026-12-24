@@ -1,8 +1,8 @@
 id: guerra-de-bandos
 titulo: Raptores e alossauros
-origem: Posto da taiga, terminal, relatório do sargento
+origem: Posto da mata alta, terminal, relatório do sargento
 
-Ao comando do posto da taiga. Assunto: bandos de caçadores ao norte e ao sul do posto.
+Ao comando do posto da mata alta. Assunto: bandos de caçadores ao norte e ao sul do posto.
 
 Há dois bandos de utahraptors no vale do norte, um de três e outro de dois. Nos primeiros dias cada um andou no seu pedaço do vale, sem se cruzar.
 
@@ -10,7 +10,7 @@ No quinto dia o bando menor apareceu perto do outro. Estava com fome, pelo jeito
 
 Com os alossauros do sul vimos outra coisa. Dois machos de bandos diferentes se mediram por um tempo, e o maior avançou. O outro primeiro recuou, depois revidou. Brigaram até o menor ficar bem ferido. Então ele largou a briga e saiu correndo, e o maior o deixou ir. Ninguém morreu.
 
-Bicho de outra espécie, mais fraco, que entra perto desses bandos é atacado até sair. O elasmotério do posto, solto perto do acampamento, apanhou dos raptores até se afastar. Com o cabo montado nele, o bando não o expulsou.
+Bicho de outra espécie, mais fraco, que entra perto desses bandos é atacado até sair. O galimimo do posto, solto perto do acampamento, apanhou dos raptores até se afastar. Com o cabo montado nele, o bando não o expulsou.
 
 Com bicho mais forte acontece o contrário. Quando o rex desce para o vale, o bando de três sai do caminho dele e só volta bem depois.
 

@@ -155,7 +155,7 @@ public class HuntedTests {
         quarry.pace(true);
         quarry.commotion().hush();
         quarry.dread().rest(200);
-        LandCreature small = helper.spawnWithNoFreeWill(ModEntities.VELOCIRAPTOR.get(), 10, 2, 10);
+        LandCreature small = helper.spawnWithNoFreeWill(ModEntities.VELOCIRAPTOR.get(), 17, 2, 17);
         LandCreature big = helper.spawnWithNoFreeWill(ModEntities.ALLOSAURUS.get(), 20, 2, 20);
         big.setTicksSinceMeal(0);
         try {
@@ -163,7 +163,7 @@ public class HuntedTests {
                 Noise.make(helper.getLevel(), player.position(), Firearm.ANTI_TANK_RIFLE.loudness(), player);
                 quarry.stir(helper.getLevel(), player);
             }
-            helper.assertTrue(quarry.answer() == null, "dois tiros já chamaram");
+            helper.assertTrue(quarry.answer() == null, "três tiros já chamaram");
             helper.assertFalse(quarry.mayBegin(big, player), "sem barulho bastante, a trégua devia valer");
             for (int second = 0; second < 3; second++) {
                 Noise.make(helper.getLevel(), player.position(), Firearm.ANTI_TANK_RIFLE.loudness(), player);

@@ -35,8 +35,8 @@ class CommotionTest {
         int rifle = until(0.0, Firearm.ANTI_TANK_RIFLE.loudness(), 2);
         int machineGun = until(0.0, Firearm.HEAVY_MACHINE_GUN.loudness(), 1);
         int handgun = until(0.0, Firearm.HANDGUN.loudness(), 1);
-        assertTrue(rifle > 2 && rifle < 10, "antitanque " + rifle);
-        assertTrue(machineGun > 3 && machineGun < 10, "metralhadora " + machineGun);
+        assertTrue(rifle >= 8 && rifle <= 12, "antitanque " + rifle);
+        assertTrue(machineGun > 5 && machineGun < 12, "metralhadora " + machineGun);
         assertTrue(handgun > 2 * machineGun, "pistola " + handgun);
         assertEquals(-1, until(0.0, Firearm.HANDGUN.loudness(), 8), "um tiro de pistola de vez em quando chamou");
     }
@@ -45,7 +45,7 @@ class CommotionTest {
     void oneGiantIsBearableTwoAreNot() {
         assertEquals(-1, until(7.0, 0.0, 1), "um T-Rex só andando já chamou");
         assertTrue(until(14.0, 0.0, 1) > 60, "dois chamam, mas não na hora");
-        assertTrue(until(7.0, Firearm.SHOTGUN.loudness(), 10) > 0, "um T-Rex e alguns tiros não chamaram");
+        assertTrue(until(7.0, Firearm.SHOTGUN.loudness(), 4) > 0, "um T-Rex e alguns tiros não chamaram");
     }
 
     @Test

@@ -1681,7 +1681,7 @@
       },
       {
        "type": "paragraph",
-       "text": "A equipe de biologia cumpre a função para a qual foi contratada. Os exemplares preservados no gelo justificam as escavações, os furos profundos e a presença de equipamento pesado no vale. Enquanto os biólogos estiverem ocupados com mamutes e ossos, ninguém fará perguntas sobre o que sai dos furos."
+       "text": "A equipe de biologia cumpre a função para a qual foi contratada. Os exemplares preservados no gelo justificam as escavações, os furos profundos e a presença de equipamento pesado no vale. Enquanto os biólogos estiverem ocupados com carcaças e ossos, ninguém fará perguntas sobre o que sai dos furos."
       },
       {
        "type": "paragraph",
@@ -1868,7 +1868,7 @@
       },
       {
        "type": "paragraph",
-       "text": "— Vimos um rebanho de mamutes passando ao lado de bichos com chifre na cara. Juntos. Comendo do mesmo pasto."
+       "text": "— Vimos uns bichos com placa nas costas passando ao lado de outros com chifre na cara. Juntos. Comendo do mesmo mato."
       },
       {
        "type": "paragraph",
@@ -1979,11 +1979,11 @@
       },
       {
        "type": "paragraph",
-       "text": "À tarde passamos por quatro mamutes adultos, juntos num descampado. Os mesmos alossauros, ou outros parecidos, rondavam a manada de longe e não chegaram perto. Ficaram esperando algum mamute se desgarrar, e nenhum se desgarrou enquanto olhamos."
+       "text": "À tarde passamos por quatro tricerátopos adultos, juntos num descampado. Os mesmos alossauros, ou outros parecidos, rondavam a manada de longe e não chegaram perto. Ficaram esperando algum tricerátopo se desgarrar, e nenhum se desgarrou enquanto olhamos."
       },
       {
        "type": "paragraph",
-       "text": "O cabo diz que bando de caçador só encara manada que se defende junta quando consegue separar um. Contra três alossauros, um mamute sozinho não dura."
+       "text": "O cabo diz que bando de caçador só encara manada que se defende junta quando consegue separar um. Contra três alossauros, um tricerátopo sozinho não dura."
       },
       {
        "type": "note",
@@ -2006,19 +2006,19 @@
       },
       {
        "type": "paragraph",
-       "text": "Na volta senti que alguma coisa vinha atrás de mim. Olhei e não vi nada. Andei mais um pouco e senti de novo. Quando me virei pela segunda vez, um smilodon estava parado no mato, perto. No instante em que o vi, ele arrancou."
+       "text": "Na volta senti que alguma coisa vinha atrás de mim. Olhei e não vi nada. Andei mais um pouco e senti de novo. Quando me virei pela segunda vez, uma inostrancevia estava parada no mato, perto. No instante em que a vi, ela arrancou."
       },
       {
        "type": "paragraph",
-       "text": "Nunca vi um bicho correr daquele jeito. A primeira patada me pegou no ombro e me segurou, e por um momento as pernas não obedeceram. Consegui me soltar, larguei o cantil e pulei no rio de roupa e tudo."
+       "text": "Não é bicho de corrida longa, e eu estava perto demais para isso ajudar. A primeira mordida me pegou no ombro e me segurou. Consegui me soltar, larguei o cantil e pulei no rio de roupa e tudo."
       },
       {
        "type": "paragraph",
-       "text": "Ele parou na margem e não pôs uma pata na água. Fiquei com a água pelo peito e ele lá em cima, até que foi embora pelo mato."
+       "text": "Ela parou na margem e não pôs uma pata na água. Fiquei com a água pelo peito e ela lá em cima, até que foi embora pelo mato."
       },
       {
        "type": "paragraph",
-       "text": "O sargento disse que foi sorte e que eles são todos assim: odeiam água e não entram nem para terminar uma caçada. Contou que já viu um cair num lago atrás de um cavalo e sair nadando reto para a margem mais perto, se debatendo, sem lembrar mais do cavalo."
+       "text": "O sargento disse que foi sorte e que elas são todas assim: evitam água funda e não entram nem para terminar uma caçada. Contou que já viu uma cair num lago atrás de um galimimo e sair nadando reto para a margem mais perto, sem lembrar mais do galimimo."
       },
       {
        "type": "paragraph",
@@ -2026,7 +2026,7 @@
       },
       {
        "type": "note",
-       "text": "Do sargento: cantil não se busca sozinho. E o rio só livra do smilodon; o baryonyx nada melhor que qualquer um de nós."
+       "text": "Do sargento: cantil não se busca sozinho. E o rio só livra da inostrancevia; o baryonyx nada melhor que qualquer um de nós."
       }
      ]
     },
@@ -2053,7 +2053,7 @@
       },
       {
        "type": "paragraph",
-       "text": "Mais tarde o mesmo rex passou ao lado de um bando de dodôs e não deu atenção a nenhum."
+       "text": "Mais tarde o mesmo rex passou ao lado de um bando de galimimos e não deu atenção a nenhum."
       },
       {
        "type": "paragraph",
@@ -2075,48 +2075,44 @@
      ]
     },
     {
-     "id": "a-mordida-do-lagarto",
-     "title": "Ficha de atendimento, mordida de megalania",
+     "id": "a-mordida-do-raptor",
+     "title": "Ficha de atendimento, mordida de utahraptor",
      "source": "Enfermaria do posto sul, caderno do enfermeiro",
      "blocks": [
       {
        "type": "paragraph",
-       "text": "Paciente: soldado da patrulha do sul, mordido na panturrilha esquerda por uma megalania, em terreno seco, perto do meio-dia."
+       "text": "Paciente: soldado da patrulha do sul, mordido na panturrilha esquerda por um utahraptor, em mata aberta, perto do meio-dia."
       },
       {
        "type": "paragraph",
-       "text": "Relato do paciente: o lagarto veio pelo capim, mordeu uma vez e recuou. Não tentou morder de novo. Passou a seguir a patrulha a uns dez passos, parando de vez em quando para pôr a língua para fora. Os colegas riram, achando que o bicho estava com medo deles."
+       "text": "Relato do paciente: eram três. Um ficou parado na frente dele, à vista, sem fazer nada. Ele mirou nesse. Os outros dois vieram pelos lados. O que mordeu largou na hora e pulou para trás, e aí foi a vez do seguinte."
       },
       {
        "type": "paragraph",
-       "text": "Evolução: a ferida não fechou. O soldado sangrou o caminho inteiro e chegou pálido, com as pernas pesadas e lento para andar. O curativo comum não segurou, e numa ferida daquele tamanho o sangue já devia ter parado."
+       "text": "Evolução: a ferida sangrou o caminho inteiro. Chegou pálido, com as pernas pesadas. Os três o seguiram até o portão, sem pressa, na distância em que ele ainda podia vê-los."
       },
       {
        "type": "paragraph",
-       "text": "Tratamento: carvão num frasco, preparado na mesa química do posto. Ele bebeu, e o sangramento parou pouco depois. O lagarto ficou do lado de fora do portão até escurecer."
+       "text": "Tratamento: atadura apertada, e o sangramento parou. Se tivesse uma na bolsa, teria parado na mata, e talvez tivessem desistido dele por ali."
       },
       {
        "type": "paragraph",
-       "text": "Observação da sentinela, no dia seguinte: a mesma megalania mordeu um galimimo e o soltou. O galimimo disparou, foi ficando lento e caiu no capim, dormindo. O lagarto chegou sem pressa e terminou o serviço."
-      },
-      {
-       "type": "paragraph",
-       "text": "Observação da patrulha da madrugada: à noite esses lagartos se escondem debaixo de moita e dormem pesado. Passaram a poucos passos de um, e ele não se mexeu. Ninguém tentou acordá-lo."
+       "text": "Observação da sentinela: os três ficaram do lado de fora até escurecer. Quando o vento virou e passou a soprar do posto para o rio, foram embora para o lado do rio, com o focinho baixo."
       },
       {
        "type": "note",
-       "text": "Do enfermeiro: quem sai para o sul leva um frasco de antídoto na bolsa. Mandei preparar mais seis. Quem for mordido não espera chegar ao posto para beber."
+       "text": "Do enfermeiro: quem sai para o sul leva atadura. E se um raptor se mostra, o problema são os que não se mostraram."
       }
      ]
     },
     {
      "id": "guerra-de-bandos",
      "title": "Raptores e alossauros",
-     "source": "Posto da taiga, terminal, relatório do sargento",
+     "source": "Posto da mata alta, terminal, relatório do sargento",
      "blocks": [
       {
        "type": "paragraph",
-       "text": "Ao comando do posto da taiga. Assunto: bandos de caçadores ao norte e ao sul do posto."
+       "text": "Ao comando do posto da mata alta. Assunto: bandos de caçadores ao norte e ao sul do posto."
       },
       {
        "type": "paragraph",
@@ -2132,7 +2128,7 @@
       },
       {
        "type": "paragraph",
-       "text": "Bicho de outra espécie, mais fraco, que entra perto desses bandos é atacado até sair. O elasmotério do posto, solto perto do acampamento, apanhou dos raptores até se afastar. Com o cabo montado nele, o bando não o expulsou."
+       "text": "Bicho de outra espécie, mais fraco, que entra perto desses bandos é atacado até sair. O galimimo do posto, solto perto do acampamento, apanhou dos raptores até se afastar. Com o cabo montado nele, o bando não o expulsou."
       },
       {
        "type": "paragraph",
@@ -2168,11 +2164,11 @@
       },
       {
        "type": "paragraph",
-       "text": "Saí pelo portão com o feno, abri a bolsa dele e enchi de fardos. Ele come sozinho, um bocado de cada vez, com uma pausa entre um e outro. O problema é o sono, que vai passando aos poucos. Na metade do feno ele começou a se mexer. Mais um dardo o segurou, mas dardo fere, e bicho ferido enquanto dorme acorda mais fraco e menos manso."
+       "text": "Saí pelo portão com a rede de cabo de aço, que a comum não segura bicho desse porte. Joguei, segurei o cabo e puxei. Ele se debatia de tempos em tempos, e toda vez que eu largava o cabo perdia um pedaço do que já tinha ganhado."
       },
       {
        "type": "paragraph",
-       "text": "Daí em diante usei narcótico: fruta-negra da taiga misturada com carne podre, posta na boca dele. O sono aumenta e não sai sangue."
+       "text": "No meio disso o resto da manada voltou. Larguei o cabo, atirei para o alto, eles recuaram. Peguei o cabo de novo."
       },
       {
        "type": "paragraph",
@@ -2184,7 +2180,7 @@
       },
       {
        "type": "paragraph",
-       "text": "Nono dia. Montei. O smilodon que vinha seguindo a patrulha do norte havia semanas deixou de chegar perto desde que o tricerátopo passou a ir junto."
+       "text": "Nono dia. Montei. A inostrancevia que vinha seguindo a patrulha do norte havia semanas deixou de chegar perto desde que o tricerátopo passou a ir junto. O sargento comemorou. Na mesma semana um tiranossauro, que nunca tinha subido o vale, subiu."
       }
      ]
     },
@@ -2203,7 +2199,7 @@
       },
       {
        "type": "paragraph",
-       "text": "Quando um caçador selvagem chega perto, ele solta um chamado, e eu sei de que lado o bicho vem. Avisa uma vez por caçador; se o mesmo continua rondando, avisa de novo depois de um tempo. Não liga para os nossos animais, nem para dodô, nem para gado. Só para quem caça."
+       "text": "Quando um caçador selvagem chega perto, ele solta um chamado, e eu sei de que lado o bicho vem. Avisa uma vez por caçador; se o mesmo continua rondando, avisa de novo depois de um tempo. Não liga para os nossos animais, nem para galimimo, nem para gado. Só para quem caça."
       },
       {
        "type": "paragraph",
@@ -2211,30 +2207,30 @@
       },
       {
        "type": "paragraph",
-       "text": "Os selvagens da espécie vivem ao contrário de nós. De dia dormem enfiados em moita, folhagem ou neve funda, e ninguém enxerga nenhum. À noite saem atrás de coelho, sapo, galinha e dodô. O nosso, manso, não tem hora de dormir."
+       "text": "Os selvagens da espécie vivem ao contrário de nós. De dia dormem enfiados em moita e folhagem, e ninguém enxerga nenhum. À noite saem atrás de coelho, sapo e galinha. O nosso, manso, não tem hora de dormir."
       },
       {
        "type": "paragraph",
-       "text": "Eles também comem carne largada no chão, mas só quando não há bicho maior por perto. Testei. Na primeira noite deixei um pedaço de carne no pátio de fora. Chegou um, olhou em volta e comeu. Na segunda havia um smilodon rondando o muro, e a carne ficou lá até de manhã."
+       "text": "Eles também comem carne largada no chão, mas só quando não há bicho maior por perto. Testei. Na primeira noite deixei um pedaço de carne no pátio de fora. Chegou um, olhou em volta e comeu. Na segunda havia uma inostrancevia rondando o muro, e a carne ficou lá até de manhã."
       },
       {
        "type": "paragraph",
-       "text": "Amansei o meu com carne de coelho. Levou pouco tempo."
+       "text": "Peguei o meu com uma rede comum, e desde então divido com ele a carne de coelho."
       },
       {
        "type": "note",
-       "text": "Se eu morrer, o Sentinela fica sem a quem avisar. Alguém derrube um selvagem e amanse outro."
+       "text": "Se eu morrer, o Sentinela fica sem a quem avisar. Alguém derrube um selvagem e prenda outro."
       }
      ]
     },
     {
-     "id": "noite-na-neve",
-     "title": "Diário de patrulha, a noite na neve",
-     "source": "Posto do gelo, caderno de patrulha transcrito",
+     "id": "noite-na-chuva",
+     "title": "Diário de patrulha, a noite na chuva",
+     "source": "Posto da serra, caderno de patrulha transcrito",
      "blocks": [
       {
        "type": "paragraph",
-       "text": "Vigésimo dia. A patrulha atrasou na travessia do córrego e a noite nos pegou longe do posto, no meio da planície nevada. Dois de nós tinham caído na água."
+       "text": "Vigésimo dia. A patrulha atrasou na travessia do córrego e a noite nos pegou longe do posto, com chuva e sem lua. Dois de nós sangravam."
       },
       {
        "type": "paragraph",
@@ -2244,28 +2240,24 @@
        "type": "list",
        "ordered": false,
        "items": [
-        "Água tira o calor de qualquer roupa. Os dois que caíram no córrego saíram de lá tremendo, antes de qualquer um de nós.",
-        "O casaco de pena de dodô dá conta do dia na neve. De noite não basta. Quem tinha roupa de pele aguentou bem mais.",
-        "Capacete de ferro não esquenta nada.",
-        "Qualquer fogo serve. Uma tocha espetada na neve esquentou tanto quanto a fogueira, mas só de perto: a poucos passos da chama já não se sentia nada.",
-        "Um teto faz diferença. Cavamos um buraco no barranco e cobrimos a entrada. Lá dentro o frio diminuiu bastante."
+        "Sangue chama. Os dois feridos eram seguidos aonde fossem, e nós não. Quando enfaixamos os cortes, pararam de nos rodear tão de perto.",
+        "O vento virou duas vezes durante a noite. Nas duas, o que vinha atrás trocou de lado para ficar onde o nosso cheiro caía.",
+        "Chuva apaga rastro. Água corrente também. Andamos um trecho do córrego por dentro e eles perderam a pista por quase uma hora.",
+        "Tocha serve para você enxergar três passos e para o vale inteiro enxergar você.",
+        "O cabo se cobriu de lama da cabeça aos pés. Rimos dele. Foi o único que ninguém farejou."
        ]
       },
       {
        "type": "paragraph",
-       "text": "O que nos salvou foram os elasmotérios. O posto tem dois, e eles vinham conosco carregando os cantis. O corpo daquele bicho é quente como um forno. Quem dormiu encostado num deles tremeu bem menos, e o cabo, montado, passou a noite sentado nas costas do bicho sem reclamar de nada."
+       "text": "De madrugada os insetos calaram. Ficamos de costas uns para os outros, sem falar. O recruta quis atirar no mato. O sargento segurou o cano da arma com a mão."
       },
       {
        "type": "paragraph",
-       "text": "Tentamos ficar no meio dos dois, um de cada lado, para ver se esquentava mais. Não esquentou. Vale o mais quente que estiver perto, e pronto."
-      },
-      {
-       "type": "paragraph",
-       "text": "O cozinheiro diz que tremer gasta comida. Acordamos famintos, mesmo com a ração da véspera."
+       "text": "Amanheceu e eles não estavam mais lá. Pelas pegadas, eram quatro."
       },
       {
        "type": "note",
-       "text": "Pedido ao posto: mais roupa de pele antes do próximo mês. E ninguém atravessa córrego no fim da tarde."
+       "text": "Pedido ao posto: atadura para todo mundo, e não só para o enfermeiro. E ninguém atravessa córrego no fim da tarde."
       }
      ]
     },
@@ -2355,24 +2347,19 @@
          "Fugir depois da primeira"
         ],
         [
-         "Ferida que não fecha, passo lento",
-         "Megalania",
-         "Antídoto da mesa química"
-        ],
-        [
          "Perna lenta, que não pula",
          "Cauda do anquilossauro",
          "Esperar, passa sozinho"
         ],
         [
-         "Pancada que atravessa o colete",
-         "Bico do kelenken",
-         "Escudo erguido"
+         "Mordida que segura e sacode",
+         "Inostrancevia",
+         "Não ficar ao alcance da primeira investida"
         ],
         [
-         "Ombro preso, pernas travadas",
-         "Patada do smilodon",
-         "Procurar água"
+         "Vários cortes pequenos, de lados diferentes",
+         "Raptores",
+         "Parede nas costas"
         ]
        ]
       },
@@ -2390,21 +2377,21 @@
       },
       {
        "type": "heading",
-       "text": "O kelenken"
+       "text": "Os que chegaram tarde"
       },
       {
        "type": "paragraph",
-       "text": "A ave bica, dá um passo atrás e bica de novo. O colete ajuda pouco, porque parte da pancada passa direto. Com escudo erguido é outra história: o bico bate no escudo e fica preso por um instante, e a ave para. É a hora de acertar."
+       "text": "Metade dos feridos deste mês não foi pega na caçada, e sim depois do tiro. Atiraram no bicho certo, acertaram, e ficaram ali parados comemorando. O que veio ver o barulho era maior."
       },
       {
        "type": "note",
-       "text": "Pedido da enfermaria: escudos para todas as patrulhas da savana e frascos de antídoto para as do sul."
+       "text": "Pedido da enfermaria: atadura na bolsa de cada um, e que alguém explique às patrulhas que rifle antitanque não é para espantar raptor."
       }
      ]
     },
     {
-     "id": "criacao-de-dodos",
-     "title": "Os dodôs do pátio",
+     "id": "criacao-de-galimimos",
+     "title": "Os galimimos do pátio",
      "source": "Posto da colina, terminal, relatório do cozinheiro",
      "blocks": [
       {
@@ -2413,7 +2400,7 @@
       },
       {
        "type": "paragraph",
-       "text": "Temos seis dodôs mansos. Amansar dodô dá menos trabalho que descascar batata: um pouco de sono, um punhado de frutas silvestres, e o bicho é seu."
+       "text": "Temos seis galimimos mansos. O difícil é chegar perto: correm mais que caminhão. Prenda um num canto do muro, derrube e jogue a rede."
       },
       {
        "type": "paragraph",
@@ -2429,15 +2416,11 @@
       },
       {
        "type": "paragraph",
-       "text": "O rádio do posto do gelo diz que lá os mamutes não põem ovo. A fêmea fica prenhe e, depois de uma espera, o filhote nasce direto dela."
-      },
-      {
-       "type": "paragraph",
-       "text": "Coisa que não entendo: os caçadores que rondam o posto nunca tocaram nos nossos. Ontem um kelenken passou pelo meio deles, do lado de fora do portão, e foi atrás de um dodô selvagem mais adiante."
+       "text": "Bicho pequeno não chama atenção. O posto da serra criou dois tiranossauros e passou o mês atendendo visita do mesmo tamanho."
       },
       {
        "type": "note",
-       "text": "Do cozinheiro: carne e pena não faltam mais neste posto. Peço lenha para a incubadora e uma tranca melhor no portão do pátio."
+       "text": "Do cozinheiro: carne não falta mais neste posto. Peço lenha para a incubadora e uma tranca melhor no portão do pátio."
       }
      ]
     },
@@ -2456,11 +2439,11 @@
       },
       {
        "type": "paragraph",
-       "text": "O quetzalcoatlus é outra máquina. O cabo do posto do rio tem um. Ele decola de um salto, parado, sem correr, mas precisa de céu aberto em cima: debaixo de galho ou de telhado não sai do chão. De dia, sobre terra e sem chuva, entra numa corrente de ar quente e sobe em círculos sem bater as asas. Sobre a água não acha corrente nenhuma. Com ele, o cabo foi e voltou do posto do gelo no mesmo dia, com os alforjes cheios."
+       "text": "O quetzalcoatlus é outra máquina. O cabo do posto do rio tem um. Ele decola de um salto, parado, sem correr, mas precisa de céu aberto em cima: debaixo de galho ou de telhado não sai do chão. De dia, sobre terra e sem chuva, entra numa corrente de ar quente e sobe em círculos sem bater as asas. Sobre a água não acha corrente nenhuma. Com ele, o cabo foi e voltou do posto da serra no mesmo dia, com os alforjes cheios."
       },
       {
        "type": "paragraph",
-       "text": "Do alto vimos um bando de quetzalcoatlus selvagens pousado num campo, andando devagar pelo capim, como cegonhas. Um deles abaixou o bico e engoliu um dodô inteiro. Outros pescavam na beira de um lago sem gelo."
+       "text": "Do alto vimos um bando de quetzalcoatlus selvagens pousado num campo, andando devagar pelo capim, como cegonhas. Um deles abaixou o bico e engoliu um compsognathus inteiro. Outros pescavam na beira de um lago."
       },
       {
        "type": "paragraph",
@@ -2528,19 +2511,19 @@
          "Madeira em poucos golpes; tronco de árvore só de esbarrar"
         ],
         [
-         "Brontossauro, tricerátopo, mamute, estegossauro",
+         "Brontossauro, tricerátopo, estegossauro",
          "O mesmo"
         ],
         [
-         "Alossauro, baryonyx, elasmotério",
+         "Alossauro, baryonyx",
          "Cerca, porta e parede de madeira, a golpes"
         ],
         [
-         "Smilodon, urso-terrível, galimimo, kelenken, anquilossauro",
+         "Inostrancevia, galimimo, anquilossauro",
          "Folhagem e plantas"
         ],
         [
-         "Raptores, ornitholestes, megalania, dodô, pterossauros",
+         "Raptores, ornitholestes, pterossauros",
          "Nada"
         ]
        ]
@@ -2560,7 +2543,7 @@
         "Bicho só bate na parede quando quer alguma coisa do outro lado. Sem alvo, passa rente a uma cerca de madeira e nem encosta.",
         "Filhote não quebra madeira, nem dos grandes.",
         "O muro alto segura até os gigantes. Nenhum sobe nem pula por cima, mesmo onde só há uma fiada de pedra.",
-        "O utahraptor não atravessa folhagem. Mata de copa fechada despista o bando inteiro. O smilodon, ao contrário, abre caminho pelas folhas.",
+        "O utahraptor não atravessa folhagem. Mata de copa fechada despista o bando inteiro. A inostrancevia, ao contrário, abre caminho pelas folhas.",
         "A armadilha de dentes prende o bicho no lugar por alguns instantes. Os gigantes se soltam antes dos outros. Depois de disparar, precisa ser armada de novo à mão.",
         "Fosso coberto de folhagem: nós e os nossos animais passamos por cima; qualquer outro bicho afunda e cai."
        ]
@@ -2573,8 +2556,8 @@
     },
     {
      "id": "a-manada",
-     "title": "A manada de mamutes",
-     "source": "Posto do gelo, caderno de patrulha transcrito",
+     "title": "A manada de tricerátopos",
+     "source": "Posto da serra, caderno de patrulha transcrito",
      "blocks": [
       {
        "type": "paragraph",
@@ -2582,27 +2565,27 @@
       },
       {
        "type": "paragraph",
-       "text": "O smilodon me pegou na volta do furo norte, em campo aberto, sem rio por perto. Corri sem pensar para a única coisa grande à vista: uma manada de mamutes, cinco adultos, parados a uns cem passos."
+       "text": "O alossauro me pegou na volta do furo norte, em campo aberto. Corri sem pensar para a única coisa grande à vista: uma manada de tricerátopos, cinco adultos, parados a uns cem passos."
       },
       {
        "type": "paragraph",
-       "text": "Achei que eles iam me pisotear. Os cinco se viraram de uma vez para o smilodon, e para mim nem olharam. O da frente avançou bufando e parou no meio do caminho. O gato recuou, deu uma volta larga e sumiu no mato."
+       "text": "Achei que eles iam me pisotear. Os cinco se viraram de uma vez para o alossauro, e para mim nem olharam. O da frente avançou bufando e parou no meio do caminho. O caçador recuou, deu uma volta larga e sumiu no mato."
       },
       {
        "type": "paragraph",
-       "text": "Fiquei no meio deles até a respiração voltar ao normal. Depois me afastei devagar, agachado. Um mamute me encarou e bufou, e eu entendi o recado."
+       "text": "Fiquei no meio deles até a respiração voltar ao normal. Depois me afastei devagar, agachado. Um deles me encarou e bufou, e eu entendi o recado."
       },
       {
        "type": "paragraph",
-       "text": "No caminho de volta encontrei uma fêmea de elasmotério com um filhote. O cabo diz que elasmotério sozinho blefa muito antes de investir. Com filhote é outra coisa: quando cheguei perto, ela veio direto, sem parar no meio. Corri para o lado contrário ao filhote, e ela só desistiu quando abri bastante distância."
+       "text": "No caminho de volta encontrei uma fêmea com um filhote. O cabo diz que tricerátopo sozinho blefa muito antes de investir. Com filhote é outra coisa: quando cheguei perto, ela veio direto, sem parar no meio. Corri para o lado contrário ao filhote, e ela só desistiu quando abri bastante distância."
       },
       {
        "type": "paragraph",
-       "text": "O cabo contou que, no mês passado, um soldado do posto do rio acertou sem querer um filhote de elasmotério com uma flecha. A mãe veio na hora, e ele passou a noite em cima de uma árvore."
+       "text": "O cabo contou que, no mês passado, um soldado do posto do rio acertou sem querer um filhote com uma flecha. A mãe veio na hora, e ele passou a noite em cima de uma árvore."
       },
       {
        "type": "note",
-       "text": "Para o posto: fugindo de caçador em campo aberto, procurem uma manada de mamutes. E fiquem longe de qualquer filhote."
+       "text": "Para o posto: fugindo de caçador em campo aberto, procurem uma manada de chifre. E fiquem longe de qualquer filhote."
       }
      ]
     }
