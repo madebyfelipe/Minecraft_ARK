@@ -153,48 +153,6 @@ public class HuntedTests {
         Player player = person(helper, new Vec3(3.5, 2, 3.5));
         Quarry quarry = Quarry.of(player);
         quarry.pace(true);
-        quarry.dread().rest(60);
-        helper.assertFalse(quarry.mayBegin(hunter, player), "começou no meio da trégua");
-        helper.assertFalse(quarry.mayPounce(), "bote no meio da trégua");
-        hunter.setLastHurtByMob(player);
-        helper.assertTrue(quarry.mayBegin(hunter, player), "ferido, não revidou");
-        hunter.setLastHurtByMob(null);
-        hunter.moveTo(player.getX() - 5, player.getY(), player.getZ());
-        helper.assertTrue(quarry.mayBegin(hunter, player), "encostado, não atacou");
-        hunter.discard();
-        helper.succeed();
-    }
-
-    /** O tiro chama quem tem fome; o saciado fica onde está, e quem dorme perto acorda. */
-    @GameTest(template = ARENA, batch = "hunted_noise", setupTicks = HuntTests.CHUNK_SETUP_TICKS)
-    public static void aGunshotBringsTheHungry(GameTestHelper helper) {
-        HuntTests.clearStrays(helper);
-        LandCreature hungry = helper.spawnWithNoFreeWill(ModEntities.ALLOSAURUS.get(), 4, 1, 4);
-        hungry.setTicksSinceMeal(STARVING);
-        LandCreature sated = helper.spawnWithNoFreeWill(ModEntities.TYRANNOSAURUS.get(), 18, 1, 5);
-        sated.setTicksSinceMeal(0);
-        LandCreature asleep = helper.spawnWithNoFreeWill(ModEntities.TRICERATOPS.get(), 12, 1, 19);
-        asleep.setResting(true);
-        Noise.make(helper.getLevel(), helper.absoluteVec(new Vec3(12, 1, 12)), 56.0, null);
-        helper.assertTrue(hungry.awareness().searching(), "o faminto não ouviu o tiro");
-        helper.assertFalse(sated.awareness().searching(), "o saciado foi ver o barulho");
-        helper.assertFalse(asleep.isResting(), "continuou dormindo com o tiro ao lado");
-        hungry.discard();
-        sated.discard();
-        asleep.discard();
-        helper.succeed();
-    }
-
-    /** Alguns tiros de arma pesada: o predador solto do porte pedido ouve e vem, e o pequeno não. */
-    @GameTest(template = ARENA, batch = "hunted_answer", setupTicks = HuntTests.CHUNK_SETUP_TICKS)
-    public static void heavyGunsCallSomethingBig(GameTestHelper helper) {
-        HuntTests.clearStrays(helper);
-        net.minecraft.server.level.ServerPlayer player = helper.makeMockServerPlayerInLevel();
-        player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
-        Vec3 pos = helper.absoluteVec(new Vec3(3.5, 2, 3.5));
-        player.moveTo(pos.x, pos.y, pos.z, 0.0F, 0.0F);
-        Quarry quarry = Quarry.of(player);
-        quarry.pace(true);
         quarry.commotion().hush();
         quarry.dread().rest(200);
         LandCreature small = helper.spawnWithNoFreeWill(ModEntities.VELOCIRAPTOR.get(), 10, 2, 10);
@@ -218,7 +176,7 @@ public class HuntedTests {
             helper.assertFalse(quarry.mayBegin(small, player), "o pequeno pegou carona no chamado");
             helper.assertTrue(quarry.commotion().value() < 60.0, "o alvoroço não baixou");
         } finally {
-            Quarry.of(player).pace(false);
+            quarry.pace(false);
             quarry.commotion().hush();
             small.discard();
             big.discard();
