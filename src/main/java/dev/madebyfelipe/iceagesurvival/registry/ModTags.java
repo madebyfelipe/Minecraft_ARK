@@ -35,6 +35,10 @@ public final class ModTags {
     public static final TagKey<Block> FIBROUS =
             TagKey.create(Registries.BLOCK, IceAgeSurvival.id("fibrous"));
 
+    /** Onde a flora do Cretáceo pega: terra, areia, cinza e os solos antigos dos barrancos. */
+    public static final TagKey<Block> CRETACEOUS_SOIL =
+            TagKey.create(Registries.BLOCK, IceAgeSurvival.id("cretaceous_soil"));
+
     /** Predadores: o sentinela avisa deles, e o necrófago não chega perto da carne com um deles ali. */
     public static final TagKey<net.minecraft.world.entity.EntityType<?>> PREDATORS =
             TagKey.create(Registries.ENTITY_TYPE, IceAgeSurvival.id("predators"));

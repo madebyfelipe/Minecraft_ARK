@@ -15,6 +15,14 @@ public final class ModFeatures {
     public static final RegistryObject<FallenLogFeature> FALLEN_LOG =
             FEATURES.register("fallen_log", FallenLogFeature::new);
 
+    public static final RegistryObject<GiantTreeFeature> GIANT_TREE =
+            FEATURES.register("giant_tree", GiantTreeFeature::new);
+    public static final RegistryObject<StemPlantFeature> STEM_PLANT =
+            FEATURES.register("stem_plant", StemPlantFeature::new);
+    public static final RegistryObject<FallenGiantFeature> FALLEN_GIANT =
+            FEATURES.register("fallen_giant", FallenGiantFeature::new);
+    public static final RegistryObject<OutcropFeature> OUTCROP = FEATURES.register("outcrop", OutcropFeature::new);
+
     private ModFeatures() {
     }
 }
