@@ -516,7 +516,10 @@ def export(name):
     textures = ASSETS / "textures" / folder
     textures.mkdir(parents=True, exist_ok=True)
     tex.save(textures / f"{name}{suffix}.png")
-    glow.save(textures / f"{name}{suffix}_glowmask.png")
+    mask = textures / f"{name}{suffix}_glowmask.png"
+    mask.unlink(missing_ok=True)
+    if glow.getchannel("A").getbbox():  # máscara sem nenhum pixel derruba o jogo ao vestir (GeckoLib)
+        glow.save(mask)
     write_json(ASSETS / "geo" / folder / f"{name}.geo.json", mesh.geometry())
     animations = glider_animations() if name == "glider" else {}
     write_json(ASSETS / "animations" / folder / f"{name}.animation.json", {"format_version": "1.8.0", "animations": {

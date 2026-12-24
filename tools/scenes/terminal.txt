@@ -24,7 +24,7 @@ shot terminal-3-noite
 hud on
 cmd time set 2500
 cmd kill @e[type=item]
-cmd tp @s ~-3.5 ~-1 ~4.2 0 12
+cmd tp @s ~-3.5 ~ ~4.2 0 12
 wait 20
 press use
 wait 30
@@ -68,11 +68,14 @@ type enter
 wait 50
 shot terminal-11-recriado
 screen close
-cmd tp @s ~ ~ ~-7 0 8
+cmd tp @s ~ ~ ~-4 0 8
 wait 20
+camera Navalha 55 5 1.2 0
+wait 10
 shot terminal-12-raptor
+camera off
 cmd effect clear @s
-cmd tp @s ~3 ~ ~2 0 8
+cmd tp @s ~3 ~ ~-1 0 8
 wait 5
 cmd kill @s
 wait 60
@@ -80,7 +83,7 @@ shot terminal-13-morte
 respawn
 wait 40
 shot terminal-14-volta
-cmd tp @s ~1.2 ~ ~-3 -35 38
+cmd tp @s ~1.9 ~ ~-4.1 -147 32
 wait 20
 shot terminal-15-corpo
 press use

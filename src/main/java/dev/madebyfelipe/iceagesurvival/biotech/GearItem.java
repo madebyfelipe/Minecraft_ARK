@@ -9,6 +9,7 @@ import java.util.function.Consumer;
 import javax.annotation.Nullable;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -67,6 +68,12 @@ public class GearItem extends ArmorItem implements GeoItem {
         return ImmutableMultimap.<Attribute, AttributeModifier>builder().putAll(base).put(Attributes.MOVEMENT_SPEED,
                 new AttributeModifier(WEIGHT_IDS[slot.getIndex()], "peso da placa", WEIGHT,
                         AttributeModifier.Operation.MULTIPLY_BASE)).build();
+    }
+
+    /** O jogo pede uma textura plana de armadura antes de desenhar o modelo: aponta para a do traje. */
+    @Override
+    public String getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, String type) {
+        return "iceagesurvival:textures/gear/" + model + ".png";
     }
 
     // ---- Planador: abre no ar como o élitro, mas só desce, e devagar ----

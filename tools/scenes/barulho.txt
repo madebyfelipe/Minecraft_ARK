@@ -1,0 +1,49 @@
+# O poder faz barulho: tiros de antitanque para o alto, o aviso e o bicho grande que vem ver.
+world iceagesurvival:cretaceous 11 8
+wait 40
+cmd weather clear
+cmd gamerule doMobSpawning false
+cmd gamerule doDaylightCycle false
+cmd gamerule sendCommandFeedback false
+cmd effect give @s minecraft:resistance 600 4 true
+cmd time set 2500
+cmd kill @e[type=!player]
+cmd gamemode survival @s
+biome iceagesurvival:fern_prairie 1
+terrain
+cmd kill @e[type=!player]
+scale 3
+cmd item replace entity @s weapon.mainhand with iceagesurvival:anti_tank_rifle{Rounds:5}
+look 0 -40
+wait 20
+press attack
+wait 48
+press attack
+wait 48
+press attack
+wait 48
+press attack
+wait 48
+shot barulho-1-tiro
+cmd item replace entity @s weapon.mainhand with iceagesurvival:anti_tank_rifle{Rounds:5}
+wait 10
+press attack
+wait 48
+press attack
+wait 20
+shot barulho-2-aviso
+cmd data merge entity @e[type=!player,type=!item,limit=1,sort=nearest] {CustomName:'"visita"'}
+wait 10
+camera visita 60 12 3 0
+wait 20
+shot barulho-3-visita
+wait 200
+shot barulho-4-visita-perto
+camera off
+wait 20
+shot barulho-5-do-jogador
+wait 200
+camera visita 150 12 3 0
+wait 10
+shot barulho-6-chegou
+quit

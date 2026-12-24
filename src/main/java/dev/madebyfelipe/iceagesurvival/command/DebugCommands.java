@@ -129,7 +129,7 @@ public final class DebugCommands {
         int studied = 0;
         for (String name : names) {
             if (species.equals("all") || species.equals(name)) {
-                Studies.add(player, IceAgeSurvival.id(name), points, 0);
+                Studies.add(player, IceAgeSurvival.id(name), points, points);
                 studied++;
             }
         }

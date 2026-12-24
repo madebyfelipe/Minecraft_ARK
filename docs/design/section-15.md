@@ -1,5 +1,7 @@
 ## 15. Temperatura
 
+> **Histórica.** O frio saiu do jogo na D61 (2026-12-23). Nada desta seção existe mais no código.
+
 **Modo Era do Gelo (2026-10-01):** o frio é uma "DLC" do mod. Só vale num mundo criado com o preset Era do Gelo, reconhecido pela fonte de biomas do Overworld (`RemappedBiomeSource`, em `world/IceAgeMode`); em mundo normal não há frio nem termômetro. `iceAgeMode` na config do mundo força (`ON` em qualquer mundo, `OFF` nunca; padrão `AUTO`). As criaturas nascem nos dois: cada `spawns_<especie>` lista os biomas frios e os equivalentes de um mundo normal (planícies, savana, florestas, deserto para o Galimimo, rios e pântanos para o Espinossauro); no preset os biomas normais são trocados por frios e não aparecem.
 
 Implementado. Mecânica secundária: a pergunta do jogador é *"tenho recursos para essa viagem?"*.

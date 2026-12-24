@@ -10,7 +10,6 @@ cmd kill @e[type=!player]
 cmd gamemode survival @s
 cmd clear @s
 scale 3
-cmd give @s iceagesurvival:analyzer
 look 0 -30
 wait 20
 cmd ias study velociraptor 2
@@ -20,6 +19,8 @@ cmd ias study gallimimus 2
 wait 20
 shot arvore-0-aviso
 wait 160
+key analyzer on
+wait 12
 press use
 wait 40
 shot arvore-1-aberto
@@ -45,11 +46,14 @@ wait 20
 shot arvore-4-terminal
 screen close
 scale 2
+wait 12
 press use
 wait 20
 shot arvore-5-escala-2
 screen close
+key analyzer off
 scale 3
+wait 10
 cmd setblock ~ ~ ~2 iceagesurvival:armory_bench
 cmd give @s iceagesurvival:curved_claw 2
 cmd give @s iceagesurvival:plant_fiber 4
