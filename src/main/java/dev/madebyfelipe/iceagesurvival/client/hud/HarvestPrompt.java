@@ -48,7 +48,8 @@ final class HarvestPrompt {
             HudShapes.ring(graphics, x, y, 13.0F, 18.0F, 0xA0061218);
             HudShapes.arc(graphics, x, y, 14.0F, 17.0F, 0.0F, 360.0F * Math.min(1.0F, Math.max(0.0F, done)), color, color);
         }
-        boolean blocked = stage == BodyHarvest.Stage.NEEDS_BLADE || stage == BodyHarvest.Stage.HANDS_FULL;
+        boolean blocked = stage == BodyHarvest.Stage.NEEDS_BLADE || stage == BodyHarvest.Stage.HANDS_FULL
+                || stage == BodyHarvest.Stage.ON_FOOT;
         Component action = Component.translatable("iceagesurvival.harvest." + stage.name().toLowerCase(Locale.ROOT));
         Component text = blocked ? action : Component.translatable("iceagesurvival.harvest.hold",
                 minecraft.options.keyUse.getTranslatedKeyMessage(), action);

@@ -521,6 +521,8 @@
   "iceagesurvival.project.level.2": "Tier II: gold and redstone",
   "iceagesurvival.project.level.3": "Tier III: diamond",
   "gui.iceagesurvival.bench.locked.posts": "Outpost records missing (%s/%s)",
+  "iceagesurvival.harvest.on_foot": "Dismount to harvest",
+  "iceagesurvival.hunted.answered": "Something big heard you. Heavy guns and big animals call bigger things.",
   "project.iceagesurvival.claw_knife": "Claw Knife",
   "project.iceagesurvival.claw_knife.text": "The sickle claw on the foot did not slash: it hooked prey and pinned it down, as an eagle's does. A Mongolian fossil preserves the strike mid-fight. On a handle it opens hide that iron only scratches.",
   "project.iceagesurvival.bait": "Scent Bait",

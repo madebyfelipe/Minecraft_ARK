@@ -44,6 +44,13 @@ public final class Dread {
         }
     }
 
+    /** Um barulho alto da própria pessoa encurta o respiro: tantos segundos a menos. */
+    public void disturb(int less) {
+        if (phase == Phase.RESPITE) {
+            seconds += less;
+        }
+    }
+
     /**
      * Passa um segundo.
      *

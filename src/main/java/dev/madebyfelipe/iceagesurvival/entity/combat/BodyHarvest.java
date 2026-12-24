@@ -31,7 +31,7 @@ import net.minecraftforge.items.ItemHandlerHelper;
  */
 public final class BodyHarvest {
     /** O que dá para fazer agora. */
-    public enum Stage { NONE, SAMPLE, CUT, NEEDS_BLADE, HANDS_FULL }
+    public enum Stage { NONE, SAMPLE, CUT, NEEDS_BLADE, HANDS_FULL, ON_FOOT }
 
     /** O clique segurado repete a cada 4 ticks; com folga, continua valendo como segurar. */
     private static final int HOLD_GRACE_TICKS = 7;
@@ -66,6 +66,10 @@ public final class BodyHarvest {
         if (creature.isTame() || held.getItem() instanceof AnalyzerItem) {
             return Stage.NONE;
         }
+        if (player.isPassenger()) {
+            // Amostra se colhe a pé: em cima do bicho, ninguém alcança.
+            return creature.isCarcass() ? Stage.ON_FOOT : Stage.NONE;
+        }
         if (creature.isCarcass()) {
             if (held.getItem() instanceof HandGun) {
                 return Stage.HANDS_FULL; // com a arma na mão, o botão mira
@@ -88,7 +92,7 @@ public final class BodyHarvest {
     @Nullable
     public InteractionResult interact(Player player, InteractionHand hand) {
         Stage next = stage(creature, player, player.getItemInHand(hand));
-        if (next == Stage.NONE || next == Stage.HANDS_FULL) {
+        if (next == Stage.NONE || next == Stage.HANDS_FULL || next == Stage.ON_FOOT) {
             return null;
         }
         if (next == Stage.NEEDS_BLADE) {

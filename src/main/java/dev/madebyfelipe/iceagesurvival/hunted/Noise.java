@@ -16,6 +16,7 @@ import net.minecraft.world.phys.Vec3;
  */
 public final class Noise {
     public static final double BLOCK = 16.0;
+    public static final double BLAST = 100.0;
     /** Dentro desta fração do alcance o barulho acorda e assusta. */
     private static final double STARTLE = 0.6;
     private static final double BLUR = 0.18;
@@ -25,6 +26,9 @@ public final class Noise {
 
     /** @param radius até onde se ouve, em blocos */
     public static void make(ServerLevel level, Vec3 at, double radius, @Nullable Player who) {
+        if (who != null) {
+            Quarry.of(who).loud(radius);
+        }
         for (PrehistoricCreature creature : level.getEntitiesOfClass(PrehistoricCreature.class,
                 AABB.ofSize(at, radius * 2.0, radius, radius * 2.0))) {
             double distance = creature.position().distanceTo(at);

@@ -323,6 +323,11 @@ TEXTS = {
     "iceagesurvival.harvest.cut": ("carnear", "butcher"),
     "iceagesurvival.harvest.needs_blade": ("Precisa de uma lâmina para carnear", "You need a blade to butcher"),
     "iceagesurvival.harvest.hands_full": ("Guarde a arma para colher", "Put the gun away to harvest"),
+    "iceagesurvival.harvest.on_foot": ("Desça para colher", "Dismount to harvest"),
+    # o poder faz barulho
+    "iceagesurvival.hunted.answered": (
+        "Algo grande ouviu você. Arma pesada e bicho grande chamam coisa maior.",
+        "Something big heard you. Heavy guns and big animals call bigger things."),
     "iceagesurvival.study.heading": ("Estudo: %s", "Study: %s"),
     "iceagesurvival.study.sample": ("%s amostra", "%s sample"),
     "iceagesurvival.study.samples": ("%s amostras", "%s samples"),

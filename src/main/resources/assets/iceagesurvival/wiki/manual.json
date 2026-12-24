@@ -15,11 +15,11 @@
       },
       {
        "type": "paragraph",
-       "text": "Na noite do teste, as luzes caíram, o chão tremeu e um clarão branco atravessou as paredes. Quando consegui sair, a base estava em ruínas e o mundo lá fora tinha mudado. O céu era outro, o frio era outro, e havia pegadas na neve maiores do que o meu corpo."
+       "text": "Na noite do teste, as luzes caíram, o chão tremeu e um clarão branco atravessou as paredes. Quando consegui sair, a base estava em ruínas e o mundo lá fora tinha mudado. O céu era outro. O frio tinha acabado: fazia calor, chovia, e onde antes havia gelo crescia mato. No barro havia pegadas maiores do que o meu corpo."
       },
       {
        "type": "paragraph",
-       "text": "O que quer que tenham aberto lá embaixo deu passagem a muitas épocas ao mesmo tempo. Vi um mamute-lanoso, que pertence às últimas eras do gelo, pastando a poucos passos de um tricerátopo, que viveu dezenas de milhões de anos antes dele. Animais separados por milhões de anos agora dividem o mesmo vale."
+       "text": "O que quer que tenham aberto lá embaixo deu passagem a muitas épocas ao mesmo tempo. Vi um estegossauro, bicho do Jurássico, pastando a poucos passos de um tricerátopo, que nasceu oitenta milhões de anos depois dele. Animais que nunca se viram agora dividem a mesma mata."
       },
       {
        "type": "note",
@@ -33,11 +33,11 @@
      "blocks": [
       {
        "type": "paragraph",
-       "text": "Nos primeiros dias não fiz nada de útil. Dormia no que restou do laboratório de campo, entre as caixas de amostras, e comia as rações que achava no refeitório. O aquecimento tinha morrido junto com os geradores da superfície. Queimei as cadeiras, depois as prateleiras, depois os relatórios que eu mesmo tinha escrito sobre mamutes congelados."
+       "text": "Nos primeiros dias não fiz nada de útil. Dormia no que restou do laboratório de campo, entre as caixas de amostras, e comia as rações que achava no refeitório. A luz tinha morrido junto com os geradores da superfície. À noite eu queimava cadeiras para enxergar a porta, depois as prateleiras, depois os relatórios que eu mesmo tinha escrito sobre as carcaças congeladas."
       },
       {
        "type": "paragraph",
-       "text": "Na terceira manhã desci ao riacho atrás dos alojamentos para buscar água. Um felino do tamanho de um leão, com dois dentes que passavam do queixo, veio pela margem sem pressa, sempre à mesma distância de mim. Eu conhecia aquele crânio dos livros e mesmo assim demorei a entender que estava sendo caçado. Escapei porque escorreguei barranco abaixo e caí na água. Ele parou na beira e não entrou."
+       "text": "Na terceira manhã desci ao riacho atrás dos alojamentos para buscar água. Um raptor da minha altura veio pela margem sem pressa, sempre à mesma distância de mim. Eu conhecia aquele crânio dos livros e mesmo assim demorei a entender que estava sendo caçado, e que o outro, o que eu não via, estava atrás. Escapei porque escorreguei barranco abaixo e caí na água. A corrente me levou, e com ela o meu cheiro."
       },
       {
        "type": "paragraph",
@@ -45,7 +45,7 @@
       },
       {
        "type": "note",
-       "text": "No quarto dia uma manada de mamutes passou ao lado da base. Passei anos estudando os mortos. Os vivos cheiram a lã molhada e a estrume."
+       "text": "No quarto dia uma manada de tricerátopos passou ao lado da base. Passei anos estudando os mortos. Os vivos cheiram a barro e a estrume."
       }
      ]
     },
@@ -270,7 +270,7 @@
       },
       {
        "type": "paragraph",
-       "text": "Alguns animais se escondem bem. Entre folhas, mato fechado ou neve funda, um bicho camuflado só é notado quando já está muito perto, seja ele caçador ou caça."
+       "text": "Alguns animais se escondem bem. Entre folhas e mato fechado, um bicho camuflado só é notado quando já está muito perto, seja ele caçador ou caça."
       }
      ]
     },
@@ -288,7 +288,7 @@
       },
       {
        "type": "note",
-       "text": "Se alguma vez o vale ficar vazio de caça, não foi o frio. Foi alguém comendo demais."
+       "text": "Se alguma vez a mata ficar vazia de caça, foi alguém comendo demais."
       }
      ]
     },
@@ -407,7 +407,8 @@
         "Rugido seguido de correria: a caçada começou. Saia do caminho da manada.",
         "Animal dormindo encolhido num canto, de dia ou de noite: está no seu período de descanso. Só acorda se for ferido.",
         "Carniceiro rondando um corpo: há um predador maior por perto, ou haverá.",
-        "Animal que ataca e recua em seguida, sem pressa de terminar: veneno. Ele vai seguir o seu rastro."
+        "Mata em silêncio, sem inseto nem pássaro: é com você.",
+        "Rugido de longe logo depois de um tiro: alguma coisa grande ouviu e está vindo."
        ]
       }
      ]
@@ -418,7 +419,7 @@
      "blocks": [
       {
        "type": "paragraph",
-       "text": "Cada caçador tem uma fraqueza. O smilodon detesta água e não entra nela nem para terminar uma caçada. O utahraptor não atravessa copas fechadas, e uma mata densa o despista. A bicada do kelenken, se encontrar um escudo erguido, trava o bico dele por um instante."
+       "text": "Cada caçador tem uma fraqueza. O utahraptor não atravessa copas fechadas, e uma mata densa o despista. Os que caçam pelo faro perdem a pista na água corrente. Um escudo erguido segura a mordida de um raptor; a de um tiranossauro, não."
       },
       {
        "type": "paragraph",
@@ -447,24 +448,9 @@
        ],
        "rows": [
         [
-         "Dodô",
-         "Holoceno, ilha Maurício",
-         "Manso, foge de tudo"
-        ],
-        [
          "Galimimo",
          "Cretáceo Superior, Mongólia",
          "Arisco, foge"
-        ],
-        [
-         "Elasmotério",
-         "Pleistoceno, estepes da Eurásia",
-         "Nervoso, investe"
-        ],
-        [
-         "Mamute-Lanoso",
-         "Pleistoceno, estepes geladas",
-         "Defende a manada"
         ],
         [
          "Estegossauro",
@@ -497,6 +483,21 @@
          "Indiferente a nós"
         ],
         [
+         "Compsognathus",
+         "Jurássico Superior, Europa",
+         "Corre de tudo o que é maior"
+        ],
+        [
+         "Oviraptor",
+         "Cretáceo Superior, Mongólia",
+         "Arisco; perto do ninho, avança"
+        ],
+        [
+         "Inostrancevia",
+         "Permiano, Rússia",
+         "Caçador de emboscada"
+        ],
+        [
          "Ornitholestes",
          "Jurássico Superior, América do Norte",
          "Tímido, noturno"
@@ -510,26 +511,6 @@
          "Utahraptor",
          "Cretáceo Inferior, América do Norte",
          "Caça em bando"
-        ],
-        [
-         "Kelenken",
-         "Mioceno, Patagônia",
-         "Caçador"
-        ],
-        [
-         "Smilodon",
-         "Pleistoceno, Américas",
-         "Caçador de emboscada"
-        ],
-        [
-         "Urso-Terrível",
-         "Pleistoceno, América do Norte",
-         "Caçador"
-        ],
-        [
-         "Megalania",
-         "Pleistoceno, Austrália",
-         "Caçador venenoso"
         ],
         [
          "Baryonyx",
@@ -565,49 +546,151 @@
   {
    "id": "sobrevivencia",
    "title": "Sobrevivência",
-   "subtitle": "Amansar, criar e resistir ao frio",
+   "subtitle": "Terminal, amostra, caçada e doma",
    "pages": [
     {
-     "id": "sobrevivencia/fazer-dormir",
-     "title": "Fazer dormir",
+     "id": "sobrevivencia/o-terminal-de-campo",
+     "title": "O terminal de campo",
      "blocks": [
       {
        "type": "paragraph",
-       "text": "Quase todo animal daqui pode ser amansado, mas nenhum aceita isso acordado. Primeiro é preciso fazê-lo dormir."
+       "text": "Os militares deixaram terminais espalhados pela mata: nos postos de estrada, nas torres, na base. São os de tela âmbar, do tamanho de uma pessoa. Funcionam com amostra biológica no lugar de dinheiro, porque amostra era o que o comando queria de quem ia a campo."
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "Armas: é o único lugar que entrega arma de fogo. As bancadas só fazem munição, rede e armadilha.",
+        "Suprimentos: munição, remédio e silenciador.",
+        "Tratamento: fecha ferida, para sangramento e imobiliza perna quebrada.",
+        "Recriação: refaz um animal a partir do implante dele."
+       ]
       },
       {
        "type": "paragraph",
-       "text": "Descobri o caminho por acaso. Nas taigas e nas planícies nevadas cresce uma árvore de tronco de abeto e copa redonda que dá uma fruta escura, a fruta-negra. Quando as folhas amadurecem, basta sacudi-las para colher. Misturada com carne podre, ela vira um narcótico forte."
-      },
-      {
-       "type": "paragraph",
-       "text": "Com narcótico na ponta, uma flecha comum vira flecha tranquilizante. Cada flecha deixa o animal mais sonolento, até que ele desaba. Puxar bem a corda do arco aumenta o efeito; um encantamento de Força aumenta ainda mais. Depois aprendi a fazer dardos sedativos, uma besta de dardos e, por fim, um rifle tranquilizante, todos na bancada de armeiro."
+       "text": "O primeiro que alguém liga já vem com crédito para uma pistola."
       },
       {
        "type": "note",
-       "text": "Atirar num predador é chamar a atenção dele. Ele vem. Atire de longe, de um lugar alto, ou com alguém cobrindo você."
+       "text": "O último terminal que você ligou é para onde você volta se morrer. O que carregava volta junto. Metade das amostras fica com o corpo, e o corpo não some enquanto tiver alguma coisa: o terminal diz a que distância está e para que lado."
+      },
+      {
+       "type": "paragraph",
+       "text": "Perto de um terminal ninguém começa uma caçada, contanto que você fique quieto. Um tiro ali acaba com o sossego."
       }
      ]
     },
     {
-     "id": "sobrevivencia/amansar",
-     "title": "Amansar",
+     "id": "sobrevivencia/amostra",
+     "title": "Amostra",
      "blocks": [
       {
        "type": "paragraph",
-       "text": "Com o animal caído, abra a bolsa dele e deixe ali a comida adequada à espécie. Ele come sozinho, um bocado de cada vez, sempre o melhor alimento que encontrar. Entre um bocado e outro há uma pausa, e é nesse tempo que ele fica indefeso: proteja-o."
+       "text": "Amostra se tira do corpo, à mão, segurando firme. Num animal pequeno é questão de um instante. Num tiranossauro são cinco segundos de costas para a mata."
       },
       {
        "type": "paragraph",
-       "text": "O sono passa aos poucos. Se o animal acordar antes de terminar, foge, e todo o esforço de amansá-lo se perde. Mais flechas o mantêm dormindo, mas cada uma machuca; o narcótico dado na boca do animal desacordado faz o mesmo sem ferir."
+       "text": "Dá para tirar de quem está vivo também, uma vez por animal: no que caiu desacordado, ou no que dorme, chegando agachado."
       },
       {
        "type": "paragraph",
-       "text": "Quanto melhor a comida e menos ferido ele estiver ao acordar, mais forte e confiante ele fica. Exemplares mais fortes comem muito mais até aceitarem alguém. O animal se apega a quem o derrubou."
+       "text": "Tem que ser a pé. De cima de um animal não se alcança o corpo."
+      }
+     ]
+    },
+    {
+     "id": "sobrevivencia/estudar-o-bicho",
+     "title": "Estudar o bicho",
+     "blocks": [
+      {
+       "type": "paragraph",
+       "text": "Cada espécie ensina uma coisa. A garra curva do velociraptor vira faca. O colete sai da placa do anquilossauro. O planador é a asa do pteranodonte, com alça."
       },
       {
        "type": "paragraph",
-       "text": "Os maiores caçadores, o tiranossauro e o espinossauro, não dormem com sedativo nenhum. Para esses, leia a página dos soberanos."
+       "text": "O analisador guarda isso na aba de projetos. Aponte para a espécie e traga amostras dela; quando houver estudo bastante, o projeto abre e a bancada passa a aceitar a receita. As últimas linhas de cada projeto dizem o que existe de verdade e o que foi inventado na base."
+      },
+      {
+       "type": "paragraph",
+       "text": "O terminal também dá para fabricar. Esse não se aprende com bicho nenhum, e sim lendo os registros dos militares."
+      }
+     ]
+    },
+    {
+     "id": "sobrevivencia/ser-cacado",
+     "title": "Ser caçado",
+     "blocks": [
+      {
+       "type": "paragraph",
+       "text": "Ninguém avisa. Quem avisa é a mata: quando os insetos e os pássaros param, alguma coisa já escolheu você."
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "O vento leva o seu cheiro. Olhe para onde as folhas vão. Quem está desse lado sabe que você existe.",
+        "Sangue e carne crua na bolsa se farejam de muito mais longe.",
+        "Esterco ou lama no corpo escondem o cheiro até você entrar na água.",
+        "Correr faz barulho. Agachado, você quase some.",
+        "Quem perde você de vista vai até o último lugar onde viu, e procura em volta."
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Depois de uma caçada, a mata dá um respiro. Aproveite."
+      }
+     ]
+    },
+    {
+     "id": "sobrevivencia/o-poder-faz-barulho",
+     "title": "O poder faz barulho",
+     "blocks": [
+      {
+       "type": "paragraph",
+       "text": "Demorei a entender por que os homens mais bem armados morriam primeiro."
+      },
+      {
+       "type": "paragraph",
+       "text": "Arma pesada se ouve do outro lado do vale. Quem ouve e vem ver não são os pequenos. Alguns tiros seguidos de rifle antitanque ou uns segundos de metralhadora bastam para alguma coisa grande responder. Primeiro vem o rugido, de longe. Aí você tem o tempo de ela chegar."
+      },
+      {
+       "type": "paragraph",
+       "text": "Animal grande dá no mesmo. Um tiranossauro manso ao seu lado espanta os raptores e faz tremer o chão. Um só, andando sem tiro, a mata suporta. Dois já chamam. E o que vem atender é do tamanho deles."
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "Parado, o seu animal não treme nada. Mande esperar e siga a pé.",
+        "Carnívoro manso come todo dia, da bolsa que carrega. Com fome ele não adoece, mas reclama alto.",
+        "Silenciador na pistola ou na submetralhadora, e ninguém vem."
+       ]
+      },
+      {
+       "type": "note",
+       "text": "Ande a pé enquanto der. Guarde o barulho para quando valer a pena."
+      }
+     ]
+    },
+    {
+     "id": "sobrevivencia/prender",
+     "title": "Prender",
+     "blocks": [
+      {
+       "type": "paragraph",
+       "text": "Nenhum animal daqui aceita ninguém de graça. Primeiro ele tem que cair, e cai quando perde a postura: pancada, dardo, flecha tranquilizante."
+      },
+      {
+       "type": "paragraph",
+       "text": "Caído, jogue a rede antes que ele se levante. Com o cabo na mão e puxando, a captura anda no dobro da velocidade, só que as suas mãos ficam ocupadas e o bando dele continua por perto. Quanto mais ferido, mais depressa cede. Até três redes ajudam."
+      },
+      {
+       "type": "paragraph",
+       "text": "A rede comum segura bicho do porte de um homem. Para os grandes, só a de contenção, de cabo de aço, que se aprende com o galimimo."
+      },
+      {
+       "type": "paragraph",
+       "text": "O tiranossauro e o espinossauro não caem assim. Leia a página dos soberanos."
       }
      ]
     },
@@ -617,19 +700,15 @@
      "blocks": [
       {
        "type": "paragraph",
-       "text": "Um animal amansado nos segue, para quando mandamos e luta ou se afasta conforme a postura que lhe ensinamos. Damos essas ordens por assobios. Se mirarmos num alvo, os nossos animais por perto vão para cima dele."
+       "text": "Um animal nosso segue, para quando mandamos e luta ou recua conforme a postura que lhe ensinamos. Se mirarmos num alvo, os que estiverem por perto vão para cima dele."
       },
       {
        "type": "paragraph",
-       "text": "Ele obedece na medida em que confia. A confiança cresce quando lhe oferecemos a comida de que gosta, de tempos em tempos, e essa comida também cura as feridas. Ninguém precisa alimentá-los para que sobrevivam; a comida ajuda a criar esse vínculo."
+       "text": "A confiança cresce com comida boa, dada de tempos em tempos, e a mesma comida cura as feridas. Para montar, quase todos precisam de sela, e alguns só aceitam alguém nas costas depois de confiar o bastante. Agachado, dá para mexer na bolsa que carregam."
       },
       {
        "type": "paragraph",
-       "text": "Para montar, quase todos precisam de sela, e alguns só aceitam alguém nas costas depois de confiar o bastante. Agachado, dá para mexer na bolsa que carregam: os grandes levam muita coisa."
-      },
-      {
-       "type": "paragraph",
-       "text": "Se um dos nossos morrer, o corpo não desaparece logo. Ele guarda um implante com tudo o que aquele animal era. Com o implante e um diamante na mesa de reviver, podemos trazê-lo de volta. Um estimulante, por sua vez, acorda um animal nosso que tenha sido derrubado."
+       "text": "Se um deles morrer, abra o corpo e pegue o implante: guarda tudo o que aquele animal era. O terminal o refaz, e cobra pelo peso. Ele volta fraco. Deixe comer antes de levar para outra briga."
       }
      ]
     },
@@ -639,29 +718,11 @@
      "blocks": [
       {
        "type": "paragraph",
-       "text": "Um macho e uma fêmea adultos, ambos nossos e da mesma espécie, cruzam quando os deixamos à vontade e próximos. Os mamíferos dão à luz. Dinossauros, aves e répteis põem um ovo que só choca na incubadora, e só enquanto ela estiver aquecida, seja por uma fonte de fogo próxima ou por combustível."
+       "text": "Um macho e uma fêmea adultos, ambos nossos e da mesma espécie, cruzam quando os deixamos à vontade e próximos. A fêmea põe um ovo que só choca na incubadora aquecida."
       },
       {
        "type": "paragraph",
        "text": "O filhote nasce manso e cresce com o tempo. Cada característica vem de um dos pais. Raramente surge uma mutação: mais força, mais velocidade ou, nas linhagens que carregam esse traço, mais vida."
-      }
-     ]
-    },
-    {
-     "id": "sobrevivencia/o-frio",
-     "title": "O frio",
-     "blocks": [
-      {
-       "type": "paragraph",
-       "text": "O frio daqui mata devagar. Noite, altitude, tempestade e roupa molhada pioram tudo. O corpo treme e gasta comida tentando se aquecer, e quando a temperatura cai demais começa a doer de verdade."
-      },
-      {
-       "type": "paragraph",
-       "text": "As primeiras roupas que me salvaram foram de pena de dodô: protegem do frio durante o dia nas planícies nevadas, mas não bastam à noite. As roupas de pele de mamute ou de smilodon protegem tanto de dia quanto de noite. Fogo por perto e um teto sobre a cabeça ajudam muito. Cavernas guardam o calor da terra: descer é se abrigar."
-      },
-      {
-       "type": "paragraph",
-       "text": "O elasmotério tem o corpo tão quente que aquece quem está perto, e mais ainda quem vai montado nele. Atravessei noites inteiras assim."
       }
      ]
     },
@@ -671,15 +732,15 @@
      "blocks": [
       {
        "type": "paragraph",
-       "text": "O tiranossauro e o espinossauro não se rendem aos sedativos. Mas notei que respeitam a força. Quem carrega a cabeça de outro da mesma espécie, tirada de um que caiu em combate, é tratado como rival digno: o animal não o caça, apenas encara e ruge."
+       "text": "O tiranossauro e o espinossauro não se rendem a dardo nenhum. Mas notei que respeitam a força. Quem carrega a cabeça de outro da mesma espécie, tirada de um que caiu em combate, é tratado como rival: o animal não o caça, apenas encara e ruge."
       },
       {
        "type": "paragraph",
-       "text": "Oferecer essa cabeça a ele é um desafio. O soberano ruge, depois avança contra os animais de quem o desafiou. Só podem participar o desafiante e até três animais dele; se um quarto entrar na luta, ou outra pessoa interferir, o duelo acaba. Vencido, o soberano não morre: desaba, e aceita ser amansado com carne por quem o venceu."
+       "text": "Oferecer essa cabeça a ele é um desafio. O soberano ruge, depois avança contra os animais de quem o desafiou. Só podem participar o desafiante e até três animais dele; se um quarto entrar na luta, ou outra pessoa interferir, o duelo acaba. Vencido, o soberano não morre: desaba, e aceita quem o venceu."
       },
       {
        "type": "note",
-       "text": "A vitória não torna o soberano dócil com qualquer pessoa. Ele só aceita ser amansado por quem o desafiou."
+       "text": "A vitória não torna o soberano dócil com qualquer pessoa. Ele só aceita quem o desafiou."
       }
      ]
     }
@@ -842,7 +903,7 @@
       },
       {
        "type": "paragraph",
-       "text": "A bateria estava cheia. Liguei, apontei para um dodô que ciscava nos escombros e segurei firme até o aparelho apitar. A ficha apareceu na tela, com o peso do bicho, a temperatura do corpo e o humor. Fiquei rindo sozinho no meio das ruínas, olhando para um dodô vivo."
+       "text": "A bateria estava cheia. Liguei, apontei para um compsognathus que ciscava nos escombros e segurei firme até o aparelho apitar. A ficha apareceu na tela, com o peso do bicho, os ferimentos e o humor. Fiquei rindo sozinho no meio das ruínas, olhando para um dinossauro do tamanho de uma galinha."
       },
       {
        "type": "note",
@@ -865,24 +926,24 @@
      ]
     },
     {
-     "id": "analisador/o-primeiro-inverno",
-     "title": "O primeiro inverno",
+     "id": "analisador/o-primeiro-manso",
+     "title": "O primeiro manso",
      "blocks": [
       {
        "type": "paragraph",
-       "text": "O frio chegou antes que eu tivesse roupa para ele. Queimava o que achava e mesmo assim acordava com os dedos roxos. Foi nessa época que descobri a fruta-negra e o que ela faz quando misturada com carne podre."
+       "text": "O primeiro que prendi foi um tricerátopo que vivia investindo contra a minha cerca. Não planejei nada. Ele errou a cerca, bateu numa pedra e caiu, e eu tinha uma rede de cabo na mão porque estava consertando a rede."
       },
       {
        "type": "paragraph",
-       "text": "Testei a primeira flecha num elasmotério que vivia investindo contra a minha cerca. Precisei de muitas. Quando ele caiu, sentei ao lado dele para esperar e senti o calor que saía do corpo, como de um fogão aceso. Passei aquela noite encostado nele, alimentando-o com o que tinha, com medo de que acordasse antes da hora."
+       "text": "Segurei o cabo até não sentir mais os dedos. Quando ele parou de puxar, ficamos os dois no barro, respirando."
       },
       {
        "type": "paragraph",
-       "text": "Ele acordou manso. Desde então atravessamos juntos todas as noites ruins, eu montado nas costas dele, ele bufando vapor no escuro."
+       "text": "Ele levantou manso. Desde então a cerca é ele. Dormimos no mesmo telheiro, ele encostado na parede de fora, e eu acordo quando ele bufa, porque ele só bufa quando tem alguma coisa ali."
       },
       {
        "type": "note",
-       "text": "Eu amansei o elasmotério para não morrer de frio. Hoje cuido dele porque não sei mais andar por aí sem ele."
+       "text": "Só depois entendi o preço. Com ele atrás de mim, a mata inteira sabe por onde eu ando."
       }
      ]
     },
@@ -904,7 +965,7 @@
       },
       {
        "type": "paragraph",
-       "text": "Com o campo aberto em volta de um animal manso, ele some do vale. Não morre, não envelhece e não sente fome. Fica guardado no gelo da amostra até eu abrir o campo de novo em outro lugar, e sai de lá como entrou, com a sela e a carga que levava. Testei com um dodô, depois com o elasmotério. Os dois voltaram e foram comer como se nada tivesse acontecido."
+       "text": "Com o campo aberto em volta de um animal manso, ele some do vale. Não morre, não envelhece e não sente fome. Fica guardado no gelo da amostra até eu abrir o campo de novo em outro lugar, e sai de lá como entrou, com a sela e a carga que levava. Testei com um compsognathus, depois com o tricerátopo. Os dois voltaram e foram comer como se nada tivesse acontecido."
       },
       {
        "type": "paragraph",
@@ -989,7 +1050,7 @@
      "blocks": [
       {
        "type": "paragraph",
-       "text": "Perto da entrada leste da base, presa no gelo junto ao concreto rachado, achei uma luva de couro fino, das que ele usava. Estava congelada fazia tempo, mas não tanto."
+       "text": "Perto da entrada leste da base, presa no barro junto ao concreto rachado, achei uma luva de couro fino, das que ele usava. Estava ali fazia tempo, mas não tanto."
       },
       {
        "type": "paragraph",
@@ -1038,11 +1099,11 @@
      "blocks": [
       {
        "type": "paragraph",
-       "text": "No fim do primeiro inverno, montado no elasmotério, segui a estrada de suprimentos para o sul, o mesmo caminho dos seis. Andamos dois dias."
+       "text": "No fim das primeiras chuvas, montado no tricerátopo, segui a estrada de suprimentos para o sul, o mesmo caminho dos seis. Andamos dois dias."
       },
       {
        "type": "paragraph",
-       "text": "No segundo dia a estrada acabou. Não estava quebrada nem coberta de neve. O asfalto terminava numa linha reta, cortado liso como se fosse queijo, e do outro lado só havia mato antigo e árvores que eu não sei nomear, sem nenhum sinal de que algum dia tivesse passado uma estrada ali."
+       "text": "No segundo dia a estrada acabou. Não estava quebrada nem coberta de mato. O asfalto terminava numa linha reta, cortado liso como se fosse queijo, e do outro lado só havia uma mata antiga e árvores que eu não sei nomear, sem nenhum sinal de que algum dia tivesse passado uma estrada ali."
       },
       {
        "type": "paragraph",
@@ -1050,7 +1111,7 @@
       },
       {
        "type": "note",
-       "text": "O elasmotério não quis pisar no mato. Não insisti."
+       "text": "O tricerátopo não quis passar da linha. Não insisti."
       }
      ]
     },

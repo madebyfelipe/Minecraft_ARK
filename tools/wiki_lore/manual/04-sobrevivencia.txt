@@ -1,55 +1,92 @@
 id: sobrevivencia
 titulo: Sobrevivência
-subtitulo: Amansar, criar e resistir ao frio
+subtitulo: Terminal, amostra, caçada e doma
 
-== Fazer dormir
+== O terminal de campo
 
-Quase todo animal daqui pode ser amansado, mas nenhum aceita isso acordado. Primeiro é preciso fazê-lo dormir.
+Os militares deixaram terminais espalhados pela mata: nos postos de estrada, nas torres, na base. São os de tela âmbar, do tamanho de uma pessoa. Funcionam com amostra biológica no lugar de dinheiro, porque amostra era o que o comando queria de quem ia a campo.
 
-Descobri o caminho por acaso. Nas taigas e nas planícies nevadas cresce uma árvore de tronco de abeto e copa redonda que dá uma fruta escura, a fruta-negra. Quando as folhas amadurecem, basta sacudi-las para colher. Misturada com carne podre, ela vira um narcótico forte.
+- Armas: é o único lugar que entrega arma de fogo. As bancadas só fazem munição, rede e armadilha.
+- Suprimentos: munição, remédio e silenciador.
+- Tratamento: fecha ferida, para sangramento e imobiliza perna quebrada.
+- Recriação: refaz um animal a partir do implante dele.
 
-Com narcótico na ponta, uma flecha comum vira flecha tranquilizante. Cada flecha deixa o animal mais sonolento, até que ele desaba. Puxar bem a corda do arco aumenta o efeito; um encantamento de Força aumenta ainda mais. Depois aprendi a fazer dardos sedativos, uma besta de dardos e, por fim, um rifle tranquilizante, todos na bancada de armeiro.
+O primeiro que alguém liga já vem com crédito para uma pistola.
 
-> Atirar num predador é chamar a atenção dele. Ele vem. Atire de longe, de um lugar alto, ou com alguém cobrindo você.
+> O último terminal que você ligou é para onde você volta se morrer. O que carregava volta junto. Metade das amostras fica com o corpo, e o corpo não some enquanto tiver alguma coisa: o terminal diz a que distância está e para que lado.
 
-== Amansar
+Perto de um terminal ninguém começa uma caçada, contanto que você fique quieto. Um tiro ali acaba com o sossego.
 
-Com o animal caído, abra a bolsa dele e deixe ali a comida adequada à espécie. Ele come sozinho, um bocado de cada vez, sempre o melhor alimento que encontrar. Entre um bocado e outro há uma pausa, e é nesse tempo que ele fica indefeso: proteja-o.
+== Amostra
 
-O sono passa aos poucos. Se o animal acordar antes de terminar, foge, e todo o esforço de amansá-lo se perde. Mais flechas o mantêm dormindo, mas cada uma machuca; o narcótico dado na boca do animal desacordado faz o mesmo sem ferir.
+Amostra se tira do corpo, à mão, segurando firme. Num animal pequeno é questão de um instante. Num tiranossauro são cinco segundos de costas para a mata.
 
-Quanto melhor a comida e menos ferido ele estiver ao acordar, mais forte e confiante ele fica. Exemplares mais fortes comem muito mais até aceitarem alguém. O animal se apega a quem o derrubou.
+Dá para tirar de quem está vivo também, uma vez por animal: no que caiu desacordado, ou no que dorme, chegando agachado.
 
-Os maiores caçadores, o tiranossauro e o espinossauro, não dormem com sedativo nenhum. Para esses, leia a página dos soberanos.
+Tem que ser a pé. De cima de um animal não se alcança o corpo.
+
+== Estudar o bicho
+
+Cada espécie ensina uma coisa. A garra curva do velociraptor vira faca. O colete sai da placa do anquilossauro. O planador é a asa do pteranodonte, com alça.
+
+O analisador guarda isso na aba de projetos. Aponte para a espécie e traga amostras dela; quando houver estudo bastante, o projeto abre e a bancada passa a aceitar a receita. As últimas linhas de cada projeto dizem o que existe de verdade e o que foi inventado na base.
+
+O terminal também dá para fabricar. Esse não se aprende com bicho nenhum, e sim lendo os registros dos militares.
+
+== Ser caçado
+
+Ninguém avisa. Quem avisa é a mata: quando os insetos e os pássaros param, alguma coisa já escolheu você.
+
+- O vento leva o seu cheiro. Olhe para onde as folhas vão. Quem está desse lado sabe que você existe.
+- Sangue e carne crua na bolsa se farejam de muito mais longe.
+- Esterco ou lama no corpo escondem o cheiro até você entrar na água.
+- Correr faz barulho. Agachado, você quase some.
+- Quem perde você de vista vai até o último lugar onde viu, e procura em volta.
+
+Depois de uma caçada, a mata dá um respiro. Aproveite.
+
+== O poder faz barulho
+
+Demorei a entender por que os homens mais bem armados morriam primeiro.
+
+Arma pesada se ouve do outro lado do vale. Quem ouve e vem ver não são os pequenos. Alguns tiros seguidos de rifle antitanque ou uns segundos de metralhadora bastam para alguma coisa grande responder. Primeiro vem o rugido, de longe. Aí você tem o tempo de ela chegar.
+
+Animal grande dá no mesmo. Um tiranossauro manso ao seu lado espanta os raptores e faz tremer o chão. Um só, andando sem tiro, a mata suporta. Dois já chamam. E o que vem atender é do tamanho deles.
+
+- Parado, o seu animal não treme nada. Mande esperar e siga a pé.
+- Carnívoro manso come todo dia, da bolsa que carrega. Com fome ele não adoece, mas reclama alto.
+- Silenciador na pistola ou na submetralhadora, e ninguém vem.
+
+> Ande a pé enquanto der. Guarde o barulho para quando valer a pena.
+
+== Prender
+
+Nenhum animal daqui aceita ninguém de graça. Primeiro ele tem que cair, e cai quando perde a postura: pancada, dardo, flecha tranquilizante.
+
+Caído, jogue a rede antes que ele se levante. Com o cabo na mão e puxando, a captura anda no dobro da velocidade, só que as suas mãos ficam ocupadas e o bando dele continua por perto. Quanto mais ferido, mais depressa cede. Até três redes ajudam.
+
+A rede comum segura bicho do porte de um homem. Para os grandes, só a de contenção, de cabo de aço, que se aprende com o galimimo.
+
+O tiranossauro e o espinossauro não caem assim. Leia a página dos soberanos.
 
 == Convivência
 
-Um animal amansado nos segue, para quando mandamos e luta ou se afasta conforme a postura que lhe ensinamos. Damos essas ordens por assobios. Se mirarmos num alvo, os nossos animais por perto vão para cima dele.
+Um animal nosso segue, para quando mandamos e luta ou recua conforme a postura que lhe ensinamos. Se mirarmos num alvo, os que estiverem por perto vão para cima dele.
 
-Ele obedece na medida em que confia. A confiança cresce quando lhe oferecemos a comida de que gosta, de tempos em tempos, e essa comida também cura as feridas. Ninguém precisa alimentá-los para que sobrevivam; a comida ajuda a criar esse vínculo.
+A confiança cresce com comida boa, dada de tempos em tempos, e a mesma comida cura as feridas. Para montar, quase todos precisam de sela, e alguns só aceitam alguém nas costas depois de confiar o bastante. Agachado, dá para mexer na bolsa que carregam.
 
-Para montar, quase todos precisam de sela, e alguns só aceitam alguém nas costas depois de confiar o bastante. Agachado, dá para mexer na bolsa que carregam: os grandes levam muita coisa.
-
-Se um dos nossos morrer, o corpo não desaparece logo. Ele guarda um implante com tudo o que aquele animal era. Com o implante e um diamante na mesa de reviver, podemos trazê-lo de volta. Um estimulante, por sua vez, acorda um animal nosso que tenha sido derrubado.
+Se um deles morrer, abra o corpo e pegue o implante: guarda tudo o que aquele animal era. O terminal o refaz, e cobra pelo peso. Ele volta fraco. Deixe comer antes de levar para outra briga.
 
 == Criação
 
-Um macho e uma fêmea adultos, ambos nossos e da mesma espécie, cruzam quando os deixamos à vontade e próximos. Os mamíferos dão à luz. Dinossauros, aves e répteis põem um ovo que só choca na incubadora, e só enquanto ela estiver aquecida, seja por uma fonte de fogo próxima ou por combustível.
+Um macho e uma fêmea adultos, ambos nossos e da mesma espécie, cruzam quando os deixamos à vontade e próximos. A fêmea põe um ovo que só choca na incubadora aquecida.
 
 O filhote nasce manso e cresce com o tempo. Cada característica vem de um dos pais. Raramente surge uma mutação: mais força, mais velocidade ou, nas linhagens que carregam esse traço, mais vida.
 
-== O frio
-
-O frio daqui mata devagar. Noite, altitude, tempestade e roupa molhada pioram tudo. O corpo treme e gasta comida tentando se aquecer, e quando a temperatura cai demais começa a doer de verdade.
-
-As primeiras roupas que me salvaram foram de pena de dodô: protegem do frio durante o dia nas planícies nevadas, mas não bastam à noite. As roupas de pele de mamute ou de smilodon protegem tanto de dia quanto de noite. Fogo por perto e um teto sobre a cabeça ajudam muito. Cavernas guardam o calor da terra: descer é se abrigar.
-
-O elasmotério tem o corpo tão quente que aquece quem está perto, e mais ainda quem vai montado nele. Atravessei noites inteiras assim.
-
 == Os soberanos
 
-O tiranossauro e o espinossauro não se rendem aos sedativos. Mas notei que respeitam a força. Quem carrega a cabeça de outro da mesma espécie, tirada de um que caiu em combate, é tratado como rival digno: o animal não o caça, apenas encara e ruge.
+O tiranossauro e o espinossauro não se rendem a dardo nenhum. Mas notei que respeitam a força. Quem carrega a cabeça de outro da mesma espécie, tirada de um que caiu em combate, é tratado como rival: o animal não o caça, apenas encara e ruge.
 
-Oferecer essa cabeça a ele é um desafio. O soberano ruge, depois avança contra os animais de quem o desafiou. Só podem participar o desafiante e até três animais dele; se um quarto entrar na luta, ou outra pessoa interferir, o duelo acaba. Vencido, o soberano não morre: desaba, e aceita ser amansado com carne por quem o venceu.
+Oferecer essa cabeça a ele é um desafio. O soberano ruge, depois avança contra os animais de quem o desafiou. Só podem participar o desafiante e até três animais dele; se um quarto entrar na luta, ou outra pessoa interferir, o duelo acaba. Vencido, o soberano não morre: desaba, e aceita quem o venceu.
 
-> A vitória não torna o soberano dócil com qualquer pessoa. Ele só aceita ser amansado por quem o desafiou.
+> A vitória não torna o soberano dócil com qualquer pessoa. Ele só aceita quem o desafiou.

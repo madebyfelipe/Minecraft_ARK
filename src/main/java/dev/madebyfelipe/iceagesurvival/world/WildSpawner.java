@@ -326,16 +326,27 @@ public final class WildSpawner {
     /** Como {@link #spawnAt(ServerLevel, EntityType, BlockPos)}, no bando dado. */
     public static boolean spawnAt(ServerLevel level, EntityType<?> type, BlockPos pos,
                                   @Nullable PrehistoricCreature.Pack pack) {
+        return born(level, type, pos, pack) != null;
+    }
+
+    /** Como {@link #spawnAt(ServerLevel, EntityType, BlockPos)}, devolvendo a criatura do mod que nasceu, ou nulo. */
+    @Nullable
+    public static PrehistoricCreature spawn(ServerLevel level, EntityType<?> type, BlockPos pos) {
+        return born(level, type, pos, null) instanceof PrehistoricCreature creature ? creature : null;
+    }
+
+    @Nullable
+    private static Mob born(ServerLevel level, EntityType<?> type, BlockPos pos, @Nullable PrehistoricCreature.Pack pack) {
         if (!(type.create(level) instanceof Mob mob)) {
-            return false;
+            return null;
         }
         mob.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, level.random.nextFloat() * 360.0F, 0.0F);
         if (!ForgeEventFactory.checkSpawnPosition(mob, level, MobSpawnType.NATURAL)) {
             mob.discard();
-            return false;
+            return null;
         }
         ForgeEventFactory.onFinalizeSpawn(
                 mob, level, level.getCurrentDifficultyAt(pos), MobSpawnType.NATURAL, pack, null);
-        return level.addFreshEntity(mob);
+        return level.addFreshEntity(mob) ? mob : null;
     }
 }

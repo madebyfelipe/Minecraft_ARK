@@ -1,6 +1,8 @@
 package dev.madebyfelipe.iceagesurvival.hunted;
 
 import dev.madebyfelipe.iceagesurvival.biotech.GearEffects;
+import dev.madebyfelipe.iceagesurvival.core.command.Movement;
+import dev.madebyfelipe.iceagesurvival.core.hunted.Commotion;
 import dev.madebyfelipe.iceagesurvival.core.hunted.Dread;
 import dev.madebyfelipe.iceagesurvival.core.hunted.Senses;
 import dev.madebyfelipe.iceagesurvival.core.terminal.TerminalRules;
@@ -13,6 +15,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import javax.annotation.Nullable;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -27,12 +30,26 @@ public final class Quarry {
     private static final double TOO_CLOSE = 10.0;
     /** Quanto dura a trégua de quem acabou de sair de perto de um terminal. */
     private static final int SHELTER_SECONDS = 12;
+    /** Um barulho que se ouve além disto acaba com a trégua do terminal por este tempo, em segundos. */
+    private static final double LOUD = 40.0;
+    private static final int UPROAR_SECONDS = 45;
+    /** Os bichos da pessoa a esta distância andam com ela. */
+    private static final double COMPANY = 40.0;
+    /** Quem respondeu segue o barulho por tanto tempo, de tantos em tantos segundos; depois, só com os próprios sentidos. */
+    private static final int FOLLOWED = 40;
+    private static final int FOLLOW_EVERY = 5;
+    private static final String TAG_WARNED = "IceAgeSurvivalAnswered";
     private static final int WET_TICKS = 20 * 30;
     private static final int STILL_TICKS = 30;
     private static final Map<UUID, Quarry> ALL = new HashMap<>();
 
     private final Dread dread = new Dread();
     private final ScentTrail trail = new ScentTrail();
+    private final Commotion commotion = new Commotion();
+    private int uproar;
+    @Nullable
+    private PrehistoricCreature answer;
+    private int answerSeconds;
     /** Só quem joga de verdade tem ritmo: sem ele (nos testes), tudo é permitido. */
     private boolean live;
     @Nullable
@@ -79,7 +96,34 @@ public final class Quarry {
         last = null;
         lastHealth = -1.0F;
         trail.clear();
+        commotion.hush();
+        uproar = 0;
+        answer = null;
         dread.rest(seconds);
+    }
+
+    public Commotion commotion() {
+        return commotion;
+    }
+
+    /** Quem ouviu a confusão e está vindo, ou nulo. */
+    @Nullable
+    public PrehistoricCreature answer() {
+        return answer != null && answer.isAlive() && !answer.isTame() ? answer : null;
+    }
+
+    /** A pessoa fez um barulho que se ouve até tantos blocos. */
+    void loud(double reach) {
+        commotion.noise(reach);
+        if (reach > LOUD) {
+            uproar = UPROAR_SECONDS;
+            dread.disturb((int) (reach / 4.0));
+        }
+    }
+
+    /** Para testes: como se a pessoa andasse a esta velocidade, em blocos por segundo. */
+    public void walk(double blocksPerSecond) {
+        speed = blocksPerSecond;
     }
 
     /** Liga ou desliga o ritmo: sem ele não há trégua, e todo predador com fome ataca quando percebe a pessoa. */
@@ -153,11 +197,53 @@ public final class Quarry {
         double lost = lastHealth < 0.0F ? 0.0 : Math.max(0.0F, lastHealth - player.getHealth()) / player.getMaxHealth();
         lastHealth = player.getHealth();
         dread.second(stalkers, hunters.size() - stalkers, lost, player.getRandom().nextDouble());
-        if (player.level() instanceof ServerLevel level
-                && FieldTerminals.near(level, player.blockPosition(), TerminalRules.REPEL_RADIUS)) {
-            dread.shelter(SHELTER_SECONDS);
+        if (uproar > 0) {
+            uproar--;
+        }
+        if (player.level() instanceof ServerLevel level) {
+            if (uproar == 0 && FieldTerminals.near(level, player.blockPosition(), TerminalRules.REPEL_RADIUS)) {
+                dread.shelter(SHELTER_SECONDS);
+            }
+            stir(level, player);
         }
         return dread.hush();
+    }
+
+    /** O alvoroço anda um segundo, e quem ouviu vem vindo. */
+    public void stir(ServerLevel level, Player player) {
+        double tonnes = 0.0;
+        double heaviest = 0.0;
+        int companionLevel = 0;
+        for (PrehistoricCreature companion : level.getEntitiesOfClass(PrehistoricCreature.class,
+                player.getBoundingBox().inflate(COMPANY), creature -> creature.isTame() && creature.isOwner(player)
+                        && creature.isAlive() && !creature.isCorpse() && !creature.isUnconscious()
+                        && (creature.movement() == Movement.FOLLOW || player.getVehicle() == creature))) {
+            // Com fome, reclama: faz o barulho de um bicho maior.
+            double weighs = companion.massTonnes();
+            tonnes += companion.isUnderfed() ? weighs * 1.5 : weighs;
+            if (weighs > heaviest) {
+                heaviest = weighs;
+                companionLevel = companion.creatureLevel();
+            }
+        }
+        commotion.second(tonnes, speed > 1.0);
+        PrehistoricCreature coming = answer();
+        if (coming != null && answerSeconds++ < FOLLOWED && answerSeconds % FOLLOW_EVERY == 0) {
+            Answer.follow(coming, player);
+        }
+        if (!live || !commotion.calls() || player.isCreative()) {
+            return;
+        }
+        PrehistoricCreature came = Answer.come(level, player, Commotion.answerMass(heaviest), companionLevel);
+        commotion.answered(came != null);
+        if (came != null) {
+            answer = came;
+            answerSeconds = 0;
+            if (!player.getPersistentData().getBoolean(TAG_WARNED)) {
+                player.getPersistentData().putBoolean(TAG_WARNED, true);
+                player.displayClientMessage(Component.translatable("iceagesurvival.hunted.answered"), true);
+            }
+        }
     }
 
     /**
@@ -167,6 +253,9 @@ public final class Quarry {
     public boolean mayBegin(PrehistoricCreature creature, Player player) {
         if (!live || creature.distanceTo(player) < TOO_CLOSE + creature.getBbWidth() || creature.getLastHurtByMob() == player) {
             return true;
+        }
+        if (creature == answer) {
+            return true; // foi a própria pessoa que chamou
         }
         if (!dread.mayBegin()) {
             return false;

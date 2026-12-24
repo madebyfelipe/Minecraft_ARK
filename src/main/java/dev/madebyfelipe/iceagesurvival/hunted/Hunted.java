@@ -18,6 +18,7 @@ import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.level.BlockEvent;
+import net.minecraftforge.event.level.ExplosionEvent;
 import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 
@@ -40,6 +41,7 @@ public final class Hunted {
         events.addListener(Hunted::onLogout);
         events.addListener(Hunted::onBreak);
         events.addListener(Hunted::onUseBlock);
+        events.addListener(Hunted::onExplosion);
         events.addListener(Hunted::onStopped);
     }
 
@@ -90,6 +92,13 @@ public final class Hunted {
             player.swing(InteractionHand.MAIN_HAND);
             event.setCanceled(true);
             event.setCancellationResult(InteractionResult.sidedSuccess(event.getLevel().isClientSide));
+        }
+    }
+
+    private static void onExplosion(ExplosionEvent.Detonate event) {
+        if (event.getLevel() instanceof ServerLevel level) {
+            Noise.make(level, event.getExplosion().getPosition(), Noise.BLAST,
+                    event.getExplosion().getIndirectSourceEntity() instanceof ServerPlayer player ? player : null);
         }
     }
 

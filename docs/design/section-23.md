@@ -27,6 +27,16 @@ As seis conferidas no cliente (quadril, mira, tiro, recarga, luneta e ícones). 
 
 **Ser caçado** (D73, 2026-12-23): vento, faro, ruído, busca, trégua e silêncio da mata. Falta sentir em jogo.
 
+**Terminal de campo** (D75, 2026-12-24): volta, cura, loja e recriação; arma de fogo só ali (D66). Tela conferida no
+cliente. Falta ouvir os sons e sentir os preços.
+
+**Árvore de biotecnologia** (D74, 2026-12-24): colheita no corpo, 15 projetos, aba PROJETOS, cadeado na bancada e onze
+itens próprios com modelo. Falta sentir em jogo.
+
+**O poder faz barulho** (D76, 2026-12-24): arma pesada e bicho grande chamam predador do mesmo porte. Falta sentir em jogo.
+
+**Próximo passo combinado com o Felipe:** ele joga uma hora com o loop fechado; aí se decide mapa e modelos.
+
 MVP = Etapas 1–4 + versão mínima de 6, 7 e 9 (mundo frio, temperatura básica, montar o Smilodon).
 
 **Titanovenator** (estudo visual e boss, D54): o estudo local sobre o Rex do Revival (`art/titanovenator/README.md`)

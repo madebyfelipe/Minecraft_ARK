@@ -2087,6 +2087,23 @@ public abstract class PrehistoricCreature extends TamableAnimal {
         }
     }
 
+    /** O mesmo aviso, alto o bastante para se ouvir da outra ponta da mata. */
+    public void callAcross() {
+        SoundEvent call = speciesSound(SoundProfile::alert);
+        if (call == null) {
+            call = speciesSound(SoundProfile::ambient);
+        }
+        if (call != null) {
+            level().playSound(null, getX(), getEyeY(), getZ(), call, getSoundSource(), 7.0F, getVoicePitch() * 0.9F);
+        }
+        threatDisplay();
+    }
+
+    /** Massa da espécie, em toneladas. */
+    public double massTonnes() {
+        return species().flatMap(Species::mass).orElse(0.0);
+    }
+
     // ---- Atributos ----
 
     /** Pontos em vigor: os do genoma mais os distribuídos pelo dono. O nível sai daqui. */
@@ -2545,7 +2562,7 @@ public abstract class PrehistoricCreature extends TamableAnimal {
         }
         reprioritizeTarget();
         if (isTame() && !isUnconscious() && tickCount % SELF_HEAL_INTERVAL_TICKS == 0) {
-            eatToHeal();
+            eatIfNeeded();
         }
         LivingEntity target = getTarget();
         if (isTame() && target != null
@@ -4310,7 +4327,7 @@ public abstract class PrehistoricCreature extends TamableAnimal {
             Optional<TamingProfile.Food> food = tamingProfile().flatMap(p -> p.foodFor(stack));
             // Alimentar tem preferência; passada a fome, a mesma mão cheia de carne monta. Ferida, sempre
             // aceita comida: é como se cura.
-            if (food.isPresent() && (level().getGameTime() >= nextFeedTime || getHealth() < getMaxHealth())) {
+            if (food.isPresent() && (level().getGameTime() >= nextFeedTime || getHealth() < getMaxHealth() || isUnderfed())) {
                 if (!level().isClientSide) {
                     feedTamed(player, hand, stack, food.get());
                 }
@@ -4341,11 +4358,11 @@ public abstract class PrehistoricCreature extends TamableAnimal {
         return Component.translatable("iceagesurvival.mount.occupied", getName());
     }
 
-    /** Alimentar uma criatura domesticada cura e aumenta a afinidade; é opcional, não manutenção. */
+    /** Alimentar uma criatura domesticada cura e aumenta a afinidade; com fome ela não adoece, só faz barulho. */
     private void feedTamed(Player player, InteractionHand hand, ItemStack stack, TamingProfile.Food food) {
         long now = level().getGameTime();
         boolean hurt = getHealth() < getMaxHealth();
-        if (!hurt && now < nextFeedTime) {
+        if (!hurt && now < nextFeedTime && !isUnderfed()) {
             player.displayClientMessage(Component.translatable("iceagesurvival.taming.not_hungry"), true);
             return;
         }
@@ -4353,6 +4370,7 @@ public abstract class PrehistoricCreature extends TamableAnimal {
             return;
         }
         usePlayerItem(player, hand, stack);
+        portionEaten();
         heal(healAmount(food));
         digest(food.value());
         nextHealTime = now + HEAL_FEED_COOLDOWN_TICKS;
@@ -4371,9 +4389,25 @@ public abstract class PrehistoricCreature extends TamableAnimal {
         return (float) (getMaxHealth() * fraction);
     }
 
-    /** Domesticada e ferida: come uma porção do próprio inventário, a melhor que tiver. */
-    private void eatToHeal() {
-        if (getHealth() >= getMaxHealth()) {
+    /** Um carnívoro domesticado come uma vez por dia do Minecraft; passado disso, reclama. */
+    private static final long TAMED_MEAL_LASTS = 24000L;
+
+    /** Domesticado, carnívoro e há mais de um dia sem comer: não adoece, mas faz mais barulho ({@code Quarry}). */
+    public boolean isUnderfed() {
+        return isTame() && !isBaby() && behavior().flatMap(BehaviorProfile::prey).isPresent()
+                && ticksSinceMeal() > TAMED_MEAL_LASTS;
+    }
+
+    /** Cada porção vale tanto do dia quanto o bicho é pequeno: um raptor come uma, um T-Rex sete. */
+    private void portionEaten() {
+        long now = level().getGameTime();
+        long worth = TAMED_MEAL_LASTS / Math.max(1, Math.round(massTonnes()));
+        lastMealTime = Math.min(now, Math.max(lastMealTime, now - TAMED_MEAL_LASTS) + worth);
+    }
+
+    /** Domesticada e ferida, ou com fome: come uma porção do próprio inventário, a melhor que tiver. */
+    public void eatIfNeeded() {
+        if (getHealth() >= getMaxHealth() && !isUnderfed()) {
             return;
         }
         Optional<TamingProfile> profile = tamingProfile();
@@ -4393,6 +4427,7 @@ public abstract class PrehistoricCreature extends TamableAnimal {
             return;
         }
         inventory.removeItem(bestSlot, 1);
+        portionEaten();
         heal(healAmount(best));
         digest(best.value());
         playSound(SoundEvents.GENERIC_EAT, 0.6F, 0.8F + getRandom().nextFloat() * 0.4F);
@@ -4427,6 +4462,7 @@ public abstract class PrehistoricCreature extends TamableAnimal {
     }
 
     private void completeTaming(UUID owner) {
+        lastMealTime = level().getGameTime();
         groupId = null;
         double effectiveness = capture.effectiveness();
         int bonus = TamingRules.bonusPoints(
