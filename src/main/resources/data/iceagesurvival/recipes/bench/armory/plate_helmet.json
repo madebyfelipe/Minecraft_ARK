@@ -1,0 +1,19 @@
+{
+  "type": "iceagesurvival:bench",
+  "bench": "armory",
+  "project": "iceagesurvival:plate_armor",
+  "ingredients": [
+    {
+      "item": "iceagesurvival:bone_alloy",
+      "count": 3
+    },
+    {
+      "item": "iceagesurvival:thick_hide",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "iceagesurvival:plate_helmet",
+    "count": 1
+  }
+}

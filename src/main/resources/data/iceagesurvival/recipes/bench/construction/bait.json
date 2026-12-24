@@ -1,0 +1,23 @@
+{
+  "type": "iceagesurvival:bench",
+  "bench": "construction",
+  "project": "iceagesurvival:bait",
+  "ingredients": [
+    {
+      "tag": "iceagesurvival:carrion",
+      "count": 3
+    },
+    {
+      "item": "iceagesurvival:gland",
+      "count": 1
+    },
+    {
+      "item": "iceagesurvival:plant_fiber",
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "iceagesurvival:bait",
+    "count": 2
+  }
+}

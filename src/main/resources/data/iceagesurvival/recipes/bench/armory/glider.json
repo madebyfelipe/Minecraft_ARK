@@ -1,0 +1,23 @@
+{
+  "type": "iceagesurvival:bench",
+  "bench": "armory",
+  "project": "iceagesurvival:glider",
+  "ingredients": [
+    {
+      "item": "iceagesurvival:membrane",
+      "count": 4
+    },
+    {
+      "item": "iceagesurvival:tendon",
+      "count": 2
+    },
+    {
+      "item": "iceagesurvival:polymer",
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "iceagesurvival:glider",
+    "count": 1
+  }
+}

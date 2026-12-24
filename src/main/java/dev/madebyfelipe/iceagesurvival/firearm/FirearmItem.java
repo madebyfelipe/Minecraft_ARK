@@ -1,5 +1,6 @@
 package dev.madebyfelipe.iceagesurvival.firearm;
 
+import dev.madebyfelipe.iceagesurvival.biotech.SilencerItem;
 import dev.madebyfelipe.iceagesurvival.client.firearm.FirearmClientExtensions;
 import dev.madebyfelipe.iceagesurvival.core.firearms.Ballistics;
 import dev.madebyfelipe.iceagesurvival.core.firearms.Firearm;
@@ -14,7 +15,10 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.SlotAccess;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.ClickAction;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -41,6 +45,8 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  */
 public class FirearmItem extends Item implements GeoItem, HandGun {
     public static final String ROUNDS_TAG = "Rounds";
+    /** Quantos dos tiros no pente são de ponta serrilhada; saem antes dos comuns. */
+    public static final String SERRATED_TAG = "Serrated";
     public static final String CONTROLLER = "main";
     /** Mirando enquanto o botão direito está apertado. */
     private static final int USE_DURATION = 72000;
@@ -75,6 +81,18 @@ public class FirearmItem extends Item implements GeoItem, HandGun {
 
     public static void setRounds(ItemStack stack, int rounds) {
         stack.getOrCreateTag().putInt(ROUNDS_TAG, rounds);
+    }
+
+    public static int serrated(ItemStack stack) {
+        return stack.hasTag() ? stack.getTag().getInt(SERRATED_TAG) : 0;
+    }
+
+    /** Põe tiros no pente: {@code serrated} de ponta serrilhada e {@code plain} comuns. */
+    static void load(ItemStack stack, int serrated, int plain) {
+        setRounds(stack, rounds(stack) + serrated + plain);
+        if (serrated > 0) {
+            stack.getOrCreateTag().putInt(SERRATED_TAG, serrated(stack) + serrated);
+        }
     }
 
     /** O botão direito mira. */
@@ -113,8 +131,12 @@ public class FirearmItem extends Item implements GeoItem, HandGun {
         }
         // O cliente também desconta: o painel da arma muda no clique, e o servidor manda a conta certa logo depois.
         setRounds(stack, rounds(stack) - 1);
+        int special = serrated(stack);
+        if (special > 0) {
+            stack.getTag().putInt(SERRATED_TAG, special - 1);
+        }
         if (level instanceof ServerLevel server) {
-            FirearmShots.fire(server, player, hand, gun);
+            FirearmShots.fire(server, player, hand, gun, special > 0, SilencerItem.on(stack));
         } else {
             clientShotHook.shot(player, hand, stack, gun);
         }
@@ -142,6 +164,12 @@ public class FirearmItem extends Item implements GeoItem, HandGun {
         if (level instanceof ServerLevel server) {
             GeoItem.getOrAssignId(stack, server);
         }
+    }
+
+    @Override
+    public boolean overrideOtherStackedOnMe(ItemStack stack, ItemStack carried, Slot slot, ClickAction action, Player player,
+                                            SlotAccess cursor) {
+        return slot.allowModification(player) && SilencerItem.unscrew(stack, carried, action, player, cursor);
     }
 
     /** O pente e o id do GeckoLib mudam a cada tiro: isso não deve fazer a arma abaixar e subir na mão. */
@@ -172,6 +200,13 @@ public class FirearmItem extends Item implements GeoItem, HandGun {
                 .withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.translatable("item.iceagesurvival.firearm.ammo",
                 Firearms.ammo(gun.ammo()).getDescription()).withStyle(ChatFormatting.GRAY));
+        if (serrated(stack) > 0) {
+            tooltip.add(Component.translatable("item.iceagesurvival.firearm.serrated", serrated(stack))
+                    .withStyle(ChatFormatting.GOLD));
+        }
+        if (SilencerItem.on(stack)) {
+            tooltip.add(Component.translatable("item.iceagesurvival.firearm.silenced").withStyle(ChatFormatting.AQUA));
+        }
         tooltip.add(Component.translatable("item.iceagesurvival.firearm.reach", (int) gun.fullRange(), (int) gun.range())
                 .withStyle(ChatFormatting.GRAY));
         // Pela vida que cada um tem no DC2: o raptor marrom, o raptor vermelho e o Alossauro (couro).

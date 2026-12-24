@@ -1,17 +1,17 @@
 package dev.madebyfelipe.iceagesurvival.core.ecology;
 
 /**
- * Carcaça: a presa grande (porte do Galimimo para cima, {@code behavior.ecology.carcass_portions} > 0) que morre
- * selvagem sem jogador fica caída com porções de carne, e quem tem fome vem comer — decisão do Felipe (2026-10-02).
+ * Carcaça: o animal selvagem que morre fica caído com porções de carne, e quem tem fome vem comer — decisão do Felipe
+ * (2026-10-02), estendida ao que o jogador abate (D74): o corpo é o que se estuda. Só a presa pequena abatida por outro
+ * bicho não deixa nada: ele a engole inteira.
  *
  * <ul>
- *   <li>Some quando acaba a carne ou em {@value #LIFETIME_TICKS} ticks (10 min).</li>
+ *   <li>Some quando acaba a carne ou em {@value #LIFETIME_TICKS} ticks (10 min; o pequeno, 4).</li>
  *   <li>Carniceiros e predadores famintos a farejam a {@value #SMELL_RADIUS} blocos.</li>
  *   <li>O mais forte toma (porte × grupo, a mesma conta do confronto); o fraco espera a sobra por perto.</li>
  *   <li>Quem come tira uma porção por bocada; enche a barriga com {@link #mealPortions} porções.</li>
- *   <li>O jogador carneia a sobra com machado ou espada (o que resta, em proporção).</li>
+ *   <li>O jogador tira a amostra e carneia a sobra com lâmina (o que resta, em proporção).</li>
  * </ul>
- * Isca (jogador pôr carcaça para atrair) ficou de fora, por decisão dele.
  *
  * <p>Sem classes do Minecraft (D10).
  */
@@ -29,7 +29,15 @@ public final class Carcass {
     /** Porções que enchem um comedor do porte do Galimimo. */
     public static final int REFERENCE_MEAL = 3;
 
+    /** O corpo de um bicho pequeno: uma bocada ou duas. */
+    public static final int SMALLEST = 2;
+
     private Carcass() {
+    }
+
+    /** Quanto o corpo dura no chão: o grande, dez minutos; o pequeno some depressa na mata. */
+    public static int lifetimeTicks(int portions) {
+        return portions <= 5 ? LIFETIME_TICKS * 2 / 5 : LIFETIME_TICKS;
     }
 
     /**

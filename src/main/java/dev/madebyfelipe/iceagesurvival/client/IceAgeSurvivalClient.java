@@ -51,11 +51,14 @@ public class IceAgeSurvivalClient {
                 dev.madebyfelipe.iceagesurvival.client.dex.DinoFileClient::receive);
         dev.madebyfelipe.iceagesurvival.network.ScanResultPayload.setClientHandler(
                 dev.madebyfelipe.iceagesurvival.client.dex.DinoFileClient::receiveScan);
+        dev.madebyfelipe.iceagesurvival.network.StudyPayload.setClientHandler(
+                dev.madebyfelipe.iceagesurvival.client.dex.DinoFileClient::receiveStudy);
         dev.madebyfelipe.iceagesurvival.network.TerminalReadPayload.setClientHandler(
                 dev.madebyfelipe.iceagesurvival.client.dex.DinoFileClient::receiveTerminal);
         MinecraftForge.EVENT_BUS.addListener(dev.madebyfelipe.iceagesurvival.client.dex.DinoFileClient::onLoggingOut);
         dev.madebyfelipe.iceagesurvival.network.BaseSignalPayload.setClientHandler(BaseSignalHud::receive);
         MinecraftForge.EVENT_BUS.addListener(BaseSignalHud::onLoggingOut);
+        MinecraftForge.EVENT_BUS.addListener(dev.madebyfelipe.iceagesurvival.client.item.MotionTracker::onClientTick);
         dev.madebyfelipe.iceagesurvival.item.SignalReceiverItem.setSignalCheck(BaseSignalHud::hasSignal);
         dev.madebyfelipe.iceagesurvival.item.StasisProjectorItem.setRechargingCheck(() -> {
             var player = net.minecraft.client.Minecraft.getInstance().player;
@@ -105,6 +108,11 @@ public class IceAgeSurvivalClient {
             MenuScreens.register(ModMenus.INCUBATOR.get(), IncubatorScreen::new);
             MenuScreens.register(ModMenus.CHEMISTRY_BENCH.get(), ChemistryBenchScreen::new);
             MenuScreens.register(ModMenus.CREATURE_STORAGE.get(), CreatureStorageScreen::new);
+            // O escudo de osso muda de pose ao defender, como o do Minecraft.
+            net.minecraft.client.renderer.item.ItemProperties.register(
+                    dev.madebyfelipe.iceagesurvival.biotech.Biotech.BONE_SHIELD.get(),
+                    net.minecraft.resources.ResourceLocation.withDefaultNamespace("blocking"), (stack, level, holder, seed) ->
+                            holder != null && holder.isUsingItem() && holder.getUseItem() == stack ? 1.0F : 0.0F);
         });
     }
 

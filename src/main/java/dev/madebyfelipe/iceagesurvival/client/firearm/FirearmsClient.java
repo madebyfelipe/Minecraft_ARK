@@ -288,7 +288,7 @@ public final class FirearmsClient {
         }
         Firearm gun = item.gun();
         int reserve = player.getAbilities().instabuild ? -1
-                : player.getInventory().countItem(Firearms.ammo(gun.ammo()));
+                : dev.madebyfelipe.iceagesurvival.firearm.FirearmShots.reserve(player, gun);
         return new Ammo(stack, FirearmItem.rounds(stack), gun.magazine(), reserve,
                 reloadProgress(player, player.getMainHandItem() == stack ? InteractionHand.MAIN_HAND
                         : InteractionHand.OFF_HAND, partialTick));

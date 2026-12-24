@@ -1,0 +1,27 @@
+{
+  "type": "iceagesurvival:bench",
+  "bench": "armory",
+  "project": "iceagesurvival:motion_tracker",
+  "ingredients": [
+    {
+      "item": "iceagesurvival:circuit",
+      "count": 2
+    },
+    {
+      "item": "iceagesurvival:polymer",
+      "count": 2
+    },
+    {
+      "item": "iceagesurvival:membrane",
+      "count": 1
+    },
+    {
+      "tag": "forge:glass_panes",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "iceagesurvival:motion_tracker",
+    "count": 1
+  }
+}

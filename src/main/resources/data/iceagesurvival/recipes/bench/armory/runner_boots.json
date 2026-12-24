@@ -1,0 +1,23 @@
+{
+  "type": "iceagesurvival:bench",
+  "bench": "armory",
+  "project": "iceagesurvival:runner_boots",
+  "ingredients": [
+    {
+      "item": "iceagesurvival:tendon",
+      "count": 4
+    },
+    {
+      "item": "iceagesurvival:thick_hide",
+      "count": 2
+    },
+    {
+      "item": "iceagesurvival:polymer",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "iceagesurvival:runner_boots",
+    "count": 1
+  }
+}

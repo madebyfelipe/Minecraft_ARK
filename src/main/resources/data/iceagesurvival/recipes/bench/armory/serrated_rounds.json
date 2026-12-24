@@ -1,0 +1,23 @@
+{
+  "type": "iceagesurvival:bench",
+  "bench": "armory",
+  "project": "iceagesurvival:serrated_rounds",
+  "ingredients": [
+    {
+      "item": "iceagesurvival:light_rounds",
+      "count": 16
+    },
+    {
+      "item": "iceagesurvival:serrated_tooth",
+      "count": 1
+    },
+    {
+      "tag": "forge:nuggets/gold",
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "iceagesurvival:serrated_rounds",
+    "count": 16
+  }
+}

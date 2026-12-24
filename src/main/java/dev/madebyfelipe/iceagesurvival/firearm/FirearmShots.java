@@ -1,6 +1,10 @@
 package dev.madebyfelipe.iceagesurvival.firearm;
 
 import com.github.darkpred.morehitboxes.api.MultiPart;
+import dev.madebyfelipe.iceagesurvival.biotech.Biotech;
+import dev.madebyfelipe.iceagesurvival.biotech.SilencerItem;
+import dev.madebyfelipe.iceagesurvival.core.firearms.AmmoFamily;
+import dev.madebyfelipe.iceagesurvival.effect.BleedingEffect;
 import dev.madebyfelipe.iceagesurvival.core.firearms.Ballistics;
 import dev.madebyfelipe.iceagesurvival.core.firearms.Firearm;
 import dev.madebyfelipe.iceagesurvival.item.TranqRifleItem;
@@ -50,6 +54,10 @@ public final class FirearmShots {
     /** Recuo do antitanque: "tão forte que é preciso parar para atirar". */
     private static final double ANTI_TANK_RECOIL = 0.45;
 
+    /** A bala serrilhada: até este nível de sangramento, por este tempo. */
+    private static final int SERRATED_CAP = 3;
+    private static final int SERRATED_TICKS = 120;
+
     private FirearmShots() {
     }
 
@@ -88,13 +96,19 @@ public final class FirearmShots {
     /** Depois de entrar na caixa do corpo, até onde o raio ainda procura a parte certa (blocos). */
     private static final double PART_DEPTH = 1.5;
 
-    public static void fire(ServerLevel level, Player player, InteractionHand hand, Firearm gun) {
+    /**
+     * @param serrated bala de ponta serrilhada: o ferimento sangra
+     * @param silenced com silenciador: o estampido só se ouve de perto
+     */
+    public static void fire(ServerLevel level, Player player, InteractionHand hand, Firearm gun, boolean serrated,
+                            boolean silenced) {
         Vec3 eye = player.getEyePosition();
         Vec3 look = player.getViewVector(1.0F);
         Vec3 muzzle = TranqRifleItem.muzzle(player, hand);
-        level.playSound(null, player.getX(), player.getY(), player.getZ(), Firearms.SHOT_SOUNDS.get(gun).get(),
-                SoundSource.PLAYERS, volume(gun), 0.95F + level.getRandom().nextFloat() * 0.1F);
-        Noise.make(level, muzzle, gun.loudness(), player);
+        level.playSound(null, player.getX(), player.getY(), player.getZ(), silenced
+                        ? Biotech.SILENCED_SHOT.get() : Firearms.SHOT_SOUNDS.get(gun).get(), SoundSource.PLAYERS,
+                silenced ? 0.7F : volume(gun), 0.95F + level.getRandom().nextFloat() * 0.1F);
+        Noise.make(level, muzzle, gun.loudness() * (silenced ? SilencerItem.LOUDNESS : 1.0), player);
 
         if (gun == Firearm.SOLID_CANNON) {
             SolidCannonShot shot = new SolidCannonShot(level, player, muzzle, look);
@@ -119,8 +133,11 @@ public final class FirearmShots {
                     : trace.hitBlock() ? FirearmShotPayload.Impact.BLOCK : FirearmShotPayload.Impact.NONE;
             segments.add(new Segment(trace.end(), impact));
         }
-        struck.forEach((body, wound) -> FirearmHits.hit(level, player, body, gun, wound.distance, eye, wound.hits,
-                wound.zone()));
+        struck.forEach((body, wound) -> {
+            if (FirearmHits.hit(level, player, body, gun, wound.distance, eye, wound.hits, wound.zone()) && serrated) {
+                BleedingEffect.cut(body, player, 1, SERRATED_CAP, SERRATED_TICKS);
+            }
+        });
         if (gun == Firearm.ANTI_TANK_RIFLE) {
             player.push(-look.x * ANTI_TANK_RECOIL, Math.max(0.0, -look.y * ANTI_TANK_RECOIL) * 0.5,
                     -look.z * ANTI_TANK_RECOIL);
@@ -224,6 +241,23 @@ public final class FirearmShots {
                 SoundSource.PLAYERS, 0.8F, 1.0F);
         player.displayClientMessage(Component.translatable("item.iceagesurvival.firearm.no_ammo",
                 Firearms.ammo(gun.ammo()).getDescription()), true);
+    }
+
+    /** Tudo o que há na mochila para esta arma, com as balas serrilhadas. */
+    public static int reserve(Player player, Firearm gun) {
+        int plain = player.getInventory().countItem(Firearms.ammo(gun.ammo()));
+        return gun.ammo() == AmmoFamily.LIGHT_ROUNDS
+                ? plain + player.getInventory().countItem(Biotech.SERRATED_ROUNDS.get()) : plain;
+    }
+
+    /** Põe no pente até {@code count} tiros da mochila: primeiro as balas serrilhadas, se a arma as aceita. */
+    static void load(Player player, ItemStack stack, Firearm gun, int count) {
+        if (player.getAbilities().instabuild) {
+            FirearmItem.load(stack, 0, count);
+            return;
+        }
+        int serrated = gun.ammo() == AmmoFamily.LIGHT_ROUNDS ? take(player, Biotech.SERRATED_ROUNDS.get(), count) : 0;
+        FirearmItem.load(stack, serrated, take(player, Firearms.ammo(gun.ammo()), count - serrated));
     }
 
     /** Tira até {@code count} da munição do inventário; devolve quanto tirou. */

@@ -133,7 +133,7 @@ public final class GunControls {
             return;
         }
         if (!player.getAbilities().instabuild) {
-            need = Math.min(need, player.getInventory().countItem(Firearms.ammo(gun.ammo())));
+            need = Math.min(need, FirearmShots.reserve(player, gun));
         }
         if (need <= 0) {
             FirearmShots.dryClick(player, gun);
@@ -153,10 +153,8 @@ public final class GunControls {
         int elapsed = (int) (now - reload.start);
         int due = reload.gun.loaded(elapsed, reload.need) - reload.loaded;
         if (due > 0) {
-            int taken = player.getAbilities().instabuild ? due
-                    : FirearmShots.take(player, Firearms.ammo(reload.gun.ammo()), due);
             reload.loaded += due;
-            FirearmItem.setRounds(stack, FirearmItem.rounds(stack) + taken);
+            FirearmShots.load(player, stack, reload.gun, due);
             if (reload.gun.loadsSingly()) {
                 sound(player, Firearms.SHELL_IN.get());
             }

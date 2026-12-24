@@ -27,6 +27,14 @@ public final class ModTags {
     public static final TagKey<net.minecraft.world.item.Item> CARRION =
             TagKey.create(Registries.ITEM, IceAgeSurvival.id("carrion"));
 
+    /** Lâminas que carneiam: machados, espadas e a faca de garra. */
+    public static final TagKey<net.minecraft.world.item.Item> BLADES =
+            TagKey.create(Registries.ITEM, IceAgeSurvival.id("blades"));
+
+    /** Mato que rende fibra quando se arranca. */
+    public static final TagKey<Block> FIBROUS =
+            TagKey.create(Registries.BLOCK, IceAgeSurvival.id("fibrous"));
+
     /** Predadores: o sentinela avisa deles, e o necrófago não chega perto da carne com um deles ali. */
     public static final TagKey<net.minecraft.world.entity.EntityType<?>> PREDATORS =
             TagKey.create(Registries.ENTITY_TYPE, IceAgeSurvival.id("predators"));

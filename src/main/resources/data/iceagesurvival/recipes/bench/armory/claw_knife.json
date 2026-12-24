@@ -1,0 +1,23 @@
+{
+  "type": "iceagesurvival:bench",
+  "bench": "armory",
+  "project": "iceagesurvival:claw_knife",
+  "ingredients": [
+    {
+      "item": "iceagesurvival:curved_claw",
+      "count": 1
+    },
+    {
+      "item": "iceagesurvival:plant_fiber",
+      "count": 2
+    },
+    {
+      "tag": "forge:ingots/iron",
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "iceagesurvival:claw_knife",
+    "count": 1
+  }
+}

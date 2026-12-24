@@ -114,5 +114,8 @@
   "firearm": {
     "dc2_health": 5000,
     "armored": true
+  },
+  "harvest": {
+    "samples": 5
   }
 }

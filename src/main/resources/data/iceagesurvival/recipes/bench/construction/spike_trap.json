@@ -1,22 +1,23 @@
 {
   "type": "iceagesurvival:bench",
   "bench": "construction",
+  "project": "iceagesurvival:spike_trap",
   "ingredients": [
     {
-      "item": "minecraft:iron_ingot",
+      "tag": "forge:ingots/iron",
       "count": 2
-    },
-    {
-      "tag": "forge:rods/wooden",
-      "count": 4
     },
     {
       "tag": "minecraft:planks",
       "count": 2
+    },
+    {
+      "item": "iceagesurvival:resin",
+      "count": 1
     }
   ],
   "result": {
     "item": "iceagesurvival:spike_trap",
-    "count": 1
+    "count": 2
   }
 }

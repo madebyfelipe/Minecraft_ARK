@@ -1,8 +1,10 @@
 package dev.madebyfelipe.iceagesurvival.defense.bench;
 
+import dev.madebyfelipe.iceagesurvival.biotech.Studies;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -94,8 +96,12 @@ public class BenchMenu extends AbstractContainerMenu {
         return crafted > 0;
     }
 
-    /** Paga e entrega uma vez; falso (sem mexer em nada) se faltar ingrediente. */
+    /** Paga e entrega uma vez; falso (sem mexer em nada) se faltar ingrediente ou estudo. */
     private boolean craftOnce(Player player, BenchRecipe recipe) {
+        if (!player.getAbilities().instabuild && recipe.project().isPresent()
+                && !(player instanceof ServerPlayer maker && Studies.open(maker, recipe.project().get()))) {
+            return false;
+        }
         List<ItemStack> items = playerItems();
         int[] taken = recipe.plan(items);
         if (taken == null) {

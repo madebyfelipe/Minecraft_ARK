@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "FVF",
+    "VFV",
+    "FVF"
+  ],
+  "key": {
+    "F": {
+      "item": "iceagesurvival:plant_fiber"
+    },
+    "V": {
+      "item": "minecraft:vine"
+    }
+  },
+  "result": {
+    "item": "iceagesurvival:capture_net",
+    "count": 4
+  }
+}

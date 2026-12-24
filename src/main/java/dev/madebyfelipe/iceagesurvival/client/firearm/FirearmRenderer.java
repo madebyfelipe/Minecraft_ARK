@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import dev.madebyfelipe.iceagesurvival.IceAgeSurvival;
+import dev.madebyfelipe.iceagesurvival.biotech.SilencerItem;
 import dev.madebyfelipe.iceagesurvival.client.GlowLayer;
 import dev.madebyfelipe.iceagesurvival.core.firearms.Firearm;
 import dev.madebyfelipe.iceagesurvival.firearm.FirearmItem;
@@ -96,6 +97,11 @@ public class FirearmRenderer extends GeoItemRenderer<FirearmItem> {
     public void renderRecursively(PoseStack pose, FirearmItem animatable, GeoBone bone, RenderType renderType,
                                   MultiBufferSource buffers, VertexConsumer buffer, boolean isReRender, float partialTick,
                                   int light, int overlay, float red, float green, float blue, float alpha) {
+        if (bone.getName().equals("silencer")) {
+            bone.setHidden(!SilencerItem.on(getCurrentItemStack()));
+        } else if (bone.getName().equals("flash")) {
+            bone.setHidden(SilencerItem.on(getCurrentItemStack()));
+        }
         if (!isReRender && renderPerspective != null && renderPerspective.firstPerson()) {
             switch (bone.getName()) {
                 case "hand_right" -> trigger = grip(pose, bone);

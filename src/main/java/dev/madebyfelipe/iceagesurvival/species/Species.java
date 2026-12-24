@@ -35,7 +35,8 @@ public record Species(
         Optional<Double> mass,
         Optional<DungProfile> dung,
         Optional<FirearmProfile> firearm,
-        Optional<CombatProfile> combat) {
+        Optional<CombatProfile> combat,
+        Optional<HarvestProfile> harvest) {
     /** A velocidade do atributo vem da andadura. */
     public Species {
         if (gait.isPresent()) {
@@ -82,7 +83,8 @@ public record Species(
             Codec.doubleRange(0.001, 200).optionalFieldOf("mass").forGetter(Species::mass),
             DungProfile.CODEC.optionalFieldOf("dung").forGetter(Species::dung),
             FirearmProfile.CODEC.optionalFieldOf("firearm").forGetter(Species::firearm),
-            CombatProfile.CODEC.optionalFieldOf("combat").forGetter(Species::combat)
+            CombatProfile.CODEC.optionalFieldOf("combat").forGetter(Species::combat),
+            HarvestProfile.CODEC.optionalFieldOf("harvest").forGetter(Species::harvest)
     ).apply(instance, Species::new));
 
     public static void registerRegistry(DataPackRegistryEvent.NewRegistry event) {

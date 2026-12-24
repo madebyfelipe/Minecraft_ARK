@@ -9,7 +9,7 @@ import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.network.simple.SimpleChannel;
 
 public final class ModPayloads {
-    private static final String PROTOCOL_VERSION = "20";
+    private static final String PROTOCOL_VERSION = "21";
     private static int nextMessageId;
 
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
@@ -73,6 +73,7 @@ public final class ModPayloads {
         registerServerbound(TriggerPayload.class, TriggerPayload::encode, TriggerPayload::decode,
                 TriggerPayload::handle);
         registerServerbound(DodgePayload.class, DodgePayload::encode, DodgePayload::decode, DodgePayload::handle);
+        registerClientbound(StudyPayload.class, StudyPayload::encode, StudyPayload::decode, StudyPayload::handle);
         registerClientbound(HushPayload.class, HushPayload::encode, HushPayload::decode, HushPayload::handle);
     }
 

@@ -107,5 +107,8 @@
   },
   "firearm": {
     "dc2_health": 1000
+  },
+  "harvest": {
+    "samples": 3
   }
 }

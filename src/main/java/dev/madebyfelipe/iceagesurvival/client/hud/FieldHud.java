@@ -59,11 +59,13 @@ public final class FieldHud {
 
     private static void registerOverlays(RegisterGuiOverlaysEvent event) {
         event.registerBelow(VanillaGuiOverlay.HOTBAR.id(), "danger_pulse", FieldHud::renderDangerPulse);
+        event.registerBelow(VanillaGuiOverlay.HOTBAR.id(), "night_goggles", GogglesOverlay::render);
         event.registerAbove(VanillaGuiOverlay.HOTBAR.id(), "vitality", FieldHud::renderVitality);
         event.registerAbove(VanillaGuiOverlay.HOTBAR.id(), "weapon_panel", WeaponPanel::render);
         event.registerAbove(VanillaGuiOverlay.HOTBAR.id(), "area_name", FieldHud::renderArea);
         event.registerAbove(VanillaGuiOverlay.CROSSHAIR.id(), "breath", FieldHud::renderBreath);
         event.registerAbove(VanillaGuiOverlay.CROSSHAIR.id(), "capture_ring", CaptureRing::render);
+        event.registerAbove(VanillaGuiOverlay.CROSSHAIR.id(), "harvest", HarvestPrompt::render);
     }
 
     /** Se a linha de vida está no lugar das barras do vanilla. */
@@ -124,6 +126,7 @@ public final class FieldHud {
         LocalPlayer player = minecraft.player;
         Vitality.tick(player);
         AreaName.tick(player);
+        GogglesOverlay.tick(player);
         beatsBefore = beats;
         if (player == null || !player.isAlive()) {
             return;

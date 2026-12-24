@@ -1,0 +1,22 @@
+{
+  "type": "iceagesurvival:bench",
+  "bench": "armory",
+  "ingredients": [
+    {
+      "tag": "forge:ingots/copper",
+      "count": 2
+    },
+    {
+      "tag": "forge:ingots/gold",
+      "count": 1
+    },
+    {
+      "tag": "forge:dusts/redstone",
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "iceagesurvival:circuit",
+    "count": 2
+  }
+}

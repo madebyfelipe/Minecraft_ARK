@@ -188,5 +188,8 @@
         "weight": 2.0
       }
     ]
+  },
+  "harvest": {
+    "samples": 8
   }
 }

@@ -191,5 +191,8 @@
       }
     ],
     "disengage": 0.3
+  },
+  "harvest": {
+    "samples": 8
   }
 }

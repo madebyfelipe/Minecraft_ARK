@@ -1,0 +1,27 @@
+{
+  "type": "iceagesurvival:bench",
+  "bench": "construction",
+  "project": "iceagesurvival:incubator",
+  "ingredients": [
+    {
+      "tag": "forge:glass",
+      "count": 3
+    },
+    {
+      "item": "iceagesurvival:plant_fiber",
+      "count": 4
+    },
+    {
+      "item": "minecraft:furnace",
+      "count": 1
+    },
+    {
+      "tag": "forge:ingots/iron",
+      "count": 3
+    }
+  ],
+  "result": {
+    "item": "iceagesurvival:incubator",
+    "count": 1
+  }
+}

@@ -47,9 +47,14 @@ public final class Senses {
      * @param still    parado há alguns segundos
      * @param covered  no meio do mato alto
      * @param light    claridade no lugar, de 0 a 1
+     * @param disguised vestido de folhagem: quebra a silhueta, e no mato some
      */
-    public record Look(boolean sneaking, boolean still, boolean covered, double light) {
+    public record Look(boolean sneaking, boolean still, boolean covered, double light, boolean disguised) {
         public static final Look OPEN = new Look(false, false, false, 1.0);
+
+        public Look(boolean sneaking, boolean still, boolean covered, double light) {
+            this(sneaking, still, covered, light, false);
+        }
 
         public double visibility() {
             double visibility = 0.35 + 0.65 * Math.max(0.0, Math.min(1.0, light));
@@ -61,6 +66,10 @@ public final class Senses {
             }
             if (covered) {
                 visibility *= sneaking || still ? 0.25 : 0.55;
+            }
+            if (disguised) {
+                // Mexendo-se em campo aberto, ninguém confunde um arbusto que anda.
+                visibility *= covered ? 0.6 : sneaking || still ? 0.5 : 0.85;
             }
             return visibility;
         }

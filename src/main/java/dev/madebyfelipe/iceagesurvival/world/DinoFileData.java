@@ -22,7 +22,7 @@ import net.minecraft.world.level.saveddata.SavedData;
 /**
  * A DINO FILE de cada jogador: as espécies que ele já escaneou com o Analisador, na ordem do registro, e quantos
  * registros já recuperou em cada série (postos, base, dossiê; cada série se destrava sempre na mesma ordem, então basta
- * a contagem; o texto fica no manual do cliente). Fica nos dados do Overworld (vale para o servidor todo) e não se perde
+ * a contagem; o texto fica no manual do cliente), e quanto estudou de cada espécie (amostras e capturas). Fica nos dados do Overworld (vale para o servidor todo) e não se perde
  * ao morrer.
  */
 public final class DinoFileData extends SavedData {
@@ -30,6 +30,7 @@ public final class DinoFileData extends SavedData {
 
     private final Map<UUID, Set<ResourceLocation>> registered = new HashMap<>();
     private final Map<UUID, Map<String, Integer>> records = new HashMap<>();
+    private final Map<UUID, Map<ResourceLocation, Integer>> studies = new HashMap<>();
 
     @Nullable
     private static DinoFileData get(@Nullable MinecraftServer server) {
@@ -70,6 +71,28 @@ public final class DinoFileData extends SavedData {
         return count;
     }
 
+    /** Soma pontos de estudo da espécie; devolve quantos o jogador tem agora. Manda a DINO FILE ao cliente. */
+    public static int study(ServerPlayer player, ResourceLocation species, int points) {
+        DinoFileData data = get(player.getServer());
+        if (data == null) {
+            return 0;
+        }
+        int now = data.studies.computeIfAbsent(player.getUUID(), id -> new HashMap<>()).merge(species, points, Integer::sum);
+        data.setDirty();
+        sync(player);
+        return now;
+    }
+
+    /** Quanto o jogador já estudou da espécie: um por corpo ou amostra, dois por captura. */
+    public static int studied(ServerPlayer player, ResourceLocation species) {
+        return studiesOf(player).getOrDefault(species, 0);
+    }
+
+    private static Map<ResourceLocation, Integer> studiesOf(ServerPlayer player) {
+        DinoFileData data = get(player.getServer());
+        return data == null ? Map.of() : Map.copyOf(data.studies.getOrDefault(player.getUUID(), Map.of()));
+    }
+
     /** Quantos registros da série o jogador já recuperou. */
     public static int records(ServerPlayer player, String series) {
         return recordsOf(player).getOrDefault(series, 0);
@@ -81,7 +104,7 @@ public final class DinoFileData extends SavedData {
     }
 
     public static void sync(ServerPlayer player) {
-        ModPayloads.sendToPlayer(player, new DinoFilePayload(registered(player), recordsOf(player)));
+        ModPayloads.sendToPlayer(player, new DinoFilePayload(registered(player), recordsOf(player), studiesOf(player)));
     }
 
     private static DinoFileData load(CompoundTag tag) {
@@ -110,6 +133,15 @@ public final class DinoFileData extends SavedData {
             if (!counts.isEmpty()) {
                 data.records.put(entry.getUUID("Id"), counts);
             }
+            Map<ResourceLocation, Integer> studied = new HashMap<>();
+            CompoundTag studies = entry.getCompound("Studies");
+            for (String key : studies.getAllKeys()) {
+                ResourceLocation location = ResourceLocation.tryParse(key);
+                if (location != null) {
+                    studied.put(location, studies.getInt(key));
+                }
+            }
+            data.studies.put(entry.getUUID("Id"), studied);
         }
         return data;
     }
@@ -119,6 +151,7 @@ public final class DinoFileData extends SavedData {
         ListTag players = new ListTag();
         Set<UUID> ids = new LinkedHashSet<>(registered.keySet());
         ids.addAll(records.keySet());
+        ids.addAll(studies.keySet());
         for (UUID id : ids) {
             CompoundTag entry = new CompoundTag();
             entry.putUUID("Id", id);
@@ -128,6 +161,9 @@ public final class DinoFileData extends SavedData {
             CompoundTag series = new CompoundTag();
             records.getOrDefault(id, Map.of()).forEach(series::putInt);
             entry.put("Series", series);
+            CompoundTag studied = new CompoundTag();
+            studies.getOrDefault(id, Map.of()).forEach((species, points) -> studied.putInt(species.toString(), points));
+            entry.put("Studies", studied);
             players.add(entry);
         }
         tag.put("Players", players);

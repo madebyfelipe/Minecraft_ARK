@@ -1,5 +1,6 @@
 package dev.madebyfelipe.iceagesurvival.hunted;
 
+import dev.madebyfelipe.iceagesurvival.biotech.GearEffects;
 import dev.madebyfelipe.iceagesurvival.core.hunted.Dread;
 import dev.madebyfelipe.iceagesurvival.core.hunted.Senses;
 import dev.madebyfelipe.iceagesurvival.entity.PrehistoricCreature;
@@ -128,7 +129,8 @@ public final class Quarry {
     }
 
     public Senses.Look look(Player player) {
-        return new Senses.Look(player.isShiftKeyDown(), still >= STILL_TICKS, covered, light);
+        return new Senses.Look(player.isShiftKeyDown(), still >= STILL_TICKS, covered, light,
+                GearEffects.disguised(player));
     }
 
     /** O medo anda de segundo em segundo; devolve quanto a mata se cala. */

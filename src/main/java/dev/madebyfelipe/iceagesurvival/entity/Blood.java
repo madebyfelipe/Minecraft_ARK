@@ -29,6 +29,11 @@ public final class Blood {
         }
     }
 
+    /** Mão no corte: sai do servidor, para todos verem. */
+    public static void spill(net.minecraft.server.level.ServerLevel level, Vec3 at, int drops, double around) {
+        level.sendParticles(DROP, at.x, at.y, at.z, drops, around, around * 0.4, around, 0.05);
+    }
+
     /** Um pingo de quem anda ferido. */
     public static void drip(Level level, Vec3 at) {
         level.addParticle(DROP, at.x, at.y, at.z, 0.0, 0.0, 0.0);

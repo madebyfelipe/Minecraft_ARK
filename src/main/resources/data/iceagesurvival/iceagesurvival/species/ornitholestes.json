@@ -157,5 +157,8 @@
       }
     ],
     "disengage": 0.7
+  },
+  "harvest": {
+    "samples": 1
   }
 }

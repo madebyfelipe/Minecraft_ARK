@@ -139,5 +139,8 @@
     "dc2_health": 5000,
     "armored": true,
     "skull": 0.35
+  },
+  "harvest": {
+    "samples": 5
   }
 }

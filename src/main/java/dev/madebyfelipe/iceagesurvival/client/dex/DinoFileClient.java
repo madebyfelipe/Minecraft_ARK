@@ -1,7 +1,11 @@
 package dev.madebyfelipe.iceagesurvival.client.dex;
 
+import dev.madebyfelipe.iceagesurvival.biotech.Project;
+import dev.madebyfelipe.iceagesurvival.client.hud.AreaName;
+import dev.madebyfelipe.iceagesurvival.core.wiki.Manual;
 import dev.madebyfelipe.iceagesurvival.network.DinoFilePayload;
 import dev.madebyfelipe.iceagesurvival.network.ScanResultPayload;
+import dev.madebyfelipe.iceagesurvival.network.StudyPayload;
 import dev.madebyfelipe.iceagesurvival.network.TerminalReadPayload;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
@@ -10,6 +14,7 @@ import java.util.Optional;
 import java.util.Set;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 
 /**
@@ -21,6 +26,7 @@ public final class DinoFileClient {
     private static final Set<String> REGISTERED = new LinkedHashSet<>();
     private static final Map<String, ScanResultPayload> LAST_SCANS = new HashMap<>();
     private static final Map<String, Integer> RECORDS = new HashMap<>();
+    private static final Map<String, Integer> STUDIES = new HashMap<>();
 
     private DinoFileClient() {
     }
@@ -30,6 +36,38 @@ public final class DinoFileClient {
         payload.registered().forEach(species -> REGISTERED.add(species.toString()));
         RECORDS.clear();
         RECORDS.putAll(payload.records());
+        STUDIES.clear();
+        payload.studies().forEach((species, points) -> STUDIES.put(species.toString(), points));
+    }
+
+    /** Quanto já estudou da espécie. */
+    public static int studied(String species) {
+        return STUDIES.getOrDefault(species, 0);
+    }
+
+    /** Quanto o jogador tem do que o projeto pede, sem passar do que ele pede. */
+    public static int progress(Project project) {
+        int have = project.species().map(species -> studied(species.toString())).orElseGet(() -> records(Manual.POSTS));
+        return Math.min(have, project.study());
+    }
+
+    public static boolean isOpen(Project project) {
+        return progress(project) >= project.study();
+    }
+
+    /** Colheu ou capturou: o que rendeu e os projetos que abriram saem no alto da tela. */
+    public static void receiveStudy(StudyPayload payload) {
+        String species = payload.species().toString();
+        REGISTERED.add(species);
+        STUDIES.put(species, payload.study());
+        Component name = Component.translatable(payload.species().toLanguageKey("entity"));
+        AreaName.notice(Component.translatable("iceagesurvival.study.heading", name),
+                Component.translatable(payload.samples() == 1 ? "iceagesurvival.study.sample"
+                        : "iceagesurvival.study.samples", payload.samples()));
+        for (ResourceLocation project : payload.opened()) {
+            AreaName.notice(Component.translatable("iceagesurvival.study.opened"),
+                    Component.translatable(Project.key(project)));
+        }
     }
 
     /**
@@ -65,6 +103,7 @@ public final class DinoFileClient {
         REGISTERED.clear();
         LAST_SCANS.clear();
         RECORDS.clear();
+        STUDIES.clear();
     }
 
     public static boolean isRegistered(String species) {

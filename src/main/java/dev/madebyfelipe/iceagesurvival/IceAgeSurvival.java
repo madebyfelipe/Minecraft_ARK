@@ -54,6 +54,7 @@ public class IceAgeSurvival {
         dev.madebyfelipe.iceagesurvival.compat.ExternalFaunaCleanup.register(modEventBus);
 
         modEventBus.addListener(Species::registerRegistry);
+        dev.madebyfelipe.iceagesurvival.biotech.Biotech.register(modEventBus, MinecraftForge.EVENT_BUS);
         modEventBus.addListener(ModEntities::registerAttributes);
         modEventBus.addListener(ModEntities::registerSpawnPlacements);
         modEventBus.addListener(ModItems::addToCreativeTabs);

@@ -415,8 +415,8 @@ public class AnalyzerTests {
             List<Object> messages = new ArrayList<>();
             messages.add(new DinoFilePayload(
                     List.of(COMPSOGNATHUS, INOSTRANCEVIA, ResourceLocation.fromNamespaceAndPath("minecraft", "raptor")),
-                    java.util.Map.of("postos", 3, "base", 1)));
-            messages.add(new DinoFilePayload(List.of(), java.util.Map.of()));
+                    java.util.Map.of("postos", 3, "base", 1), java.util.Map.of(COMPSOGNATHUS, 2)));
+            messages.add(new DinoFilePayload(List.of(), java.util.Map.of(), java.util.Map.of()));
             messages.add(ScanResultPayload.of(player, inostrancevia, true));
             messages.add(new ScanResultPayload(1234, TRICERATOPS, false, "Tricerátopo", 60, true, 87.5F, 120.0F, 0.25F,
                     14.5F, 6.0F, ScanResultPayload.State.OTHERS, "outro-dono", "uneasy", 0));

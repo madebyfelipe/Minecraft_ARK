@@ -2,6 +2,7 @@ package dev.madebyfelipe.iceagesurvival.client.firearm;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import dev.madebyfelipe.iceagesurvival.biotech.SilencerItem;
 import dev.madebyfelipe.iceagesurvival.client.TracerRenderType;
 import dev.madebyfelipe.iceagesurvival.client.control.Reticle;
 import dev.madebyfelipe.iceagesurvival.core.firearms.Firearm;
@@ -20,6 +21,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.client.event.RenderLevelStageEvent;
@@ -91,7 +93,10 @@ public final class FirearmTracers {
             start = firstPersonMuzzle(minecraft.player, payload);
         }
         Style style = style(payload.gun());
-        echo(level, payload);
+        if (!(level.getEntity(payload.shooterId()) instanceof LivingEntity shooter
+                && SilencerItem.on(shooter.getItemInHand(payload.mainHand() ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND)))) {
+            echo(level, payload);
+        }
         Casings.eject(level, payload, self);
         for (FirearmShots.Segment segment : payload.segments()) {
             if (TRACERS.size() >= MAX_TRACERS) {

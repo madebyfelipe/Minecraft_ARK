@@ -138,6 +138,12 @@ public abstract class PrehistoricCreature extends TamableAnimal {
     /** Quantas redes prendem a criatura caída. */
     private static final EntityDataAccessor<Integer> DATA_NETS =
             SynchedEntityData.defineId(PrehistoricCreature.class, EntityDataSerializers.INT);
+    /** Já deu a amostra dela (viva ou morta). */
+    private static final EntityDataAccessor<Boolean> DATA_SAMPLED =
+            SynchedEntityData.defineId(PrehistoricCreature.class, EntityDataSerializers.BOOLEAN);
+    /** Quanto andou a mão de quem a colhe: de 0 a 1 a amostra, de 1 a 2 o corte. */
+    private static final EntityDataAccessor<Float> DATA_HARVEST =
+            SynchedEntityData.defineId(PrehistoricCreature.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Float> DATA_TAMING_PROGRESS =
             SynchedEntityData.defineId(PrehistoricCreature.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Byte> DATA_MOVEMENT =
@@ -220,6 +226,7 @@ public abstract class PrehistoricCreature extends TamableAnimal {
     private static final String TAG_FLIGHT_STAMINA = "FlightStamina";
     private static final String TAG_CORPSE = "Corpse";
     private static final String TAG_CORPSE_TICKS = "CorpseTicks";
+    private static final String TAG_SAMPLED = "Sampled";
     private static final String TAG_CARCASS_LEFT = "CarcassLeft";
     private static final String TAG_CARCASS_TOTAL = "CarcassTotal";
     private static final String TAG_MATING = "Mating";
@@ -309,6 +316,8 @@ public abstract class PrehistoricCreature extends TamableAnimal {
     private boolean incubatorPointsGranted;
     private boolean statsRolled;
     private double torpor;
+    private final dev.madebyfelipe.iceagesurvival.entity.combat.BodyHarvest harvest =
+            new dev.madebyfelipe.iceagesurvival.entity.combat.BodyHarvest(this);
     private final dev.madebyfelipe.iceagesurvival.entity.combat.CreatureCapture capture =
             new dev.madebyfelipe.iceagesurvival.entity.combat.CreatureCapture(this);
     /** Game time do último golpe na postura: por um tempo ela não se recupera. */
@@ -729,6 +738,8 @@ public abstract class PrehistoricCreature extends TamableAnimal {
         entityData.define(DATA_TORPOR_FRACTION, 0.0F);
         entityData.define(DATA_UNCONSCIOUS, false);
         entityData.define(DATA_TAMING_PROGRESS, 0.0F);
+        entityData.define(DATA_SAMPLED, false);
+        entityData.define(DATA_HARVEST, 0.0F);
         entityData.define(DATA_NETS, 0);
         entityData.define(DATA_MOVEMENT, (byte) DEFAULT_MOVEMENT.ordinal());
         entityData.define(DATA_STANCE, (byte) DEFAULT_STANCE.ordinal());
@@ -2469,6 +2480,9 @@ public abstract class PrehistoricCreature extends TamableAnimal {
                 tickFlightStamina();
             }
         }
+        if (!level().isClientSide) {
+            harvest.tick();
+        }
         if (!level().isClientSide && isCorpse()) {
             tickCorpse();
             return;
@@ -2868,7 +2882,7 @@ public abstract class PrehistoricCreature extends TamableAnimal {
     private void tickCorpse() {
         corpseTicks++;
         if (carcassTotal > 0) {
-            if (corpseTicks >= Carcass.LIFETIME_TICKS || carcassLeft <= 0) {
+            if (corpseTicks >= Carcass.lifetimeTicks(carcassTotal) || carcassLeft <= 0) {
                 discard(); // comida até o fim, ou passou o prazo
             }
             return;
@@ -2891,9 +2905,29 @@ public abstract class PrehistoricCreature extends TamableAnimal {
 
     // ---- Carcaça ({@link Carcass}) ----
 
-    /** Carcaça de presa grande morta selvagem sem jogador. */
+    /** O corpo de um selvagem. O da domesticada guarda as coisas dela e não se come nem se corta. */
     public boolean isCarcass() {
-        return isCorpse() && carcassTotal > 0;
+        return isCorpse() && !isTame();
+    }
+
+    /** Se a espécie deixa corpo no chão para estudar ({@code harvest} no JSON); o chefe tem o fim dele. */
+    public boolean leavesBody() {
+        return species().flatMap(Species::harvest).isPresent();
+    }
+
+    /** Se já tiraram a amostra deste animal. Vale no cliente e no servidor. */
+    public boolean isSampled() {
+        return entityData.get(DATA_SAMPLED);
+    }
+
+    /** De 0 a 1 a amostra, de 1 a 2 o corte; 0 sem ninguém colhendo. Vale no cliente e no servidor. */
+    public float harvestProgress() {
+        return entityData.get(DATA_HARVEST);
+    }
+
+    public void syncHarvest(boolean sampled, float progress) {
+        entityData.set(DATA_SAMPLED, sampled);
+        entityData.set(DATA_HARVEST, progress);
     }
 
     /** Carcaça com carne para comer. */
@@ -2914,15 +2948,26 @@ public abstract class PrehistoricCreature extends TamableAnimal {
         feedingOn = carcass;
     }
 
-    /** Morte pelo jogador (ou pela criatura dele, ou ferida por ele há pouco): o loot é dele, não fica carcaça. */
-    private boolean killedByPlayer(DamageSource source) {
-        return source.getEntity() instanceof Player || lastHurtByPlayerTime > 0
-                || source.getEntity() instanceof net.minecraft.world.entity.OwnableEntity pet
-                && pet.getOwnerUUID() != null;
+    /** Abatida por um bicho selvagem: a presa pequena ele engole inteira, sem deixar corpo. */
+    private static boolean swallowed(DamageSource source) {
+        return source.getEntity() instanceof net.minecraft.world.entity.Mob hunter
+                && !(hunter instanceof net.minecraft.world.entity.OwnableEntity pet && pet.getOwnerUUID() != null);
     }
 
-    /** Morreu selvagem sem jogador e é presa grande: fica caída, com as porções da espécie. */
-    private void becomeCarcass() {
+    /** Morreu selvagem: o corpo fica no chão, com as porções da espécie, para quem quiser comer, estudar ou cortar. */
+    private void becomeCarcass(DamageSource source) {
+        if (net.minecraftforge.common.ForgeHooks.onLivingDeath(this, source)) {
+            return;
+        }
+        LivingEntity credit = getKillCredit();
+        if (credit != null) {
+            credit.awardKillScore(this, deathScore, source);
+        }
+        if (source.getEntity() instanceof Player killer && level() instanceof ServerLevel serverLevel) {
+            killer.killedEntity(serverLevel, this);
+        }
+        dropExperience();
+        playSound(getDeathSound(), getSoundVolume(), getVoicePitch());
         ejectPassengers();
         for (net.minecraft.world.entity.Mob mob : level().getEntitiesOfClass(net.minecraft.world.entity.Mob.class,
                 getBoundingBox().inflate(CALM_RADIUS), mob -> mob.getTarget() == this)) {
@@ -2937,7 +2982,8 @@ public abstract class PrehistoricCreature extends TamableAnimal {
         setHealth(1.0F);
         entityData.set(DATA_CORPSE, true);
         corpseTicks = 0;
-        carcassTotal = ecology().carcassPortions();
+        setTorpor(0);
+        carcassTotal = Math.max(Carcass.SMALLEST, ecology().carcassPortions());
         carcassLeft = carcassTotal;
     }
 
@@ -2964,10 +3010,11 @@ public abstract class PrehistoricCreature extends TamableAnimal {
     }
 
     /**
-     * O jogador carneia a sobra com machado ou espada: sai o loot da espécie na proporção da carne que resta
-     * ({@link Carcass#butcherShare}) e a carcaça acaba.
+     * O jogador acaba de carnear ({@code BodyHarvest}): sai o loot da espécie na proporção da carne que resta
+     * ({@link Carcass#butcherShare}) e o corpo acaba.
      */
-    private void butcher(Player player, InteractionHand hand, ItemStack tool) {
+    public void butcher(Player player, InteractionHand hand) {
+        ItemStack tool = player.getItemInHand(hand);
         double share = Carcass.butcherShare(carcassLeft, carcassTotal);
         carcassLeft = 0;
         setLastHurtByPlayer(player);
@@ -4093,8 +4140,8 @@ public abstract class PrehistoricCreature extends TamableAnimal {
             stressHerd(Stress.Event.HERD_KILLED);
         }
         if (!level().isClientSide && !isTame() && !isCorpse() && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)
-                && ecology().carcassPortions() > 0 && !killedByPlayer(source)) {
-            becomeCarcass();
+                && leavesBody() && (ecology().carcassPortions() > 0 || !swallowed(source))) {
+            becomeCarcass(source);
             return;
         }
         super.die(source);
@@ -4198,15 +4245,9 @@ public abstract class PrehistoricCreature extends TamableAnimal {
             }
             return InteractionResult.sidedSuccess(level().isClientSide);
         }
-        if (isCarcass()) {
-            ItemStack tool = player.getItemInHand(hand);
-            if (tool.is(net.minecraft.tags.ItemTags.AXES) || tool.is(net.minecraft.tags.ItemTags.SWORDS)) {
-                if (!level().isClientSide) {
-                    butcher(player, hand, tool);
-                }
-                return InteractionResult.sidedSuccess(level().isClientSide);
-            }
-            return InteractionResult.PASS;
+        InteractionResult harvested = harvest.interact(player, hand);
+        if (harvested != null) {
+            return harvested;
         }
         if (isCorpse()) {
             // O corpo só se abre: o inventário e o implante.
@@ -4397,6 +4438,13 @@ public abstract class PrehistoricCreature extends TamableAnimal {
         setMovement(DEFAULT_MOVEMENT);
         setStance(DEFAULT_STANCE);
         Player player = level().getPlayerByUUID(owner);
+        if (player instanceof ServerPlayer captor && leavesBody()) {
+            // Vivo na rede ensina o que o corpo não mostra.
+            dev.madebyfelipe.iceagesurvival.entity.combat.BodyHarvest.reward(this, captor, isSampled()
+                    ? dev.madebyfelipe.iceagesurvival.core.biotech.FieldDressing.STUDY
+                    : dev.madebyfelipe.iceagesurvival.core.biotech.FieldDressing.CAPTURE);
+            harvest.setSampled(true);
+        }
         if (player != null) {
             tame(player);
         } else {
@@ -4523,6 +4571,9 @@ public abstract class PrehistoricCreature extends TamableAnimal {
         compound.putBoolean(TAG_HEALTH_GENE, healthGene);
         compound.putBoolean(TAG_FEMALE, isFemale());
         compound.putFloat(TAG_FLIGHT_STAMINA, flightStaminaFraction());
+        if (isSampled()) {
+            compound.putBoolean(TAG_SAMPLED, true);
+        }
         if (isCorpse()) {
             compound.putBoolean(TAG_CORPSE, true);
             compound.putInt(TAG_CORPSE_TICKS, corpseTicks);
@@ -4556,6 +4607,7 @@ public abstract class PrehistoricCreature extends TamableAnimal {
         // Criaturas de antes da reprodução não tinham sexo: sorteia uma vez.
         setFemale(compound.contains(TAG_FEMALE) ? compound.getBoolean(TAG_FEMALE) : random.nextBoolean());
         setFlightStaminaFraction(compound.contains(TAG_FLIGHT_STAMINA) ? compound.getFloat(TAG_FLIGHT_STAMINA) : 1.0F);
+        harvest.setSampled(compound.getBoolean(TAG_SAMPLED));
         entityData.set(DATA_CORPSE, compound.getBoolean(TAG_CORPSE));
         corpseTicks = compound.getInt(TAG_CORPSE_TICKS);
         carcassLeft = compound.getInt(TAG_CARCASS_LEFT);

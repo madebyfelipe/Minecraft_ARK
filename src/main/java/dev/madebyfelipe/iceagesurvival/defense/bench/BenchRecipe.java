@@ -5,6 +5,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import javax.annotation.Nullable;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.RegistryAccess;
@@ -31,6 +32,7 @@ import net.minecraft.world.level.Level;
  *   "result": {"item": "iceagesurvival:tranq_rifle", "count": 1}
  * }</pre>
  *
+ * Com {@code "project"}, só quem já estudou o que o projeto pede consegue fazer.
  * Cada ingrediente é um ingrediente comum (item, tag ou tipo do Forge) com {@code "count"} opcional (1). Aceita
  * {@code "conditions"} do Forge, como qualquer receita.
  */
@@ -43,12 +45,21 @@ public class BenchRecipe implements Recipe<Container> {
     private final BenchKind bench;
     private final List<Cost> costs;
     private final ItemStack result;
+    @Nullable
+    private final ResourceLocation project;
 
-    public BenchRecipe(ResourceLocation id, BenchKind bench, List<Cost> costs, ItemStack result) {
+    public BenchRecipe(ResourceLocation id, BenchKind bench, List<Cost> costs, ItemStack result,
+                       @Nullable ResourceLocation project) {
         this.id = id;
         this.bench = bench;
         this.costs = List.copyOf(costs);
         this.result = result;
+        this.project = project;
+    }
+
+    /** O projeto que libera a receita ({@code Project}); vazio se todo mundo sabe fazer. */
+    public Optional<ResourceLocation> project() {
+        return Optional.ofNullable(project);
     }
 
     public BenchKind bench() {
@@ -175,7 +186,9 @@ public class BenchRecipe implements Recipe<Container> {
                 throw new JsonParseException("receita de bancada sem ingredientes: " + id);
             }
             ItemStack result = ShapedRecipe.itemStackFromJson(GsonHelper.getAsJsonObject(json, "result"));
-            return new BenchRecipe(id, bench, costs, result);
+            ResourceLocation project = json.has("project")
+                    ? new ResourceLocation(GsonHelper.getAsString(json, "project")) : null;
+            return new BenchRecipe(id, bench, costs, result, project);
         }
 
         @Override
@@ -187,7 +200,8 @@ public class BenchRecipe implements Recipe<Container> {
                 Ingredient ingredient = Ingredient.fromNetwork(buffer);
                 costs.add(new Cost(ingredient, buffer.readVarInt()));
             }
-            return new BenchRecipe(id, bench, costs, buffer.readItem());
+            return new BenchRecipe(id, bench, costs, buffer.readItem(),
+                    buffer.readNullable(FriendlyByteBuf::readResourceLocation));
         }
 
         @Override
@@ -199,6 +213,7 @@ public class BenchRecipe implements Recipe<Container> {
                 buffer.writeVarInt(cost.count());
             }
             buffer.writeItem(recipe.result);
+            buffer.writeNullable(recipe.project, FriendlyByteBuf::writeResourceLocation);
         }
     }
 }

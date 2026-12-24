@@ -1,0 +1,23 @@
+{
+  "type": "iceagesurvival:bench",
+  "bench": "construction",
+  "project": "iceagesurvival:foliage_suit",
+  "ingredients": [
+    {
+      "item": "iceagesurvival:plant_fiber",
+      "count": 12
+    },
+    {
+      "tag": "minecraft:leaves",
+      "count": 8
+    },
+    {
+      "item": "iceagesurvival:resin",
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "iceagesurvival:foliage_suit",
+    "count": 1
+  }
+}

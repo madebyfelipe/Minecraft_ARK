@@ -1,0 +1,23 @@
+{
+  "type": "iceagesurvival:bench",
+  "bench": "armory",
+  "project": "iceagesurvival:bone_shield",
+  "ingredients": [
+    {
+      "item": "iceagesurvival:bone_plate",
+      "count": 2
+    },
+    {
+      "item": "iceagesurvival:thick_hide",
+      "count": 1
+    },
+    {
+      "tag": "forge:ingots/iron",
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "iceagesurvival:bone_shield",
+    "count": 1
+  }
+}

@@ -131,6 +131,7 @@ public class LandCreature extends PrehistoricCreature implements GeoEntity, Geck
         if (behavior.prey().isPresent() || behavior.habits().scavenges()) {
             // Carcaça de presa grande: quem caça ou é carniceiro, com fome, vem comer (Carcass).
             goalSelector.addGoal(4, new dev.madebyfelipe.iceagesurvival.entity.ai.CarcassGoal(this, trot));
+            goalSelector.addGoal(4, new dev.madebyfelipe.iceagesurvival.entity.ai.BaitGoal(this, trot));
         }
         if (behavior.habits().scavenges()) {
             goalSelector.addGoal(4, new dev.madebyfelipe.iceagesurvival.entity.ai.ScavengeGoal(this, trot));

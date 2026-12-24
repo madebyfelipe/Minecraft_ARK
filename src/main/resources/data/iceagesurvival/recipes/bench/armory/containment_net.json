@@ -1,6 +1,7 @@
 {
   "type": "iceagesurvival:bench",
   "bench": "armory",
+  "project": "iceagesurvival:containment_net",
   "ingredients": [
     {
       "item": "iceagesurvival:capture_net",
@@ -11,8 +12,8 @@
       "count": 2
     },
     {
-      "item": "minecraft:iron_ingot",
-      "count": 1
+      "item": "iceagesurvival:tendon",
+      "count": 2
     }
   ],
   "result": {

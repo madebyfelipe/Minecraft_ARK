@@ -1,0 +1,27 @@
+{
+  "type": "iceagesurvival:bench",
+  "bench": "armory",
+  "project": "iceagesurvival:night_goggles",
+  "ingredients": [
+    {
+      "item": "iceagesurvival:circuit",
+      "count": 1
+    },
+    {
+      "item": "iceagesurvival:polymer",
+      "count": 2
+    },
+    {
+      "item": "iceagesurvival:gland",
+      "count": 1
+    },
+    {
+      "tag": "forge:glass",
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "iceagesurvival:night_goggles",
+    "count": 1
+  }
+}

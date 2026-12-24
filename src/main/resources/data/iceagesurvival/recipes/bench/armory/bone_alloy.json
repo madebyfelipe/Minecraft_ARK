@@ -1,0 +1,18 @@
+{
+  "type": "iceagesurvival:bench",
+  "bench": "armory",
+  "ingredients": [
+    {
+      "item": "iceagesurvival:bone_plate",
+      "count": 1
+    },
+    {
+      "tag": "forge:ingots/iron",
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "iceagesurvival:bone_alloy",
+    "count": 2
+  }
+}

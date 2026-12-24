@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "iceagesurvival:plant_fiber"
+    },
+    {
+      "item": "iceagesurvival:plant_fiber"
+    },
+    {
+      "item": "iceagesurvival:plant_fiber"
+    }
+  ],
+  "result": {
+    "item": "minecraft:string",
+    "count": 1
+  }
+}
